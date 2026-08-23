@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-08-23T11:44:58.137Z",
+  "generatedAt": "2026-08-23T11:48:19.775Z",
   "components": {
     "mui-avatar": {
       "version": 1,
@@ -327,6 +327,16 @@
         }
       ]
     },
+    "mui-input": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
+        }
+      ]
+    },
     "mui-link": {
       "version": 1,
       "destinationOnly": true,
@@ -393,16 +403,6 @@
             "input"
           ],
           "description": "Set to `input` when slotted before or after Input, allowing field-compatible sizing and chrome."
-        }
-      ]
-    },
-    "mui-input": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },
@@ -669,16 +669,6 @@
         }
       ]
     },
-    "mui-table": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "card-slot",
-          "description": "Applied to a table used in Card Body, allowing edge-to-edge table layout with content inset matched to the current Card size."
-        }
-      ]
-    },
     "mui-row": {
       "version": 1,
       "destinationOnly": true,
@@ -693,19 +683,6 @@
         }
       ]
     },
-    "mui-tab-bar": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "usage",
-          "values": [
-            "surface"
-          ],
-          "description": "Set to `surface` when Tab Bar sits inside Card, Card Body, Drawer, Dialog, or Carousel, allowing the tab treatment to match that framed surface."
-        }
-      ]
-    },
     "mui-tab-item": {
       "version": 1,
       "destinationOnly": true,
@@ -717,6 +694,29 @@
         {
           "name": "has-after",
           "description": "Set when after slot content exists, allowing the component to adjust trailing spacing, layout columns, and slot-aware styling."
+        }
+      ]
+    },
+    "mui-table": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "card-slot",
+          "description": "Applied to a table used in Card Body, allowing edge-to-edge table layout with content inset matched to the current Card size."
+        }
+      ]
+    },
+    "mui-tab-bar": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "usage",
+          "values": [
+            "surface"
+          ],
+          "description": "Set to `surface` when Tab Bar sits inside Card, Card Body, Drawer, Dialog, or Carousel, allowing the tab treatment to match that framed surface."
         }
       ]
     }
