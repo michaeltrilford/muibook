@@ -132,8 +132,7 @@ class KnowledgePage extends HTMLElement {
                 The AI Agent resources are optimised outputs built from Knowledge. They are intentionally smaller than the full knowledge base so local app prompts have more room for user context.
               </mui-body>
               <mui-list as="ul">
-                <mui-list-item size="medium"><mui-code inline size="small">agent/prompts</mui-code> combines Knowledge rules with the curated composition examples.</mui-list-item>
-                <mui-list-item size="medium"><mui-code inline size="small">agent/keywords</mui-code> exports the curated keyword groups for lightweight intent matching.</mui-list-item>
+                <mui-list-item size="medium"><mui-code inline size="small">agent/prompts</mui-code> assembles <mui-code inline size="small">promptCore</mui-code> plus matching packs from Knowledge slices.</mui-list-item>
               </mui-list>
             </mui-v-stack>
           </mui-v-stack>
@@ -148,8 +147,7 @@ class KnowledgePage extends HTMLElement {
                 import { compositions } from &quot;@muibook/components/knowledge/compositions&quot;;<br />
                 import { rules } from &quot;@muibook/components/knowledge/json-rules&quot;;<br />
                 import { keywords } from &quot;@muibook/components/knowledge/keywords&quot;;<br />
-                import { prompts } from &quot;@muibook/components/agent/prompts&quot;;<br />
-                import { keywords as agentKeywords } from &quot;@muibook/components/agent/keywords&quot;;
+                import { prompts } from &quot;@muibook/components/agent/prompts&quot;;
               </mui-code>
             </mui-v-stack>
 
@@ -162,8 +160,7 @@ class KnowledgePage extends HTMLElement {
                 /dist/esm/knowledge/compositions/index.js<br />
                 /dist/esm/knowledge/json-rules/index.js<br />
                 /dist/esm/knowledge/keywords/index.js<br />
-                /dist/esm/agent/prompts/index.js<br />
-                /dist/esm/agent/keywords/index.js
+                /dist/esm/agent/prompts/index.js
               </mui-code>
             </mui-v-stack>
 

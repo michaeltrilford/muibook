@@ -1,12 +1,10 @@
-import Image from "../../images/pages/muiplay.png";
-
 class AgentPromptsPage extends HTMLElement {
   constructor() {
     super();
     const shadowRoot = this.attachShadow({ mode: "open" });
     const styles = /*css*/ `
       :host { display: block; }
-    
+
       .resource-page mui-code {
         border-radius: var(--radius-200);
         --code-background: var(--surface);
@@ -22,105 +20,104 @@ class AgentPromptsPage extends HTMLElement {
         grid-template-columns: 1fr;
       }
 
-      mui-image {
-        border: var(--border-thin);
-        border-color: var(--app-story-banner-border-color);
-        border-radius: var(--radius-400);
-        overflow: hidden;
-      }
-
       @container (min-width: 960px) {
         .config::part(display) {
-          grid-template-columns: minmax(0, 65ch) 400px;
+          grid-template-columns: minmax(0, 70ch) 480px;
           gap: 7.2rem;
           justify-content: space-between;
           align-items: start;
         }
       }
-
-      @container (min-width: 1120px) {
-        .config::part(display) {
-          grid-template-columns: minmax(0, 85ch) 570px;
-          gap: 9.6rem;
-        }
-      }
-
-      @container (min-width: 1730px) {
-        .config::part(display) {
-          grid-template-columns: minmax(0, 85ch) 690px;
-        }
-      }
-
     `;
 
     shadowRoot.innerHTML = /*html*/ `
       <style>${styles}</style>
 
-      <story-template 
+      <story-template
         title="Agent Prompts"
         github="https://github.com/michaeltrilford/muibook/blob/main/src/agent/prompts/index.ts"
         x-large
       >
-          
-          <div class="content-container resource-page">
+        <div class="content-container resource-page">
           <mui-grid class="config" space="var(--space-600)">
-
-            <mui-v-stack space="var(--space-600)">
-
-              <mui-v-stack space="var(--space-400)">
-                <mui-body size="medium">Agent Prompts are a baseline prompt contract for generating Muibook component trees. Muiplay used this approach to turn layout prompts into real Web Component markup.</mui-body>
-                <mui-body size="medium">In product tools like Redactd or Outcomes, prompts are usually extended or replaced with product-specific rules, output shapes, scoring, and workflow context. Treat this file as a reusable starting point, not the only prompt your product should use.</mui-body>
-              </mui-v-stack>
-
-              <mui-v-stack space="var(--space-300)">
-                <mui-heading level="3" size="5">Prompt Contract</mui-heading>
-                <mui-body size="medium">
-                  Use prompts to define the allowed component inventory, JSON shape, naming rules, slot behavior, and examples that keep generated layouts predictable.
-                </mui-body>
-              </mui-v-stack>
-
-
-              <mui-code scrollable>
-              export const prompts = [
-              <br>
-              &nbsp;&nbsp;&#123;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;role: &quot;system&quot;,<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;content: &quot;You are an assistant that converts UI prompts into...&quot;<br>
-              &nbsp;&nbsp;&#125;,<br>
-              &nbsp;&nbsp;&#123; role: &quot;user&quot;, content: &quot;[card] Create a vertical stack with two cards&quot; &#125;,<br>
-              &nbsp;&nbsp;&#123;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;role: &quot;assistant&quot;,<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;content:
-              &nbsp;&nbsp;&quot;
-              &nbsp;&nbsp;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-v-stack space=\&quot;var(--space-400)\&quot;&gt;\n
-              &nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-card&gt;...&lt;/mui-card&gt;\n
-              &nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-card&gt;...&lt;/mui-card&gt;\n
-              &nbsp;&nbsp;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-v-stack&gt;
-              &nbsp;&nbsp;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&quot;
-              &nbsp;&nbsp;<br>
-              &nbsp;&nbsp;&#125;,<br><br>
-              &nbsp;&nbsp;// Container examples<br>
-              &nbsp;&nbsp;&#123; role: &quot;user&quot;, content: &quot;[layout] Create a small container&quot; &#125;,<br>
-              &nbsp;&nbsp;&#123; role: &quot;assistant&quot;, content: &quot;&lt;mui-container small&gt;...&lt;/mui-container&gt;&quot; &#125;,<br>
-              &nbsp;&nbsp;&#123; role: &quot;user&quot;, content: &quot;[layout] Create a medium container&quot; &#125;,<br>
-              &nbsp;&nbsp;&#123; role: &quot;assistant&quot;, content: &quot;&lt;mui-container medium&gt;...&lt;/mui-container&gt;&quot; &#125;,<br>
-              &nbsp;&nbsp;<br>
-              &nbsp;&nbsp;&#46;&#46;&#46; View the <mui-link size="x-small" href="https://github.com/michaeltrilford/muibook/blob/main/src/agent/prompts/index.ts" target="_blank" rel="noopener noreferrer">Github for full example</mui-link> &#46;&#46;&#46; <br>
-              <br>
-              ];<br>
-              </mui-code>
-
+          <mui-v-stack space="var(--space-600)">
+            <mui-v-stack space="var(--space-400)">
+              <mui-body size="medium">
+                Agent Prompts are the budgeted local-LLM contract for generating Redactd JSON trees. Knowledge rules are sliced so a product like Redactd can send only the groups the request needs.
+              </mui-body>
+              <mui-body size="medium">
+                Output is a JSON tree. MCP still uses the full <mui-code size="small" inline>json-rules.ts</mui-code> string; local Generate assembles slices.
+              </mui-body>
             </mui-v-stack>
 
-            <mui-image>
-              <img slot="image" src="${Image}" alt="Agent Prompts" />
-            </mui-image>  
-          </mui-grid>
-        </div>
+            <mui-v-stack space="var(--space-300)">
+              <mui-heading level="3" size="5">How Assembly Works</mui-heading>
+              <mui-list as="ul">
+                <mui-list-item size="medium"><mui-code size="small" inline>promptCore</mui-code> is always on: tree shape, short rules, layout, cards, content, actions, and tokens.</mui-list-item>
+                <mui-list-item size="medium"><mui-code size="small" inline>promptPacks</mui-code> append only on a match: Forms, Accordion, Navigation, Feedback, Tables, Assets, Prompt UI, Charts, Slides, or Media.</mui-list-item>
+                <mui-list-item size="medium"><mui-code size="small" inline>muiscanAddendum</mui-code> appends only when a preview chip is a MuiScan payload.</mui-list-item>
+              </mui-list>
+            </mui-v-stack>
 
+            <mui-v-stack space="var(--space-300)">
+              <mui-heading level="3" size="5">Assemble</mui-heading>
+              <mui-code scrollable>
+                import {<br />
+                &nbsp;&nbsp;assemblePrompt,<br />
+                &nbsp;&nbsp;muiscanAddendum,<br />
+                &nbsp;&nbsp;promptCore,<br />
+                &nbsp;&nbsp;promptPacks,<br />
+                &nbsp;&nbsp;resolvePromptPacks,<br />
+                } from &quot;@muibook/components/agent/prompts&quot;;<br />
+                <br />
+                const system = assemblePrompt(userText);<br />
+                // promptCore<br />
+                // + promptPacks.charts if the request mentions a chart<br />
+                <br />
+                if (hasMuiScanPreview) {<br />
+                &nbsp;&nbsp;system += muiscanAddendum;<br />
+                }
+              </mui-code>
+            </mui-v-stack>
+          </mui-v-stack>
+
+          <mui-v-stack space="var(--space-400)">
+            <mui-v-stack space="var(--space-300)">
+              <mui-heading level="3" size="5">Package Imports</mui-heading>
+              <mui-code scrollable>
+                import { assemblePrompt } from &quot;@muibook/components/agent/prompts&quot;;
+              </mui-code>
+            </mui-v-stack>
+
+            <mui-v-stack space="var(--space-300)">
+              <mui-heading level="3" size="5">Dist Paths</mui-heading>
+              <mui-code scrollable>
+                /dist/esm/agent/prompts/index.js<br />
+                /dist/types/agent/prompts/index.d.ts
+              </mui-code>
+            </mui-v-stack>
+
+            <mui-v-stack space="var(--space-300)">
+              <mui-heading level="3" size="5">Source Slices</mui-heading>
+              <mui-code scrollable>
+                src/knowledge/json-rule-slices.ts<br /><br />
+                promptCore<br />
+                promptPacks.forms<br />
+                promptPacks.accordion<br />
+                promptPacks.navigation<br />
+                promptPacks.feedback<br />
+                promptPacks.tables<br />
+                promptPacks.assets<br />
+                promptPacks.prompt<br />
+                promptPacks.charts<br />
+                promptPacks.slides<br />
+                promptPacks.media<br />
+                muiscanAddendum
+              </mui-code>
+            </mui-v-stack>
+          </mui-v-stack>
+        </mui-grid>
+        </div>
       </story-template>
     `;
   }

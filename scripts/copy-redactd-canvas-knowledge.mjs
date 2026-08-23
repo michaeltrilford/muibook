@@ -15,7 +15,6 @@ const filesToCopy = [
   { src: "DESIGN.md", dest: "DESIGN.md" },
   { src: "src/knowledge/json-rules.ts", dest: "json-rules.ts" },
   { src: "src/knowledge/compositions.ts", dest: "compositions.ts" },
-  { src: "src/knowledge/keywords.ts", dest: "keywords.ts" },
   { src: "skills/muibook-components/SKILL.md", dest: "skills/muibook-components/SKILL.md" },
   { src: "skills/redactd-canvas-muibook/SKILL.md", dest: "skills/redactd-canvas-muibook/SKILL.md" },
   { src: "skills/muibook-json-rules/SKILL.md", dest: "skills/muibook-json-rules/SKILL.md" },
@@ -31,7 +30,7 @@ for (const destDir of destDirs) {
   console.log(`Copying Redactd Canvas knowledge files to: ${destDir}`);
   fs.mkdirSync(destDir, { recursive: true });
 
-  const legacyFiles = ["rules.ts"];
+  const legacyFiles = ["rules.ts", "keywords.ts"];
   for (const file of legacyFiles) {
     fs.rmSync(path.join(destDir, file), { force: true });
   }

@@ -34,7 +34,6 @@ import "@muibook/components/css/mui-reset.css";
 
 ```javascript
 import "@muibook/components/agent/prompts";
-import "@muibook/components/agent/keywords";
 ```
 
 For MCP-based agent context, use the exported knowledge repo at [michaeltrilford/muibook-knowledge](https://github.com/michaeltrilford/muibook-knowledge). After installing the Muibook knowledge MCP in a project that uses Muibook components, add an instruction like this to that project's `AGENTS.md` or equivalent agent guidance file:
@@ -226,7 +225,7 @@ The full package build also generates and copies related knowledge files:
 `npm run build` syncs Muibook knowledge to two sibling destinations:
 
 - `npm run copy-knowledge` copies the complete exported bundle into `../muibook-knowledge`, which is published separately as [michaeltrilford/muibook-knowledge](https://github.com/michaeltrilford/muibook-knowledge) for MCP clients and other AI tools.
-- `npm run copy-knowledge:redactd-canvas` copies the Redactd-specific subset into `../RedactdCanvas/plugins/assets/muibook-knowledge` for bundling with the Redactd Canvas plugin. This subset contains `custom-elements.json`, `dynamic-attrs.json`, `DESIGN.md`, `json-rules.ts`, `compositions.ts`, and `keywords.ts`.
+- `npm run copy-knowledge:redactd-canvas` copies the Redactd-specific subset into `../RedactdCanvas/plugins/assets/muibook-knowledge` for bundling with the Redactd Canvas plugin. This subset contains `custom-elements.json`, `dynamic-attrs.json`, `DESIGN.md`, `json-rules.ts`, and `compositions.ts`. `keywords.ts` stays in the MCP knowledge package only.
 
 Muibook remains the source of truth for both exports. The destination copies should be regenerated rather than edited independently. Run the complete build to generate and sync both destinations:
 

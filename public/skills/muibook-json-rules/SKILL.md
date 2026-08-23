@@ -1279,10 +1279,16 @@ Within HeaderBar, use the same tree without authored sizes and normally change t
 `variant: "tertiary"` with `gap: "var(--space-400)"`.
 
 
-## Spacing Values
+## Tokens
 
-000, 025, 050, 100, 200, 300, 400, 500, 600, 700, 800
-Use 100-300 for tight/form spacing and 400-800 for layout.
+Use only these CSS variables. Always wrap as `var(--name)`.
+- Spacing: `--space-000`, `025`, `050`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`. Use 100-300 for tight/form, 400-800 for layout.
+- Radius: `--radius-100`, `150`, `200`, `300`
+- Surface: `--surface`, `--surface-elevated-100`, `--surface-elevated-200`, `--surface-elevated-300`, `--surface-recessed-100`, `--surface-recessed-200`, `--surface-recessed-300`
+- Text: `--text-color`, `--heading-text-color`, `--text-color-secondary`, `--text-color-info`, `--text-color-positive`, `--text-color-warning`, `--text-color-attention`
+- Border: `--border-color`
+- Foundations if needed: `--grey-50` to `--grey-1400`; `--red`|`--orange`|`--green`|`--blue-100` to `1000`
+Do not invent `--color-*` aliases. Do not use raw `#hex` or color names.
 
 ## Assets
 

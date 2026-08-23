@@ -13,7 +13,7 @@ place JSON inside an HTML attribute, or generate JavaScript assignment code.
 For every generated dataset:
 
 - Keep all measurements as finite JSON numbers, not formatted strings. Use `4.2`, `101.28`, or
-  `18400000`, not `"4.2%"`, `"$101.28"`, or `"18.4M"`. Formatting belongs in component props and
+  `18400000`, not `"4.2%"`, `"101.28 USD"`, or `"18.4M"`. Formatting belongs in component props and
   composed labels.
 - Use one unique `time` value per datum within a dataset or comparison series. Sort points from
   oldest to newest even though the components defensively sort copied input arrays.

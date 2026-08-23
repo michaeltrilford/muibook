@@ -724,10 +724,6 @@
       "import": "./dist/esm/agent/prompts/index.js",
       "types": "./dist/types/agent/prompts/index.d.ts"
     },
-    "./agent/keywords": {
-      "import": "./dist/esm/agent/keywords/index.js",
-      "types": "./dist/types/agent/keywords/index.d.ts"
-    },
     "./knowledge": {
       "import": "./dist/esm/knowledge/index.js",
       "types": "./dist/types/knowledge/index.d.ts"

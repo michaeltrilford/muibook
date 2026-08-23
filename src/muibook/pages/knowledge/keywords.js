@@ -54,17 +54,15 @@ class KnowledgeKeywordsPage extends HTMLElement {
               <mui-heading level="3" size="5">What They Cover</mui-heading>
               <mui-list as="ul">
                 <mui-list-item size="medium">Component synonyms, shorthand names, and product-language aliases.</mui-list-item>
-                <mui-list-item size="medium">Search and intent-routing hints for local tools.</mui-list-item>
-                <mui-list-item size="medium">A curated <mui-code size="small" inline>agentKeywords</mui-code> subset for smaller local LLM payloads.</mui-list-item>
+                <mui-list-item size="medium">Search and intent-routing hints for MCP and other local tools.</mui-list-item>
               </mui-list>
             </mui-v-stack>
 
             <mui-v-stack space="var(--space-300)">
-              <mui-heading level="3" size="5">AI Agent Relationship</mui-heading>
+              <mui-heading level="3" size="5">Where They Are Used</mui-heading>
               <mui-body size="medium">
-                The AI Agent keyword export is generated from Knowledge keywords, but it only includes the selected groups needed by the optimised local workflow.
+                The Muibook Knowledge MCP <mui-code size="small" inline>find_component</mui-code> tool searches this map. Keywords live in Knowledge only. They are not part of the <mui-code size="small" inline>agent/prompts</mui-code> export.
               </mui-body>
-              <mui-link href="/keywords">View optimised file</mui-link>
             </mui-v-stack>
           </mui-v-stack>
 
@@ -72,9 +70,7 @@ class KnowledgeKeywordsPage extends HTMLElement {
             <mui-v-stack space="var(--space-300)">
               <mui-heading level="3" size="5">Package Imports</mui-heading>
               <mui-code scrollable>
-                import { keywords } from &quot;@muibook/components/knowledge/keywords&quot;;<br />
-                import { agentKeywords } from &quot;@muibook/components/knowledge/keywords&quot;;<br />
-                import { keywords as lightweightKeywords } from &quot;@muibook/components/agent/keywords&quot;;
+                import { keywords } from &quot;@muibook/components/knowledge/keywords&quot;;
               </mui-code>
             </mui-v-stack>
 
@@ -82,7 +78,6 @@ class KnowledgeKeywordsPage extends HTMLElement {
               <mui-heading level="3" size="5">Dist Paths</mui-heading>
               <mui-code scrollable>
                 /dist/esm/knowledge/keywords/index.js<br />
-                /dist/esm/agent/keywords/index.js<br />
                 /dist/types/knowledge/keywords.d.ts
               </mui-code>
             </mui-v-stack>

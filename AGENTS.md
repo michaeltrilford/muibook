@@ -29,7 +29,7 @@ This repo builds the Muibook component library: framework-agnostic, accessible W
 - `npm run token-build` — Style Dictionary tokens
 - `npm run cem` — generate `public/custom-elements.json`
 - `npm run copy-knowledge` — copy CEM, dynamic attrs, changelog, root docs, and `src/knowledge/*` into `../muibook-knowledge`
-- `npm run copy-knowledge:redactd-canvas` — copy the Redactd-specific CEM, dynamic attrs, design, rules, keywords, and compositions subset into `../RedactdCanvas/plugins/assets/muibook-knowledge`
+- `npm run copy-knowledge:redactd-canvas` — copy the Redactd-specific CEM, dynamic attrs, design, rules, and compositions subset into `../RedactdCanvas/plugins/assets/muibook-knowledge`
 
 ## Adding A New Component
 
@@ -56,7 +56,7 @@ When a component uses slots:
 - When using `mui-code` inside body copy or list text, add the `inline` attr; otherwise it renders as a block code surface.
 - Keep `AGENTS.md` and `DESIGN.md` at the repo root. They are copied to the knowledge repo for agent/plugin context.
 - Keep `src/knowledge` for authored knowledge sources: global rules, keyword mappings, composition examples, skill files, and MCP/front-door docs.
-- When updating high-level composition or JSON tree rules, update them in `scripts/build-json-rules.mjs` or the source fragments in `src/knowledge/fragments/`, which generate both `src/knowledge/json-rules.ts` (for Redactd JSON tree generation / MCP) and `skills/muibook-json-rules/SKILL.md` (for the Markdown skill).
+- When updating high-level composition or JSON tree rules, update them in `scripts/build-json-rules.mjs` or the source fragments in `src/knowledge/fragments/`, which generate `src/knowledge/json-rules.ts` (full concat for MCP), `src/knowledge/json-rule-slices.ts` (compact `promptCore` + packs for Redactd), and `skills/muibook-json-rules/SKILL.md`. Slice core uses `prompt-core-rules.md` plus one-line catalog rows; composition essays stay out of slices. `src/agent/prompts` re-exports `promptCore`, `promptPacks`, `resolvePromptPacks`, and `muiscanAddendum`.
 - In `public/CHANGELOG.md`, use `_Status: Upcoming_` for the active next version section and `_Status: Released_` for published package sections.
 - Component API and UX guidance should live in component `api.ts` and `doc.ts` files so the CEM stays current.
 - Story props panels are often defined locally in the Muibook story page via `propItems` arrays. Do not add or reshape component `doc.ts` files just to populate a props panel unless the user explicitly wants that information added to the docs/CEM layer too.

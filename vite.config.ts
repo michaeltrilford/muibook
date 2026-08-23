@@ -271,7 +271,6 @@ export default defineConfig({
         // UTILS
         "utils/part-map": path.resolve(__dirname, "src/utils/part-map"),
         // AGENT
-        "agent/keywords": path.resolve(__dirname, "src/agent/keywords"),
         "agent/prompts": path.resolve(__dirname, "src/agent/prompts"),
         knowledge: path.resolve(__dirname, "src/knowledge"),
       },

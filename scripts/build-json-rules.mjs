@@ -127,6 +127,20 @@ const slatProgressComposition = fs.readFileSync(path.join(__dirname, '../src/kno
 // Read the shared design assets
 const designAssets = fs.readFileSync(path.join(__dirname, '../src/knowledge/fragments/design-assets.md'), 'utf8');
 
+const compactPromptRules = fs.readFileSync(
+  path.join(__dirname, '../src/knowledge/fragments/prompt-core-rules.md'),
+  'utf8',
+);
+
+const compactCatalogText = (markdown) =>
+  markdown
+    .split('\n')
+    .map((line) =>
+      line.startsWith('- ') ? line.replace(/\.\s+[A-Z].*$/, '') : line,
+    )
+    .join('\n')
+    .trim();
+
 // Helper to escape strings for injection into a javascript template literal
 const escapeTemplate = (str) => {
   return str.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$');
@@ -220,3 +234,151 @@ const skillDir = path.join(__dirname, '../skills/muibook-json-rules');
 fs.mkdirSync(skillDir, { recursive: true });
 fs.writeFileSync(path.join(skillDir, 'SKILL.md'), skillOutput);
 console.log('Successfully generated skills/muibook-json-rules/SKILL.md');
+
+const CORE_COMPONENT_SECTIONS = [
+  'LAYOUT',
+  'SURFACES',
+  'CONTENT',
+  'ACTIONS',
+];
+
+const PACK_COMPONENT_SECTIONS = {
+  forms: 'FORMS AND INPUTS',
+  accordion: 'ACCORDION',
+  navigation: 'NAVIGATION',
+  feedback: 'FEEDBACK',
+  prompt: 'PROMPT COMPONENTS',
+  charts: 'CHARTS',
+  slides: 'PRESENTATION',
+  media: 'MEDIA',
+};
+
+const splitAtComponent = (section, name) => {
+  const lines = section.split('\n');
+  const index = lines.findIndex((line) => line.startsWith(`- ${name}:`));
+  if (index === -1) {
+    return { before: section, after: '' };
+  }
+  return {
+    before: lines.slice(0, index).join('\n').trim(),
+    after: lines.slice(index).join('\n').trim(),
+  };
+};
+
+const splitDesignAssets = (markdown) => {
+  const assetsAt = markdown.indexOf('## Assets');
+  if (assetsAt === -1) {
+    return { tokens: markdown.trim(), assets: '' };
+  }
+  return {
+    tokens: markdown.slice(0, assetsAt).trim(),
+    assets: markdown.slice(assetsAt).trim(),
+  };
+};
+
+const ALL_COMPONENT_SECTIONS = [
+  ...CORE_COMPONENT_SECTIONS,
+  ...Object.values(PACK_COMPONENT_SECTIONS),
+];
+
+const parseComponentSections = (markdown) => {
+  const names = ALL_COMPONENT_SECTIONS.map((name) =>
+    name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
+  ).join('|');
+  const matches = [...markdown.matchAll(new RegExp(`^(${names}):\\s*$`, 'gm'))];
+  if (matches.length === 0) {
+    throw new Error('No component sections found in json-components.md');
+  }
+
+  const sections = {};
+  for (let i = 0; i < matches.length; i += 1) {
+    const name = matches[i][1];
+    const start = matches[i].index;
+    const end = i + 1 < matches.length ? matches[i + 1].index : markdown.length;
+    sections[name] = markdown.slice(start, end).trim();
+  }
+
+  const missing = ALL_COMPONENT_SECTIONS.filter((name) => !sections[name]);
+  if (missing.length) {
+    throw new Error(`Missing json-components sections: ${missing.join(', ')}`);
+  }
+
+  return {
+    intro: markdown.slice(0, matches[0].index).trim(),
+    sections,
+  };
+};
+
+const { intro: componentsIntro, sections: componentSections } =
+  parseComponentSections(jsonComponents);
+
+const compactSurfaces = splitAtComponent(
+  compactCatalogText(componentSections.SURFACES),
+  'SmartCard',
+);
+const compactContent = splitAtComponent(
+  compactCatalogText(componentSections.CONTENT),
+  'Table',
+);
+const { tokens: tokenBlock, assets: assetBlock } = splitDesignAssets(designAssets);
+
+const compactCoreCatalog = [
+  componentsIntro,
+  compactCatalogText(componentSections.LAYOUT),
+  compactSurfaces.before,
+  compactContent.before,
+  compactCatalogText(componentSections.ACTIONS),
+]
+  .filter(Boolean)
+  .join('\n\n');
+
+const promptCore = `${compactPromptRules.trim()}
+
+${compactCoreCatalog}
+
+${tokenBlock}
+`;
+
+const promptPacks = {
+  forms: compactCatalogText(componentSections[PACK_COMPONENT_SECTIONS.forms]),
+  accordion: compactCatalogText(
+    componentSections[PACK_COMPONENT_SECTIONS.accordion],
+  ),
+  navigation: compactCatalogText(
+    componentSections[PACK_COMPONENT_SECTIONS.navigation],
+  ),
+  feedback: compactCatalogText(
+    componentSections[PACK_COMPONENT_SECTIONS.feedback],
+  ),
+  tables: compactContent.after
+    ? `TABLES:\n${compactContent.after}`
+    : '',
+  assets: [compactSurfaces.after, assetBlock].filter(Boolean).join('\n\n'),
+  prompt: compactCatalogText(componentSections[PACK_COMPONENT_SECTIONS.prompt]),
+  charts: compactCatalogText(componentSections[PACK_COMPONENT_SECTIONS.charts]),
+  slides: compactCatalogText(componentSections[PACK_COMPONENT_SECTIONS.slides]),
+  media: compactCatalogText(componentSections[PACK_COMPONENT_SECTIONS.media]),
+};
+
+const packEntries = Object.entries(promptPacks)
+  .map(([id, content]) => `  ${id}: \`${escapeTemplate(content)}\`,`)
+  .join('\n');
+
+const slicesOutput = `// ==========================================
+// DO NOT EDIT THIS FILE MANUALLY
+// This file is auto-generated by scripts/build-json-rules.mjs
+// Compact local-LLM slices. Essays stay in json-rules.ts for MCP.
+// ==========================================
+
+export const promptCore = \`${escapeTemplate(promptCore.trim())}\`;
+
+export const promptPacks = {
+${packEntries}
+} as const;
+
+export const muiscanAddendum = \`${escapeTemplate(muiscanRules)}\`;
+`;
+
+const slicesPath = path.join(__dirname, '../src/knowledge/json-rule-slices.ts');
+fs.writeFileSync(slicesPath, slicesOutput);
+console.log('Successfully generated src/knowledge/json-rule-slices.ts');

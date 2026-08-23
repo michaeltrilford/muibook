@@ -63,9 +63,9 @@ class KnowledgeRulesPage extends HTMLElement {
             <mui-v-stack space="var(--space-300)">
               <mui-heading level="3" size="5">AI Agent Relationship</mui-heading>
               <mui-body size="medium">
-                The optimised AI Agent prompt imports these rules as the system message. This keeps the local LLM payload small while still using the same authored source as the larger Knowledge bundle.
+                MCP <mui-code size="small" inline>get_rules</mui-code> uses this full file. Local Generate slices the same fragments into <mui-code size="small" inline>promptCore</mui-code> plus optional packs.
               </mui-body>
-              <mui-link href="/prompts">View optimised file</mui-link>
+              <mui-link href="/prompts">View agent assembly</mui-link>
             </mui-v-stack>
           </mui-v-stack>
 

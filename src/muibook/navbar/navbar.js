@@ -144,7 +144,6 @@ class appNavbar extends HTMLElement {
           <app-navbar-link link="/knowledge-keywords" title="Keywords"></app-navbar-link>
         </app-navbar-section>
         <app-navbar-section heading="AI Agent">
-          <app-navbar-link link="/keywords" title="Keywords"></app-navbar-link>
           <app-navbar-link link="/prompts" title="Prompts"></app-navbar-link>
         </app-navbar-section>
         <app-navbar-section heading="Design">

@@ -1,5 +1,31 @@
 ## Header [Start]
 
+## v27.1.0
+
+_Status: Upcoming_
+
+## Header [End]
+
+### Added
+
+- Added `json-rule-slices.ts` for budgeted local-LLM assembly: always-on `promptCore` plus intent packs for Forms, Accordion, Navigation, Feedback, Tables, Assets, Prompt UI, Charts, Slides, and Media, with `muiscanAddendum` only for MuiScan input.
+- Added `assemblePrompt` and `resolvePromptPacks` on `@muibook/components/agent/prompts` so Redactd and similar apps can send only the catalog groups a request needs.
+- Added `prompt-core-rules.md`, the compact JSON-tree contract used by slice `promptCore`.
+
+### Changed
+
+- Removed `@muibook/components/agent/keywords`. Keyword mappings stay in Knowledge and MCP `find_component`; they are no longer copied into `agent/` or the Redactd Canvas plugin bundle.
+- Agent Prompts and Keywords resource pages now document slice assembly and MCP keyword routing instead of the old agent keyword export.
+- Design-asset guidance now lists absolute `https://muibook.com/images/...` URLs for Image `src` and SmartCard `partner`, `logo`, and `bg-image`.
+
+### Fixed & Improved
+
+- Slice `promptCore` is the short rule list, one-line catalog, and tokens only. Composition essays, shell/profile/slat guides, and chart-data essays stay in `json-rules.ts` for MCP so a typical Generate call stays near 2k tokens on Groq-sized models.
+
+---
+
+## Header [Start]
+
 ## v27.0.1
 
 _Status: Released_
