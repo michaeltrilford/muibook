@@ -28,188 +28,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/mui-action-toggle/doc.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "muiDocs",
-          "type": {
-            "text": "MuiDocs"
-          },
-          "default": "{ ActionToggle: { title: \"Action Toggle\", description: \"Action Toggle switches between compact prompt actions and expanded active content inside Prompt.\", hero: [\"\"], figma: [\"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2117-17601&t=P2Vr2JDCBlI425XD-1\"], storybook: [\"https://stories.muibook.com/?path=/docs/ai-llm-action-toggle--docs\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-action-toggle/index.ts\"], website: [\"https://muibook.com/action-toggle\"], guides: [\"https://guides.muibook.com/prompt\"], usage: { list: [ \"Use inside mui-prompt when a compact action needs to expand into an active state, chip state, spinner, or close action.\", \"Use mode='icon' for the collapsed trigger state and mode='chip' for the expanded active state.\", \"Slot toggle content for the collapsed action and active or chip content for the expanded state.\", \"This pattern works well for context selectors, source pickers, tool toggles, or lightweight prompt-side dropdown triggers.\", \"Pair with Dropdown when the expanded state needs to reveal additional actions or menu choices.\", \"Use close or active controls when the expanded state should be dismissible without clearing the entire prompt.\", ], }, accessibility: { designerList: [ \"Keep the compact and expanded states visually related so users understand they represent the same prompt action.\", \"Use clear affordances for close or dismiss actions when expanded state can be exited independently.\", ], engineerList: [ \"Treat Action Toggle as a display-mode switcher; app state should still own the action, context, and dismissal logic.\", \"Ensure slotted toggle and active controls expose their own accessible labels when they are icon-only.\", ], }, anatomy: { image: \"\", list: [\"Collapsed toggle content\", \"Expanded active or chip content\", \"Optional close or spinner content\"], }, variants: { items: [ { key: \"icon\", title: \"Icon\", description: \"Collapsed state showing the prompt action trigger.\", image: \"\", }, { key: \"chip\", title: \"Chip\", description: \"Expanded or active state showing the selected context, dismiss action, or loading state.\", image: \"\", }, ], }, stories: { items: [ { key: \"recommended-prompt\", title: \"Recommended Prompt Composition\", list: [\"Use mui-action-toggle only in slot='actions'.\", \"Prompt includes a default submit control in actions-right; override only when needed.\", \"Wire submit and context events from the parent mui-prompt.\"] }, { key: \"toggle-private\", title: \"Private Mode\", list: [\"Toggle into a private-mode chip and dismiss to return to icon mode.\"] }, { key: \"toggle-chip\", title: \"Button to Chip\", list: [\"Swap an icon action to a contextual chip state, then dismiss back.\"] }, { key: \"toggle-input\", title: \"Button to Input\", list: [\"Toggle into an input action with a close fallback.\"] }, { key: \"toggle-spinner\", title: \"Button to Spinner\", list: [\"Toggle into a spinner action with a Stop button.\"] }, { key: \"toggle-button\", title: \"Button to Button\", list: [\"Toggle to a custom action group, then close.\"] }, { key: \"toggle-calendar\", title: \"Button to Calendar\", list: [\"Toggle from a calendar icon into date-range actions with a close fallback.\", \"Selecting a range updates the Prompt value.\"] }, { key: \"toggle-dropdown\", title: \"Accessibility Tools\", list: [\"Toggle into accessibility controls and close back to icon mode.\", \"Menu actions apply live Prompt settings.\"] }, ] }, compositions: { description: \"Showcases prompt-side action patterns that transform from compact controls into richer active states.\", items: [ { key: \"context-toggle\", name: \"Prompt Context Toggle\", description: \"A compact prompt action that expands into an active chip with dismiss or close behavior.\", image: \"\", }, ], }, related: { items: [ { name: \"Prompt\", link: \"https://guides.muibook.com/prompt\" }, { name: \"Dropdown\", link: \"https://guides.muibook.com/dropdown\" }, { name: \"Button\", link: \"https://guides.muibook.com/button\" }, ], }, rules: [ { heading: \"Use for stateful prompt actions\", description: \"Action Toggle is for prompt actions that need a compact state and a richer active state in the same position.\", doContent: [ { description: \"Use it for context, source, or tool actions that start as a small trigger and then become an active chip, dropdown launcher, or dismissible action.\", image: \"\", }, ], dontContent: [ { description: \"Do not use it for static prompt actions that never change shape or state.\", image: \"\", }, ], }, ], behaviour: { list: [ \"mode='icon' shows toggle content and hides active, chip, close, and spinner content.\", \"mode='chip' shows active, chip, close, and spinner content and hides the compact toggle content.\", \"Action Toggle reacts to slotted content marked with slot names or context-* attributes so composed prompt actions can be shown or hidden consistently.\", ], }, writing: { list: [ \"Use short labels so the expanded chip or active state stays compact inside the prompt action rail.\", ], }, }, }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "muiDocs",
-          "declaration": {
-            "name": "muiDocs",
-            "module": "src/components/mui-action-toggle/doc.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-action-toggle/index.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Switches a prompt action between its compact trigger and expanded active content.",
-          "name": "MuiActionToggle",
-          "attributes": [
-            {
-              "name": "mode",
-              "type": {
-                "text": "\"icon\" | \"chip\""
-              },
-              "default": "icon",
-              "description": "Shows collapsed trigger content in icon mode and active, chip, close, or spinner content in chip mode."
-            }
-          ],
-          "superclass": {
-            "name": "HTMLElement"
-          },
-          "tagName": "mui-action-toggle",
-          "customElement": true,
-          "slots": [
-            {
-              "name": "",
-              "description": "Prompt action controls marked with `context-toggle`, `context-active`, `context-chip`, `context-close`, or `context-spinner`."
-            }
-          ],
-          "events": [],
-          "cssParts": [],
-          "cssProperties": []
-        }
-      ],
-      "exports": [
-        {
-          "kind": "custom-element-definition",
-          "name": "mui-action-toggle",
-          "declaration": {
-            "name": "MuiActionToggle",
-            "module": "src/components/mui-action-toggle/index.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-alert/doc.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "muiDocs",
-          "type": {
-            "text": "MuiDocs"
-          },
-          "default": "{ Alert: { namedSlots: { description: \"Use these names on items slotted inside this component.\", list: [\"action\"], }, title: \"Alert\", description: \"Alerts surface meaningful system messages related to the users' current task or action.\", hero: [ \"https://images.ctfassets.net/i5uwscj4pkk2/7GnGBCbpMF3wyjCDC06hX7/24739b86a907d15400fe8e9e240a9619/Alert_-_Home_Image.png\", ], figma: [ \"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-4444&t=ZA9uH4LK37tSuk6r-1\", ], guides: [\"https://guides.muibook.com/alert\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-alert/index.ts\"], storybook: [\"https://stories.muibook.com/?path=/docs/feedback-alert--docs\"], website: [\"https://muibook.com/alert\"], usage: { list: [ \"Success: Confirm completed actions such as form submissions, data saves, or task completion.\", \"Info: For sharing new features, updates, contextual tips, or non-urgent system statuses.\", \"Warning: Alert users to unsaved changes, deprecated features, or risky actions.\", \"Error: Alert users of form validation issues, system failures, or tasks that need attention.\", ], }, accessibility: { designerList: [ \"Success and Info use aria-live='polite'; Warning and Error use aria-live='assertive'.\", \"All variants use role='alert' for screen reader feedback.\", ], engineerList: [ \"Success and Info use aria-live='polite'; Warning and Error use aria-live='assertive'.\", \"All variants use role='alert' for screen reader feedback.\", ], }, anatomy: { list: [ \"Preset icon: Communicates the type of alert visually. E.g. info, success, warning, error.\", \"Preset title: Provides a clear, predefined heading that reflects the alert’s purpose.\", \"Customisable text: Allows for specific details or guidance relevant to the situation.\", ], image: \"https://images.ctfassets.net/i5uwscj4pkk2/17j3DxAFlne6rvMi6QUXqZ/aedab2c349c8f8b0a8414b41132cda51/Alert_-_Anatomy.png\", }, variants: { items: [ { key: \"success\", title: \"Success\", description: \"Indicates that an operation or action has been completed successfully. Use this variant for scenarios such as form submissions processed without errors, successful data updates or saves, and confirmations of completed tasks or actions. For accessibility, this variant uses an aria-live value of polite.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/2EbJsP3GZ98WPOiF4PbGh2/bc3e020b37b73f949be745e4e26b6e5a/alert-success.png\", }, { key: \"info\", title: \"Info\", description: \"Provides general information or updates that are helpful but not critical. This variant is used for announcing new features or updates, offering contextual information or tips, and informing users about non-urgent system statuses. For accessibility, it uses an aria-live value of polite.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/1SDh1JVNouysPHylu9lTUj/6793dd8aa854d08045c2159b450b762c/alert-info.png\", }, { key: \"warning\", title: \"Warning\", description: \"Alerts users to potential issues or situations that require caution. Common use cases include notifying about unsaved changes, indicating deprecated features or upcoming changes, and highlighting actions that may have unintended consequences. For accessibility, this variant uses an aria-live value of assertive.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/2zympGRb3wlU5P36FsKWsL/dd9bde33646345e65d5bff505d512e22/alert-warning.png\", }, { key: \"error\", title: \"Error\", description: \"Indicates that an error has occurred, requiring user attention or action. This variant is typically used for form validation errors, system failures or exceptions, and failed operations or transactions. For accessibility, it uses an aria-live value of assertive.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/zOH2Xinum4ZjIv3qp6LJM/180a2306dd624b6bc2fa55c0ad81ea0e/alert-error.png\", }, ], }, stories: { items: [ { key: \"success\", title: \"Success\", description: \"Confirms that an operation completed successfully.\", list: [\"Use for completed submissions, saves, or tasks.\", \"Keep the message specific to the completed action.\"] }, { key: \"info\", title: \"Info\", description: \"Provides helpful, non-critical information or updates.\", list: [\"Use for contextual updates, tips, and non-urgent system information.\", \"Avoid using Info for content that does not need feedback emphasis.\"] }, { key: \"warning\", title: \"Warning\", description: \"Highlights a potential issue or consequence that requires caution.\", list: [\"Use for unsaved changes, upcoming changes, or risky actions.\", \"Explain what users can do to avoid the consequence.\"] }, { key: \"error\", title: \"Error\", description: \"Communicates a failed operation that requires attention or action.\", list: [\"Use for validation failures, system errors, or failed transactions.\", \"Describe the problem and provide a recovery path when possible.\"] }, { key: \"custom-label\", title: \"Custom Label\", description: \"Replaces the preset label with context-specific text.\", list: [\"Keep the custom label short and consistent with the alert intent.\"] }, { key: \"label-hidden\", title: \"Label Hidden\", description: \"Removes the visible label prefix when the content is self-explanatory.\", list: [\"Hide the label only when the remaining copy clearly communicates the alert intent.\"] }, { key: \"large\", title: \"Large\", description: \"Provides higher prominence in spacious layouts.\", list: [\"Use for high-visibility feedback or longer content.\"] }, { key: \"medium\", title: \"Medium\", description: \"Provides balanced readability and density.\", list: [\"Use for most in-flow feedback in forms and content pages.\"] }, { key: \"small\", title: \"Small\", description: \"Provides compact feedback in dense layouts.\", list: [\"Use in side panels, tables, and compact control groups.\", \"Avoid long multi-line copy at this size.\"] }, { key: \"size-scale\", title: \"Size Scale\", description: \"Compares all Alert sizes in one composition.\", list: [\"Choose size from layout density first, then message prominence.\", \"Keep Alert sizing consistent within a section.\"] }, { key: \"small-undo\", title: \"Small / Undo\", description: \"Pairs a compact Alert with a short recovery action.\", list: [\"Use Undo only while the previous action can still be reversed.\"] }, { key: \"link-sizes\", title: \"Link Action / Sizes\", description: \"Adds a navigational action across Alert sizes.\", list: [\"Use a Link when the next step navigates to supporting information.\"] }, { key: \"small-icon\", title: \"Small / Icon Action\", description: \"Pairs a compact Alert with an icon-only action.\", list: [\"Give icon-only actions an accessible name.\"] }, { key: \"close-action\", title: \"Action / Close Button\", description: \"Adds a dismiss action across Alert sizes.\", list: [\"Use only when dismissing the Alert does not hide required information.\", \"Give the close action an accessible name.\"] }, { key: \"undo-action\", title: \"Action / Undo\", description: \"Adds a reversible follow-up action.\", list: [\"Keep Undo available only for the period in which reversal remains possible.\"] }, { key: \"link-action\", title: \"Action / Link\", description: \"Adds a navigational follow-up action.\", list: [\"Use a Link for navigation and a Button for an immediate command.\"] }, ], }, compositions: { description: \"Showcases actual use cases, demonstrating how the component fits into real-world UI scenarios.\", items: [ { key: \"ai-playground-error-1\", name: \"AI Playground (Error)\", description: \"Demonstrates the Muiplay AI Playground showing a floating error positioned close to the field where a prompt is required to generate a task.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/40RfRPVAN9dvWO7UFuIiUC/52de3cffd69a5bcc2e457f8de03bb9cf/Play-Alert-Composition.png\", }, { key: \"ai-playground-error-2\", name: \"AI Playground (Error)\", description: \"Demonstrates the Muiplay AI Playground showing a floating error positioned close to the field where a prompt is required to generate a task.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/40RfRPVAN9dvWO7UFuIiUC/52de3cffd69a5bcc2e457f8de03bb9cf/Play-Alert-Composition.png\", }, ], }, related: { items: [ { name: \"Message\", link: \"https://guides.muibook.com/message\" }, { name: \"Link\", link: \"https://guides.muibook.com/link\" }, ], }, rules: [ { heading: \"\", description: \"\", doContent: [ { description: \"\", image: \"\" }, { description: \"\", image: \"\" }, ], dontContent: [{ description: \"\" }, { description: \"\" }], }, ], behaviour: { list: [\"\"], }, writing: { list: [\"\"], }, }, }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "muiDocs",
-          "declaration": {
-            "name": "muiDocs",
-            "module": "src/components/mui-alert/doc.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-alert/index.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Surfaces task-related feedback with an intent icon, message content and optional action.",
-          "name": "MuiAlert",
-          "attributes": [
-            {
-              "name": "variant",
-              "type": {
-                "text": "\"positive\" | \"info\" | \"warning\" | \"attention\" | \"success\" | \"error\""
-              },
-              "default": "positive",
-              "description": "Feedback intent. `success` normalises to `positive`; `error` normalises to `attention`."
-            },
-            {
-              "name": "label",
-              "type": {
-                "text": "string"
-              },
-              "description": "Overrides the intent prefix label."
-            },
-            {
-              "name": "hide-label",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Hides the visible intent prefix label."
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "\"small\" | \"medium\" | \"large\""
-              },
-              "default": "medium",
-              "description": "Alert density and coordinated icon/action size."
-            }
-          ],
-          "superclass": {
-            "name": "HTMLElement"
-          },
-          "tagName": "mui-alert",
-          "customElement": true,
-          "slots": [
-            {
-              "name": "",
-              "description": "Alert message content, including optional inline links."
-            },
-            {
-              "name": "action",
-              "description": "Optional `mui-button` or `mui-link` action aligned and sized for the alert."
-            }
-          ],
-          "events": [],
-          "cssParts": [],
-          "cssProperties": [
-            {
-              "name": "--alert-radius",
-              "description": "Alert surface corner radius."
-            },
-            {
-              "name": "--alert-padding-small",
-              "description": "Surface padding for small alerts."
-            },
-            {
-              "name": "--alert-padding-medium",
-              "description": "Surface padding for medium alerts."
-            },
-            {
-              "name": "--alert-padding-large",
-              "description": "Surface padding for large alerts."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "custom-element-definition",
-          "name": "mui-alert",
-          "declaration": {
-            "name": "MuiAlert",
-            "module": "src/components/mui-alert/index.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/mui-addon/doc.ts",
       "declarations": [
         {
@@ -285,6 +103,75 @@
           "declaration": {
             "name": "MuiAddon",
             "module": "src/components/mui-addon/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-action-toggle/doc.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "muiDocs",
+          "type": {
+            "text": "MuiDocs"
+          },
+          "default": "{ ActionToggle: { title: \"Action Toggle\", description: \"Action Toggle switches between compact prompt actions and expanded active content inside Prompt.\", hero: [\"\"], figma: [\"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2117-17601&t=P2Vr2JDCBlI425XD-1\"], storybook: [\"https://stories.muibook.com/?path=/docs/ai-llm-action-toggle--docs\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-action-toggle/index.ts\"], website: [\"https://muibook.com/action-toggle\"], guides: [\"https://guides.muibook.com/prompt\"], usage: { list: [ \"Use inside mui-prompt when a compact action needs to expand into an active state, chip state, spinner, or close action.\", \"Use mode='icon' for the collapsed trigger state and mode='chip' for the expanded active state.\", \"Slot toggle content for the collapsed action and active or chip content for the expanded state.\", \"This pattern works well for context selectors, source pickers, tool toggles, or lightweight prompt-side dropdown triggers.\", \"Pair with Dropdown when the expanded state needs to reveal additional actions or menu choices.\", \"Use close or active controls when the expanded state should be dismissible without clearing the entire prompt.\", ], }, accessibility: { designerList: [ \"Keep the compact and expanded states visually related so users understand they represent the same prompt action.\", \"Use clear affordances for close or dismiss actions when expanded state can be exited independently.\", ], engineerList: [ \"Treat Action Toggle as a display-mode switcher; app state should still own the action, context, and dismissal logic.\", \"Ensure slotted toggle and active controls expose their own accessible labels when they are icon-only.\", ], }, anatomy: { image: \"\", list: [\"Collapsed toggle content\", \"Expanded active or chip content\", \"Optional close or spinner content\"], }, variants: { items: [ { key: \"icon\", title: \"Icon\", description: \"Collapsed state showing the prompt action trigger.\", image: \"\", }, { key: \"chip\", title: \"Chip\", description: \"Expanded or active state showing the selected context, dismiss action, or loading state.\", image: \"\", }, ], }, stories: { items: [ { key: \"recommended-prompt\", title: \"Recommended Prompt Composition\", list: [\"Use mui-action-toggle only in slot='actions'.\", \"Prompt includes a default submit control in actions-right; override only when needed.\", \"Wire submit and context events from the parent mui-prompt.\"] }, { key: \"toggle-private\", title: \"Private Mode\", list: [\"Toggle into a private-mode chip and dismiss to return to icon mode.\"] }, { key: \"toggle-chip\", title: \"Button to Chip\", list: [\"Swap an icon action to a contextual chip state, then dismiss back.\"] }, { key: \"toggle-input\", title: \"Button to Input\", list: [\"Toggle into an input action with a close fallback.\"] }, { key: \"toggle-spinner\", title: \"Button to Spinner\", list: [\"Toggle into a spinner action with a Stop button.\"] }, { key: \"toggle-button\", title: \"Button to Button\", list: [\"Toggle to a custom action group, then close.\"] }, { key: \"toggle-calendar\", title: \"Button to Calendar\", list: [\"Toggle from a calendar icon into date-range actions with a close fallback.\", \"Selecting a range updates the Prompt value.\"] }, { key: \"toggle-dropdown\", title: \"Accessibility Tools\", list: [\"Toggle into accessibility controls and close back to icon mode.\", \"Menu actions apply live Prompt settings.\"] }, ] }, compositions: { description: \"Showcases prompt-side action patterns that transform from compact controls into richer active states.\", items: [ { key: \"context-toggle\", name: \"Prompt Context Toggle\", description: \"A compact prompt action that expands into an active chip with dismiss or close behavior.\", image: \"\", }, ], }, related: { items: [ { name: \"Prompt\", link: \"https://guides.muibook.com/prompt\" }, { name: \"Dropdown\", link: \"https://guides.muibook.com/dropdown\" }, { name: \"Button\", link: \"https://guides.muibook.com/button\" }, ], }, rules: [ { heading: \"Use for stateful prompt actions\", description: \"Action Toggle is for prompt actions that need a compact state and a richer active state in the same position.\", doContent: [ { description: \"Use it for context, source, or tool actions that start as a small trigger and then become an active chip, dropdown launcher, or dismissible action.\", image: \"\", }, ], dontContent: [ { description: \"Do not use it for static prompt actions that never change shape or state.\", image: \"\", }, ], }, ], behaviour: { list: [ \"mode='icon' shows toggle content and hides active, chip, close, and spinner content.\", \"mode='chip' shows active, chip, close, and spinner content and hides the compact toggle content.\", \"Action Toggle reacts to slotted content marked with slot names or context-* attributes so composed prompt actions can be shown or hidden consistently.\", ], }, writing: { list: [ \"Use short labels so the expanded chip or active state stays compact inside the prompt action rail.\", ], }, }, }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "muiDocs",
+          "declaration": {
+            "name": "muiDocs",
+            "module": "src/components/mui-action-toggle/doc.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-action-toggle/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Switches a prompt action between its compact trigger and expanded active content.",
+          "name": "MuiActionToggle",
+          "attributes": [
+            {
+              "name": "mode",
+              "type": {
+                "text": "\"icon\" | \"chip\""
+              },
+              "default": "icon",
+              "description": "Shows collapsed trigger content in icon mode and active, chip, close, or spinner content in chip mode."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "mui-action-toggle",
+          "customElement": true,
+          "slots": [
+            {
+              "name": "",
+              "description": "Prompt action controls marked with `context-toggle`, `context-active`, `context-chip`, `context-close`, or `context-spinner`."
+            }
+          ],
+          "events": [],
+          "cssParts": [],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "mui-action-toggle",
+          "declaration": {
+            "name": "MuiActionToggle",
+            "module": "src/components/mui-action-toggle/index.ts"
           }
         }
       ]
@@ -454,6 +341,119 @@
           "declaration": {
             "name": "MuiAvatar",
             "module": "src/components/mui-avatar/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-alert/doc.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "muiDocs",
+          "type": {
+            "text": "MuiDocs"
+          },
+          "default": "{ Alert: { namedSlots: { description: \"Use these names on items slotted inside this component.\", list: [\"action\"], }, title: \"Alert\", description: \"Alerts surface meaningful system messages related to the users' current task or action.\", hero: [ \"https://images.ctfassets.net/i5uwscj4pkk2/7GnGBCbpMF3wyjCDC06hX7/24739b86a907d15400fe8e9e240a9619/Alert_-_Home_Image.png\", ], figma: [ \"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-4444&t=ZA9uH4LK37tSuk6r-1\", ], guides: [\"https://guides.muibook.com/alert\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-alert/index.ts\"], storybook: [\"https://stories.muibook.com/?path=/docs/feedback-alert--docs\"], website: [\"https://muibook.com/alert\"], usage: { list: [ \"Success: Confirm completed actions such as form submissions, data saves, or task completion.\", \"Info: For sharing new features, updates, contextual tips, or non-urgent system statuses.\", \"Warning: Alert users to unsaved changes, deprecated features, or risky actions.\", \"Error: Alert users of form validation issues, system failures, or tasks that need attention.\", ], }, accessibility: { designerList: [ \"Success and Info use aria-live='polite'; Warning and Error use aria-live='assertive'.\", \"All variants use role='alert' for screen reader feedback.\", ], engineerList: [ \"Success and Info use aria-live='polite'; Warning and Error use aria-live='assertive'.\", \"All variants use role='alert' for screen reader feedback.\", ], }, anatomy: { list: [ \"Preset icon: Communicates the type of alert visually. E.g. info, success, warning, error.\", \"Preset title: Provides a clear, predefined heading that reflects the alert’s purpose.\", \"Customisable text: Allows for specific details or guidance relevant to the situation.\", ], image: \"https://images.ctfassets.net/i5uwscj4pkk2/17j3DxAFlne6rvMi6QUXqZ/aedab2c349c8f8b0a8414b41132cda51/Alert_-_Anatomy.png\", }, variants: { items: [ { key: \"success\", title: \"Success\", description: \"Indicates that an operation or action has been completed successfully. Use this variant for scenarios such as form submissions processed without errors, successful data updates or saves, and confirmations of completed tasks or actions. For accessibility, this variant uses an aria-live value of polite.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/2EbJsP3GZ98WPOiF4PbGh2/bc3e020b37b73f949be745e4e26b6e5a/alert-success.png\", }, { key: \"info\", title: \"Info\", description: \"Provides general information or updates that are helpful but not critical. This variant is used for announcing new features or updates, offering contextual information or tips, and informing users about non-urgent system statuses. For accessibility, it uses an aria-live value of polite.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/1SDh1JVNouysPHylu9lTUj/6793dd8aa854d08045c2159b450b762c/alert-info.png\", }, { key: \"warning\", title: \"Warning\", description: \"Alerts users to potential issues or situations that require caution. Common use cases include notifying about unsaved changes, indicating deprecated features or upcoming changes, and highlighting actions that may have unintended consequences. For accessibility, this variant uses an aria-live value of assertive.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/2zympGRb3wlU5P36FsKWsL/dd9bde33646345e65d5bff505d512e22/alert-warning.png\", }, { key: \"error\", title: \"Error\", description: \"Indicates that an error has occurred, requiring user attention or action. This variant is typically used for form validation errors, system failures or exceptions, and failed operations or transactions. For accessibility, it uses an aria-live value of assertive.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/zOH2Xinum4ZjIv3qp6LJM/180a2306dd624b6bc2fa55c0ad81ea0e/alert-error.png\", }, ], }, stories: { items: [ { key: \"success\", title: \"Success\", description: \"Confirms that an operation completed successfully.\", list: [\"Use for completed submissions, saves, or tasks.\", \"Keep the message specific to the completed action.\"] }, { key: \"info\", title: \"Info\", description: \"Provides helpful, non-critical information or updates.\", list: [\"Use for contextual updates, tips, and non-urgent system information.\", \"Avoid using Info for content that does not need feedback emphasis.\"] }, { key: \"warning\", title: \"Warning\", description: \"Highlights a potential issue or consequence that requires caution.\", list: [\"Use for unsaved changes, upcoming changes, or risky actions.\", \"Explain what users can do to avoid the consequence.\"] }, { key: \"error\", title: \"Error\", description: \"Communicates a failed operation that requires attention or action.\", list: [\"Use for validation failures, system errors, or failed transactions.\", \"Describe the problem and provide a recovery path when possible.\"] }, { key: \"custom-label\", title: \"Custom Label\", description: \"Replaces the preset label with context-specific text.\", list: [\"Keep the custom label short and consistent with the alert intent.\"] }, { key: \"label-hidden\", title: \"Label Hidden\", description: \"Removes the visible label prefix when the content is self-explanatory.\", list: [\"Hide the label only when the remaining copy clearly communicates the alert intent.\"] }, { key: \"large\", title: \"Large\", description: \"Provides higher prominence in spacious layouts.\", list: [\"Use for high-visibility feedback or longer content.\"] }, { key: \"medium\", title: \"Medium\", description: \"Provides balanced readability and density.\", list: [\"Use for most in-flow feedback in forms and content pages.\"] }, { key: \"small\", title: \"Small\", description: \"Provides compact feedback in dense layouts.\", list: [\"Use in side panels, tables, and compact control groups.\", \"Avoid long multi-line copy at this size.\"] }, { key: \"size-scale\", title: \"Size Scale\", description: \"Compares all Alert sizes in one composition.\", list: [\"Choose size from layout density first, then message prominence.\", \"Keep Alert sizing consistent within a section.\"] }, { key: \"small-undo\", title: \"Small / Undo\", description: \"Pairs a compact Alert with a short recovery action.\", list: [\"Use Undo only while the previous action can still be reversed.\"] }, { key: \"link-sizes\", title: \"Link Action / Sizes\", description: \"Adds a navigational action across Alert sizes.\", list: [\"Use a Link when the next step navigates to supporting information.\"] }, { key: \"small-icon\", title: \"Small / Icon Action\", description: \"Pairs a compact Alert with an icon-only action.\", list: [\"Give icon-only actions an accessible name.\"] }, { key: \"close-action\", title: \"Action / Close Button\", description: \"Adds a dismiss action across Alert sizes.\", list: [\"Use only when dismissing the Alert does not hide required information.\", \"Give the close action an accessible name.\"] }, { key: \"undo-action\", title: \"Action / Undo\", description: \"Adds a reversible follow-up action.\", list: [\"Keep Undo available only for the period in which reversal remains possible.\"] }, { key: \"link-action\", title: \"Action / Link\", description: \"Adds a navigational follow-up action.\", list: [\"Use a Link for navigation and a Button for an immediate command.\"] }, ], }, compositions: { description: \"Showcases actual use cases, demonstrating how the component fits into real-world UI scenarios.\", items: [ { key: \"ai-playground-error-1\", name: \"AI Playground (Error)\", description: \"Demonstrates the Muiplay AI Playground showing a floating error positioned close to the field where a prompt is required to generate a task.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/40RfRPVAN9dvWO7UFuIiUC/52de3cffd69a5bcc2e457f8de03bb9cf/Play-Alert-Composition.png\", }, { key: \"ai-playground-error-2\", name: \"AI Playground (Error)\", description: \"Demonstrates the Muiplay AI Playground showing a floating error positioned close to the field where a prompt is required to generate a task.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/40RfRPVAN9dvWO7UFuIiUC/52de3cffd69a5bcc2e457f8de03bb9cf/Play-Alert-Composition.png\", }, ], }, related: { items: [ { name: \"Message\", link: \"https://guides.muibook.com/message\" }, { name: \"Link\", link: \"https://guides.muibook.com/link\" }, ], }, rules: [ { heading: \"\", description: \"\", doContent: [ { description: \"\", image: \"\" }, { description: \"\", image: \"\" }, ], dontContent: [{ description: \"\" }, { description: \"\" }], }, ], behaviour: { list: [\"\"], }, writing: { list: [\"\"], }, }, }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "muiDocs",
+          "declaration": {
+            "name": "muiDocs",
+            "module": "src/components/mui-alert/doc.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-alert/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Surfaces task-related feedback with an intent icon, message content and optional action.",
+          "name": "MuiAlert",
+          "attributes": [
+            {
+              "name": "variant",
+              "type": {
+                "text": "\"positive\" | \"info\" | \"warning\" | \"attention\" | \"success\" | \"error\""
+              },
+              "default": "positive",
+              "description": "Feedback intent. `success` normalises to `positive`; `error` normalises to `attention`."
+            },
+            {
+              "name": "label",
+              "type": {
+                "text": "string"
+              },
+              "description": "Overrides the intent prefix label."
+            },
+            {
+              "name": "hide-label",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Hides the visible intent prefix label."
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"small\" | \"medium\" | \"large\""
+              },
+              "default": "medium",
+              "description": "Alert density and coordinated icon/action size."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "mui-alert",
+          "customElement": true,
+          "slots": [
+            {
+              "name": "",
+              "description": "Alert message content, including optional inline links."
+            },
+            {
+              "name": "action",
+              "description": "Optional `mui-button` or `mui-link` action aligned and sized for the alert."
+            }
+          ],
+          "events": [],
+          "cssParts": [],
+          "cssProperties": [
+            {
+              "name": "--alert-radius",
+              "description": "Alert surface corner radius."
+            },
+            {
+              "name": "--alert-padding-small",
+              "description": "Surface padding for small alerts."
+            },
+            {
+              "name": "--alert-padding-medium",
+              "description": "Surface padding for medium alerts."
+            },
+            {
+              "name": "--alert-padding-large",
+              "description": "Surface padding for large alerts."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "mui-alert",
+          "declaration": {
+            "name": "MuiAlert",
+            "module": "src/components/mui-alert/index.ts"
           }
         }
       ]
@@ -5357,75 +5357,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/mui-form-section-footer/doc.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "muiDocs",
-          "type": {
-            "text": "MuiDocs"
-          },
-          "default": "{ FormSectionFooter: { title: \"Form Section Footer\", description: \"Footer wrapper for Form Section actions and divider patterns.\", hero: [\"\"], figma: [\"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2133-17769&t=P2Vr2JDCBlI425XD-1\"], storybook: [\"https://stories.muibook.com/?path=/docs/forms-form-section-footer--docs\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-form-section-footer/index.ts\"], website: [\"https://muibook.com/form-section-footer\"], guides: [\"https://guides.muibook.com/form-section\"], usage: { list: [ \"Use in slot='footer' on mui-form-section for consistent footer spacing.\", \"Place mui-rule first when you need a visual separation before actions.\", \"Keep responsive action layouts inside the footer wrapper.\", ], }, accessibility: { designerList: [\"\"], engineerList: [\"Footer actions remain keyboard accessible based on slotted controls.\"], }, anatomy: { image: \"\", list: [\"Footer wrapper\", \"Optional divider (mui-rule)\", \"Action content\"], }, variants: { items: [{ key: \"\", title: \"\", description: \"\", image: \"\" }] }, stories: { items: [ { \"key\": \"default-footer-wrapper\", \"title\": \"Default Footer Wrapper\", \"description\": \"Use form-section-footer in slot='footer' to standardise action spacing.\", \"list\": [ \"Use Form Section Footer for actions or supporting content that conclude a form section.\" ] }, { \"key\": \"with-divider\", \"title\": \"With Divider\", \"description\": \"Place mui-rule first and the footer wrapper applies divider spacing without inline margins.\", \"list\": [ \"Use Form Section Footer for actions or supporting content that conclude a form section.\" ] } ], }, compositions: { description: \"\", items: [] }, related: { items: [ { name: \"Form Section\", link: \"https://guides.muibook.com/form-section\" }, { name: \"Form Group\", link: \"https://guides.muibook.com/form-group\" }, ], }, rules: [{ heading: \"\", description: \"\", doContent: [{ description: \"\", image: \"\" }], dontContent: [{ description: \"\", image: \"\" }] }], behaviour: { list: [\"\"] }, writing: { list: [\"\"] }, }, }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "muiDocs",
-          "declaration": {
-            "name": "muiDocs",
-            "module": "src/components/mui-form-section-footer/doc.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-form-section-footer/index.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Provides consistent spacing for actions and optional divider content in a form section footer.",
-          "name": "MuiFormSectionFooter",
-          "superclass": {
-            "name": "HTMLElement"
-          },
-          "tagName": "mui-form-section-footer",
-          "customElement": true,
-          "attributes": [],
-          "slots": [
-            {
-              "name": "",
-              "description": "Footer actions and optional leading `mui-rule` divider."
-            }
-          ],
-          "events": [],
-          "cssParts": [],
-          "cssProperties": [
-            {
-              "name": "--form-section-footer-gap",
-              "description": "Gap between footer children without a divider."
-            },
-            {
-              "name": "--form-section-footer-gap-with-rule",
-              "description": "Gap between footer children when a divider is present."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "custom-element-definition",
-          "name": "mui-form-section-footer",
-          "declaration": {
-            "name": "MuiFormSectionFooter",
-            "module": "src/components/mui-form-section-footer/index.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/mui-grid/doc.ts",
       "declarations": [
         {
@@ -5672,6 +5603,75 @@
           "declaration": {
             "name": "MuiGrid",
             "module": "src/components/mui-grid/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-form-section-footer/doc.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "muiDocs",
+          "type": {
+            "text": "MuiDocs"
+          },
+          "default": "{ FormSectionFooter: { title: \"Form Section Footer\", description: \"Footer wrapper for Form Section actions and divider patterns.\", hero: [\"\"], figma: [\"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2133-17769&t=P2Vr2JDCBlI425XD-1\"], storybook: [\"https://stories.muibook.com/?path=/docs/forms-form-section-footer--docs\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-form-section-footer/index.ts\"], website: [\"https://muibook.com/form-section-footer\"], guides: [\"https://guides.muibook.com/form-section\"], usage: { list: [ \"Use in slot='footer' on mui-form-section for consistent footer spacing.\", \"Place mui-rule first when you need a visual separation before actions.\", \"Keep responsive action layouts inside the footer wrapper.\", ], }, accessibility: { designerList: [\"\"], engineerList: [\"Footer actions remain keyboard accessible based on slotted controls.\"], }, anatomy: { image: \"\", list: [\"Footer wrapper\", \"Optional divider (mui-rule)\", \"Action content\"], }, variants: { items: [{ key: \"\", title: \"\", description: \"\", image: \"\" }] }, stories: { items: [ { \"key\": \"default-footer-wrapper\", \"title\": \"Default Footer Wrapper\", \"description\": \"Use form-section-footer in slot='footer' to standardise action spacing.\", \"list\": [ \"Use Form Section Footer for actions or supporting content that conclude a form section.\" ] }, { \"key\": \"with-divider\", \"title\": \"With Divider\", \"description\": \"Place mui-rule first and the footer wrapper applies divider spacing without inline margins.\", \"list\": [ \"Use Form Section Footer for actions or supporting content that conclude a form section.\" ] } ], }, compositions: { description: \"\", items: [] }, related: { items: [ { name: \"Form Section\", link: \"https://guides.muibook.com/form-section\" }, { name: \"Form Group\", link: \"https://guides.muibook.com/form-group\" }, ], }, rules: [{ heading: \"\", description: \"\", doContent: [{ description: \"\", image: \"\" }], dontContent: [{ description: \"\", image: \"\" }] }], behaviour: { list: [\"\"] }, writing: { list: [\"\"] }, }, }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "muiDocs",
+          "declaration": {
+            "name": "muiDocs",
+            "module": "src/components/mui-form-section-footer/doc.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-form-section-footer/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Provides consistent spacing for actions and optional divider content in a form section footer.",
+          "name": "MuiFormSectionFooter",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "mui-form-section-footer",
+          "customElement": true,
+          "attributes": [],
+          "slots": [
+            {
+              "name": "",
+              "description": "Footer actions and optional leading `mui-rule` divider."
+            }
+          ],
+          "events": [],
+          "cssParts": [],
+          "cssProperties": [
+            {
+              "name": "--form-section-footer-gap",
+              "description": "Gap between footer children without a divider."
+            },
+            {
+              "name": "--form-section-footer-gap-with-rule",
+              "description": "Gap between footer children when a divider is present."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "mui-form-section-footer",
+          "declaration": {
+            "name": "MuiFormSectionFooter",
+            "module": "src/components/mui-form-section-footer/index.ts"
           }
         }
       ]
@@ -5985,6 +5985,112 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/mui-illustrations/doc.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "muiDocs",
+          "type": {
+            "text": "MuiDocs"
+          },
+          "default": "{ Illustrations: { title: \"Illustrations\", description: \"Large-format decorative visuals used to support empty states, onboarding moments, and explanatory content without competing with the primary interface.\", hero: [\"\"], figma: [\"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=1945-4584&t=P2Vr2JDCBlI425XD-1\"], storybook: [\"https://stories.muibook.com/?path=/docs/visuals-illustrations--docs\"], github: [\"https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-illustrations\"], website: [\"https://muibook.com/illustrations\"], guides: [\"https://guides.muibook.com/illustrations\"], usage: { list: [ \"Use illustrations to add tone and clarity to empty states, helper panels, and onboarding screens.\", \"Prefer one illustration per message area so the visual supports the content instead of competing with it.\", \"Use color='default' for light contexts and color='inverted' when the illustration needs to sit on dark surfaces.\", \"Use a custom CSS color only when the illustration needs to inherit a specific product accent.\", \"Keep illustration sizing consistent within the same product area.\", \"Keep motion optional: use once for an entry moment and loop only when subtle ambient movement supports the experience.\", ], }, accessibility: { designerList: [\"\"], engineerList: [ \"Treat illustrations as decorative unless they communicate unique meaning that is not already present in adjacent text.\", ], }, anatomy: { image: \"\", list: [\"\"], }, variants: { items: [ { key: \"trash\", title: \"Trash\", description: \"A single illustration export for destructive, discard, or empty-bin related moments.\", image: \"\", }, ], }, stories: { items: [ { \"key\": \"default\", \"title\": \"Default\", \"description\": \"Renders an illustration with its standard palette.\", \"list\": [ \"Import from @muibook/components/mui-illustrations and use the named illustration tag directly.\", \"Use the default palette for standard light surfaces.\" ] }, { \"key\": \"sizes\", \"title\": \"Sizes\", \"description\": \"Compares the supported Illustration size scale.\", \"list\": [ \"Use one illustration size consistently within the same surface or flow.\" ] }, { \"key\": \"motion\", \"title\": \"Motion\", \"description\": \"Compares static, one-shot, and looping particle treatments.\", \"list\": [ \"Use motion='once' when particles should reveal and settle as the illustration enters.\", \"Use motion='loop' sparingly for subtle ambient movement; the illustration subject remains stable.\", \"Use play(), pause(), and restart() when application state needs to control playback.\", \"Particle animation is disabled when the user requests reduced motion.\" ] }, { \"key\": \"custom-color\", \"title\": \"Custom Color\", \"description\": \"Applies a custom illustration accent.\", \"list\": [ \"Pass a direct CSS color when the illustration needs to align to a product accent or special state.\" ] }, { \"key\": \"empty-state\", \"title\": \"Empty State\", \"description\": \"Composes Illustration with empty-state content and an action.\", \"list\": [ \"Pair illustrations with a heading, supporting body copy, and a single clear action.\" ] } ], }, compositions: { description: \"Illustrations are typically paired with heading, body copy, and one primary action.\", items: [ { key: \"empty-state\", name: \"Empty State\", description: \"A compact empty-state composition using an illustration to anchor the message.\", image: \"\", }, ], }, related: { items: [ { name: \"Icons\", link: \"https://guides.muibook.com/icons\" }, { name: \"Message\", link: \"https://guides.muibook.com/message\" }, { name: \"Card\", link: \"https://guides.muibook.com/card\" }, ], }, rules: [ { heading: \"\", description: \"\", doContent: [{ description: \"\", image: \"\" }], dontContent: [{ description: \"\", image: \"\" }], }, ], behaviour: { list: [ \"Motion is opt-in and defaults to none.\", \"Once plays a staggered particle reveal, while loop provides slow ambient particle movement.\", \"Reduced-motion preferences leave all particles visible without animation.\" ], }, writing: { list: [\"\"], }, }, }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "muiDocs",
+          "declaration": {
+            "name": "muiDocs",
+            "module": "src/components/mui-illustrations/doc.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-illustrations/trash.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Representative API for Muibook illustration elements.",
+          "name": "MuiIllustrationTrash",
+          "members": [
+            {
+              "kind": "method",
+              "name": "play",
+              "description": "Starts particle motion. A static illustration switches to one-shot motion."
+            },
+            {
+              "kind": "method",
+              "name": "pause",
+              "description": "Pauses the current particle animation."
+            },
+            {
+              "kind": "method",
+              "name": "restart",
+              "description": "Restarts the current one-shot or looping particle animation."
+            }
+          ],
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "\"x-small\" | \"small\" | \"medium\" | \"large\" | \"x-large\""
+              },
+              "default": "medium",
+              "description": "Sets the illustration footprint."
+            },
+            {
+              "name": "color",
+              "type": {
+                "text": "\"default\" | \"inverted\" | string"
+              },
+              "default": "default",
+              "description": "Sets an illustration color preset or accepts any valid CSS color."
+            },
+            {
+              "name": "motion",
+              "type": {
+                "text": "\"none\" | \"once\" | \"loop\""
+              },
+              "default": "none",
+              "description": "Controls optional particle motion without animating the primary illustration subject."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "mui-illustration-trash",
+          "customElement": true,
+          "slots": [],
+          "events": [],
+          "cssParts": [],
+          "cssProperties": [
+            {
+              "name": "--illustration-main-color-default",
+              "description": "Primary color used by default illustrations."
+            },
+            {
+              "name": "--illustration-main-color-inverted",
+              "description": "Primary color used by inverted illustrations."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "mui-illustration-trash",
+          "declaration": {
+            "name": "MuiIllustrationTrash",
+            "module": "src/components/mui-illustrations/trash.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/mui-hint/doc.ts",
       "declarations": [
         {
@@ -6125,245 +6231,6 @@
           "declaration": {
             "name": "MuiHint",
             "module": "src/components/mui-hint/index.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-illustrations/doc.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "muiDocs",
-          "type": {
-            "text": "MuiDocs"
-          },
-          "default": "{ Illustrations: { title: \"Illustrations\", description: \"Large-format decorative visuals used to support empty states, onboarding moments, and explanatory content without competing with the primary interface.\", hero: [\"\"], figma: [\"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=1945-4584&t=P2Vr2JDCBlI425XD-1\"], storybook: [\"https://stories.muibook.com/?path=/docs/visuals-illustrations--docs\"], github: [\"https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-illustrations\"], website: [\"https://muibook.com/illustrations\"], guides: [\"https://guides.muibook.com/illustrations\"], usage: { list: [ \"Use illustrations to add tone and clarity to empty states, helper panels, and onboarding screens.\", \"Prefer one illustration per message area so the visual supports the content instead of competing with it.\", \"Use color='default' for light contexts and color='inverted' when the illustration needs to sit on dark surfaces.\", \"Use a custom CSS color only when the illustration needs to inherit a specific product accent.\", \"Keep illustration sizing consistent within the same product area.\", \"Keep motion optional: use once for an entry moment and loop only when subtle ambient movement supports the experience.\", ], }, accessibility: { designerList: [\"\"], engineerList: [ \"Treat illustrations as decorative unless they communicate unique meaning that is not already present in adjacent text.\", ], }, anatomy: { image: \"\", list: [\"\"], }, variants: { items: [ { key: \"trash\", title: \"Trash\", description: \"A single illustration export for destructive, discard, or empty-bin related moments.\", image: \"\", }, ], }, stories: { items: [ { \"key\": \"default\", \"title\": \"Default\", \"description\": \"Renders an illustration with its standard palette.\", \"list\": [ \"Import from @muibook/components/mui-illustrations and use the named illustration tag directly.\", \"Use the default palette for standard light surfaces.\" ] }, { \"key\": \"sizes\", \"title\": \"Sizes\", \"description\": \"Compares the supported Illustration size scale.\", \"list\": [ \"Use one illustration size consistently within the same surface or flow.\" ] }, { \"key\": \"motion\", \"title\": \"Motion\", \"description\": \"Compares static, one-shot, and looping particle treatments.\", \"list\": [ \"Use motion='once' when particles should reveal and settle as the illustration enters.\", \"Use motion='loop' sparingly for subtle ambient movement; the illustration subject remains stable.\", \"Use play(), pause(), and restart() when application state needs to control playback.\", \"Particle animation is disabled when the user requests reduced motion.\" ] }, { \"key\": \"custom-color\", \"title\": \"Custom Color\", \"description\": \"Applies a custom illustration accent.\", \"list\": [ \"Pass a direct CSS color when the illustration needs to align to a product accent or special state.\" ] }, { \"key\": \"empty-state\", \"title\": \"Empty State\", \"description\": \"Composes Illustration with empty-state content and an action.\", \"list\": [ \"Pair illustrations with a heading, supporting body copy, and a single clear action.\" ] } ], }, compositions: { description: \"Illustrations are typically paired with heading, body copy, and one primary action.\", items: [ { key: \"empty-state\", name: \"Empty State\", description: \"A compact empty-state composition using an illustration to anchor the message.\", image: \"\", }, ], }, related: { items: [ { name: \"Icons\", link: \"https://guides.muibook.com/icons\" }, { name: \"Message\", link: \"https://guides.muibook.com/message\" }, { name: \"Card\", link: \"https://guides.muibook.com/card\" }, ], }, rules: [ { heading: \"\", description: \"\", doContent: [{ description: \"\", image: \"\" }], dontContent: [{ description: \"\", image: \"\" }], }, ], behaviour: { list: [ \"Motion is opt-in and defaults to none.\", \"Once plays a staggered particle reveal, while loop provides slow ambient particle movement.\", \"Reduced-motion preferences leave all particles visible without animation.\" ], }, writing: { list: [\"\"], }, }, }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "muiDocs",
-          "declaration": {
-            "name": "muiDocs",
-            "module": "src/components/mui-illustrations/doc.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-illustrations/trash.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Representative API for Muibook illustration elements.",
-          "name": "MuiIllustrationTrash",
-          "members": [
-            {
-              "kind": "method",
-              "name": "play",
-              "description": "Starts particle motion. A static illustration switches to one-shot motion."
-            },
-            {
-              "kind": "method",
-              "name": "pause",
-              "description": "Pauses the current particle animation."
-            },
-            {
-              "kind": "method",
-              "name": "restart",
-              "description": "Restarts the current one-shot or looping particle animation."
-            }
-          ],
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "\"x-small\" | \"small\" | \"medium\" | \"large\" | \"x-large\""
-              },
-              "default": "medium",
-              "description": "Sets the illustration footprint."
-            },
-            {
-              "name": "color",
-              "type": {
-                "text": "\"default\" | \"inverted\" | string"
-              },
-              "default": "default",
-              "description": "Sets an illustration color preset or accepts any valid CSS color."
-            },
-            {
-              "name": "motion",
-              "type": {
-                "text": "\"none\" | \"once\" | \"loop\""
-              },
-              "default": "none",
-              "description": "Controls optional particle motion without animating the primary illustration subject."
-            }
-          ],
-          "superclass": {
-            "name": "HTMLElement"
-          },
-          "tagName": "mui-illustration-trash",
-          "customElement": true,
-          "slots": [],
-          "events": [],
-          "cssParts": [],
-          "cssProperties": [
-            {
-              "name": "--illustration-main-color-default",
-              "description": "Primary color used by default illustrations."
-            },
-            {
-              "name": "--illustration-main-color-inverted",
-              "description": "Primary color used by inverted illustrations."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "custom-element-definition",
-          "name": "mui-illustration-trash",
-          "declaration": {
-            "name": "MuiIllustrationTrash",
-            "module": "src/components/mui-illustrations/trash.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-image/doc.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "muiDocs",
-          "type": {
-            "text": "MuiDocs"
-          },
-          "default": "{ Image: { namedSlots: { description: \"Use these names on items slotted inside this component.\", list: [\"image\",\"caption\"], }, title: \"Image\", description: \"Displays an image alongside an optional caption to provide context, explanation, or attribution. Useful for supporting content visually while maintaining clarity through descriptive labelling.\", hero: [ \"https://images.ctfassets.net/i5uwscj4pkk2/14eozXMPlzipgAfqaIR2Py/4e211990a30b4a08549deccfd30c71a9/Image_-_Home_Image.png\", ], figma: [ \"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=948-4194&t=0ytskb8cxriEmdz2-1\", ], storybook: [\"https://stories.muibook.com/?path=/docs/media-image--docs\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-image/index.ts\"], website: [\"https://muibook.com/image\"], guides: [\"https://guides.muibook.com/image\"], usage: { list: [ \"Use to display images that require additional context or explanation.\", \"Use height + crop + fit=cover when you need fixed-height visual crops.\", \"Use max-height with aspect-ratio for responsive image frames that should not exceed a visual cap.\", \"Use focal-x/focal-y or position to keep important content in frame.\", \"Use zoom carefully to tighten framing without switching to background-image.\", \"Captions should clarify the relevance of the image, not repeat surrounding content.\", \"Ideal for diagrams, UI examples, or content requiring attribution.\", \"Ensure images are accessible with alt text and meaningful captions.\", ], }, accessibility: { designerList: [ \"Use meaningful alt text that describes the image’s purpose.\", \"Use alt=&#8220;&#8221; for decorative images that don’t convey information.\", \"Use the caption slot for extended context, especially for diagrams or UI patterns.\", ], engineerList: [ \"Use meaningful alt text that describes the image’s purpose.\", \"Use alt=&#8220;&#8221; for decorative images that don’t convey information.\", \"Use the caption slot for extended context, especially for diagrams or UI patterns.\", ], }, anatomy: { image: \"https://images.ctfassets.net/i5uwscj4pkk2/3BSbMl1cqUOB6oDmFLQjRx/193889c0f6d3da6178d51e5fff06b8ed/Image_-_Anatomy.png\", list: [\"Standard styling for a hero image.\", \"Optional caption for the image.\"], }, variants: { items: [ { key: \"\", title: \"\", description: \"\", image: \"\", }, ], }, stories: { items: [ { \"key\": \"single-image\", \"title\": \"Single image\", \"description\": \"Renders a responsive image with accessible alternative text.\", \"list\": [ \"Use meaningful alt text unless the image is purely decorative.\" ] }, { \"key\": \"image-with-caption\", \"title\": \"Image with caption\", \"description\": \"Associates supporting caption text with the image.\", \"list\": [ \"Use captions for context that is useful beyond the alternative text.\" ] }, { \"key\": \"cropped-height\", \"title\": \"Cropped Height\", \"description\": \"Crops an image to a constrained height.\", \"list\": [ \"Use object positioning to keep the important subject visible.\" ] }, { \"key\": \"cropped-centered\", \"title\": \"Cropped Centered\", \"description\": \"Centers the subject within a cropped image frame.\", \"list\": [ \"Use when the source composition supports central cropping.\" ] }, { \"key\": \"zoom-aspect-ratio\", \"title\": \"Zoom + Aspect Ratio\", \"description\": \"Combines a stable aspect ratio with image zoom.\", \"list\": [ \"Use a fixed ratio to prevent layout shift and zoom only when inspection is useful.\" ] } ], }, compositions: { description: \"Showcases actual use cases, demonstrating how the component fits into real-world UI scenarios.\", items: [ { key: \"muibook-resource\", name: \"Muibook Resource\", description: \"The Muibook documentation site uses MUI components to compose its layout, including headings, text, lists, buttons, icons, and image components.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/3LVvuYDZWRnMhxNy6GMLNd/c5074a05eacb2c22c50ea172b3567c48/Muibook-List-Composition.png\", }, ], }, related: { items: [ { name: \"\", link: \"\", }, ], }, rules: [ { heading: \"\", description: \"\", doContent: [{ description: \"\", image: \"\" }], dontContent: [{ description: \"\", image: \"\" }], }, ], behaviour: { list: [\"\"], }, writing: { list: [\"\"], }, }, }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "muiDocs",
-          "declaration": {
-            "name": "muiDocs",
-            "module": "src/components/mui-image/doc.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-image/index.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Frames a slotted image with optional cropping, focal positioning and caption content.",
-          "name": "MuiImage",
-          "attributes": [
-            {
-              "name": "height",
-              "type": {
-                "text": "string"
-              },
-              "description": "Sets the rendered image container height using any valid CSS height value."
-            },
-            {
-              "name": "fit",
-              "type": {
-                "text": "\"contain\" | \"cover\" | \"fill\" | \"none\" | \"scale-down\""
-              },
-              "default": "contain",
-              "description": "Controls how the image fits its container."
-            },
-            {
-              "name": "crop",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Enables cropped image presentation."
-            },
-            {
-              "name": "position",
-              "type": {
-                "text": "string"
-              },
-              "default": "center center",
-              "description": "Sets the object position when a focal position is not supplied."
-            },
-            {
-              "name": "zoom",
-              "type": {
-                "text": "number"
-              },
-              "default": "1",
-              "description": "Scales the image around its focal position."
-            },
-            {
-              "name": "focal-x",
-              "type": {
-                "text": "string"
-              },
-              "description": "Sets the horizontal focal point used for cropped images."
-            },
-            {
-              "name": "focal-y",
-              "type": {
-                "text": "string"
-              },
-              "description": "Sets the vertical focal point used for cropped images."
-            },
-            {
-              "name": "radius",
-              "type": {
-                "text": "string"
-              },
-              "default": "var(--radius-300)",
-              "description": "Sets the frame border radius."
-            },
-            {
-              "name": "aspect-ratio",
-              "type": {
-                "text": "string"
-              },
-              "description": "Sets the media aspect ratio using any valid CSS aspect-ratio value."
-            }
-          ],
-          "superclass": {
-            "name": "HTMLElement"
-          },
-          "tagName": "mui-image",
-          "customElement": true,
-          "slots": [
-            {
-              "name": "image",
-              "description": "Image media, normally an `img` element."
-            },
-            {
-              "name": "caption",
-              "description": "Optional caption content, normally a `figcaption` element."
-            }
-          ],
-          "events": [],
-          "cssParts": [],
-          "cssProperties": []
-        }
-      ],
-      "exports": [
-        {
-          "kind": "custom-element-definition",
-          "name": "mui-image",
-          "declaration": {
-            "name": "MuiImage",
-            "module": "src/components/mui-image/index.ts"
           }
         }
       ]
@@ -8564,6 +8431,442 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/mui-image/doc.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "muiDocs",
+          "type": {
+            "text": "MuiDocs"
+          },
+          "default": "{ Image: { namedSlots: { description: \"Use these names on items slotted inside this component.\", list: [\"image\",\"caption\"], }, title: \"Image\", description: \"Displays an image alongside an optional caption to provide context, explanation, or attribution. Useful for supporting content visually while maintaining clarity through descriptive labelling.\", hero: [ \"https://images.ctfassets.net/i5uwscj4pkk2/14eozXMPlzipgAfqaIR2Py/4e211990a30b4a08549deccfd30c71a9/Image_-_Home_Image.png\", ], figma: [ \"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=948-4194&t=0ytskb8cxriEmdz2-1\", ], storybook: [\"https://stories.muibook.com/?path=/docs/media-image--docs\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-image/index.ts\"], website: [\"https://muibook.com/image\"], guides: [\"https://guides.muibook.com/image\"], usage: { list: [ \"Use to display images that require additional context or explanation.\", \"Use height + crop + fit=cover when you need fixed-height visual crops.\", \"Use max-height with aspect-ratio for responsive image frames that should not exceed a visual cap.\", \"Use focal-x/focal-y or position to keep important content in frame.\", \"Use zoom carefully to tighten framing without switching to background-image.\", \"Captions should clarify the relevance of the image, not repeat surrounding content.\", \"Ideal for diagrams, UI examples, or content requiring attribution.\", \"Ensure images are accessible with alt text and meaningful captions.\", ], }, accessibility: { designerList: [ \"Use meaningful alt text that describes the image’s purpose.\", \"Use alt=&#8220;&#8221; for decorative images that don’t convey information.\", \"Use the caption slot for extended context, especially for diagrams or UI patterns.\", ], engineerList: [ \"Use meaningful alt text that describes the image’s purpose.\", \"Use alt=&#8220;&#8221; for decorative images that don’t convey information.\", \"Use the caption slot for extended context, especially for diagrams or UI patterns.\", ], }, anatomy: { image: \"https://images.ctfassets.net/i5uwscj4pkk2/3BSbMl1cqUOB6oDmFLQjRx/193889c0f6d3da6178d51e5fff06b8ed/Image_-_Anatomy.png\", list: [\"Standard styling for a hero image.\", \"Optional caption for the image.\"], }, variants: { items: [ { key: \"\", title: \"\", description: \"\", image: \"\", }, ], }, stories: { items: [ { \"key\": \"single-image\", \"title\": \"Single image\", \"description\": \"Renders a responsive image with accessible alternative text.\", \"list\": [ \"Use meaningful alt text unless the image is purely decorative.\" ] }, { \"key\": \"image-with-caption\", \"title\": \"Image with caption\", \"description\": \"Associates supporting caption text with the image.\", \"list\": [ \"Use captions for context that is useful beyond the alternative text.\" ] }, { \"key\": \"cropped-height\", \"title\": \"Cropped Height\", \"description\": \"Crops an image to a constrained height.\", \"list\": [ \"Use object positioning to keep the important subject visible.\" ] }, { \"key\": \"cropped-centered\", \"title\": \"Cropped Centered\", \"description\": \"Centers the subject within a cropped image frame.\", \"list\": [ \"Use when the source composition supports central cropping.\" ] }, { \"key\": \"zoom-aspect-ratio\", \"title\": \"Zoom + Aspect Ratio\", \"description\": \"Combines a stable aspect ratio with image zoom.\", \"list\": [ \"Use a fixed ratio to prevent layout shift and zoom only when inspection is useful.\" ] } ], }, compositions: { description: \"Showcases actual use cases, demonstrating how the component fits into real-world UI scenarios.\", items: [ { key: \"muibook-resource\", name: \"Muibook Resource\", description: \"The Muibook documentation site uses MUI components to compose its layout, including headings, text, lists, buttons, icons, and image components.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/3LVvuYDZWRnMhxNy6GMLNd/c5074a05eacb2c22c50ea172b3567c48/Muibook-List-Composition.png\", }, ], }, related: { items: [ { name: \"\", link: \"\", }, ], }, rules: [ { heading: \"\", description: \"\", doContent: [{ description: \"\", image: \"\" }], dontContent: [{ description: \"\", image: \"\" }], }, ], behaviour: { list: [\"\"], }, writing: { list: [\"\"], }, }, }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "muiDocs",
+          "declaration": {
+            "name": "muiDocs",
+            "module": "src/components/mui-image/doc.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-image/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Frames a slotted image with optional cropping, focal positioning and caption content.",
+          "name": "MuiImage",
+          "attributes": [
+            {
+              "name": "height",
+              "type": {
+                "text": "string"
+              },
+              "description": "Sets the rendered image container height using any valid CSS height value."
+            },
+            {
+              "name": "fit",
+              "type": {
+                "text": "\"contain\" | \"cover\" | \"fill\" | \"none\" | \"scale-down\""
+              },
+              "default": "contain",
+              "description": "Controls how the image fits its container."
+            },
+            {
+              "name": "crop",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Enables cropped image presentation."
+            },
+            {
+              "name": "position",
+              "type": {
+                "text": "string"
+              },
+              "default": "center center",
+              "description": "Sets the object position when a focal position is not supplied."
+            },
+            {
+              "name": "zoom",
+              "type": {
+                "text": "number"
+              },
+              "default": "1",
+              "description": "Scales the image around its focal position."
+            },
+            {
+              "name": "focal-x",
+              "type": {
+                "text": "string"
+              },
+              "description": "Sets the horizontal focal point used for cropped images."
+            },
+            {
+              "name": "focal-y",
+              "type": {
+                "text": "string"
+              },
+              "description": "Sets the vertical focal point used for cropped images."
+            },
+            {
+              "name": "radius",
+              "type": {
+                "text": "string"
+              },
+              "default": "var(--radius-300)",
+              "description": "Sets the frame border radius."
+            },
+            {
+              "name": "aspect-ratio",
+              "type": {
+                "text": "string"
+              },
+              "description": "Sets the media aspect ratio using any valid CSS aspect-ratio value."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "mui-image",
+          "customElement": true,
+          "slots": [
+            {
+              "name": "image",
+              "description": "Image media, normally an `img` element."
+            },
+            {
+              "name": "caption",
+              "description": "Optional caption content, normally a `figcaption` element."
+            }
+          ],
+          "events": [],
+          "cssParts": [],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "mui-image",
+          "declaration": {
+            "name": "MuiImage",
+            "module": "src/components/mui-image/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-link/doc.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "muiDocs",
+          "type": {
+            "text": "MuiDocs"
+          },
+          "default": "{ Link: { namedSlots: { description: \"Use these names on items slotted inside this component.\", list: [\"before\",\"after\"], }, title: \"Link\", description: \"Links are used to navigate between pages or external content. They are visually distinct from surrounding text by using underlines — a familiar and accessible pattern that ensures clarity and consistency.\", hero: [ \"https://images.ctfassets.net/i5uwscj4pkk2/7bK1593sNzW75ZoqBupCRj/0420d8ef12472208403efa48d2fe98d6/Link_-_Home_Image.png\", ], figma: [\"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-663&t=fSFYVey9aCoE5oQa-1\"], storybook: [\"https://stories.muibook.com/?path=/docs/actions-link--docs\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-link/index.ts\"], website: [\"https://muibook.com/link\"], guides: [\"https://guides.muibook.com/link\"], usage: { list: [ \"Use links to navigate to related content or different pages.\", \"Use for navigation only — use buttons for actions like submitting forms or changing data.\", \"Keep link text concise and descriptive. Avoid vague labels like 'Click here.'\", \"Use full sentences or phrases that clearly describe the destination.\", \"Prefer inline links within body text unless a more prominent callout is needed.\", \"Use variant='unstyled' when Link wraps structured, non-interactive content such as Card and that content must own all visible surface, spacing, and typography.\", \"Do not place links, buttons, or other interactive controls inside an unstyled Link.\", ], }, accessibility: { designerList: [\"\"], engineerList: [\"\"], }, anatomy: { image: \"https://images.ctfassets.net/i5uwscj4pkk2/6Rbr0KRWAiNRuPsagpreV7/2adc3626aa45ddc95ddf7d0a508c7917/Link_-_Anatomy.png\", list: [ \"LABEL: Text describing the link / link button action. Use action verbs or phrases to tell the user what will happen next, and follow the link label content guidelines.\", \"BEFORE: An optional area to include an icon before the label. Use an icon to add additional affordance where the icon has a clear and well-established meaning. Most links don't require an icon, so be consistent and deliberate when you do.\", \"AFTER: An optional area to include an icon after the label, often used for a chevron-down-arrow icon to indicate a dropdown menu or accordion experiences where the placement is on the far right of the link.\", \"ICON ONLY: Use when the action is easily understood and space is limited.\", ], }, variants: { items: [ { key: \"size-large\", title: \"Size: Large\", description: \"Used when a link needs to stand out in layouts, such as hero sections or alongside large headings. If used inline, it should match the surrounding text size to maintain visual hierarchy and scale consistency. E.g. Use medium size icon when it is paired with large sized link.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/Tbxhps7s88CFzROYc0Lqs/3440df9aefca7cb9de3ce5015a3a4e82/Default_-_Large.png\", }, { key: \"size-medium\", title: \"Size: Medium (Default)\", description: \"The standard size for most link usage. Works well inline with body text or as standalone links within common page layouts. When used inline, it aligns with default body text for consistent reading flow. E.g. Use small size icon when it is paired with medium sized link.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/3NbinCPLEbtetN63xh18Sy/e0a0e9bbcd11a71faefc6ad1fc0e064d/Default_-_Medium.png\", }, { key: \"size-small\", title: \"Size: Small\", description: \"Ideal for dense interfaces or compact areas such as cards, side panels, or footnotes. When used inline, it should match the smaller text size to preserve a balanced visual rhythm. E.g. Use x-small size icon when it is paired with small sized link.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/4uaoT2KHM6ux4X30BxwGYo/91137cc74414f2f32b869fae59f9625d/Default_-_Small.png\", }, { key: \"size-x-small\", title: \"Size: XSmall\", description: \"Used sparingly in tight spaces like toolbars, metadata, or inline legal text. Should align with surrounding text to avoid disrupting scale and hierarchy. E.g. Use xx-small size icon when it is paired with x-small sized link.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/27dAzNJ6Q5XHVKv5ROXq36/ace1f6540b5f363624730be001bf91ce/Default_-_XSmall.png\", }, { key: \"primary\", title: \"Primary\", description: \"A high emphasis link style used for key navigation or calls to action. Visually aligned with the primary button to ensure consistency across components. When an icon is slotted into a link, it automatically inherits the link button’s default icon size. If you need a different look or emphasis, you can override the size as required.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/7wDlLjYvZEOgP8bQ6mfOuY/51b39a09c73f93ee9291e1e053df308a/Primary.png\", }, { key: \"primary-icon-only\", title: \"Primary - IconOnly\", description: \"An icon only version of the primary link. Best used when the icon meaning is immediately clear, such as external links, arrows, or downloads. Uses a small size icon when pairing with other buttons, or medium size icon for standalone actions.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/5sEr4Bhu2mwobKt6yPO9T7/a248fc0fe630ddd7f837c256a9aac126/Primary_-_IconOnly.png\", }, { key: \"secondary\", title: \"Secondary\", description: \"An icon only version of the primary link. Best used when the icon meaning is immediately clear, such as external links, arrows, or downloads. Uses a small size icon when pairing with other buttons, or medium size icon for standalone actions.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/1y7LN0FWjqrAQim9y289YN/2a65b13be6f42399404fb5bb68014700/Secondary.png\", }, { key: \"secondary-icon-only\", title: \"Secondary - IconOnly\", description: \"An icon only version of the secondary link. Ideal for contextual actions placed beside content or inside user interface components. Uses a small size icon when pairing with other buttons, or medium size icon for standalone actions.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/nWMRYy5KcAqFxnrRdBXJS/d02dc2a67ae81bca02b82645c998fb9b/Secondary_-_IconOnly.png\", }, { key: \"tertiary\", title: \"Tertiary\", description: \"A subtle and low emphasis style often used inline with body text or in subdued areas of the interface. Mirrors the styling of the tertiary button for visual harmony in dense content. When an icon is slotted into a link, it automatically inherits the link button’s default icon size. If you need a different look or emphasis, you can override the size as required.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/ydUs1pJsUgg7JBX7xpIOW/8e8cd367963506e35f39a97a8f41d616/Tertiary.png\", }, { key: \"tertiary-icon-only\", title: \"Tertiary - IconOnly\", description: \"A minimal visual style with just an icon. Best for lightweight or background interactions in compact spaces. Uses a small size icon when pairing with other buttons, or medium size icon for standalone actions.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/79wxg2B2u21x1qAKTsFOIM/d8c1665de85c90983bbe50d3762f2298/Tertiary_-_IconOnly.png\", }, { key: \"overlay\", title: \"Overlay\", description: \"Use on layered media or tinted surfaces where link actions need contrast without heavy visual weight. Works well for controls rendered over previews and imagery.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/1y7LN0FWjqrAQim9y289YN/2a65b13be6f42399404fb5bb68014700/Secondary.png\", }, { key: \"attention\", title: \"Attention\", description: \"A visually distinct style intended to highlight urgency, important information, or warnings. Styled to match the attention button, typically used in upgrade prompts or legal notices. When an icon is slotted into a link, it automatically inherits the link button’s default icon size. If you need a different look or emphasis, you can override the size as required.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/6grNjw60gY1ShYuexn23oX/b1cd5e10f9a1f5b8e5e3df4bf4780a0a/Attention.png\", }, { key: \"attention-icon-only\", title: \"Attention - IconOnly\", description: \"An icon only variant that draws attention to critical actions or time sensitive content. Uses a small size icon.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/5osepffgbQtuUmunLgCDPH/83490dc2ac0ef308a53e16e5b992efc5/Attention_-_IconOnly.png\", }, ], }, stories: { items: [ { \"key\": \"link-sizes\", \"title\": \"Link: Sizes\", \"description\": \"Link sizes should match the surrounding body text size when nested within a paragraph.\", \"list\": [ \"Use Link for navigation to another location or resource; use Button for an immediate command.\" ] }, { \"key\": \"width\", \"title\": \"Width\", \"description\": \"Applies custom width sizing to the link, defaulting to auto with support for any metric such as 100% or fixed units.\", \"list\": [ \"Use width='100%' for full-width action links or sidebar navigation items\", \"Use explicit width metrics when links require fixed sizes across layouts\" ] }, { \"key\": \"link-button-x-small\", \"title\": \"Link Button: X-Small\", \"description\": \"When a link includes an icon, the system automatically applies an appropriate icon size. If needed, you can override this by providing a custom size—the action will respect the value you set.\", \"list\": [ \"Highly compact UI regions\", \"Dense application toolbars\", \"Tight data tables\", \"Compact control panels\" ] }, { \"key\": \"link-button-small\", \"title\": \"Link Button: Small\", \"description\": \"When an action includes an icon, the system automatically applies an appropriate icon size. If needed, you can override this by providing a custom size—the action will respect the value you set.\", \"list\": [ \"Toolbar actions with mixed icon/text\", \"Discrete filters and utility actions\", \"Secondary or supporting navigation\" ] }, { \"key\": \"link-button-medium-default\", \"title\": \"Link Button: Medium (Default)\", \"description\": \"When an action includes an icon, the system automatically applies an appropriate icon size. If needed, you can override this by providing a custom size—the action will respect the value you set.\", \"list\": [ \"Standard text-level actions\", \"Card actions (primary/secondary)\", \"Modal and dialog interactions\", \"Navigation elements within body text\", \"Places where links appear in default reading flow\", \"Form inputs (e.g., hero search bars)\" ] }, { \"key\": \"link-button-large\", \"title\": \"Link Button: Large\", \"description\": \"When an action includes an icon, the system automatically applies an appropriate icon size. If needed, you can override this by providing a custom size—the action will respect the value you set.\", \"list\": [ \"Large headings (H1/H2) and hero layouts\", \"Prominent calls to action in content\", \"Empty states and marketing content\", \"Interfaces where the link must stand out more than standard body actions\" ] }, { \"key\": \"url\", \"title\": \"URL\", \"description\": \"Uses Link for a standard URL destination.\", \"list\": [ \"Use Link for navigation to another location or resource; use Button for an immediate command.\" ] }, { \"key\": \"external-link\", \"title\": \"External link\", \"description\": \"Navigates to an external resource with an explicit affordance.\", \"list\": [ \"Indicate when a destination opens another site or context.\" ] }, { \"key\": \"primary-link\", \"title\": \"Primary Link\", \"description\": \"Demonstrates primary link with Link.\", \"list\": [ \"Use Link for navigation to another location or resource; use Button for an immediate command.\" ] }, { \"key\": \"secondary-link\", \"title\": \"Secondary Link\", \"description\": \"Demonstrates secondary link with Link.\", \"list\": [ \"Use Link for navigation to another location or resource; use Button for an immediate command.\" ] }, { \"key\": \"stroke-ring\", \"title\": \"Stroke: Ring\", \"description\": \"Use a ring shadow when you prefer that approach for action-style link borders.\", \"list\": [ \"Use stroke=\\\"ring\\\" to draw the action-style link stroke with an inset shadow instead of a physical border.\", \"Pair ring-stroked links with ring-stroked buttons when they need to share the same visual border treatment.\", \"Use stroke-ring-size=\\\"100\\\" for the default ring, and increase only when more contrast is needed.\" ] }, { \"key\": \"tertiary-link\", \"title\": \"Tertiary Link\", \"description\": \"Demonstrates tertiary link with Link.\", \"list\": [ \"Use Link for navigation to another location or resource; use Button for an immediate command.\" ] }, { \"key\": \"attention-link\", \"title\": \"Attention Link\", \"description\": \"Demonstrates attention link with Link.\", \"list\": [ \"Use for navigation associated with destructive or high-risk content, not for destructive commands.\" ] }, { \"key\": \"overlay-link\", \"title\": \"Overlay Link\", \"description\": \"Overlay links on image surfaces using the overlay variant.\", \"list\": [ \"Use over media only when contrast remains sufficient in every image state.\" ] }, { \"key\": \"link-before-and-after\", \"title\": \"Link (Before & After)\", \"description\": \"Composes leading and trailing content with Link.\", \"list\": [ \"Use x-small size icon when it is paired with text\" ] }, { \"key\": \"link-button-before-and-after\", \"title\": \"Link Button (Before & After)\", \"description\": \"Composes leading and trailing content with Link.\", \"list\": [ \"Use small (default) size icon when paired with text-based action is used in a button group\", \"Use medium size icon when the icon-only action appears on its own. E.g. Menu\" ] }, { \"key\": \"primary-icon-only\", \"title\": \"Primary: Icon-Only\", \"description\": \"Uses an icon-only Link with the primary treatment.\", \"list\": [ \"Use small (default) size icon when paired with text-based action is used in a button group\", \"Use medium size icon when the icon-only action appears on its own. E.g. Menu\" ] }, { \"key\": \"secondary-icon-only\", \"title\": \"Secondary: Icon-Only\", \"description\": \"Uses an icon-only Link with the secondary treatment.\", \"list\": [ \"Use small (default) size icon when paired with text-based action is used in a button group\", \"Use medium size icon when the icon-only action appears on its own. E.g. Menu\" ] }, { \"key\": \"tertiary-icon-only\", \"title\": \"Tertiary: Icon-Only\", \"description\": \"Uses an icon-only Link with the tertiary treatment.\", \"list\": [ \"Use small (default) size icon when paired with text-based action is used in a button group\", \"Use medium size icon when the icon-only action appears on its own. E.g. Menu\" ] }, { \"key\": \"attention-icon-only\", \"title\": \"Attention: Icon-Only\", \"description\": \"Uses an icon-only Link with the attention treatment.\", \"list\": [ \"Use small (default) size icon when paired with text-based action is used in a button group\", \"Use medium size icon when the icon-only action appears on its own. E.g. Menu\" ] }, { \"key\": \"part-selectors\", \"title\": \"Part Selectors\", \"description\": \"Ideal for building custom web-component compositions using MUI and scoped CSS styles.\", \"list\": [ \"Prefer semantic tokens before applying one-off part customisation.\" ] } ], }, compositions: { description: \"\", items: [ { key: \"\", name: \"\", description: \"\", image: \"\", }, ], }, related: { items: [ { name: \"Button\", link: \"https://guides.muibook.com/button\", }, { name: \"Icons\", link: \"https://guides.muibook.com/icons\", }, ], }, rules: [ { heading: \"Link vs Button\", description: \"Links and Buttons may look similar, but links are for navigating between pages or sections of your app or site, while buttons are for triggering actions.\", doContent: [ { description: \"Use a link when navigating to another page or view.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/7xOE9DNKWgy1lZoT0FbMOW/cc13fbeeaa85b2507087645d925d7323/button-vs-link-do.png\", }, ], dontContent: [ { description: \"Don’t use a link to trigger tasks like submitting a form or saving data.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/6tSAw6uBvg142Gzw7tenBc/4b8db682687b42f3c53fc32557cc4eee/button-vs-link-do-not.png\", }, ], }, { heading: \"Text & Icon Actions\", description: \"\", doContent: [ { description: \"Use the 'small' size icon within a medium sized action\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/2W1xs6NPj3jRrW6ZaVGRvZ/3a11566b68fffda85bf5f780c4d6a394/dropdown-bar-icon-do.png\", }, ], dontContent: [ { description: \"Avoid 'x-small', 'medium' or 'large' size icons within a medium sized action\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/6BgHzCgKqk44piisNH4tE6/c08d91a1cf5231a089844d20f6ab968c/dropdown-bar-icon-dont.png\", }, ], }, { heading: \"Icon-Only Actions\", description: \"\", doContent: [ { description: \"Use a 'medium' size icon when using an icon-only medium sized action\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/3syzrNBEXbBjp5hGEUvF4M/0471f4b16939d8ee54deaf48997ff455/action-icon-do.png\", }, ], dontContent: [ { description: \"Avoid 'x-small', 'medium' or 'large' size icons within an icon-only medium sized action\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/5V2TE85dY848jz1dP6Y0lC/b8e433c8abad5a4402ff1f86ddb8c848/action-icon-dont.png\", }, ], }, ], behaviour: { list: [\"\"], image: \"https://images.ctfassets.net/i5uwscj4pkk2/qS1BAkfK7TDpy9rq4cdF1/d2535f48b4d2711f9dba6d056f21e3ec/Link_-_Behaviour.png\", }, writing: { list: [\"\"], }, }, }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "muiDocs",
+          "declaration": {
+            "name": "muiDocs",
+            "module": "src/components/mui-link/doc.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-link/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Provides anchor navigation as an inline link or action-styled link with optional supporting content.",
+          "name": "MuiLink",
+          "attributes": [
+            {
+              "name": "target",
+              "type": {
+                "text": "string"
+              },
+              "default": "_self",
+              "description": "Anchor browsing context, such as `_self` or `_blank`."
+            },
+            {
+              "name": "href",
+              "type": {
+                "text": "string"
+              },
+              "default": "#",
+              "description": "Navigation destination URL."
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"overlay\" | \"attention\" | \"unstyled\""
+              },
+              "default": "default",
+              "description": "Uses standard inline-link styling, an action-style treatment, or Unstyled for structured slotted content such as Card without link decoration, action sizing, padding, or typography."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Disables navigation and exposes the anchor as aria-disabled."
+            },
+            {
+              "name": "weight",
+              "type": {
+                "text": "\"regular\" | \"medium\" | \"bold\""
+              },
+              "default": "regular",
+              "description": "Font weight of link content."
+            },
+            {
+              "name": "stroke",
+              "type": {
+                "text": "\"border\" | \"ring\""
+              },
+              "default": "border",
+              "description": "Controls whether action-style link strokes are drawn with the normal border or an inset ring shadow."
+            },
+            {
+              "name": "stroke-ring-size",
+              "type": {
+                "text": "\"100\" | \"200\" | \"300\" | \"400\" | \"500\" | string"
+              },
+              "default": "100",
+              "description": "Ring stroke width when `stroke=\"ring\"` is used on action-style links. Token values map to `--stroke-size-*`."
+            },
+            {
+              "name": "focus-ring",
+              "type": {
+                "text": "\"inset\" | \"outset\""
+              },
+              "default": "default",
+              "description": "Controls focus outline placement. The default is inset; use `outset` only when the focus ring should sit outside the action."
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"xx-small\" | \"x-small\" | \"small\" | \"medium\" | \"large\""
+              },
+              "default": "medium",
+              "description": "Link scale; also controls automatic icon, File Icon, avatar, badge, and Switch sizing."
+            },
+            {
+              "name": "download",
+              "type": {
+                "text": "string | boolean"
+              },
+              "description": "Downloads the linked resource; provide a value to set a download filename."
+            },
+            {
+              "name": "usage",
+              "type": {
+                "text": "\"input\""
+              },
+              "description": "Uses field-compatible styling when the link is slotted before or after an input."
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "string"
+              },
+              "default": "auto",
+              "description": "Custom link width metric, such as `100%`, `200px`, or `16rem`."
+            },
+            {
+              "name": "align",
+              "type": {
+                "text": "\"start\""
+              },
+              "description": "Aligns content to the inline start and pushes trailing slot content to the inline end."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "mui-link",
+          "customElement": true,
+          "slots": [
+            {
+              "name": "",
+              "description": "Link label or a single icon for an icon-only link action."
+            },
+            {
+              "name": "before",
+              "description": "Leading icon, avatar, badge, or other supporting content."
+            },
+            {
+              "name": "after",
+              "description": "Trailing icon, avatar, badge, or other supporting content."
+            }
+          ],
+          "events": [],
+          "cssParts": [
+            {
+              "name": "color"
+            },
+            {
+              "name": "font-family"
+            },
+            {
+              "name": "font-size"
+            },
+            {
+              "name": "font-weight"
+            },
+            {
+              "name": "letter-spacing"
+            },
+            {
+              "name": "line-height"
+            },
+            {
+              "name": "text-transform"
+            },
+            {
+              "name": "text-decoration"
+            },
+            {
+              "name": "text-align"
+            },
+            {
+              "name": "padding"
+            },
+            {
+              "name": "margin"
+            },
+            {
+              "name": "gap"
+            },
+            {
+              "name": "width"
+            },
+            {
+              "name": "height"
+            },
+            {
+              "name": "box-sizing"
+            },
+            {
+              "name": "display"
+            },
+            {
+              "name": "flex"
+            },
+            {
+              "name": "flex-direction"
+            },
+            {
+              "name": "flex-wrap"
+            },
+            {
+              "name": "justify-content"
+            },
+            {
+              "name": "align-items"
+            },
+            {
+              "name": "align-content"
+            },
+            {
+              "name": "align-self"
+            },
+            {
+              "name": "grid-template-columns"
+            },
+            {
+              "name": "grid-template-rows"
+            },
+            {
+              "name": "grid-column"
+            },
+            {
+              "name": "grid-row"
+            },
+            {
+              "name": "place-items"
+            },
+            {
+              "name": "place-content"
+            },
+            {
+              "name": "vertical-align"
+            },
+            {
+              "name": "background"
+            },
+            {
+              "name": "border"
+            },
+            {
+              "name": "border-radius"
+            },
+            {
+              "name": "box-shadow"
+            },
+            {
+              "name": "opacity"
+            },
+            {
+              "name": "transition"
+            },
+            {
+              "name": "outline"
+            }
+          ],
+          "cssProperties": [
+            {
+              "name": "--action-focus-outline",
+              "description": "Controls the link focus-visible outline. Defaults to stroke-size-400."
+            },
+            {
+              "name": "--action-focus-outline-offset",
+              "description": "Controls the link focus-visible outline offset. Defaults to an inset stroke-size-400 offset."
+            },
+            {
+              "name": "--action-focus-outline-inset-offset",
+              "description": "Controls the default inset focus outline offset. Defaults to stroke-size-400."
+            },
+            {
+              "name": "--action-focus-outline-outset-offset",
+              "description": "Controls the positive outline offset when `focus-ring=\"outset\"` is used. Defaults to stroke-size-200."
+            },
+            {
+              "name": "--link-focus-radius",
+              "description": "Controls the default inline link focus outline radius. Defaults to radius-200."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "mui-link",
+          "declaration": {
+            "name": "MuiLink",
+            "module": "src/components/mui-link/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/mui-input/doc.ts",
       "declarations": [
         {
@@ -8919,333 +9222,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/mui-link/doc.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "muiDocs",
-          "type": {
-            "text": "MuiDocs"
-          },
-          "default": "{ Link: { namedSlots: { description: \"Use these names on items slotted inside this component.\", list: [\"before\",\"after\"], }, title: \"Link\", description: \"Links are used to navigate between pages or external content. They are visually distinct from surrounding text by using underlines — a familiar and accessible pattern that ensures clarity and consistency.\", hero: [ \"https://images.ctfassets.net/i5uwscj4pkk2/7bK1593sNzW75ZoqBupCRj/0420d8ef12472208403efa48d2fe98d6/Link_-_Home_Image.png\", ], figma: [\"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-663&t=fSFYVey9aCoE5oQa-1\"], storybook: [\"https://stories.muibook.com/?path=/docs/actions-link--docs\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-link/index.ts\"], website: [\"https://muibook.com/link\"], guides: [\"https://guides.muibook.com/link\"], usage: { list: [ \"Use links to navigate to related content or different pages.\", \"Use for navigation only — use buttons for actions like submitting forms or changing data.\", \"Keep link text concise and descriptive. Avoid vague labels like 'Click here.'\", \"Use full sentences or phrases that clearly describe the destination.\", \"Prefer inline links within body text unless a more prominent callout is needed.\", \"Use variant='unstyled' when Link wraps structured, non-interactive content such as Card and that content must own all visible surface, spacing, and typography.\", \"Do not place links, buttons, or other interactive controls inside an unstyled Link.\", ], }, accessibility: { designerList: [\"\"], engineerList: [\"\"], }, anatomy: { image: \"https://images.ctfassets.net/i5uwscj4pkk2/6Rbr0KRWAiNRuPsagpreV7/2adc3626aa45ddc95ddf7d0a508c7917/Link_-_Anatomy.png\", list: [ \"LABEL: Text describing the link / link button action. Use action verbs or phrases to tell the user what will happen next, and follow the link label content guidelines.\", \"BEFORE: An optional area to include an icon before the label. Use an icon to add additional affordance where the icon has a clear and well-established meaning. Most links don't require an icon, so be consistent and deliberate when you do.\", \"AFTER: An optional area to include an icon after the label, often used for a chevron-down-arrow icon to indicate a dropdown menu or accordion experiences where the placement is on the far right of the link.\", \"ICON ONLY: Use when the action is easily understood and space is limited.\", ], }, variants: { items: [ { key: \"size-large\", title: \"Size: Large\", description: \"Used when a link needs to stand out in layouts, such as hero sections or alongside large headings. If used inline, it should match the surrounding text size to maintain visual hierarchy and scale consistency. E.g. Use medium size icon when it is paired with large sized link.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/Tbxhps7s88CFzROYc0Lqs/3440df9aefca7cb9de3ce5015a3a4e82/Default_-_Large.png\", }, { key: \"size-medium\", title: \"Size: Medium (Default)\", description: \"The standard size for most link usage. Works well inline with body text or as standalone links within common page layouts. When used inline, it aligns with default body text for consistent reading flow. E.g. Use small size icon when it is paired with medium sized link.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/3NbinCPLEbtetN63xh18Sy/e0a0e9bbcd11a71faefc6ad1fc0e064d/Default_-_Medium.png\", }, { key: \"size-small\", title: \"Size: Small\", description: \"Ideal for dense interfaces or compact areas such as cards, side panels, or footnotes. When used inline, it should match the smaller text size to preserve a balanced visual rhythm. E.g. Use x-small size icon when it is paired with small sized link.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/4uaoT2KHM6ux4X30BxwGYo/91137cc74414f2f32b869fae59f9625d/Default_-_Small.png\", }, { key: \"size-x-small\", title: \"Size: XSmall\", description: \"Used sparingly in tight spaces like toolbars, metadata, or inline legal text. Should align with surrounding text to avoid disrupting scale and hierarchy. E.g. Use xx-small size icon when it is paired with x-small sized link.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/27dAzNJ6Q5XHVKv5ROXq36/ace1f6540b5f363624730be001bf91ce/Default_-_XSmall.png\", }, { key: \"primary\", title: \"Primary\", description: \"A high emphasis link style used for key navigation or calls to action. Visually aligned with the primary button to ensure consistency across components. When an icon is slotted into a link, it automatically inherits the link button’s default icon size. If you need a different look or emphasis, you can override the size as required.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/7wDlLjYvZEOgP8bQ6mfOuY/51b39a09c73f93ee9291e1e053df308a/Primary.png\", }, { key: \"primary-icon-only\", title: \"Primary - IconOnly\", description: \"An icon only version of the primary link. Best used when the icon meaning is immediately clear, such as external links, arrows, or downloads. Uses a small size icon when pairing with other buttons, or medium size icon for standalone actions.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/5sEr4Bhu2mwobKt6yPO9T7/a248fc0fe630ddd7f837c256a9aac126/Primary_-_IconOnly.png\", }, { key: \"secondary\", title: \"Secondary\", description: \"An icon only version of the primary link. Best used when the icon meaning is immediately clear, such as external links, arrows, or downloads. Uses a small size icon when pairing with other buttons, or medium size icon for standalone actions.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/1y7LN0FWjqrAQim9y289YN/2a65b13be6f42399404fb5bb68014700/Secondary.png\", }, { key: \"secondary-icon-only\", title: \"Secondary - IconOnly\", description: \"An icon only version of the secondary link. Ideal for contextual actions placed beside content or inside user interface components. Uses a small size icon when pairing with other buttons, or medium size icon for standalone actions.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/nWMRYy5KcAqFxnrRdBXJS/d02dc2a67ae81bca02b82645c998fb9b/Secondary_-_IconOnly.png\", }, { key: \"tertiary\", title: \"Tertiary\", description: \"A subtle and low emphasis style often used inline with body text or in subdued areas of the interface. Mirrors the styling of the tertiary button for visual harmony in dense content. When an icon is slotted into a link, it automatically inherits the link button’s default icon size. If you need a different look or emphasis, you can override the size as required.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/ydUs1pJsUgg7JBX7xpIOW/8e8cd367963506e35f39a97a8f41d616/Tertiary.png\", }, { key: \"tertiary-icon-only\", title: \"Tertiary - IconOnly\", description: \"A minimal visual style with just an icon. Best for lightweight or background interactions in compact spaces. Uses a small size icon when pairing with other buttons, or medium size icon for standalone actions.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/79wxg2B2u21x1qAKTsFOIM/d8c1665de85c90983bbe50d3762f2298/Tertiary_-_IconOnly.png\", }, { key: \"overlay\", title: \"Overlay\", description: \"Use on layered media or tinted surfaces where link actions need contrast without heavy visual weight. Works well for controls rendered over previews and imagery.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/1y7LN0FWjqrAQim9y289YN/2a65b13be6f42399404fb5bb68014700/Secondary.png\", }, { key: \"attention\", title: \"Attention\", description: \"A visually distinct style intended to highlight urgency, important information, or warnings. Styled to match the attention button, typically used in upgrade prompts or legal notices. When an icon is slotted into a link, it automatically inherits the link button’s default icon size. If you need a different look or emphasis, you can override the size as required.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/6grNjw60gY1ShYuexn23oX/b1cd5e10f9a1f5b8e5e3df4bf4780a0a/Attention.png\", }, { key: \"attention-icon-only\", title: \"Attention - IconOnly\", description: \"An icon only variant that draws attention to critical actions or time sensitive content. Uses a small size icon.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/5osepffgbQtuUmunLgCDPH/83490dc2ac0ef308a53e16e5b992efc5/Attention_-_IconOnly.png\", }, ], }, stories: { items: [ { \"key\": \"link-sizes\", \"title\": \"Link: Sizes\", \"description\": \"Link sizes should match the surrounding body text size when nested within a paragraph.\", \"list\": [ \"Use Link for navigation to another location or resource; use Button for an immediate command.\" ] }, { \"key\": \"width\", \"title\": \"Width\", \"description\": \"Applies custom width sizing to the link, defaulting to auto with support for any metric such as 100% or fixed units.\", \"list\": [ \"Use width='100%' for full-width action links or sidebar navigation items\", \"Use explicit width metrics when links require fixed sizes across layouts\" ] }, { \"key\": \"link-button-x-small\", \"title\": \"Link Button: X-Small\", \"description\": \"When a link includes an icon, the system automatically applies an appropriate icon size. If needed, you can override this by providing a custom size—the action will respect the value you set.\", \"list\": [ \"Highly compact UI regions\", \"Dense application toolbars\", \"Tight data tables\", \"Compact control panels\" ] }, { \"key\": \"link-button-small\", \"title\": \"Link Button: Small\", \"description\": \"When an action includes an icon, the system automatically applies an appropriate icon size. If needed, you can override this by providing a custom size—the action will respect the value you set.\", \"list\": [ \"Toolbar actions with mixed icon/text\", \"Discrete filters and utility actions\", \"Secondary or supporting navigation\" ] }, { \"key\": \"link-button-medium-default\", \"title\": \"Link Button: Medium (Default)\", \"description\": \"When an action includes an icon, the system automatically applies an appropriate icon size. If needed, you can override this by providing a custom size—the action will respect the value you set.\", \"list\": [ \"Standard text-level actions\", \"Card actions (primary/secondary)\", \"Modal and dialog interactions\", \"Navigation elements within body text\", \"Places where links appear in default reading flow\", \"Form inputs (e.g., hero search bars)\" ] }, { \"key\": \"link-button-large\", \"title\": \"Link Button: Large\", \"description\": \"When an action includes an icon, the system automatically applies an appropriate icon size. If needed, you can override this by providing a custom size—the action will respect the value you set.\", \"list\": [ \"Large headings (H1/H2) and hero layouts\", \"Prominent calls to action in content\", \"Empty states and marketing content\", \"Interfaces where the link must stand out more than standard body actions\" ] }, { \"key\": \"url\", \"title\": \"URL\", \"description\": \"Uses Link for a standard URL destination.\", \"list\": [ \"Use Link for navigation to another location or resource; use Button for an immediate command.\" ] }, { \"key\": \"external-link\", \"title\": \"External link\", \"description\": \"Navigates to an external resource with an explicit affordance.\", \"list\": [ \"Indicate when a destination opens another site or context.\" ] }, { \"key\": \"primary-link\", \"title\": \"Primary Link\", \"description\": \"Demonstrates primary link with Link.\", \"list\": [ \"Use Link for navigation to another location or resource; use Button for an immediate command.\" ] }, { \"key\": \"secondary-link\", \"title\": \"Secondary Link\", \"description\": \"Demonstrates secondary link with Link.\", \"list\": [ \"Use Link for navigation to another location or resource; use Button for an immediate command.\" ] }, { \"key\": \"stroke-ring\", \"title\": \"Stroke: Ring\", \"description\": \"Use a ring shadow when you prefer that approach for action-style link borders.\", \"list\": [ \"Use stroke=\\\"ring\\\" to draw the action-style link stroke with an inset shadow instead of a physical border.\", \"Pair ring-stroked links with ring-stroked buttons when they need to share the same visual border treatment.\", \"Use stroke-ring-size=\\\"100\\\" for the default ring, and increase only when more contrast is needed.\" ] }, { \"key\": \"tertiary-link\", \"title\": \"Tertiary Link\", \"description\": \"Demonstrates tertiary link with Link.\", \"list\": [ \"Use Link for navigation to another location or resource; use Button for an immediate command.\" ] }, { \"key\": \"attention-link\", \"title\": \"Attention Link\", \"description\": \"Demonstrates attention link with Link.\", \"list\": [ \"Use for navigation associated with destructive or high-risk content, not for destructive commands.\" ] }, { \"key\": \"overlay-link\", \"title\": \"Overlay Link\", \"description\": \"Overlay links on image surfaces using the overlay variant.\", \"list\": [ \"Use over media only when contrast remains sufficient in every image state.\" ] }, { \"key\": \"link-before-and-after\", \"title\": \"Link (Before & After)\", \"description\": \"Composes leading and trailing content with Link.\", \"list\": [ \"Use x-small size icon when it is paired with text\" ] }, { \"key\": \"link-button-before-and-after\", \"title\": \"Link Button (Before & After)\", \"description\": \"Composes leading and trailing content with Link.\", \"list\": [ \"Use small (default) size icon when paired with text-based action is used in a button group\", \"Use medium size icon when the icon-only action appears on its own. E.g. Menu\" ] }, { \"key\": \"primary-icon-only\", \"title\": \"Primary: Icon-Only\", \"description\": \"Uses an icon-only Link with the primary treatment.\", \"list\": [ \"Use small (default) size icon when paired with text-based action is used in a button group\", \"Use medium size icon when the icon-only action appears on its own. E.g. Menu\" ] }, { \"key\": \"secondary-icon-only\", \"title\": \"Secondary: Icon-Only\", \"description\": \"Uses an icon-only Link with the secondary treatment.\", \"list\": [ \"Use small (default) size icon when paired with text-based action is used in a button group\", \"Use medium size icon when the icon-only action appears on its own. E.g. Menu\" ] }, { \"key\": \"tertiary-icon-only\", \"title\": \"Tertiary: Icon-Only\", \"description\": \"Uses an icon-only Link with the tertiary treatment.\", \"list\": [ \"Use small (default) size icon when paired with text-based action is used in a button group\", \"Use medium size icon when the icon-only action appears on its own. E.g. Menu\" ] }, { \"key\": \"attention-icon-only\", \"title\": \"Attention: Icon-Only\", \"description\": \"Uses an icon-only Link with the attention treatment.\", \"list\": [ \"Use small (default) size icon when paired with text-based action is used in a button group\", \"Use medium size icon when the icon-only action appears on its own. E.g. Menu\" ] }, { \"key\": \"part-selectors\", \"title\": \"Part Selectors\", \"description\": \"Ideal for building custom web-component compositions using MUI and scoped CSS styles.\", \"list\": [ \"Prefer semantic tokens before applying one-off part customisation.\" ] } ], }, compositions: { description: \"\", items: [ { key: \"\", name: \"\", description: \"\", image: \"\", }, ], }, related: { items: [ { name: \"Button\", link: \"https://guides.muibook.com/button\", }, { name: \"Icons\", link: \"https://guides.muibook.com/icons\", }, ], }, rules: [ { heading: \"Link vs Button\", description: \"Links and Buttons may look similar, but links are for navigating between pages or sections of your app or site, while buttons are for triggering actions.\", doContent: [ { description: \"Use a link when navigating to another page or view.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/7xOE9DNKWgy1lZoT0FbMOW/cc13fbeeaa85b2507087645d925d7323/button-vs-link-do.png\", }, ], dontContent: [ { description: \"Don’t use a link to trigger tasks like submitting a form or saving data.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/6tSAw6uBvg142Gzw7tenBc/4b8db682687b42f3c53fc32557cc4eee/button-vs-link-do-not.png\", }, ], }, { heading: \"Text & Icon Actions\", description: \"\", doContent: [ { description: \"Use the 'small' size icon within a medium sized action\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/2W1xs6NPj3jRrW6ZaVGRvZ/3a11566b68fffda85bf5f780c4d6a394/dropdown-bar-icon-do.png\", }, ], dontContent: [ { description: \"Avoid 'x-small', 'medium' or 'large' size icons within a medium sized action\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/6BgHzCgKqk44piisNH4tE6/c08d91a1cf5231a089844d20f6ab968c/dropdown-bar-icon-dont.png\", }, ], }, { heading: \"Icon-Only Actions\", description: \"\", doContent: [ { description: \"Use a 'medium' size icon when using an icon-only medium sized action\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/3syzrNBEXbBjp5hGEUvF4M/0471f4b16939d8ee54deaf48997ff455/action-icon-do.png\", }, ], dontContent: [ { description: \"Avoid 'x-small', 'medium' or 'large' size icons within an icon-only medium sized action\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/5V2TE85dY848jz1dP6Y0lC/b8e433c8abad5a4402ff1f86ddb8c848/action-icon-dont.png\", }, ], }, ], behaviour: { list: [\"\"], image: \"https://images.ctfassets.net/i5uwscj4pkk2/qS1BAkfK7TDpy9rq4cdF1/d2535f48b4d2711f9dba6d056f21e3ec/Link_-_Behaviour.png\", }, writing: { list: [\"\"], }, }, }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "muiDocs",
-          "declaration": {
-            "name": "muiDocs",
-            "module": "src/components/mui-link/doc.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-link/index.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Provides anchor navigation as an inline link or action-styled link with optional supporting content.",
-          "name": "MuiLink",
-          "attributes": [
-            {
-              "name": "target",
-              "type": {
-                "text": "string"
-              },
-              "default": "_self",
-              "description": "Anchor browsing context, such as `_self` or `_blank`."
-            },
-            {
-              "name": "href",
-              "type": {
-                "text": "string"
-              },
-              "default": "#",
-              "description": "Navigation destination URL."
-            },
-            {
-              "name": "variant",
-              "type": {
-                "text": "\"default\" | \"primary\" | \"secondary\" | \"tertiary\" | \"overlay\" | \"attention\" | \"unstyled\""
-              },
-              "default": "default",
-              "description": "Uses standard inline-link styling, an action-style treatment, or Unstyled for structured slotted content such as Card without link decoration, action sizing, padding, or typography."
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Disables navigation and exposes the anchor as aria-disabled."
-            },
-            {
-              "name": "weight",
-              "type": {
-                "text": "\"regular\" | \"medium\" | \"bold\""
-              },
-              "default": "regular",
-              "description": "Font weight of link content."
-            },
-            {
-              "name": "stroke",
-              "type": {
-                "text": "\"border\" | \"ring\""
-              },
-              "default": "border",
-              "description": "Controls whether action-style link strokes are drawn with the normal border or an inset ring shadow."
-            },
-            {
-              "name": "stroke-ring-size",
-              "type": {
-                "text": "\"100\" | \"200\" | \"300\" | \"400\" | \"500\" | string"
-              },
-              "default": "100",
-              "description": "Ring stroke width when `stroke=\"ring\"` is used on action-style links. Token values map to `--stroke-size-*`."
-            },
-            {
-              "name": "focus-ring",
-              "type": {
-                "text": "\"inset\" | \"outset\""
-              },
-              "default": "default",
-              "description": "Controls focus outline placement. The default is inset; use `outset` only when the focus ring should sit outside the action."
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "\"xx-small\" | \"x-small\" | \"small\" | \"medium\" | \"large\""
-              },
-              "default": "medium",
-              "description": "Link scale; also controls automatic icon, File Icon, avatar, badge, and Switch sizing."
-            },
-            {
-              "name": "download",
-              "type": {
-                "text": "string | boolean"
-              },
-              "description": "Downloads the linked resource; provide a value to set a download filename."
-            },
-            {
-              "name": "usage",
-              "type": {
-                "text": "\"input\""
-              },
-              "description": "Uses field-compatible styling when the link is slotted before or after an input."
-            },
-            {
-              "name": "width",
-              "type": {
-                "text": "string"
-              },
-              "default": "auto",
-              "description": "Custom link width metric, such as `100%`, `200px`, or `16rem`."
-            },
-            {
-              "name": "align",
-              "type": {
-                "text": "\"start\""
-              },
-              "description": "Aligns content to the inline start and pushes trailing slot content to the inline end."
-            }
-          ],
-          "superclass": {
-            "name": "HTMLElement"
-          },
-          "tagName": "mui-link",
-          "customElement": true,
-          "slots": [
-            {
-              "name": "",
-              "description": "Link label or a single icon for an icon-only link action."
-            },
-            {
-              "name": "before",
-              "description": "Leading icon, avatar, badge, or other supporting content."
-            },
-            {
-              "name": "after",
-              "description": "Trailing icon, avatar, badge, or other supporting content."
-            }
-          ],
-          "events": [],
-          "cssParts": [
-            {
-              "name": "color"
-            },
-            {
-              "name": "font-family"
-            },
-            {
-              "name": "font-size"
-            },
-            {
-              "name": "font-weight"
-            },
-            {
-              "name": "letter-spacing"
-            },
-            {
-              "name": "line-height"
-            },
-            {
-              "name": "text-transform"
-            },
-            {
-              "name": "text-decoration"
-            },
-            {
-              "name": "text-align"
-            },
-            {
-              "name": "padding"
-            },
-            {
-              "name": "margin"
-            },
-            {
-              "name": "gap"
-            },
-            {
-              "name": "width"
-            },
-            {
-              "name": "height"
-            },
-            {
-              "name": "box-sizing"
-            },
-            {
-              "name": "display"
-            },
-            {
-              "name": "flex"
-            },
-            {
-              "name": "flex-direction"
-            },
-            {
-              "name": "flex-wrap"
-            },
-            {
-              "name": "justify-content"
-            },
-            {
-              "name": "align-items"
-            },
-            {
-              "name": "align-content"
-            },
-            {
-              "name": "align-self"
-            },
-            {
-              "name": "grid-template-columns"
-            },
-            {
-              "name": "grid-template-rows"
-            },
-            {
-              "name": "grid-column"
-            },
-            {
-              "name": "grid-row"
-            },
-            {
-              "name": "place-items"
-            },
-            {
-              "name": "place-content"
-            },
-            {
-              "name": "vertical-align"
-            },
-            {
-              "name": "background"
-            },
-            {
-              "name": "border"
-            },
-            {
-              "name": "border-radius"
-            },
-            {
-              "name": "box-shadow"
-            },
-            {
-              "name": "opacity"
-            },
-            {
-              "name": "transition"
-            },
-            {
-              "name": "outline"
-            }
-          ],
-          "cssProperties": [
-            {
-              "name": "--action-focus-outline",
-              "description": "Controls the link focus-visible outline. Defaults to stroke-size-400."
-            },
-            {
-              "name": "--action-focus-outline-offset",
-              "description": "Controls the link focus-visible outline offset. Defaults to an inset stroke-size-400 offset."
-            },
-            {
-              "name": "--action-focus-outline-inset-offset",
-              "description": "Controls the default inset focus outline offset. Defaults to stroke-size-400."
-            },
-            {
-              "name": "--action-focus-outline-outset-offset",
-              "description": "Controls the positive outline offset when `focus-ring=\"outset\"` is used. Defaults to stroke-size-200."
-            },
-            {
-              "name": "--link-focus-radius",
-              "description": "Controls the default inline link focus outline radius. Defaults to radius-200."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "custom-element-definition",
-          "name": "mui-link",
-          "declaration": {
-            "name": "MuiLink",
-            "module": "src/components/mui-link/index.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-list/doc.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "muiDocs",
-          "type": {
-            "text": "MuiDocs"
-          },
-          "default": "{ List: { title: \"List\", description: \"Used to display related items in a clear, readable sequence. Lists can be ordered (numbered) to suggest priority or sequence, or unordered (bulleted) for grouped information without hierarchy.\", hero: [ \"https://images.ctfassets.net/i5uwscj4pkk2/OSwQtL8kK29OUOG0oLMSJ/0a488efb3f6cf8f6e6faa40e124aa975/List_-_Home_Image.png\", ], figma: [ \"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=958-8673&t=0ytskb8cxriEmdz2-1\", ], storybook: [\"https://stories.muibook.com/?path=/docs/content-list--docs\"], github: [\"https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-list\"], website: [\"https://muibook.com/list\"], guides: [\"https://guides.muibook.com/list\"], usage: { list: [ \"Use ordered lists when the order or steps matter (e.g. instructions).\", \"Use unordered lists for grouped or related items without a set order.\", \"Keep items concise and consistent in structure for scanability.\", \"void using lists for complex content — consider a table or grid instead.\", ], }, accessibility: { designerList: [\"\"], engineerList: [\"\"], }, anatomy: { image: \"\", list: [\"\"], }, variants: { items: [ { key: \"\", title: \"\", description: \"\", image: \"\", }, ], }, stories: { items: [ { \"key\": \"sizes\", \"title\": \"Sizes\", \"description\": \"Compares List Item density across supported sizes.\", \"list\": [ \"Use List when items form a meaningful ordered or unordered group.\" ] }, { \"key\": \"unordered\", \"title\": \"Unordered\", \"description\": \"Groups related items without sequence priority.\", \"list\": [ \"Use List when items form a meaningful ordered or unordered group.\" ] }, { \"key\": \"ordered\", \"title\": \"Ordered\", \"description\": \"Communicates a meaningful item sequence.\", \"list\": [ \"Use List when items form a meaningful ordered or unordered group.\" ] } ], }, compositions: { description: \"Showcases actual use cases, demonstrating how the component fits into real-world UI scenarios.\", items: [ { key: \"muibook-resource\", name: \"Muibook Resource\", description: \"The Muibook documentation site uses MUI components to compose its layout, including headings, text, lists, buttons, icons, and image components.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/3LVvuYDZWRnMhxNy6GMLNd/c5074a05eacb2c22c50ea172b3567c48/Muibook-List-Composition.png\", }, ], }, related: { items: [ { name: \"\", link: \"\", }, ], }, rules: [ { heading: \"\", description: \"\", doContent: [{ description: \"\", image: \"\" }], dontContent: [{ description: \"\", image: \"\" }], }, ], behaviour: { list: [\"\"], }, writing: { list: [\"\"], }, }, }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "muiDocs",
-          "declaration": {
-            "name": "muiDocs",
-            "module": "src/components/mui-list/doc.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/mui-loader/doc.ts",
       "declarations": [
         {
@@ -9333,6 +9309,30 @@
           "declaration": {
             "name": "MuiLoader",
             "module": "src/components/mui-loader/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-list/doc.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "muiDocs",
+          "type": {
+            "text": "MuiDocs"
+          },
+          "default": "{ List: { title: \"List\", description: \"Used to display related items in a clear, readable sequence. Lists can be ordered (numbered) to suggest priority or sequence, or unordered (bulleted) for grouped information without hierarchy.\", hero: [ \"https://images.ctfassets.net/i5uwscj4pkk2/OSwQtL8kK29OUOG0oLMSJ/0a488efb3f6cf8f6e6faa40e124aa975/List_-_Home_Image.png\", ], figma: [ \"https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=958-8673&t=0ytskb8cxriEmdz2-1\", ], storybook: [\"https://stories.muibook.com/?path=/docs/content-list--docs\"], github: [\"https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-list\"], website: [\"https://muibook.com/list\"], guides: [\"https://guides.muibook.com/list\"], usage: { list: [ \"Use ordered lists when the order or steps matter (e.g. instructions).\", \"Use unordered lists for grouped or related items without a set order.\", \"Keep items concise and consistent in structure for scanability.\", \"void using lists for complex content — consider a table or grid instead.\", ], }, accessibility: { designerList: [\"\"], engineerList: [\"\"], }, anatomy: { image: \"\", list: [\"\"], }, variants: { items: [ { key: \"\", title: \"\", description: \"\", image: \"\", }, ], }, stories: { items: [ { \"key\": \"sizes\", \"title\": \"Sizes\", \"description\": \"Compares List Item density across supported sizes.\", \"list\": [ \"Use List when items form a meaningful ordered or unordered group.\" ] }, { \"key\": \"unordered\", \"title\": \"Unordered\", \"description\": \"Groups related items without sequence priority.\", \"list\": [ \"Use List when items form a meaningful ordered or unordered group.\" ] }, { \"key\": \"ordered\", \"title\": \"Ordered\", \"description\": \"Communicates a meaningful item sequence.\", \"list\": [ \"Use List when items form a meaningful ordered or unordered group.\" ] } ], }, compositions: { description: \"Showcases actual use cases, demonstrating how the component fits into real-world UI scenarios.\", items: [ { key: \"muibook-resource\", name: \"Muibook Resource\", description: \"The Muibook documentation site uses MUI components to compose its layout, including headings, text, lists, buttons, icons, and image components.\", image: \"https://images.ctfassets.net/i5uwscj4pkk2/3LVvuYDZWRnMhxNy6GMLNd/c5074a05eacb2c22c50ea172b3567c48/Muibook-List-Composition.png\", }, ], }, related: { items: [ { name: \"\", link: \"\", }, ], }, rules: [ { heading: \"\", description: \"\", doContent: [{ description: \"\", image: \"\" }], dontContent: [{ description: \"\", image: \"\" }], }, ], behaviour: { list: [\"\"], }, writing: { list: [\"\"], }, }, }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "muiDocs",
+          "declaration": {
+            "name": "muiDocs",
+            "module": "src/components/mui-list/doc.ts"
           }
         }
       ]
@@ -9532,6 +9532,146 @@
           "declaration": {
             "name": "MuiMarketSparkline",
             "module": "src/components/mui-market-sparkline/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-menu/doc.ts",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "muiDocs",
+          "type": {
+            "text": "MuiDocs"
+          },
+          "default": "{ Menu: { namedSlots: { description: \"Use these names on items slotted inside this component.\", list: [\"top\",\"bottom\"], }, title: \"Menu\", description: \"Menu provides a reusable visual surface for dropdown and anchored overlay content.\", hero: [\"\"], figma: [\"\"], storybook: [\"\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-menu/index.ts\"], website: [\"https://muibook.com/menu\"], guides: [\"\"], usage: { list: [\"Use inside mui-dropdown to compose the portalled menu surface.\", \"Use size='x-small|small|medium|large' to scale the surface radius and all direct button or link actions together.\", \"Render independently when reviewing menu layouts and grouped overlay content.\"] }, accessibility: { designerList: [\"Keep menu actions concise and easy to scan.\"], engineerList: [\"Use Dropdown when trigger, focus, dismissal, and positioning behaviour is required.\"] }, anatomy: { image: \"\", list: [\"Surface\", \"Menu content\"] }, variants: { items: [] }, stories: { items: [ { key: \"action-menu\", title: \"Action Menu\", list: [\"Use Menu to provide the visual surface and vertical layout for a related set of actions.\", \"Menu accepts direct Button or Link actions and remains fully composable with system components and their slots.\", \"Standalone Menu uses max-content width with a 15rem minimum; Dropdown provides a min(100%, 18rem) default when the composed Menu has no explicit width.\", \"Set the width attribute when the composition needs a different explicit width.\", \"Compose Menu inside Dropdown when the surface needs trigger, portal, positioning, focus, and dismissal behaviour.\"] }, { key: \"searchable-menu\", title: \"Searchable Menu\", list: [\"Place search and filtering controls before a scrollable action set when menus contain many options.\", \"Keep filtering in application state; Menu provides the visual surface and composition boundary.\", \"Use a hidden Body with role=status and aria-live=polite for the empty-state message. Reveal it only when every searchable action is hidden.\"] }, { key: \"inset\", title: \"Inset Content\", list: [\"Use the inset attribute to add padding to the menu's scrollable region, allowing buttons and other nested items to retain their natural border radius instead of spanning edge-to-edge.\"] }, { key: \"sections\", title: \"Sections\", list: [\"Use labelled sections when one Menu contains distinct groups of related files or actions.\", \"Place Search before the section headings when it filters content across the complete Menu.\", \"Use File Icon for file-type recognition and standard system icons for destinations or commands; both inherit sizing from the containing Button.\"] }, { key: \"select-menu\", title: \"Select Menu\", list: [\"Use a direct Select when the chosen option establishes the context for the actions below it.\", \"This example selects a design-system theme before previewing, editing, duplicating, or exporting that theme.\", \"Set size on Menu only; Menu enforces the same size and inset treatment on the Select and direct actions.\"] }, { key: \"date-menu\", title: \"Date Menu\", list: [\"Use a bottom-slotted Date Picker when the selected date applies to the actions grouped above it.\", \"This example supports reviewing the day, creating an event, copying the date, or exporting its schedule.\", \"Menu propagates its size and inset field radius to the Date Picker and its composed calendar action.\"] }, { key: \"input-menu\", title: \"Input Menu\", list: [\"Use a bottom-slotted Input when actions above provide context for the value being entered.\", \"Set size on Menu only; Menu keeps the Input and actions aligned while inset preserves their individual radii.\"] }, { key: \"time-menu\", title: \"Time Menu\", list: [\"Use a bottom-slotted Time Picker when the selected time applies to the actions grouped above it.\", \"The examples cover every Menu size and inherit the same size in the composed Time Picker input.\"] }, { key: \"chip-input-menu\", title: \"Chip Input Menu\", list: [\"Use a top-slotted Chip Input to filter or assign multiple values before acting on the selection.\", \"The examples cover every Menu size and keep the selected chips seamless with the Menu surface.\"] }, { key: \"language-toggles\", title: \"Language Toggles\", list: [\"Use composed rows for independent settings rather than menu commands.\", \"File Icon adds fast language recognition while Switch owns each boolean selection.\"] }, { key: \"range-input-menu\", title: \"Range Input Menu\", list: [\"Use Range Input for an adjustable value within a compact settings or playback menu.\", \"Nested controls are sized explicitly from the same Menu size because only direct Menu children inherit size automatically.\"] }, { key: \"sizes\", title: \"Sizes\", list: [\"Menu supports x-small, small, medium, and large.\", \"The selected size controls the surface radius and is enforced on direct button and link actions.\"] }, { key: \"grouped-content\", title: \"Grouped Content\", list: [\"Use concise headings and rules to separate related groups without turning the menu into a full page layout.\", \"Menu accepts composed content, but interactive actions should remain easy to scan and operate.\", \"Use inset when grouped actions should retain their individual radii and sit inside the Menu edge.\"] }, { key: \"selectable-actions\", title: \"Selectable Actions\", description: \"Adds application-owned single-selection behavior to a composed Menu.\", list: [\"Menu does not select actions automatically; manage the selected value and visual treatment in application state.\", \"Use the primary treatment only when an action represents the current selection, not for ordinary commands or Submenu triggers.\", \"Update aria-pressed with the visual variant so assistive technology receives the same selected state.\", \"The active appearance shown here is the base theme treatment; customize it to suit your product theme.\", \"Disable an action only when it must remain visible but cannot currently be used.\"] }, ], }, compositions: { description: \"\", items: [] }, related: { items: [{ name: \"Dropdown\", link: \"https://guides.muibook.com/dropdown\" }] }, rules: [], behaviour: { list: [\"Menu owns presentation only; Dropdown owns overlay interaction and portal behaviour.\", \"Menu enforces its size and align='start' on direct Button and Link children while leaving rules and custom grouped content independently composed.\", \"A direct Submenu passes the same Menu action context to its direct Button trigger.\", \"Menu radius is capped by the matching form radius so circular action tokens cannot turn the surface into a pill.\", \"Direct Body content receives action padding so headings and labels align with Menu actions.\", \"Top and bottom slots provide compositional regions, apply seamless form-control surfaces, and add a separator only when populated.\", \"Use inset when a Menu includes top or bottom content; keep action-only menus edge-to-edge.\", \"Inset state is passed to direct Button and Link actions so each component applies its own size-specific action padding independently from Menu content padding.\", \"When a direct Body heading precedes the first action, that action remains square at the top because the heading already buffers it from the Menu edge.\"] }, writing: { list: [\"Use short action labels and group related commands together.\"] }, }, }"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "muiDocs",
+          "declaration": {
+            "name": "muiDocs",
+            "module": "src/components/mui-menu/doc.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-menu/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Provides the visual surface and vertical layout for menu actions and grouped overlay content.",
+          "name": "MuiMenu",
+          "attributes": [
+            {
+              "name": "size",
+              "type": {
+                "text": "\"x-small\" | \"small\" | \"medium\" | \"large\""
+              },
+              "default": "medium",
+              "description": "Sets Menu geometry and enforces the same size on direct body, action, and form-control content."
+            },
+            {
+              "name": "inset",
+              "type": {
+                "text": "boolean"
+              },
+              "description": "Applies padding to the Menu content region and prevents direct action and form-control children from stretching to the Menu edge, allowing them to retain their natural border radius."
+            },
+            {
+              "name": "width",
+              "type": {
+                "text": "string"
+              },
+              "description": "Sets the Menu width using any valid CSS width value, such as 100% or min(100%, 28rem)."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "mui-menu",
+          "customElement": true,
+          "slots": [
+            {
+              "name": "",
+              "description": "Menu content. Direct body, action, Submenu, and supported form-control children inherit Menu sizing; rules and custom grouped content remain independently composed."
+            },
+            {
+              "name": "top",
+              "description": "Top content with a bottom separator. Direct form controls merge seamlessly into the Menu surface."
+            },
+            {
+              "name": "bottom",
+              "description": "Bottom content with a top separator. Direct form controls merge seamlessly into the Menu surface."
+            }
+          ],
+          "events": [],
+          "cssParts": [],
+          "cssProperties": [
+            {
+              "name": "--menu-background",
+              "description": "Menu surface background."
+            },
+            {
+              "name": "--menu-border-color",
+              "description": "Menu surface border color."
+            },
+            {
+              "name": "--menu-shadow-color",
+              "description": "Menu surface shadow color."
+            },
+            {
+              "name": "--menu-radius",
+              "description": "Menu surface corner radius."
+            },
+            {
+              "name": "--menu-min-width",
+              "description": "Minimum width of the menu surface."
+            },
+            {
+              "name": "--menu-width",
+              "description": "Width of the Menu surface. Defaults to max-content and accepts any valid CSS width."
+            },
+            {
+              "name": "--menu-inset",
+              "description": "Resolved size-based inset shared by the content region and direct Menu actions."
+            },
+            {
+              "name": "--chip-background-menu",
+              "description": "Background applied to direct Chip and Chip Input compositions inside Menu."
+            },
+            {
+              "name": "--menu-inset-padding-block",
+              "description": "Block padding applied to the content region when the inset attribute is used."
+            },
+            {
+              "name": "--menu-inset-padding-inline",
+              "description": "Inline padding applied to the content region when the inset attribute is used."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "mui-menu",
+          "declaration": {
+            "name": "MuiMenu",
+            "module": "src/components/mui-menu/index.ts"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MuiMenu",
+          "declaration": {
+            "name": "MuiMenu",
+            "module": "src/components/mui-menu/index.ts"
           }
         }
       ]
@@ -9864,146 +10004,6 @@
           "declaration": {
             "name": "MuiMediaPlayer",
             "module": "src/components/mui-media-player/index.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-menu/doc.ts",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "muiDocs",
-          "type": {
-            "text": "MuiDocs"
-          },
-          "default": "{ Menu: { namedSlots: { description: \"Use these names on items slotted inside this component.\", list: [\"top\",\"bottom\"], }, title: \"Menu\", description: \"Menu provides a reusable visual surface for dropdown and anchored overlay content.\", hero: [\"\"], figma: [\"\"], storybook: [\"\"], github: [\"https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-menu/index.ts\"], website: [\"https://muibook.com/menu\"], guides: [\"\"], usage: { list: [\"Use inside mui-dropdown to compose the portalled menu surface.\", \"Use size='x-small|small|medium|large' to scale the surface radius and all direct button or link actions together.\", \"Render independently when reviewing menu layouts and grouped overlay content.\"] }, accessibility: { designerList: [\"Keep menu actions concise and easy to scan.\"], engineerList: [\"Use Dropdown when trigger, focus, dismissal, and positioning behaviour is required.\"] }, anatomy: { image: \"\", list: [\"Surface\", \"Menu content\"] }, variants: { items: [] }, stories: { items: [ { key: \"action-menu\", title: \"Action Menu\", list: [\"Use Menu to provide the visual surface and vertical layout for a related set of actions.\", \"Menu accepts direct Button or Link actions and remains fully composable with system components and their slots.\", \"Standalone Menu uses max-content width with a 15rem minimum; Dropdown provides a min(100%, 18rem) default when the composed Menu has no explicit width.\", \"Set the width attribute when the composition needs a different explicit width.\", \"Compose Menu inside Dropdown when the surface needs trigger, portal, positioning, focus, and dismissal behaviour.\"] }, { key: \"searchable-menu\", title: \"Searchable Menu\", list: [\"Place search and filtering controls before a scrollable action set when menus contain many options.\", \"Keep filtering in application state; Menu provides the visual surface and composition boundary.\", \"Use a hidden Body with role=status and aria-live=polite for the empty-state message. Reveal it only when every searchable action is hidden.\"] }, { key: \"inset\", title: \"Inset Content\", list: [\"Use the inset attribute to add padding to the menu's scrollable region, allowing buttons and other nested items to retain their natural border radius instead of spanning edge-to-edge.\"] }, { key: \"sections\", title: \"Sections\", list: [\"Use labelled sections when one Menu contains distinct groups of related files or actions.\", \"Place Search before the section headings when it filters content across the complete Menu.\", \"Use File Icon for file-type recognition and standard system icons for destinations or commands; both inherit sizing from the containing Button.\"] }, { key: \"select-menu\", title: \"Select Menu\", list: [\"Use a direct Select when the chosen option establishes the context for the actions below it.\", \"This example selects a design-system theme before previewing, editing, duplicating, or exporting that theme.\", \"Set size on Menu only; Menu enforces the same size and inset treatment on the Select and direct actions.\"] }, { key: \"date-menu\", title: \"Date Menu\", list: [\"Use a bottom-slotted Date Picker when the selected date applies to the actions grouped above it.\", \"This example supports reviewing the day, creating an event, copying the date, or exporting its schedule.\", \"Menu propagates its size and inset field radius to the Date Picker and its composed calendar action.\"] }, { key: \"input-menu\", title: \"Input Menu\", list: [\"Use a bottom-slotted Input when actions above provide context for the value being entered.\", \"Set size on Menu only; Menu keeps the Input and actions aligned while inset preserves their individual radii.\"] }, { key: \"time-menu\", title: \"Time Menu\", list: [\"Use a bottom-slotted Time Picker when the selected time applies to the actions grouped above it.\", \"The examples cover every Menu size and inherit the same size in the composed Time Picker input.\"] }, { key: \"chip-input-menu\", title: \"Chip Input Menu\", list: [\"Use a top-slotted Chip Input to filter or assign multiple values before acting on the selection.\", \"The examples cover every Menu size and keep the selected chips seamless with the Menu surface.\"] }, { key: \"language-toggles\", title: \"Language Toggles\", list: [\"Use composed rows for independent settings rather than menu commands.\", \"File Icon adds fast language recognition while Switch owns each boolean selection.\"] }, { key: \"range-input-menu\", title: \"Range Input Menu\", list: [\"Use Range Input for an adjustable value within a compact settings or playback menu.\", \"Nested controls are sized explicitly from the same Menu size because only direct Menu children inherit size automatically.\"] }, { key: \"sizes\", title: \"Sizes\", list: [\"Menu supports x-small, small, medium, and large.\", \"The selected size controls the surface radius and is enforced on direct button and link actions.\"] }, { key: \"grouped-content\", title: \"Grouped Content\", list: [\"Use concise headings and rules to separate related groups without turning the menu into a full page layout.\", \"Menu accepts composed content, but interactive actions should remain easy to scan and operate.\", \"Use inset when grouped actions should retain their individual radii and sit inside the Menu edge.\"] }, { key: \"selectable-actions\", title: \"Selectable Actions\", description: \"Adds application-owned single-selection behavior to a composed Menu.\", list: [\"Menu does not select actions automatically; manage the selected value and visual treatment in application state.\", \"Use the primary treatment only when an action represents the current selection, not for ordinary commands or Submenu triggers.\", \"Update aria-pressed with the visual variant so assistive technology receives the same selected state.\", \"The active appearance shown here is the base theme treatment; customize it to suit your product theme.\", \"Disable an action only when it must remain visible but cannot currently be used.\"] }, ], }, compositions: { description: \"\", items: [] }, related: { items: [{ name: \"Dropdown\", link: \"https://guides.muibook.com/dropdown\" }] }, rules: [], behaviour: { list: [\"Menu owns presentation only; Dropdown owns overlay interaction and portal behaviour.\", \"Menu enforces its size and align='start' on direct Button and Link children while leaving rules and custom grouped content independently composed.\", \"A direct Submenu passes the same Menu action context to its direct Button trigger.\", \"Menu radius is capped by the matching form radius so circular action tokens cannot turn the surface into a pill.\", \"Direct Body content receives action padding so headings and labels align with Menu actions.\", \"Top and bottom slots provide compositional regions, apply seamless form-control surfaces, and add a separator only when populated.\", \"Use inset when a Menu includes top or bottom content; keep action-only menus edge-to-edge.\", \"Inset state is passed to direct Button and Link actions so each component applies its own size-specific action padding independently from Menu content padding.\", \"When a direct Body heading precedes the first action, that action remains square at the top because the heading already buffers it from the Menu edge.\"] }, writing: { list: [\"Use short action labels and group related commands together.\"] }, }, }"
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "muiDocs",
-          "declaration": {
-            "name": "muiDocs",
-            "module": "src/components/mui-menu/doc.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-menu/index.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Provides the visual surface and vertical layout for menu actions and grouped overlay content.",
-          "name": "MuiMenu",
-          "attributes": [
-            {
-              "name": "size",
-              "type": {
-                "text": "\"x-small\" | \"small\" | \"medium\" | \"large\""
-              },
-              "default": "medium",
-              "description": "Sets Menu geometry and enforces the same size on direct body, action, and form-control content."
-            },
-            {
-              "name": "inset",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Applies padding to the Menu content region and prevents direct action and form-control children from stretching to the Menu edge, allowing them to retain their natural border radius."
-            },
-            {
-              "name": "width",
-              "type": {
-                "text": "string"
-              },
-              "description": "Sets the Menu width using any valid CSS width value, such as 100% or min(100%, 28rem)."
-            }
-          ],
-          "superclass": {
-            "name": "HTMLElement"
-          },
-          "tagName": "mui-menu",
-          "customElement": true,
-          "slots": [
-            {
-              "name": "",
-              "description": "Menu content. Direct body, action, Submenu, and supported form-control children inherit Menu sizing; rules and custom grouped content remain independently composed."
-            },
-            {
-              "name": "top",
-              "description": "Top content with a bottom separator. Direct form controls merge seamlessly into the Menu surface."
-            },
-            {
-              "name": "bottom",
-              "description": "Bottom content with a top separator. Direct form controls merge seamlessly into the Menu surface."
-            }
-          ],
-          "events": [],
-          "cssParts": [],
-          "cssProperties": [
-            {
-              "name": "--menu-background",
-              "description": "Menu surface background."
-            },
-            {
-              "name": "--menu-border-color",
-              "description": "Menu surface border color."
-            },
-            {
-              "name": "--menu-shadow-color",
-              "description": "Menu surface shadow color."
-            },
-            {
-              "name": "--menu-radius",
-              "description": "Menu surface corner radius."
-            },
-            {
-              "name": "--menu-min-width",
-              "description": "Minimum width of the menu surface."
-            },
-            {
-              "name": "--menu-width",
-              "description": "Width of the Menu surface. Defaults to max-content and accepts any valid CSS width."
-            },
-            {
-              "name": "--menu-inset",
-              "description": "Resolved size-based inset shared by the content region and direct Menu actions."
-            },
-            {
-              "name": "--chip-background-menu",
-              "description": "Background applied to direct Chip and Chip Input compositions inside Menu."
-            },
-            {
-              "name": "--menu-inset-padding-block",
-              "description": "Block padding applied to the content region when the inset attribute is used."
-            },
-            {
-              "name": "--menu-inset-padding-inline",
-              "description": "Inline padding applied to the content region when the inset attribute is used."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "custom-element-definition",
-          "name": "mui-menu",
-          "declaration": {
-            "name": "MuiMenu",
-            "module": "src/components/mui-menu/index.ts"
-          }
-        },
-        {
-          "kind": "js",
-          "name": "MuiMenu",
-          "declaration": {
-            "name": "MuiMenu",
-            "module": "src/components/mui-menu/index.ts"
           }
         }
       ]
@@ -16206,135 +16206,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "src/components/mui-table/row/index.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Arranges table cells in a configurable column grid.",
-          "name": "MuiRow",
-          "attributes": [
-            {
-              "name": "columns",
-              "type": {
-                "text": "string"
-              },
-              "description": "Sets column sizing using any valid `grid-template-columns` value."
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "\"xx-small\" | \"x-small\" | \"small\" | \"medium\" | \"large\""
-              },
-              "default": "medium",
-              "description": "Sets row cell typography and action-column sizing."
-            },
-            {
-              "name": "aligny",
-              "type": {
-                "text": "\"start\" | \"center\" | \"end\" | \"stretch\""
-              },
-              "default": "center",
-              "description": "Sets vertical alignment for all cells in the row, mapped to grid `align-items`."
-            },
-            {
-              "name": "space",
-              "type": {
-                "text": "string"
-              },
-              "default": "var(--space-500)",
-              "description": "Gap between table cells. Accepts any valid CSS gap value or design token."
-            },
-            {
-              "name": "row-id",
-              "type": {
-                "text": "string"
-              },
-              "description": "Stable row identifier used by parent table features such as `highlight-row`."
-            }
-          ],
-          "superclass": {
-            "name": "HTMLElement"
-          },
-          "tagName": "mui-row",
-          "customElement": true,
-          "slots": [
-            {
-              "name": "",
-              "description": "Related `mui-cell` children."
-            }
-          ],
-          "events": [],
-          "cssParts": [],
-          "cssProperties": [
-            {
-              "name": "--row-action-size",
-              "description": "Resolved square action-cell size for the current row."
-            },
-            {
-              "name": "--row-min-height",
-              "description": "Minimum row height."
-            }
-          ]
-        }
-      ],
-      "exports": [
-        {
-          "kind": "custom-element-definition",
-          "name": "mui-row",
-          "declaration": {
-            "name": "MuiRow",
-            "module": "src/components/mui-table/row/index.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-table/row-group/index.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Groups related table rows and optionally presents them as a heading region.",
-          "name": "MuiRowGroup",
-          "superclass": {
-            "name": "HTMLElement"
-          },
-          "tagName": "mui-row-group",
-          "customElement": true,
-          "attributes": [
-            {
-              "name": "heading",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Applies header row styling to the contained rows."
-            }
-          ],
-          "slots": [
-            {
-              "name": "",
-              "description": "Related `mui-row` children."
-            }
-          ],
-          "events": [],
-          "cssParts": [],
-          "cssProperties": []
-        }
-      ],
-      "exports": [
-        {
-          "kind": "custom-element-definition",
-          "name": "mui-row-group",
-          "declaration": {
-            "name": "MuiRowGroup",
-            "module": "src/components/mui-table/row-group/index.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "src/components/mui-table/table/index.ts",
       "declarations": [
         {
@@ -16427,6 +16298,135 @@
     },
     {
       "kind": "javascript-module",
+      "path": "src/components/mui-table/row-group/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Groups related table rows and optionally presents them as a heading region.",
+          "name": "MuiRowGroup",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "mui-row-group",
+          "customElement": true,
+          "attributes": [
+            {
+              "name": "heading",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Applies header row styling to the contained rows."
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "Related `mui-row` children."
+            }
+          ],
+          "events": [],
+          "cssParts": [],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "mui-row-group",
+          "declaration": {
+            "name": "MuiRowGroup",
+            "module": "src/components/mui-table/row-group/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-table/row/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Arranges table cells in a configurable column grid.",
+          "name": "MuiRow",
+          "attributes": [
+            {
+              "name": "columns",
+              "type": {
+                "text": "string"
+              },
+              "description": "Sets column sizing using any valid `grid-template-columns` value."
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"xx-small\" | \"x-small\" | \"small\" | \"medium\" | \"large\""
+              },
+              "default": "medium",
+              "description": "Sets row cell typography and action-column sizing."
+            },
+            {
+              "name": "aligny",
+              "type": {
+                "text": "\"start\" | \"center\" | \"end\" | \"stretch\""
+              },
+              "default": "center",
+              "description": "Sets vertical alignment for all cells in the row, mapped to grid `align-items`."
+            },
+            {
+              "name": "space",
+              "type": {
+                "text": "string"
+              },
+              "default": "var(--space-500)",
+              "description": "Gap between table cells. Accepts any valid CSS gap value or design token."
+            },
+            {
+              "name": "row-id",
+              "type": {
+                "text": "string"
+              },
+              "description": "Stable row identifier used by parent table features such as `highlight-row`."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "mui-row",
+          "customElement": true,
+          "slots": [
+            {
+              "name": "",
+              "description": "Related `mui-cell` children."
+            }
+          ],
+          "events": [],
+          "cssParts": [],
+          "cssProperties": [
+            {
+              "name": "--row-action-size",
+              "description": "Resolved square action-cell size for the current row."
+            },
+            {
+              "name": "--row-min-height",
+              "description": "Minimum row height."
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "mui-row",
+          "declaration": {
+            "name": "MuiRow",
+            "module": "src/components/mui-table/row/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "src/components/mui-tabs/controller/index.ts",
       "declarations": [
         {
@@ -16457,90 +16457,6 @@
           "declaration": {
             "name": "MuiTabController",
             "module": "src/components/mui-tabs/controller/index.ts"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
-      "path": "src/components/mui-tabs/item/index.ts",
-      "declarations": [
-        {
-          "kind": "class",
-          "description": "Interactive tab label controlled by a parent `mui-tab-bar`.",
-          "name": "MuiTabItem",
-          "attributes": [
-            {
-              "name": "active",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Marks the selected tab item."
-            },
-            {
-              "name": "disabled",
-              "type": {
-                "text": "boolean"
-              },
-              "default": "false",
-              "description": "Prevents pointer and keyboard selection. Disabled tab items are skipped by Tab Bar keyboard navigation."
-            },
-            {
-              "name": "size",
-              "type": {
-                "text": "\"x-small\" | \"small\" | \"medium\" | \"large\""
-              },
-              "default": "medium",
-              "description": "Tab item size, normally forwarded by `mui-tab-bar`."
-            },
-            {
-              "name": "variant",
-              "type": {
-                "text": "\"default\" | \"dots\" | \"ghost\""
-              },
-              "default": "default",
-              "description": "Tab item presentation, normally forwarded by `mui-tab-bar`."
-            },
-            {
-              "name": "id",
-              "type": {
-                "text": "string"
-              },
-              "description": "Identifier matched by a related `mui-tab-panel[item]`."
-            }
-          ],
-          "superclass": {
-            "name": "HTMLElement"
-          },
-          "tagName": "mui-tab-item",
-          "customElement": true,
-          "slots": [
-            {
-              "name": "",
-              "description": "Visible tab label."
-            },
-            {
-              "name": "before",
-              "description": "Optional leading icon, badge or custom affordance."
-            },
-            {
-              "name": "after",
-              "description": "Optional trailing icon, badge or custom affordance."
-            }
-          ],
-          "events": [],
-          "cssParts": [],
-          "cssProperties": []
-        }
-      ],
-      "exports": [
-        {
-          "kind": "custom-element-definition",
-          "name": "mui-tab-item",
-          "declaration": {
-            "name": "MuiTabItem",
-            "module": "src/components/mui-tabs/item/index.ts"
           }
         }
       ]
@@ -16764,6 +16680,90 @@
           "declaration": {
             "name": "MuiTabBar",
             "module": "src/components/mui-tabs/tab-bar/index.ts"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "src/components/mui-tabs/item/index.ts",
+      "declarations": [
+        {
+          "kind": "class",
+          "description": "Interactive tab label controlled by a parent `mui-tab-bar`.",
+          "name": "MuiTabItem",
+          "attributes": [
+            {
+              "name": "active",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Marks the selected tab item."
+            },
+            {
+              "name": "disabled",
+              "type": {
+                "text": "boolean"
+              },
+              "default": "false",
+              "description": "Prevents pointer and keyboard selection. Disabled tab items are skipped by Tab Bar keyboard navigation."
+            },
+            {
+              "name": "size",
+              "type": {
+                "text": "\"x-small\" | \"small\" | \"medium\" | \"large\""
+              },
+              "default": "medium",
+              "description": "Tab item size, normally forwarded by `mui-tab-bar`."
+            },
+            {
+              "name": "variant",
+              "type": {
+                "text": "\"default\" | \"dots\" | \"ghost\""
+              },
+              "default": "default",
+              "description": "Tab item presentation, normally forwarded by `mui-tab-bar`."
+            },
+            {
+              "name": "id",
+              "type": {
+                "text": "string"
+              },
+              "description": "Identifier matched by a related `mui-tab-panel[item]`."
+            }
+          ],
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "tagName": "mui-tab-item",
+          "customElement": true,
+          "slots": [
+            {
+              "name": "",
+              "description": "Visible tab label."
+            },
+            {
+              "name": "before",
+              "description": "Optional leading icon, badge or custom affordance."
+            },
+            {
+              "name": "after",
+              "description": "Optional trailing icon, badge or custom affordance."
+            }
+          ],
+          "events": [],
+          "cssParts": [],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "custom-element-definition",
+          "name": "mui-tab-item",
+          "declaration": {
+            "name": "MuiTabItem",
+            "module": "src/components/mui-tabs/item/index.ts"
           }
         }
       ]
