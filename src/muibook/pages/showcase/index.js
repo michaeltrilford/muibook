@@ -139,7 +139,7 @@ class ShowcasePage extends HTMLElement {
               <mui-v-stack space="var(--space-300)">
                 <mui-heading level="3" size="5">Muiplay</mui-heading>
                 <mui-body size="medium">
-                  Use Muiplay to quickly explore layout ideas with AI before refining them in MuiKit for Figma. The playground is a proof of concept that relies on free AI services, so downtime or slow responses may occur.
+                  Use Muiplay to quickly explore layout ideas with AI before refining them in the Figma Kit. The playground is a proof of concept that relies on free AI services, so downtime or slow responses may occur.
                 </mui-body>
               </mui-v-stack>
               <mui-image>

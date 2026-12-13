@@ -10,6 +10,12 @@ export const muiApi = {
         description: "Sets header height via design tokens (--header-min-height-*).",
       },
       {
+        name: "stretch-actions",
+        type: { text: "boolean" },
+        default: "true",
+        description: "Applies Header Bar size and full-height treatment to descendant Buttons and Dropdowns. Set to false to preserve each action's authored size and normal footprint.",
+      },
+      {
         name: "left-width",
         type: { text: "string" },
         default: "280px",

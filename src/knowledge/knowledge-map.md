@@ -55,6 +55,11 @@ import "@muibook/components";
 
 ## Common Tasks
 
+- Audit or add icons in Figma and prepare SVG exports: call `get_skill_guide` with ID `muibook-icons`.
+- [SF Symbols release comparison](icons/sf-symbols-changes.md) and [per-symbol snapshot](icons/sf-symbols-26A5353q.tsv) cover new names, aliases, restrictions, artwork fingerprints and Figma mappings.
+
+- For Figma boards and Figma-to-code work, use `get_design_system` to read **Authoring the Figma library** and **Figma composition workflow** in `DESIGN.md`. Check the composition story, `lookup_component` and `get_dynamic_attrs` before mapping slots and contextual styling.
+
 - Build a Muibook UI: read rules, find components, lookup each component API, then check compositions.
 - Review Muibook markup: lookup used components, compare attrs against CEM, then check dynamic attrs for runtime-only leakage.
 - Style or theme components: read DESIGN.md, then use style-web-components skill.

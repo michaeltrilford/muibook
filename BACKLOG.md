@@ -1,5 +1,30 @@
 # Muibook Backlog
 
+# Planned — September 8th
+
+## TODO | 1. Scope Header Bar action stretching to the profile composition
+
+### Observed
+
+- Header Bar stories demonstrate full-height square Buttons for the profile Dropdown with Avatar or Avatar Chip content.
+- Ordinary header actions in the stories are circular; a normal labeled text Button was not represented.
+- The runtime currently applies `usage="header-bar"` to every descendant Button and Dropdown, so an ordinary labeled Button is unexpectedly stretched and can have a framework-authored size replaced by Header Bar context.
+
+### Compatibility API
+
+- Add `stretch-actions="false"` to preserve descendant Button and Dropdown authored sizes and normal action footprints.
+- Keep stretching enabled by default for the current release line so existing profile compositions do not change unexpectedly.
+- Add a compact labeled action story covering the opt-out.
+
+### Follow-up direction
+
+- Restrict automatic full-height stretching to the profile Dropdown trigger composition instead of generic descendant Buttons.
+- Decide whether action stretching should become profile-aware by default or an explicit opt-in in the next breaking release.
+- Correct authored-size detection for Button and Dropdown instances created by frameworks after their constructors run.
+- Add regression coverage for labeled Buttons, circular icon Buttons, Avatar-only Buttons, and Avatar Chip Dropdown triggers.
+
+---
+
 # Completed — August 22nd
 
 ## DONE | 1. Full review of runtime / destination dynamic attrs (Card `inner-space` was the known miss)

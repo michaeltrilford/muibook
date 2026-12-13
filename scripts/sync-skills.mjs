@@ -15,6 +15,10 @@ const filesToCopy = [
     dest: "public/skills/create-ux-guidelines/SKILL.md",
   },
   {
+    src: "skills/muibook-icons/SKILL.md",
+    dest: "public/skills/muibook-icons/SKILL.md",
+  },
+  {
     src: "skills/style-web-components/SKILL.md",
     dest: "public/skills/style-web-components/SKILL.md",
   },

@@ -1,20 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-08-23T11:48:19.775Z",
+  "generatedAt": "2026-12-12T12:46:19.798Z",
   "components": {
-    "mui-avatar": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "usage",
-          "values": [
-            "color-input"
-          ],
-          "description": "Set to `color-input` when Avatar is slotted before or after Color Input, allowing dimensions and initials to match the field action size."
-        }
-      ]
-    },
     "mui-avatar-chip": {
       "version": 1,
       "destinationOnly": true,
@@ -25,6 +12,19 @@
             "media-player"
           ],
           "description": "Set to `media-player` when Avatar Chip is slotted into Media Player metadata, allowing avatar scale to match that surface."
+        }
+      ]
+    },
+    "mui-avatar": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "usage",
+          "values": [
+            "color-input"
+          ],
+          "description": "Set to `color-input` when Avatar is slotted before or after Color Input, allowing dimensions and initials to match the field action size."
         }
       ]
     },
@@ -438,6 +438,16 @@
         }
       ]
     },
+    "mui-select": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
+        }
+      ]
+    },
     "mui-rule": {
       "version": 1,
       "destinationOnly": true,
@@ -471,16 +481,6 @@
         {
           "name": "menu-slot",
           "description": "Applied to a direct Search Input inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
-        }
-      ]
-    },
-    "mui-select": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },
@@ -574,6 +574,20 @@
         }
       ]
     },
+    "mui-card-footer": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "inner-space",
+          "description": "Set when there is visible slotted content that is not Code, allowing Footer inset padding. Code stays flush to the card edge."
+        },
+        {
+          "name": "has-button-group",
+          "description": "Set when a Button Group is present, removing Card Footer top padding while preserving size-aware inline and bottom spacing."
+        }
+      ]
+    },
     "mui-card-body": {
       "version": 1,
       "destinationOnly": true,
@@ -593,20 +607,6 @@
         {
           "name": "inner-space-top",
           "description": "Set by Card when a Header is present, allowing Card to collapse Body top padding so the sections sit flush."
-        }
-      ]
-    },
-    "mui-card-footer": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "inner-space",
-          "description": "Set when there is visible slotted content that is not Code, allowing Footer inset padding. Code stays flush to the card edge."
-        },
-        {
-          "name": "has-button-group",
-          "description": "Set when a Button Group is present, removing Card Footer top padding while preserving size-aware inline and bottom spacing."
         }
       ]
     },
@@ -659,16 +659,6 @@
         }
       ]
     },
-    "mui-cell": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "card-slot",
-          "description": "Applied to a Table Cell used in Card Body, allowing the first and last cells to use the content inset matched to the current Card size."
-        }
-      ]
-    },
     "mui-row": {
       "version": 1,
       "destinationOnly": true,
@@ -683,6 +673,26 @@
         }
       ]
     },
+    "mui-cell": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "card-slot",
+          "description": "Applied to a Table Cell used in Card Body, allowing the first and last cells to use the content inset matched to the current Card size."
+        }
+      ]
+    },
+    "mui-table": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "card-slot",
+          "description": "Applied to a table used in Card Body, allowing edge-to-edge table layout with content inset matched to the current Card size."
+        }
+      ]
+    },
     "mui-tab-item": {
       "version": 1,
       "destinationOnly": true,
@@ -694,16 +704,6 @@
         {
           "name": "has-after",
           "description": "Set when after slot content exists, allowing the component to adjust trailing spacing, layout columns, and slot-aware styling."
-        }
-      ]
-    },
-    "mui-table": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "card-slot",
-          "description": "Applied to a table used in Card Body, allowing edge-to-edge table layout with content inset matched to the current Card size."
         }
       ]
     },

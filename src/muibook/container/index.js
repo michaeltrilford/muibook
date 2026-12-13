@@ -38,6 +38,10 @@ export class AppContainer extends HTMLElement {
   async loadComponent() {
     normalizeLegacyHashRoute();
     let path = getCurrentRoutePath();
+    if (path === "/muikit") {
+      path = "/figma-kit";
+      window.history.replaceState(window.history.state, "", path + window.location.search + window.location.hash);
+    }
     if (path === "/skills") {
       window.history.replaceState({}, "", "/plugins#skills-knowledge");
       path = "/plugins";
@@ -66,7 +70,7 @@ export class AppContainer extends HTMLElement {
       "/typed-elements": "typed-elements",
       "/wrapped-components": "wrapped-components",
       "/react-input-helper": "react-input-helper",
-      "/muikit": "muikit-page",
+      "/figma-kit": "figma-kit-page",
       "/keywords": "knowledge-keywords-page",
       "/prompts": "agent-prompts-page",
       "/showcase": "showcase-page",
@@ -202,7 +206,7 @@ export class AppContainer extends HTMLElement {
       "typed-elements": () => import("../pages/typed-elements/index.js"),
       "wrapped-components": () => import("../pages/wrapped-components/index.js"),
       "react-input-helper": () => import("../pages/react-input-helper/index.js"),
-      "muikit-page": () => import("../pages/muikit/index.js"),
+      "figma-kit-page": () => import("../pages/figma-kit/index.js"),
       "agent-prompts-page": () => import("../pages/agent-prompts/index.js"),
       "showcase-page": () => import("../pages/showcase/index.js"),
       "npm-page": () => import("../pages/packages/index.js"),

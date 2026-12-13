@@ -125,6 +125,8 @@ class HomePage extends HTMLElement {
 
       .main-content__grid {
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 1fr;
         min-height: var(--drawer-height, 100dvh);
         width: 100%;
         box-sizing: border-box;
@@ -136,10 +138,24 @@ class HomePage extends HTMLElement {
 
       main {
         display: grid;
-        align-content: center;
-        justify-content: center;
         margin-bottom: var(--space-000);
         gap: var(--space-800);
+      }
+
+      main[slot="show-below"] {
+        place-content: center;
+      }
+
+      main[slot="show-above"] {
+        box-sizing: border-box;
+        width: 100%;
+        min-height: var(--drawer-height, 100dvh);
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        grid-template-rows: auto 1fr;
+        gap: var(--space-400) var(--space-200);
+        padding: var(--space-800);
+        padding-top: calc(var(--space-800) + env(safe-area-inset-top, 0px));
+        padding-bottom: calc(var(--space-800) + env(safe-area-inset-bottom, 0px));
       }
 
       .logo-wrapper {
@@ -159,44 +175,17 @@ class HomePage extends HTMLElement {
 
         .introduction {
           grid-column: 1 / 13;
-          align-content: end;
-        }
-
-        main {
-          align-items: initial;
-          justify-content: initial;
-          column-gap: var(--space-200);
-          row-gap: var(--space-400);
-          grid-template-columns: repeat(12, 1fr);
-          grid-template-rows: auto 1fr;
-          padding-bottom: calc(var(--space-800) + env(safe-area-inset-bottom));
-          padding-top: calc(var(--space-800) + env(safe-area-inset-top));
-          padding-right: var(--space-800);
-          padding-left: var(--space-800);
+          align-self: end;
         }
 
       }
 
       @container home-page (min-width: 1200px) {
-        main {
-          column-gap: var(--space-800);
-          row-gap: var(--space-800);
+        main[slot="show-above"] {
+          gap: var(--space-800);
+          padding-inline: calc(var(--space-800) * 2);
+          padding-top: calc(var(--space-600) * 2 + env(safe-area-inset-top, 0px));
         }
-
-
-
-      }
-
-      @container home-page (min-width: 1200px) {
-        main {
-          grid-template-rows: auto 1fr;
-          padding-bottom: calc(var(--space-800) + env(safe-area-inset-bottom));
-          padding-top: calc((var(--space-600) * 2) + env(safe-area-inset-top));
-          padding-right: calc(var(--space-800) * 2);
-          padding-left: calc(var(--space-800) * 2);
-        }
-        .logo-wrapper { grid-column: 7 / 13; }
-
       }
 
       @container home-page (min-width: 1460px) {
@@ -231,17 +220,6 @@ class HomePage extends HTMLElement {
 
         :host([data-brand="sensei"]) .logo-wrapper { grid-column: 6 / 13; }
 
-        :host([data-brand="jal"]) main,
-        :host([data-brand="ana"]) main,
-        :host([data-brand="paperclip"]) main,
-        :host([data-brand="sensei"]) main {
-          align-items: initial;
-          justify-content: initial;
-          column-gap: var(--space-200);
-          row-gap: var(--space-400);
-          grid-template-columns: repeat(12, 1fr);
-          grid-template-rows: auto 1fr;
-        }
       }
 
 

@@ -72,21 +72,10 @@ class PluginsPage extends HTMLElement {
         height: 100%;
       }
 
-      .tool-card mui-card-body {
+      .tool-card .skill-card mui-card-body {
         display: block;
         height: 100%;
         box-sizing: border-box;
-      }
-
-      .tool-image {
-        border: var(--app-projects-image-border, var(--border-thin));
-        border-radius: var(--radius-300);
-        overflow: hidden;
-      }
-
-      .tool-image img {
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
       }
 
       .skill-card {
@@ -113,12 +102,12 @@ class PluginsPage extends HTMLElement {
             <mui-heading level="2" size="3">Recommended plugins</mui-heading>
             <mui-grid class="tool-grid" space="var(--space-600)">
               <div class="tool-card">
-                <mui-card>
+                <mui-card style="overflow: clip;">
+                  <mui-image crop aspect-ratio="16 / 9" radius="0">
+                    <img slot="image" src="${RedactdCanvasImage}" alt="Redactd Canvas interface for composing Muibook layouts" />
+                  </mui-image>
                   <mui-card-body>
                     <mui-v-stack space="var(--space-600)">
-                      <mui-image class="tool-image">
-                        <img slot="image" src="${RedactdCanvasImage}" alt="Redactd Canvas interface for composing Muibook layouts" />
-                      </mui-image>
                       <mui-v-stack space="var(--space-200)">
                         <mui-badge variant="neutral">Codex Plugin</mui-badge>
                         <mui-heading level="3" size="4">Redactd Canvas</mui-heading>
@@ -136,12 +125,12 @@ class PluginsPage extends HTMLElement {
               </div>
 
               <div class="tool-card">
-                <mui-card>
+                <mui-card style="overflow: clip;">
+                  <mui-image crop aspect-ratio="16 / 9" radius="0">
+                    <img slot="image" src="${DesignLoopImage}" alt="Redactd Design Loop showing interface critique and iteration results" />
+                  </mui-image>
                   <mui-card-body>
                     <mui-v-stack space="var(--space-600)">
-                      <mui-image class="tool-image">
-                        <img slot="image" src="${DesignLoopImage}" alt="Redactd Design Loop showing interface critique and iteration results" />
-                      </mui-image>
                       <mui-v-stack space="var(--space-200)">
                         <mui-badge variant="neutral">Codex Plugin</mui-badge>
                         <mui-heading level="3" size="4">Redactd Design Loop</mui-heading>

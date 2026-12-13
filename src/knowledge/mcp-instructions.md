@@ -23,6 +23,8 @@ Muibook rather than reimplementing them in the framework wrapper.
 
 ## Tool Routing
 
+- For Figma compositions, read **Figma composition workflow** via `get_design_system`. Inspect both visible and hidden slots, then use `lookup_component` and `get_dynamic_attrs` to separate authored inputs from context applied by parents.
+
 - Use `find_component` when the user describes intent but does not name a component.
 - Use `lookup_component` before writing or reviewing markup for a known component.
 - Use `get_rules` before generating component trees.

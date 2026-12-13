@@ -49,7 +49,7 @@ SURFACES:
 - Dialog: open, width, max-height, hide-header, style
 - Drawer: open, variant (overlay|push|persistent|workspace), side (left|right), width, height, z-index, panel-padding (default|none), hide-header, breakpoint, style
 - Drawer workspace: variant=workspace, left-open, right-open, left-width, right-width, resize-rail, resize-min-drawer-width, resize-min-left-width, resize-min-right-width, resize-min-page-width, resize-close-threshold, height; slots left/page/right
-- HeaderBar: size (x-small|small|medium|large), left-width, right-width, bottom-border, surface (default|transparent), resize-rail, resize-min-column-width, resize-min-main-width, style; slots left/default/right
+- HeaderBar: size (x-small|small|medium|large), stretch-actions, left-width, right-width, bottom-border, surface (default|transparent), resize-rail, resize-min-column-width, resize-min-main-width, style; slots left/default/right
 - Slat: variant (row|header|action), size (x-small|small|medium|large), col, space; child slots accessory/start/end
 - SlatGroup: usage
 
@@ -75,7 +75,7 @@ ACTIONS:
 - ButtonGroup: slot default, right, style
 - Link: text, href, variant (primary|secondary|tertiary|overlay|attention), size (xx-small|x-small|small|medium|large), stroke (border|ring), stroke-ring-size (100|200|300|400|500), target, download, weight (regular|bold), disabled; slots default/before/after
 - Dropdown: size (x-small|small|medium|large), usage (header-bar), zindex, position, vertical-position, persistent; slot action plus one direct Menu child
-- Menu: size (x-small|small|medium|large); direct Body, Button, Link, Input, Select, DatePicker, TimePicker, Textarea, SearchInput, RangeInput, and ChipInput children inherit Menu size
+- Menu supports size (x-small|small|medium|large), inset and width
 - Chip: text, active, dismiss, usage; slots default/before/after
 - ChipRail: size, aria-label; children Chip
 

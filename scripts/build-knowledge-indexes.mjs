@@ -38,6 +38,12 @@ const skillIndex = {
       useWhen: "Choosing and composing Muibook components into complete interfaces using verified APIs, layout primitives, slots, tokens, and selected examples.",
     },
     {
+      id: "muibook-icons",
+      file: "skills/muibook-icons/SKILL.md",
+      title: "Muibook Icons",
+      useWhen: "Auditing or adding Muibook icons in Figma, matching SF Symbols sizes and weights, or preparing SVG exports for mui-icon-* components.",
+    },
+    {
       id: "style-web-components",
       file: "skills/style-web-components/SKILL.md",
       title: "Style Web Components",

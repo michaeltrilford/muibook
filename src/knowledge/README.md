@@ -49,6 +49,8 @@ This helps clients such as Codex, Antigravity, Claude Code, and OpenCode choose 
 - `compositions.ts` — curated component-tree examples and composition-story metadata that show realistic Muibook patterns.
 - `skills/create-web-components/SKILL.md` — public skill guide for building and reviewing native Web Components with this architecture.
 - `skills/muibook-components/SKILL.md` — generated, installable component reference and composition skill.
+- `skills/muibook-icons/SKILL.md` — guide for auditing Figma icons and preparing SVG exports for Muibook components.
+- [SF Symbols release comparison](icons/sf-symbols-changes.md) and [per-symbol snapshot](icons/sf-symbols-26A5353q.tsv) cover new names, aliases, restrictions, artwork fingerprints and Figma mappings.
 - `skills/create-web-components/SKILL.md` — installable guide for creating native Web Components.
 - `skills/create-ux-guidelines/SKILL.md` — installable guide for authoring component UX guidance.
 - `skills/style-web-components/SKILL.md` — installable guide for styling and theming Web Components.

@@ -360,3 +360,71 @@ Geometry-only component tokens—Avatar sizes, Badge/Card/Dialog radius, Alert/M
 - Do not use optional text colour for essential content.
 - Do not shrink controls or body text to force desktop layouts into narrow viewports.
 - Do not mix unrelated visual treatments or add decoration without purpose.
+
+## 5. Authoring the Figma library
+
+Give every content page one native Figma spec card as its introduction, including individual component, recipe and template pages. Place it beside the first board. Use the page name as the heading, explain what the reader can do here, and link directly to the local component, recipe or template. Include its coded story and reusable parts where available. Keep sidebar divider pages empty.
+
+### Find the example and the owner of each state
+
+When Figma and the coded component disagree, follow the implementation and its story. For example, a labelled Link renders its label alone until content is supplied in `before` or `after`. Keep those Figma slots independently switchable, with each slot’s spacing controlled by the same switch.
+
+Start with the Muibook MCP `start_here` and `lookup_component`. Use the component’s `api.ts` for the public contract and its `doc.ts` for the named stories. Open the matching story under `src/muibook/story/components` and read its markup **and event handlers**. Search `src/knowledge/fragments` by component, slot and interaction to pick up guidance shared with other components. For example, the portal-events fragment explains how a Dropdown action can leave its authored DOM tree. When the MCP and checkout differ, identify which version the Figma board represents.
+
+For each visible prop, record who owns it, its default, and a story that demonstrates the change. Use a variant for a distinct appearance, a text property for copy, a visibility property for optional content, and a slot or nested instance for a composed control. Record browser behaviour such as keyboard handling in the guide. Give static examples realistic content that makes each state legible.
+
+On Figma component pages, keep the main component set focused on its public properties. Put reusable compositions in a **Recipes** subsection inside the owning component board, below its variants, and link to it from the page guide. Name each recipe for the task it demonstrates. Keep its source on the recipe page and place linked instances on the boards for the components it uses. Reserve **Usage** for guidance on when and how to use the component. For Menu, size and inset belong on the main set. Searching metrics, choosing a theme and toggling languages are recipes.
+
+### Menu as a worked example
+
+| Story | What to show in Figma |
+| --- | --- |
+| Searchable Menu | Put Search Input in the top slot and the seven metric Buttons in the actions region. Search Input contains a linked Input with a Search icon in its inside-before slot. In a Menu, the nested Input fills the top slot, uses the seamless surface and owns the horizontal padding. Edit its Placeholder for a prompt or its Value for an entered query. Use the subtle tertiary hover treatment on **Productivity measure**. The coded story filters as you type and shows **No matching metrics** for an unmatched query. |
+| Selectable Actions | Use a primary Button for the current choice and tertiary Buttons for the other choices. Review starts selected. When someone chooses Write or Preview, the application moves both the primary treatment and `aria-pressed="true"` to that Button and sets the others to `aria-pressed="false"`. Hover and keyboard focus are independent of selection. |
+| Select in a Menu | Set the Select instance to the parent Menu size and turn on **Menu slot** when it occupies Top or Bottom. The code applies the compact inline padding and `surface="seamless"` there. The four field heights are 28, 36, 44 and 56 px. Use the independent focus state for the blue outline. The Theme Dropdown uses medium and has three actions; the standalone Select Menu story has five. |
+| Volume Dropdown | Open the Menu above the Volume button. Its bottom slot contains a Stack with `--space-400` padding around a medium Range Input. The story starts at 40. When the field width changes, the fill covers the selected percentage of the track and the thumb travels between the two ends without overhanging them. Keyboard focus outlines the thumb. |
+| Languages Dropdown | Right-align the inset Menu with its secondary trigger. The story lets available space determine whether it opens above or below. Each medium Menu Button has a small File Icon in Before and a small Switch in After. Give the label the flexible width so all switch tracks share a trailing edge. The switches start off and operate independently while the Menu stays open. |
+| Inset Content | Show the authored compositions side by side. X-small has search above the file actions. Small has an Add tag input below. Medium has search above and a Date Picker below. Large has a Chip Input above and a Time Picker below. The shared public prop is `inset`. |
+| Grouped Content | Compare the same workspace actions, heading, Rule and Link with and without inset. Size sets the default content padding to 2, 4, 6 or 8 px from x-small through large. Block and inline overrides apply to the actions region. Populated top and bottom regions have their own separators. |
+
+The base Menu surface uses `--menu-background`, which resolves to `--grey-50` in Light and `--grey-900` in Dark. Inspect a slotted control separately if its surface looks different. In a compact Menu, align the leading edge of the field value, chip label or search icon with the action text. Test the actual labels from the story. A dismissible **Design** chip needs to grow when its text changes, with enough space for its remove button. The compact Date and Time fields keep their trailing icons aligned at the opposite edge.
+
+### Figma composition workflow
+
+Start with the composition story under `src/muibook/story/compositions`. Read the markup, local CSS and data setup. Use Muibook MCP `lookup_component` for public options and `get_dynamic_attrs` for the receiving component. Trace the parent that supplies the context. A Figma preview control can represent runtime behaviour without adding a public attribute to the Web Component.
+
+#### Structure and naming
+
+- Bind top-level section fills to `opacity/white/10`. Leave nested surfaces on their own tokens. Group presentation frames to avoid redundant canvas titles.
+- Use `Compositions/<Name> → app` for the page shell. Consolidate redundant outer and inner frames only after checking fills, clipping, constraints, padding and child coordinates. Keep distinct inset or scrolling surfaces.
+- Use linked instances of the actual container, stacks, grids, cards and controls. Inspect nested layers, including hidden branches. A frame called `mui-h-stack` still needs a real stack instance. Give a necessary internal wrapper a lowercase role and optional bracketed purpose, such as `trailing-content [slot]`.
+- Name native slots in lowercase kebab-case, for example `content`, `primary`, `meta-before` and `show-below`. Rename the existing slot property at its source to preserve its ID and overrides. Keep display copy and proper names intact.
+- Put padding and gaps on the stack or its content slot. For variable-length lists, set both the vertical stack and its slot to Hug contents. Let full-width actions fill the available row. Check the last child plus bottom padding against the saved height. A viewport may intentionally clip a taller list.
+
+#### Preserve responsive intent
+
+Keep the available branches in the same `mui-responsive` instance. For a single breakpoint, retain both `show-above` and `show-below` as native slots. A two-breakpoint layout also has `show-middle`. Use the Figma slot selector to preview one branch. Hide inactive layers so they consume no layout space. Verify the parent height follows the active content when switching there and back. In code, preserve every authored branch and let the component resolve the breakpoint.
+
+| Composition | What to check |
+| --- | --- |
+| Dashboard | Above 767 px, Recent account activity uses a table. At or below it, use action slats. Card Body supplies card usage to a nested Slat Group, including through a stack. Match card default and hover surfaces, zero row gap and the card inset. Keep the chart legend left-aligned. Layer editable lines and labels in separate slots over the plot, sharing series colour tokens. A fixed hover example does not define the underlying data. |
+| Song Page | Above 1200 px, use three columns with `space/500`. At or below it, stack the same three cards with `space/400`. Keep the audio artwork and waveform, editable `meta-before` and `meta-after` content, and the dropdown action and menu. Check the closed menu takes no space. |
+| MuiTube | Match the actual button context. The drawer navigation uses standard tertiary actions. Show more is small, start-aligned, with a 12 px icon gap. The outer group has an 8 px inset plus 14 px for the subscriptions action or 6 px for the other groups. Keep the drawer divider and let the page surface show through. Extend chip rail fades through the shadow padding while keeping each circular action at chip height. |
+
+#### Component checks
+
+For joined inputs, match the action size and square only the touching corners. Check one shared seam at rest, the full validation border and the outside focus ring. Hide an optional icon and its spacer together. Keep the Figma `joined` and input-style Button controls local to design. Export the documented slots and public API.
+
+Verify one placed instance after reloading its properties. Check slot types, rendered labels, size and state changes, token bindings and hidden branches. Record the change, the check performed and any remaining limitation. Ask before running broad visual or agent tests.
+
+### Build and verify the editable board
+
+- Keep the family introduction and its Light and Dark galleries side by side. Put detailed guidance beside the original editable component set on its dedicated page. Reuse the Progress and Switch board layout and the shared header. Group presentation frames when Figma repeats a title already printed on the board.
+- Use Button Group as the width reference for compact component boards. Its 843 px header and example panel sit inside a 931 px board with 44 px side margins. Let the header actions wrap, leave 24 px below the header, and center compact examples in the panel at their actual size. Wider variant matrices can use a wider panel.
+- Move the original main set and preserve its variant IDs, instances and overrides. Use actual library instances for controls inside other controls, including Search Input, Buttons and Tab Bar. Keep charts, controls and tokens editable. Use image fills for actual image content, such as an avatar photograph.
+- Keep every supported size beside the other sizes in its variant family. On Button and Link, pair the label and icon-only forms and align their states across the board. When adding a size, check each family, the component that inserts by default, and the height token on the actual variant.
+- Trace each public element in a composition story to its Figma main component. Check this in the placed composition with **Go to main component**. If the story supplies different children, expose the corresponding slots on the existing master. For example, each Dashboard priority task uses an action Slat with a text stack in Start and a Status in End. The MuiTube card uses a tertiary Link around a poster-only Video Thumbnail and a separate text stack.
+- Bind paints and dimensions to existing variables. Brand holds fixed primitives. Semantic and component roles share the Theme Light/Dark switch. Preserve Web code syntax and check both modes. Use the system typeface specified by the code and check SF weights and letter spacing against the text role.
+- Clear the default white fill when creating a Figma slot used for layout. Give a slot a paint only when its corresponding region in code owns a surface. For Menu, the actions show the parent surface, and the top and bottom regions use the same menu background. Keep divider strokes and the slotted controls’ own state fills.
+- Inspect the board through an instance. Change size and state, replace slot content, and confirm labels, padding, separators, focus and selection survive. Check the main-component destination, duplicate variant combinations, clipping and links. A gallery thumbnail or a matching layer name alone cannot establish that a reusable component is present.
+- When duplicating a variant, reconnect shared text, visibility and slot properties. Inspect the rendered text as well as the property value. A Button can report the override **Productivity measure** while its unbound text layer still renders **Action**.

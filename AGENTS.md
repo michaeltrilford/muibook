@@ -38,6 +38,15 @@ This repo builds the Muibook component library: framework-agnostic, accessible W
 3. Export from `src/index.ts`.
 4. If needed for demos, import into `src/muibook/index.ts`.
 
+## Figma Code Layers
+
+When documenting a component for Figma, give the Figma agent a copyable build prompt. The default is one barebones Code Layer per public component, created in Figma when requested. Use the existing layer for subsequent updates.
+
+- In the prompt, tell Figma to install `@muibook/components` from npm in the layer project. Use the component's public import from `package.json` exports and import any additional slotted components used by the example.
+- Use the four package CSS imports in the [README](./README.md#css-usage) and set `document.documentElement.dataset.theme` to `"light"` or `"dark"` in the preview document.
+- Supply the exact custom-element markup from the smallest useful story, including its label, required parent, slots or sample data. Link the story and component guide. For example, import `@muibook/components/mui-button` and render `<mui-button variant="primary">Sign up</mui-button>`.
+- For future updates, check the installed release against the public API, update the dependency and example in the same layer, and verify registration, rendering and any essential interaction. If the change is only in the checkout, identify the pending release in the prompt.
+
 ## Slot Styling Pattern
 
 When a component uses slots:

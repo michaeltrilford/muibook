@@ -1,3 +1,11 @@
+## Figma composition handoff
+
+When translating a Figma composition, inspect linked component identities and native slots, including hidden branches. Match lowercase kebab-case slot names to the public component contract. Treat `app` and bracketed layer labels as design structure. Preserve intentional layout, surfaces and clipping without inventing elements for layer names.
+
+Keep both `show-above` and `show-below` on a single-breakpoint Responsive. Include `show-middle` for two breakpoints. The active Figma preview is only one state. Recover breakpoint values from the story or spec. Dashboard activity switches at 767 px and Song Page details at 1200 px.
+
+Check Muibook dynamic attributes before exporting. Card Body supplies card context to nested slats. Leave runtime markers such as `card-slot` out of authored markup. Map Figma-only controls to documented properties and slots. See **Figma composition workflow** in `DESIGN.md` for the editable library conventions.
+
 ## Header Bar With Drawer Region
 
 Treat a global top header plus side drawer as an app-shell fragment. The top header and Drawer are
@@ -52,6 +60,9 @@ controls the bar height but does not require every child to use the same size.
   chevron inherit its size. Follow the Avatar Chip Profile Actions fragment for the complete tree.
   Use `gap="var(--space-400)"` when the identity copy and chevron need the demonstrated Header Bar
   spacing.
+- When the Header Bar contains an ordinary labeled Button rather than the full-height profile
+  composition, set `stretch-actions="false"` on HeaderBar and author the Button size directly. This
+  preserves the Button's normal padding, radius, and action footprint.
 - Group the notification Button and profile Dropdown in an `HStack` with
   `space="var(--space-500)"` for the demonstrated standard composition. This is a recommended
   separation between distinct controls, not a required HeaderBar spacing value.

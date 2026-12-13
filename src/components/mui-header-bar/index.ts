@@ -1,6 +1,6 @@
 export class MuiHeaderBar extends HTMLElement {
   static get observedAttributes(): string[] {
-    return ["size", "left-width", "right-width", "bottom-border", "surface", "resize-rail", "resize-min-column-width", "resize-min-main-width"];
+    return ["size", "stretch-actions", "left-width", "right-width", "bottom-border", "surface", "resize-rail", "resize-min-column-width", "resize-min-main-width"];
   }
 
   get size(): string {
@@ -8,6 +8,17 @@ export class MuiHeaderBar extends HTMLElement {
   }
   set size(val: string) {
     this.setAttribute("size", val);
+  }
+
+  get stretchActions(): boolean {
+    return this.getAttribute("stretch-actions") !== "false";
+  }
+  set stretchActions(val: boolean) {
+    if (val) {
+      this.removeAttribute("stretch-actions");
+    } else {
+      this.setAttribute("stretch-actions", "false");
+    }
   }
 
   get leftWidth(): string {
@@ -52,6 +63,7 @@ export class MuiHeaderBar extends HTMLElement {
   private leftSlotEl: HTMLSlotElement | null = null;
   private rightSlotEl: HTMLSlotElement | null = null;
   private contextObserver: MutationObserver | null = null;
+  private descendantContextState = new Map<HTMLElement, { usage: string | null; size: string | null }>();
   private resizeState: { side: "left" | "right"; startX: number; startWidth: number } | null = null;
 
   constructor() {
@@ -75,6 +87,7 @@ export class MuiHeaderBar extends HTMLElement {
     window.removeEventListener("pointermove", this.handleResizeMove);
     window.removeEventListener("pointerup", this.handleResizeEnd);
     this.contextObserver?.disconnect();
+    this.restoreDescendantContexts();
   }
 
   attributeChangedCallback(_name: string, oldValue: string | null, newValue: string | null): void {
@@ -285,16 +298,60 @@ export class MuiHeaderBar extends HTMLElement {
   }
 
   private syncDescendantContexts(): void {
+    this.restoreRemovedDescendantContexts();
+    if (!this.stretchActions) {
+      this.restoreDescendantContexts();
+      return;
+    }
+
     const size = this.size;
     this.querySelectorAll<HTMLElement>("mui-dropdown").forEach((dropdown) => {
+      this.rememberDescendantContext(dropdown);
+      const trigger = dropdown.querySelector<HTMLElement>(':scope > mui-button[slot="action"]');
+      if (trigger) this.rememberDescendantContext(trigger);
       dropdown.setAttribute("usage", "header-bar");
       (dropdown as HTMLElement & { applyHeaderBarContext?: (size: string) => void }).applyHeaderBarContext?.(size);
     });
     this.querySelectorAll<HTMLElement>("mui-button").forEach((button) => {
       if (button.closest("mui-dropdown")) return;
+      this.rememberDescendantContext(button);
       button.setAttribute("usage", "header-bar");
       (button as HTMLElement & { applyHeaderBarContext?: (size: string) => void }).applyHeaderBarContext?.(size);
     });
+  }
+
+  private rememberDescendantContext(element: HTMLElement): void {
+    if (this.descendantContextState.has(element)) return;
+    this.descendantContextState.set(element, {
+      usage: element.getAttribute("usage"),
+      size: element.getAttribute("size"),
+    });
+  }
+
+  private restoreRemovedDescendantContexts(): void {
+    this.descendantContextState.forEach((state, element) => {
+      if (this.contains(element)) return;
+      this.restoreDescendantContext(element, state);
+      this.descendantContextState.delete(element);
+    });
+  }
+
+  private restoreDescendantContexts(): void {
+    this.descendantContextState.forEach((state, element) => this.restoreDescendantContext(element, state));
+    this.descendantContextState.clear();
+  }
+
+  private restoreDescendantContext(element: HTMLElement, state: { usage: string | null; size: string | null }): void {
+    this.restoreAttribute(element, "usage", state.usage);
+    this.restoreAttribute(element, "size", state.size);
+  }
+
+  private restoreAttribute(element: HTMLElement, name: string, value: string | null): void {
+    if (value === null) {
+      element.removeAttribute(name);
+    } else {
+      element.setAttribute(name, value);
+    }
   }
 
   private getMinimumColumnWidth(): number {

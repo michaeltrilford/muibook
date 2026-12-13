@@ -319,7 +319,29 @@ class storyHeaderBar extends HTMLElement {
           </story-code-block>
         </story-card>
 
-        <!-- Story 4: Size Scale -->
+        <!-- Story 4: Compact Text Action -->
+        <story-card
+          id="compact-text-action"
+          title="${storyMeta["compact-text-action"]?.title || "Compact Text Action"}"
+          description="${storyMeta["compact-text-action"]?.description || "Preserves the authored size and shape of an ordinary labeled Header Bar Button."}"
+          usage="${storyMeta["compact-text-action"]?.usage || ""}"
+        >
+          <mui-header-bar slot="body" size="medium" stretch-actions="false">
+            <mui-h-stack width="100%" alignx="end" aligny="center" padding="0 var(--space-400)">
+              <mui-button variant="secondary" size="x-small">Open files</mui-button>
+            </mui-h-stack>
+          </mui-header-bar>
+
+          <story-code-block slot="footer">
+            &lt;mui-header-bar size="medium" stretch-actions="false"&gt;<br />
+            &nbsp;&nbsp;&lt;mui-h-stack width="100%" alignx="end" aligny="center" padding="0 var(--space-400)"&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="secondary" size="x-small"&gt;Open files&lt;/mui-button&gt;<br />
+            &nbsp;&nbsp;&lt;/mui-h-stack&gt;<br />
+            &lt;/mui-header-bar&gt;
+          </story-code-block>
+        </story-card>
+
+        <!-- Story 5: Size Scale -->
         <story-card
           id="size-scale"
           title="${storyMeta["size-scale"]?.title || "Size Scale"}"
