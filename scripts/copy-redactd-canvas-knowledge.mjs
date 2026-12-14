@@ -4,10 +4,14 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const sourceDir = path.resolve(__dirname, "..");
-const destDirs = [
-  path.resolve(sourceDir, "../RedactdCanvas/plugins/assets/muibook-knowledge"),
-  path.resolve(sourceDir, "../RedactdCanvasAnti/plugins/assets/muibook-knowledge")
-];
+// The site build can run without either local Canvas checkout.
+const pluginDirs = ["RedactdCanvas", "RedactdCanvasAnti"]
+  .map((repo) => path.resolve(sourceDir, "..", repo, "plugins"))
+  .filter((dir) => fs.statSync(dir, { throwIfNoEntry: false })?.isDirectory());
+
+if (!pluginDirs.length) {
+  console.log("Skipping Redactd Canvas sync. No sibling plugins directories found.");
+}
 
 const filesToCopy = [
   { src: "public/custom-elements.json", dest: "custom-elements.json" },
@@ -21,12 +25,8 @@ const filesToCopy = [
   { src: "skills/wireframe-to-muibook-components/SKILL.md", dest: "skills/wireframe-to-muibook-components/SKILL.md" },
 ];
 
-const pluginSkillDirs = [
-  path.resolve(sourceDir, "../RedactdCanvas/plugins/skills/redactd-canvas-muibook"),
-  path.resolve(sourceDir, "../RedactdCanvasAnti/plugins/skills/redactd-canvas-muibook")
-];
-
-for (const destDir of destDirs) {
+for (const pluginDir of pluginDirs) {
+  const destDir = path.join(pluginDir, "assets/muibook-knowledge");
   console.log(`Copying Redactd Canvas knowledge files to: ${destDir}`);
   fs.mkdirSync(destDir, { recursive: true });
 
@@ -47,9 +47,8 @@ for (const destDir of destDirs) {
     fs.copyFileSync(srcPath, destPath);
     console.log(`Copied: ${src} -> ${dest}`);
   }
-}
 
-for (const skillDir of pluginSkillDirs) {
+  const skillDir = path.join(pluginDir, "skills/redactd-canvas-muibook");
   console.log(`Copying redactd-canvas-muibook SKILL.md to: ${skillDir}`);
   fs.mkdirSync(skillDir, { recursive: true });
   const srcPath = path.join(sourceDir, "skills/redactd-canvas-muibook/SKILL.md");
@@ -58,4 +57,4 @@ for (const skillDir of pluginSkillDirs) {
   console.log(`Copied: skills/redactd-canvas-muibook/SKILL.md -> ${destPath}`);
 }
 
-console.log("Redactd Canvas knowledge sync complete.");
+if (pluginDirs.length) console.log("Redactd Canvas knowledge sync complete.");
