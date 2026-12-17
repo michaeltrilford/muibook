@@ -1,18 +1,13 @@
 figure[data-brand="paperclip"] {
-  footer, .actions, .mast { display:flex; align-items:center; justify-content:space-between; gap:16px; }
-  footer, .tag { font:700 14px/1.5 var(--heading-font-family); letter-spacing:.06em; text-transform:uppercase; }
-
-  .mast { padding:0 0 32px; gap:5%; }
-  h2 { width:min(56%,490px); line-height:0; color:inherit; margin:0; }
+  .proof-footer, .tag { letter-spacing:.06em; text-transform:uppercase; }
+  .mast { padding-bottom:var(--space-600); }
+  paperclip-punks-logo { width:min(56%,490px); }
   .print { flex:1; display:grid; place-items:center; background:radial-gradient(currentColor 1.3px,transparent 1.5px) 0 0 / 7px 7px; align-self:stretch; }
   .stamp { background:var(--text-color); color:var(--surface); transform:rotate(-6deg); padding:.2em .55em; font:900 clamp(18px,4cqw,50px)/1.2 var(--font-family); letter-spacing:-.04em; outline:4px solid var(--surface); }
-  .grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
-  .inside { display:grid; padding:clamp(18px,3cqw,32px); gap:18px; }
-  h3 { font:700 clamp(24px,3cqw,34px)/1.15 var(--heading-font-family); margin:0; color:inherit; overflow-wrap:anywhere; }
-  .tag { border-bottom:2px dashed; padding-bottom:12px; }
-  .actions { justify-content:start; flex-wrap:wrap; gap:10px; }
-  footer { margin-top:36px; padding-top:16px; border-top:3px solid; }
+  .grid { --proof-columns:repeat(2,minmax(0,1fr)); }
+  #title { --heading-font-size-300:clamp(24px,3cqw,34px); --heading-line-height-300:1.15; --heading-text-color:var(--text-color); overflow-wrap:anywhere; }
+  .tag { border-bottom:2px dashed; padding-bottom:var(--space-300); }
+  .proof-footer { margin-top:var(--space-600); padding-top:var(--space-400); border-top:3px solid; }
   .barcode { width:130px; height:34px; background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 6px,currentColor 6px 7px,transparent 7px 10px,currentColor 10px 12px,transparent 12px 13px); }
-  @container (max-width:760px) { .grid { grid-template-columns:1fr; } footer { font-size:12px; } }
-
+  @container (max-width:760px) { .grid { --proof-columns:minmax(0,1fr); } }
 }

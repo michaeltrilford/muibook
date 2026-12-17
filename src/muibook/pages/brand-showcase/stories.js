@@ -21,23 +21,28 @@ export function componentBuilder(root) {
     value, label: value.charAt(0).toUpperCase() + value.slice(1),
   })));
   root.innerHTML = `
-    <section class="workbench">
-      <header>
-        <mui-logo color="currentColor"></mui-logo>
-        <mui-tab-bar inset stroke="none" active-inset radius="500" aria-label="Component">
-          <mui-tab-item id="button" active>Button</mui-tab-item>
-          <mui-tab-item id="alert">Alert</mui-tab-item>
-          <mui-tab-item id="badge">Badge</mui-tab-item>
-        </mui-tab-bar>
-      </header>
-      <div class="stage"></div>
-      <footer><code></code><mui-button variant="secondary" size="small">Copy HTML</mui-button></footer>
-    </section>
-    <mui-v-stack class="settings" space="var(--space-400)"></mui-v-stack>`;
+    <mui-grid class="columns" col="var(--columns)" space="5cqw">
+      <mui-card class="workbench" size="none">
+        <mui-h-stack class="bench-header" alignx="space-between" aligny="center" space="var(--space-400)" wrap>
+          <mui-logo color="currentColor"></mui-logo>
+          <mui-tab-bar inset stroke="none" active-inset radius="500" aria-label="Component">
+            <mui-tab-item id="button" active>Button</mui-tab-item>
+            <mui-tab-item id="alert">Alert</mui-tab-item>
+            <mui-tab-item id="badge">Badge</mui-tab-item>
+          </mui-tab-bar>
+        </mui-h-stack>
+        <div class="stage"></div>
+        <mui-h-stack class="bench-footer" alignx="space-between" aligny="center" space="var(--space-400)" wrap>
+          <mui-code size="x-small" wrap></mui-code>
+          <mui-button variant="secondary" size="small">Copy HTML</mui-button>
+        </mui-h-stack>
+      </mui-card>
+      <mui-v-stack class="settings" space="var(--space-400)"></mui-v-stack>
+    </mui-grid>`;
   const settings = root.querySelector(".settings");
   const stage = root.querySelector(".stage");
-  const code = root.querySelector("code");
-  const copy = root.querySelector("footer mui-button");
+  const code = root.querySelector("mui-code");
+  const copy = root.querySelector(".bench-footer mui-button");
 
   function show(id) {
     const example = examples[id];
@@ -45,12 +50,12 @@ export function componentBuilder(root) {
     const preview = document.createElement(tag);
     const sizes = id === "badge" ? ["xx-small", "x-small", "small", "medium", "large"] : ["small", "medium", "large"];
     settings.innerHTML = `
-      <h2>${example.name} settings</h2>
+      <mui-heading level="3" size="3">${example.name} settings</mui-heading>
       <mui-input label="${id === "alert" ? "Message" : "Label"}"></mui-input>
       <mui-select label="Variant" value="${example.variant || example.variants[0]}" options='${options(example.variants)}'></mui-select>
       <mui-select label="Size" value="${example.size}" options='${options(sizes)}'></mui-select>
       ${example.toggle ? `<mui-h-stack class="setting-toggle" alignX="space-between" alignY="center" space="var(--space-200)">
-        <span>${example.toggle}</span>
+        <mui-body>${example.toggle}</mui-body>
         <mui-switch size="small" label="${example.toggle}" ${example.checked ? "checked" : ""}></mui-switch>
       </mui-h-stack>` : ""}
       <output aria-live="polite"></output>`;
@@ -96,25 +101,45 @@ export function componentBuilder(root) {
 
 export function boardingPass(root) {
   root.innerHTML = `
-    <section class="ticket">
-      <header><jal-logo color="var(--crane)"></jal-logo> Japan Airlines</header>
-      <h2>Boarding pass</h2>
-      <div class="route">
-        <span><strong>HND</strong>Tokyo</span>
-        <span aria-hidden="true">✈</span>
-        <span><strong>CTS</strong>Sapporo</span>
-      </div>
-      <dl><div><dt>Flight</dt><dd>JL 501</dd></div><div><dt>Gate</dt><dd>12</dd></div>
-        <div><dt>Seat</dt><dd aria-live="polite">7A</dd></div></dl>
-    </section>
-    <section class="stub">
-      <div class="plane"></div>
-      <h3>Choose your seat</h3>
-      <mui-select label="Row 7" value="7A" options='[{"label":"7A · Window","value":"7A"},{"label":"7B · Middle","value":"7B"},{"label":"7C · Aisle","value":"7C"}]'></mui-select>
-      <small>Sample flight · For preview only</small>
-    </section>`;
+    <mui-grid class="columns" col="var(--columns)">
+      <mui-v-stack class="ticket" space="var(--space-600)">
+        <mui-h-stack aligny="center" space="var(--space-300)">
+          <jal-logo color="var(--crane)"></jal-logo>
+          <mui-body weight="bold">JAPAN AIRLINES</mui-body>
+        </mui-h-stack>
+        <mui-heading level="3" size="3">Boarding pass</mui-heading>
+        <mui-h-stack class="route" aligny="center" alignx="space-between">
+          <mui-v-stack space="var(--space-000)">
+            <mui-body size="large" weight="bold">HND</mui-body>
+            <mui-body>Tokyo</mui-body>
+          </mui-v-stack>
+          <mui-icon-right-chevron size="small" color="var(--text-color)" aria-hidden="true"></mui-icon-right-chevron>
+          <mui-v-stack space="var(--space-000)">
+            <mui-body size="large" weight="bold">CTS</mui-body>
+            <mui-body>Sapporo</mui-body>
+          </mui-v-stack>
+        </mui-h-stack>
+        <mui-h-stack class="flight" alignx="space-between">
+          <mui-v-stack space="var(--space-050)">
+            <mui-body>Flight</mui-body><mui-body size="large" weight="bold">JL 501</mui-body>
+          </mui-v-stack>
+          <mui-v-stack space="var(--space-050)">
+            <mui-body>Gate</mui-body><mui-body size="large" weight="bold">12</mui-body>
+          </mui-v-stack>
+          <mui-v-stack space="var(--space-050)">
+            <mui-body>Seat</mui-body><mui-body size="large" weight="bold" aria-live="polite">7A</mui-body>
+          </mui-v-stack>
+        </mui-h-stack>
+      </mui-v-stack>
+      <mui-v-stack class="stub" space="var(--space-500)">
+        <div class="plane" aria-hidden="true"></div>
+        <mui-heading level="4" size="5">Choose your seat</mui-heading>
+        <mui-select label="Row 7" value="7A" options='[{"label":"7A · Window","value":"7A"},{"label":"7B · Middle","value":"7B"},{"label":"7C · Aisle","value":"7C"}]'></mui-select>
+        <mui-body size="small">Sample flight · For preview only</mui-body>
+      </mui-v-stack>
+    </mui-grid>`;
   const select = root.querySelector("mui-select");
-  select.addEventListener("change", () => root.querySelector("dd[aria-live]").textContent = select.value);
+  select.addEventListener("change", () => root.querySelector(".flight [aria-live]").textContent = select.value);
 }
 
 export function destinations(root) {
@@ -124,22 +149,24 @@ export function destinations(root) {
     ["Miyako", "MMY", "Cross the Irabu Bridge and spend the afternoon on the white sands of Yonaha Maehama."],
   ];
   root.innerHTML = `
-    <section class="sky"><ana-logo color="currentColor"></ana-logo></section>
-    <section class="guide">
-      <div aria-live="polite">
-        <small></small><h2></h2><p></p>
-      </div>
-      <mui-h-stack space="var(--space-200)">
+    <div class="sky"><ana-logo color="currentColor"></ana-logo></div>
+    <mui-h-stack class="guide" alignx="space-between" aligny="center" space="var(--space-500)" wrap>
+      <mui-v-stack aria-live="polite" space="var(--space-300)">
+        <mui-body size="small" weight="bold"></mui-body>
+        <mui-heading level="3" size="1"></mui-heading>
+        <mui-body class="description"></mui-body>
+      </mui-v-stack>
+      <mui-h-stack space="var(--space-200)" wrap>
         <mui-button variant="secondary">Previous</mui-button>
         <mui-button>Next island</mui-button>
       </mui-h-stack>
-    </section>`;
+    </mui-h-stack>`;
   let index = 0;
   const draw = () => {
     const [name, code, copy] = stops[index];
-    root.querySelector("small").textContent = `Island ${index + 1} of ${stops.length}  /  ${code}`;
-    root.querySelector("h2").textContent = name;
-    root.querySelector("p").textContent = copy;
+    root.querySelector("mui-body[size=small]").textContent = `Island ${index + 1} of ${stops.length}  /  ${code}`;
+    root.querySelector("mui-heading").textContent = name;
+    root.querySelector(".description").textContent = copy;
   };
   const [prev, next] = root.querySelectorAll("mui-button");
   prev.onclick = () => { index = (index + stops.length - 1) % stops.length; draw(); };
@@ -150,26 +177,34 @@ export function destinations(root) {
 export function vocabulary(root) {
   const words = [["木", "き", "Tree"], ["森", "もり", "Forest"], ["山", "やま", "Mountain"], ["川", "かわ", "River"]];
   root.innerHTML = `
-    <section class="lesson">
-      <sensei-logo></sensei-logo>
-      <h2>A walk in the woods</h2>
-      <p>Read the kanji aloud, then reveal its meaning.</p>
-      ${forest}
-    </section>
-    <mui-card>
-      <section class="flash">
-        <div aria-live="polite"><small></small><h3 lang="ja"></h3><p></p></div>
-        <mui-button></mui-button>
-      </section>
-    </mui-card>`;
+    <mui-grid class="columns" col="var(--columns)" space="5cqw" aligny="center">
+      <mui-v-stack class="lesson" space="var(--space-500)">
+        <sensei-logo></sensei-logo>
+        <mui-heading level="3" size="1">A walk in the woods</mui-heading>
+        <mui-body>Read the kanji aloud, then reveal its meaning.</mui-body>
+        ${forest}
+      </mui-v-stack>
+      <mui-card>
+        <mui-card-body>
+          <mui-v-stack class="flash" alignx="center">
+            <mui-v-stack aria-live="polite" space="var(--space-400)">
+              <mui-body size="small"></mui-body>
+              <mui-heading level="4" size="1" lang="ja"></mui-heading>
+              <mui-body size="large"></mui-body>
+            </mui-v-stack>
+            <mui-button></mui-button>
+          </mui-v-stack>
+        </mui-card-body>
+      </mui-card>
+    </mui-grid>`;
   const button = root.querySelector("mui-button");
   let index = 0;
   let revealed = false;
   const draw = () => {
     const [kanji, kana, meaning] = words[index];
-    root.querySelector("small").textContent = `Card ${index + 1} of ${words.length}`;
-    root.querySelector("h3").textContent = kanji;
-    root.querySelector(".flash p").textContent = revealed ? kana + " · " + meaning : "";
+    root.querySelector("mui-body[size=small]").textContent = `Card ${index + 1} of ${words.length}`;
+    root.querySelector(".flash mui-heading").textContent = kanji;
+    root.querySelector(".flash mui-body[size=large]").textContent = revealed ? kana + " · " + meaning : "";
     button.textContent = !revealed ? "Reveal meaning" : index === words.length - 1 ? "Start again" : "Next card";
   };
   button.onclick = () => {

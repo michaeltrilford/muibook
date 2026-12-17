@@ -32,15 +32,18 @@ class BrandShowcase extends HTMLElement {
       <story-template title="Brand showcase" description="Five ways to use Muibook. Pick a brand and try its components in light or dark mode." x-large>
         <section class="gallery">
           <nav aria-label="Brand previews">
-            ${brands.map(({id, name, title}) => {
-              const logo = id === "paperclip" ? "paperclip-punks-logo" : id + "-logo";
-              return `<button data-id="${id}" aria-label="${name} · ${title}" aria-controls="story">
-                <span class="art" aria-hidden="true"><${logo} color="currentColor"></${logo}></span>
-                <span class="caption">${name}</span>
-              </button>`;
-            }).join("")}
+            <mui-grid col="repeat(var(--brands), minmax(0,1fr))" space="clamp(6px,1.2cqw,20px)">
+              ${brands.map(({id, name, title}) => {
+                const logo = id === "paperclip" ? "paperclip-punks-logo" : id + "-logo";
+                return `<mui-button variant="tertiary" data-id="${id}" aria-controls="story">
+                  <span class="art" aria-hidden="true"><${logo} color="currentColor"></${logo}></span>
+                  <mui-body class="caption" size="small" weight="bold">${name}</mui-body>
+                  <span class="visually-hidden">${title}</span>
+                </mui-button>`;
+              }).join("")}
+            </mui-grid>
           </nav>
-          <header class="toolbar">
+          <mui-h-stack class="toolbar" alignx="space-between" aligny="center" wrap space="var(--space-300)">
             <mui-heading level="2" size="4" aria-live="polite"></mui-heading>
             <mui-button id="mode" variant="tertiary" size="small" icon-only
               aria-label="Dark preview mode" aria-pressed="false">
@@ -49,20 +52,24 @@ class BrandShowcase extends HTMLElement {
                 <mui-icon-moon slot="end"></mui-icon-moon>
               </mui-icon-toggle>
             </mui-button>
-          </header>
+          </mui-h-stack>
           <figure id="story"></figure>
         </section>
       </story-template>`;
     const scene = root.querySelector("figure");
     const mode = root.getElementById("mode");
-    const choices = root.querySelectorAll("nav button");
+    const choices = root.querySelectorAll("nav mui-button");
     const setMode = dark => {
       scene.dataset.theme = dark ? "dark" : "light";
       mode.querySelector("mui-icon-toggle").toggleAttribute("toggle", dark);
       mode.setAttribute("aria-pressed", String(dark));
     };
     const show = brand => {
-      choices.forEach(button => button.setAttribute("aria-pressed", button.dataset.id === brand.id));
+      choices.forEach((button, i) => {
+        const selected = button.dataset.id === brand.id;
+        button.setAttribute("aria-pressed", String(selected));
+        button.querySelector(".visually-hidden").textContent = brands[i].title + (selected ? ", selected" : "");
+      });
       const label = brand.name + " · " + brand.title;
       root.querySelector(".toolbar mui-heading").textContent = label;
       scene.setAttribute("aria-label", label);
