@@ -1,4 +1,4 @@
-import { reviewPrompt } from "./theme-review.js";
+import { contrastGuidance, reviewPrompt } from "./theme-review.js";
 import { applyBrand, savedBrand } from "../../local-components/theme/brand.js";
 import { defaultRadius, expressions, generateTheme, radiusPresets, themeCSS } from "../../../theme/generate.js";
 import base from "../../../../public/css/mui-brand.css?raw";
@@ -13,7 +13,7 @@ const themePrompt = (draft, theme) => [
   "Load it after the Muibook styles. " + `Set data-brand="${theme.id}" on <html> and keep data-theme="light" or "dark" in sync with the app’s theme preference.`,
   "Use Muibook components and semantic tokens. Preserve the existing layout and interactions.",
   ...(draft.font ? ["Check that the requested font is available in the app."] : []),
-  `Verify text contrast against WCAG ${draft.contrast} in both modes and check hover and focus states. Report any issues.`,
+  `Verify text contrast against ${contrastGuidance(draft.contrast)} in both modes and check hover and focus states. Report any issues.`,
   "Theme builder settings",
   JSON.stringify(draft, null, 2),
   "Theme CSS",
@@ -90,7 +90,7 @@ class BrandBuilder extends HTMLElement {
         .palette {padding:var(--space-400); background:var(--surface); border-radius:var(--card-radius);}
         .expression {display:grid; gap:var(--space-200);}
         #expression {min-width:0; flex:1 1 12rem;}
-        .palette [hidden] {display:none;}
+        .palette [hidden], #apca-hint[hidden] {display:none;}
         .handoff {background:var(--surface); border-radius:var(--card-radius); padding:var(--space-500);}
         .handoff > .row, .summary {gap:var(--space-400);}
         .summary [hidden], #status:empty {display:none;}
@@ -145,8 +145,9 @@ class BrandBuilder extends HTMLElement {
                   <mui-input id="font" label="Font family (optional)" placeholder="System font" size="small"></mui-input>
                   <div class="pair">
                     ${select("radius","Corner radius",corners)}
-                    ${select("contrast","Text contrast",[["AA","AA"],["AAA","AAA"]])}
+                    ${select("contrast","Text contrast",[["AA","AA"],["AAA","AAA"],["APCA","APCA"]])}
                   </div>
+                  <mui-body id="apca-hint" size="small" hidden>Experimental APCA targets absolute Lc 75 for regular text and 60 for large bold headings. Check font size and weight on your site. WCAG AA still applies.</mui-body>
                   <mui-body id="radii" size="small"></mui-body>
                   <mui-body size="small">Use a font available on your device or load it in your app. Applying saves one custom brand in this browser. Switch back from the brand menu.</mui-body>
                 </div>
@@ -218,7 +219,9 @@ class BrandBuilder extends HTMLElement {
       get("reviewed").toggleAttribute("checked", reviewed);
     };
     const updateSummary = (checking = false) => {
-      get("score").textContent = get("contrast").value + " token contrast";
+      const contrast = get("contrast").value;
+      get("apca-hint").hidden = contrast !== "APCA";
+      get("score").textContent = contrast === "APCA" ? "APCA token contrast (experimental)" : contrast + " token contrast";
       const ring = get("coverage-ring");
       if (!result) {
         ring.setAttribute("progress", "0");
@@ -240,7 +243,11 @@ class BrandBuilder extends HTMLElement {
     });
     const showReport = () => {
       if (!result || get("report").hidden) return;
-      get("report-table").innerHTML = `<table><caption>Weakest tested pairing per role · APCA is experimental</caption>
+      const apca = result.apcaChecks;
+      const apcaTable = apca ? `<table><caption>APCA · Weakest text pairs by absolute Lc</caption>
+        <thead><tr><th>Mode</th><th>Token</th><th>Against</th><th>Signed Lc</th><th>Target |Lc|</th><th>Result</th></tr></thead>
+        <tbody>${apca.map(c => `<tr><td>${c.mode}</td><td>${c.token}</td><td>${c.background}</td><td>${c.lc.toFixed(1)}</td><td>${c.target}</td><td>${Math.abs(c.lc) >= c.target ? "Met" : "Below target"}</td></tr>`).join("")}</tbody></table>` : "";
+      get("report-table").innerHTML = apcaTable + `<table><caption>${apca ? "WCAG AA" : "APCA is experimental"} · Weakest tested pairing per role by ratio</caption>
         <thead><tr><th>Mode</th><th>Token</th><th>Against</th><th>Ratio</th><th>Target</th><th>Lc</th></tr></thead>
         <tbody>${result.checks.map(c => `<tr><td>${c.mode}</td><td>${c.token}</td><td>${c.background}</td><td>${c.ratio.toFixed(2)}</td><td>${c.target}</td><td>${c.lc.toFixed(1)}</td></tr>`).join("")}</tbody></table>`;
     };
@@ -319,11 +326,15 @@ class BrandBuilder extends HTMLElement {
         const total = result.checks.length;
         const passed = result.checks.filter(c => c.ratio >= c.target).length;
         const ring = get("coverage-ring");
-        ring.setAttribute("progress", total ? 100 * passed / total : 0);
-        ring.setAttribute("color", total && passed === total ? "positive" : "attention");
+        const text = result.apcaChecks;
+        const met = text?.filter(c => Math.abs(c.lc) >= c.target).length;
+        const progress = text ? Math.min(met / text.length, passed / total) : passed / total;
+        ring.setAttribute("progress", total ? 100 * progress : 0);
+        ring.setAttribute("color", total && progress === 1 ? "positive" : "attention");
         const expression = expressionOptions.find(([key]) => key === params.expression)[1];
         const surface = result.modes.light.surface;
-        get("coverage").textContent = `${passed} of ${total} checks passed in light and dark · ${expression} · Light surface ${surface}`;
+        const counts = text ? `${met}/${text.length} text targets met · WCAG AA ${passed}/${total}` : `${passed} of ${total} checks passed in light and dark`;
+        get("coverage").textContent = `${counts} · ${expression} · Light surface ${surface}`;
         showReport();
       } catch (error) {
         result = null;

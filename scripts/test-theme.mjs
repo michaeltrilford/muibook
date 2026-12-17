@@ -106,6 +106,26 @@ for (const expression of ["tinted", "bold", "immersive", "surprise"]) {
     }
   }
 }
+// APCA picks its weakest background by magnitude, independently of WCAG.
+assert.ok(themeTools.find(t => t.name === "generate_theme").inputSchema.properties.contrast.enum.includes("APCA"));
+for (const expression of ["subtle", "tinted", "bold", "immersive", "surprise"]) {
+  for (const config of [blue, lime, args, { detailed: true, colour: "#ffffff" }]) {
+    const result = runTool("generate_theme", { ...config, expression, contrast: "APCA" });
+    assert.ok(result.checks.every(c => c.ratio >= c.target && [3, 4.5].includes(c.target)));
+    assert.equal(result.apcaChecks.length, result.checks.filter(c => c.target === 4.5).length);
+    for (const check of result.apcaChecks) {
+      const t = result.modes[check.mode];
+      const { lc } = runTool("check_contrast", { foreground: t[check.token], background: t[check.background] });
+      assert.equal(check.lc, lc);
+      assert.equal(check.target, check.token === "heading-text-color" ? 60 : 75);
+      assert.ok(Math.abs(lc) >= check.target, check.token + " " + lc);
+    }
+  }
+}
+const perceptual = runTool("generate_theme", { colour: "#635BFF", contrast: "APCA" });
+assert.notEqual(perceptual.css, compact.css);
+assert.equal(perceptual.aaPassed, compact.checksPassed);
+assert.equal(perceptual.checksPassed, perceptual.checksTotal);
 const roll = variation => runTool("generate_theme", { ...lime, expression: "surprise", variation });
 const first = roll(7);
 assert.equal(first.css, roll(7).css);

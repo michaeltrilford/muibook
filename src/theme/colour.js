@@ -48,11 +48,13 @@ function inGamutTone(lightness, hue, chroma) {
   return hex(render(low));
 }
 
-export function surfacePalette(seed, dark, expression, variation) {
+export function surfacePalette(seed, dark, expression, variation, apca = false) {
+  // Reserve enough lightness for dark body text at Lc 75 even on deep insets.
+  const lightInset = apca ? 0.86 : 0.745;
   if (expression === "subtle") {
     return { page: dark ? 0.235 : 0.91,
       elevated: dark ? [0.295, 0.345, 0.39, 0.435] : [0.935, 0.96, 0.98, 1],
-      recessed: dark ? [0.215, 0.195, 0.115, 0.075] : [0.895, 0.88, 0.82, 0.79],
+      recessed: dark ? [0.215, 0.195, 0.115, 0.075] : apca ? [0.90, 0.89, 0.875, lightInset] : [0.895, 0.88, 0.82, 0.79],
       tone: lightness => surfaceTone(seed, lightness) };
   }
   const [l, a, b] = sRGB.to(OKLab, rgb(seed));
@@ -64,11 +66,11 @@ export function surfacePalette(seed, dark, expression, variation) {
   // Keep room for four elevations and four insets. A seed already in the
   // page range can be used unchanged, including highlighter greens.
   const page = tinted ? (dark ? 0.25 : 0.91)
-    : dark ? Math.max(0.24, Math.min(0.34, l)) : Math.max(0.8, Math.min(0.94, l));
+    : dark ? Math.max(0.24, Math.min(0.34, l)) : Math.max(apca ? 0.90 : 0.8, Math.min(0.94, l));
   const steps = (end, fractions = [0.18, 0.4, 0.68, 1]) => fractions.map(f => page + (end - page) * f);
   // Allow for the drop in luminance when a bright page transitions to a calmer card.
   const elevated = dark ? steps(0.425) : steps(0.99, [0.32, 0.55, 0.78, 1]);
-  const recessed = steps(dark ? 0.1 : 0.745);
+  const recessed = steps(dark ? 0.1 : lightInset);
   const cardChroma = expression === "bold" ? Math.min(dark ? 0.12 : 0.055, chroma * 0.7) : chroma;
   return {
     page, elevated, recessed,

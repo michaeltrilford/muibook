@@ -18,7 +18,7 @@ export function generateTheme({
 }) {
   if (typeof brand !== "string" || !/^[\p{L}\p{N} .&_-]{1,60}$/u.test(brand) || !brand.trim()) throw Error("Enter a short brand name.");
   if (typeof font !== "string" || !/^[\p{L}\p{N} _-]{0,64}$/u.test(font)) throw Error("Enter one font family name.");
-  if (!["roles", "ramp"].includes(palette) || !["AA", "AAA"].includes(contrast)) throw Error("Invalid palette or contrast target.");
+  if (!["roles", "ramp"].includes(palette) || !["AA", "AAA", "APCA"].includes(contrast)) throw Error("Invalid palette or contrast target.");
   if (!expressions.includes(expression)) throw Error("Choose a brand expression.");
   if (!Number.isInteger(variation) || variation < 0 || variation > 359) throw Error("Choose a variation from 0 to 359.");
   if (typeof radius !== "string" || !Object.hasOwn(radiusPresets, radius)) {
@@ -37,12 +37,17 @@ export function generateTheme({
   radiusSteps.forEach((size, i) => primitives["radius-" + size] = radiusPresets[radius][i] + "px");
   const modes = {};
   const checks = [];
-  const minimum = threshold(contrast);
+  const apca = contrast === "APCA";
+  const minimum = threshold(apca ? "AA" : contrast);
+  const apcaChecks = [];
+  // Typography assumptions for generated roles, independent of rendered font metrics.
+  const regularLc = 75;
+  const headingLc = 60;
   for (const mode of ["light", "dark"]) {
     const t = modes[mode] = {};
     const dark = mode === "dark";
     const shade = n => dark ? 1000 - n : n;
-    const { page, elevated, recessed, tone: surface } = surfacePalette(primary(500), dark, expression, variation);
+    const { page, elevated, recessed, tone: surface } = surfacePalette(primary(500), dark, expression, variation, apca);
     t.surface = surface(page);
     for (const [i, level] of [50, 100, 200, 300].entries()) {
       t["surface-elevated-" + level] = surface(elevated[i]);
@@ -64,7 +69,16 @@ export function generateTheme({
       const readings = foreground => backs.map(name => ({
         background: name, ...read(foreground, t[name]),
       }));
-      const passes = foreground => backs.every(name => read(foreground, t[name]).ratio >= target);
+      const lcTarget = apca && target === minimum ? (key === "heading-text-color" ? headingLc : regularLc) : 0;
+      // Fixed surfaces can limit even black or white. Aim for the best possible
+      // magnitude there, but report the original target so misses stay visible.
+      const attainable = lcTarget && Math.min(lcTarget, Math.max(...[0, 1000].map(i =>
+        Math.min(...readings(scale(i)).map(c => Math.abs(c.lc)))
+      )));
+      const passes = foreground => backs.every(name => {
+        const reading = read(foreground, t[name]);
+        return reading.ratio >= target && (!lcTarget || Math.abs(reading.lc) >= attainable);
+      });
       let found = nearest(scale, shade(start), passes);
       if (!found) throw Error("Cannot resolve " + key + " in " + mode);
       // Use the remaining accessible range for emphasis instead of stopping
@@ -74,7 +88,12 @@ export function generateTheme({
         found = nearest(scale, preferred, passes);
       }
       t[key] = found.hex;
-      const weakest = readings(found.hex).reduce((a,b) => a.ratio < b.ratio ? a : b);
+      const pairs = readings(found.hex);
+      if (lcTarget) {
+        const low = pairs.reduce((a, b) => Math.abs(a.lc) < Math.abs(b.lc) ? a : b);
+        apcaChecks.push({ mode, token: key, background: low.background, lc: low.lc, target: lcTarget });
+      }
+      const weakest = pairs.reduce((a,b) => a.ratio < b.ratio ? a : b);
       checks.push({ mode, token: key, strength: found.strength, target, ...weakest });
     }
     assign("heading-text-color", primary, 880);
@@ -85,7 +104,10 @@ export function generateTheme({
     // Test the label on its fill. Only the visible edge needs to stand
     // out from surrounding surfaces, so preserve the seed when possible.
     const ink = read("#ffffff", primary(500)).ratio > read("#000000", primary(500)).ratio ? 0 : 1000;
-    const readable = colour => read(primary(ink), colour).ratio >= minimum;
+    const readable = colour => {
+      const label = read(primary(ink), colour);
+      return label.ratio >= minimum && (!apca || Math.abs(label.lc) >= regularLc);
+    };
     const normal = nearest(primary, 500, readable);
     const shift = ink === 0 ? 70 : -70;
     const preferred = normal.strength + shift;
@@ -158,14 +180,18 @@ export function generateTheme({
       assign(prefix + "-text", scale, 680, backs);
       for (const part of ["icon", "border-color"]) assign(prefix + "-" + part, scale, 560, backs, 3);
       if (role !== "neutral") assign("text-color-" + role, scale, 600);
-      if (role !== "info") t["badge-background-" + role] = scale(130);
+      if (role !== "info") {
+        // Badges share dark ink in both modes. Lighten only fills that need it.
+        const fill = apca ? nearest(scale, 130, colour => read("#000000", colour).lc >= regularLc).hex : scale(130);
+        t["badge-background-" + role] = fill;
+      }
     }
     assign("badge-text-color", primary, dark ? 60 : 940, Object.keys(t).filter(k => k.startsWith("badge-background-")));
     assign("text-color", primary, 945, [...surfaces, ...Object.keys(t).filter(k => /^feedback-.*-background$/.test(k))]);
   }
   const id = "brand-" + (brand.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "custom");
   const css = themeCSS(id, primitives, modes);
-  return { brand, id, primitives, modes, checks, css };
+  return { brand, id, primitives, modes, checks, css, ...(apca && { apcaChecks }) };
 }
 
 function luminance(c) {

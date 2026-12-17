@@ -17,7 +17,7 @@ export const themeTools = [
       colour: colours, palette: choice("roles", "ramp"), brand: { type: "string" }, font: { type: "string" },
       expression: { ...choice(...expressions), default: "subtle" },
       variation: { type: "integer", minimum: 0, maximum: 359, default: 30, description: "Hue rotation in degrees for a repeatable surprise surface palette." },
-      radius: { ...choice(...Object.keys(radiusPresets)), default: defaultRadius }, contrast: choice("AA", "AAA"),
+      radius: { ...choice(...Object.keys(radiusPresets)), default: defaultRadius }, contrast: choice("AA", "AAA", "APCA"),
     }, "colour"),
   },
   {
@@ -45,6 +45,13 @@ export function runTool(name, args, onTheme) {
   onTheme?.(result);
   if (args.detailed === true) return result;
   const { brand, id, css, checks } = result;
-  return { brand, id, css, checksPassed: checks.length, contrast: args.contrast ?? "AA",
+  const passed = checks.filter(c => c.ratio >= c.target).length;
+  if (result.apcaChecks) {
+    const text = result.apcaChecks;
+    return { brand, id, css, contrast: "APCA", checksPassed: text.filter(c => Math.abs(c.lc) >= c.target).length,
+      checksTotal: text.length, aaPassed: passed, aaTotal: checks.length,
+      scope: "Experimental APCA text targets with WCAG AA checks. Verify rendered font sizes and weights." };
+  }
+  return { brand, id, css, checksPassed: passed, contrast: args.contrast ?? "AA",
     scope: "Light and dark role checks. Text uses the selected target, non-text uses 3:1. Verify final component states and backgrounds separately." };
 }
