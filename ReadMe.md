@@ -201,6 +201,35 @@ Install [es6-string-html](https://marketplace.visualstudio.com/items?itemName=To
 
 ---
 
+## Generate a theme
+
+Import the Theme Builder engine separately in a browser or Node.js. It runs locally and returns both colour modes without registering components or saving anything.
+
+```js
+import { generateTheme } from "@muibook/components/theme";
+
+const settings = {
+  brand: "Studio",
+  colour: ["#635BFF", "#008878"],
+  expression: "bold",
+  contrast: "AA",
+};
+const theme = generateTheme(settings);
+
+// In the browser, load the generated CSS after the Muibook styles.
+const style = document.createElement("style");
+style.textContent = theme.css;
+document.head.append(style);
+document.documentElement.dataset.brand = theme.id;
+document.documentElement.dataset.theme = "light"; // or "dark"
+```
+
+Use one to three six-digit hex colours for primary, secondary and accent roles. With `palette: "ramp"`, supply up to 12 colours from light to dark. Import `expressions`, `radiusPresets` and `defaultRadius` to populate controls. For `expression: "surprise"`, store the integer `variation` from 0 to 359 with the settings to reproduce a roll.
+
+Check `theme.checks` using `ratio >= target` before rounding. The experimental APCA option also returns `theme.apcaChecks` for comparing `Math.abs(lc) >= target`. These results cover token pairs. Review rendered components separately.
+
+For editable saved themes, keep the input settings, package version, generated `id` and CSS together. Use the saved CSS to preserve the appearance across generator upgrades.
+
 ## Style Dictionary
 
 - npm run token-build

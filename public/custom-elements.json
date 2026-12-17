@@ -10789,13 +10789,6 @@
               "description": "Border value passed to the internal preview dialog for custom border styling."
             },
             {
-              "name": "ring",
-              "type": {
-                "text": "boolean"
-              },
-              "description": "Enable a glowing animated stroke variant for the prompt surface."
-            },
-            {
               "name": "ring-start",
               "type": {
                 "text": "string"

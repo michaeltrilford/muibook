@@ -1,6 +1,6 @@
 {
   "name": "@muibook/components",
-  "version": "27.2.0",
+  "version": "27.3.0",
   "type": "module",
   "description": "A library of MUI-based design system components.",
   "author": "Michael Trilford",
@@ -16,6 +16,10 @@
   "module": "./dist/esm/index.js",
   "types": "./dist/types/index.d.ts",
   "exports": {
+    "./theme": {
+      "types": "./dist/types/theme/index.d.ts",
+      "import": "./dist/esm/theme/index.js"
+    },
     "./utils/part-map": {
       "import": "./dist/esm/utils/part-map/index.js",
       "types": "./dist/types/utils/part-map/index.d.ts"
@@ -755,7 +759,9 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:json-rules && npm run sync-skills && npm run build:agent && npm run cem && npm run build:muibook-skill && npm run build:knowledge-indexes && rm -rf dist && tsc && vite build && npm run copy-cem && npm run copy-knowledge && npm run copy-knowledge:redactd-canvas",
+    "build": "npm run build:json-rules && npm run sync-skills && npm run build:agent && npm run cem && npm run build:muibook-skill && npm run build:knowledge-indexes && rm -rf dist && tsc && vite build && npm run build:theme && npm run copy-cem && npm run copy-knowledge && npm run copy-knowledge:redactd-canvas",
+    "build:theme": "esbuild src/theme/generate.js --bundle --format=esm --target=es2020 --minify --legal-comments=inline --outfile=dist/esm/theme/index.js && mkdir -p dist/types/theme && cp src/theme/generate.d.ts dist/types/theme/index.d.ts",
+    "test:theme": "node scripts/test-theme.mjs && node scripts/test-theme-export.mjs",
     "build:agent": "node scripts/build-agent-knowledge.mjs",
     "build:json-rules": "node scripts/build-json-rules.mjs",
     "preview": "vite preview",
@@ -778,6 +784,7 @@
     "dist/esm/index.js",
     "dist/esm/components",
     "dist/esm/utils",
+    "dist/esm/theme",
     "dist/esm/agent",
     "dist/esm/knowledge",
     "dist/esm/css",
@@ -786,6 +793,7 @@
     "dist/types/index.d.ts",
     "dist/types/components",
     "dist/types/utils",
+    "dist/types/theme",
     "dist/types/agent",
     "dist/types/knowledge",
     "dist/types/tokens",

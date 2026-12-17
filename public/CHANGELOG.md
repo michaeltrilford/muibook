@@ -1,5 +1,21 @@
 ## Header [Start]
 
+## v27.3.0
+
+_Status: Upcoming_
+
+## Header [End]
+
+### Added
+
+- Generate light and dark themes with the same engine as Theme Builder using `@muibook/components/theme`. Includes scoped CSS, token contrast results and TypeScript declarations.
+
+### Fixed & Improved
+
+- Removed the duplicate `ring` entry for `mui-prompt` in the custom elements manifest. Its boolean default remains `false`.
+
+## Header [Start]
+
 ## v27.2.0
 
 _Status: Released_

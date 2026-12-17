@@ -146,11 +146,6 @@ export const muiApi = {
         description: "Selects the mapping of top mesh color positions.",
       },
       {
-        name: "ring",
-        type: { text: "boolean" },
-        description: "Enable a glowing animated stroke variant for the prompt surface.",
-      },
-      {
         name: "ring-start",
         type: { text: "string" },
         description: "Overrides the start color of the glowing animated stroke.",
