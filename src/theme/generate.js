@@ -147,9 +147,13 @@ export function generateTheme({
       neutral: secondary, info: accent, positive: ramp("#15803d"), warning: ramp("#d97706"), attention: ramp("#dc2626"),
     })) {
       const prefix = "feedback-" + role;
-      t[prefix + "-seed"] = scale(500);
-      t[prefix + "-background"] = surfaceTone(scale(500), dark ? 0.25 : 0.92, 0.055);
-      t[prefix + "-action-background"] = surfaceTone(scale(500), dark ? 0.3 : 0.87, 0.065);
+      const seed = scale(500);
+      t[prefix + "-seed"] = seed;
+      // Tint neutral Info fills with the page hue while preserving the accent for ink.
+      const neutralInfo = role === "info" && expression !== "subtle" && /^#(..)\1\1$/i.test(seed);
+      const fillSeed = neutralInfo ? t.surface : seed;
+      t[prefix + "-background"] = surfaceTone(fillSeed, dark ? 0.25 : 0.92, 0.055);
+      t[prefix + "-action-background"] = surfaceTone(fillSeed, dark ? 0.3 : 0.87, 0.065);
       const backs = [prefix + "-background", prefix + "-action-background"];
       assign(prefix + "-text", scale, 680, backs);
       for (const part of ["icon", "border-color"]) assign(prefix + "-" + part, scale, 560, backs, 3);

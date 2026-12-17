@@ -60,7 +60,7 @@ export function surfacePalette(seed, dark, expression, variation) {
   const tinted = expression === "tinted";
   const hue = Math.atan2(b, a) + (surprise ? variation * Math.PI / 180 : 0);
   const saturation = Math.hypot(a, b);
-  const chroma = surprise ? 0.19 : tinted ? Math.min(0.075, saturation * 0.5) : saturation;
+  const chroma = surprise ? 0.19 : tinted ? Math.min(0.075, saturation * 0.75) : saturation;
   // Keep room for four elevations and four insets. A seed already in the
   // page range can be used unchanged, including highlighter greens.
   const page = tinted ? (dark ? 0.25 : 0.91)
@@ -69,12 +69,12 @@ export function surfacePalette(seed, dark, expression, variation) {
   // Allow for the drop in luminance when a bright page transitions to a calmer card.
   const elevated = dark ? steps(0.425) : steps(0.99, [0.32, 0.55, 0.78, 1]);
   const recessed = steps(dark ? 0.1 : 0.745);
+  const cardChroma = expression === "bold" ? Math.min(dark ? 0.12 : 0.055, chroma * 0.7) : chroma;
   return {
     page, elevated, recessed,
     tone(lightness) {
-      // Bold gives cards a calmer surface. Immersive carries the colour through.
-      const soften = lightness > page && (expression === "bold" || surprise);
-      return inGamutTone(lightness, hue, soften ? Math.min(0.04, chroma * 0.35) : chroma);
+      // Only Bold softens raised surfaces. Surprise keeps the rolled hue at every depth.
+      return inGamutTone(lightness, hue, lightness > page ? cardChroma : chroma);
     },
   };
 }

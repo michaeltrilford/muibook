@@ -971,7 +971,7 @@ class MuiInput extends HTMLElement {
           font-variant-numeric: tabular-nums;
         }
         input.size-x-small {
-          --input-focus-outline-default: var(--outline-thin);
+          --input-focus-outline-default: var(--stroke-size-200) var(--stroke-solid) var(--outline-color);
           min-height: var(--action-size-x-small);
           padding-block-start: var(--input-padding-block-start, var(--input-padding-block, var(--space-050)));
           padding-block-end: var(--input-padding-block-end, var(--input-padding-block, var(--space-050)));
@@ -991,7 +991,7 @@ class MuiInput extends HTMLElement {
           padding-inline-end: calc(var(--input-inline-padding-end-current) + var(--input-inside-after-space, 0px) + var(--input-inline-gap));
         }
         input.size-small {
-          --input-focus-outline-default: var(--outline-thin);
+          --input-focus-outline-default: var(--stroke-size-200) var(--stroke-solid) var(--outline-color);
           min-height: var(--action-size-small);
           --input-padding-inline-start-default: calc(var(--space-200) + var(--stroke-size-100));
           --input-padding-inline-end-default: calc(var(--space-200) + var(--stroke-size-100));

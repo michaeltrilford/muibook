@@ -445,7 +445,7 @@ class MuiSelect extends HTMLElement {
           display: none;
         }
         select.size-x-small {
-          --select-focus-outline-default: var(--outline-thin);
+          --select-focus-outline-default: var(--stroke-size-200) var(--stroke-solid) var(--outline-color);
           min-height: var(--action-size-x-small);
           --select-padding-block-start-default: var(--space-050);
           --select-padding-block-end-default: var(--space-050);
@@ -456,7 +456,7 @@ class MuiSelect extends HTMLElement {
           border-radius: var(--form-radius-x-small);
         }
         select.size-small {
-          --select-focus-outline-default: var(--outline-thin);
+          --select-focus-outline-default: var(--stroke-size-200) var(--stroke-solid) var(--outline-color);
           min-height: var(--action-size-small);
           --select-padding-block-start-default: var(--space-100);
           --select-padding-block-end-default: var(--space-100);

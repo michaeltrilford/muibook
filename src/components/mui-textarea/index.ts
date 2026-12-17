@@ -269,7 +269,7 @@ class MuiTextarea extends HTMLElement {
           --textarea-padding-inline-current: var(--space-300);
         }
         textarea.size-x-small {
-          --textarea-focus-outline-default: var(--outline-thin);
+          --textarea-focus-outline-default: var(--stroke-size-200) var(--stroke-solid) var(--outline-color);
           --textarea-font-size-current: var(--text-font-size-xs);
           --textarea-line-height-current: var(--text-line-height-xs);
           --textarea-padding-block-current: var(--space-050);
@@ -277,7 +277,7 @@ class MuiTextarea extends HTMLElement {
           border-radius: var(--form-radius-x-small);
         }
         textarea.size-small {
-          --textarea-focus-outline-default: var(--outline-thin);
+          --textarea-focus-outline-default: var(--stroke-size-200) var(--stroke-solid) var(--outline-color);
           --textarea-font-size-current: var(--text-font-size-s);
           --textarea-line-height-current: var(--text-line-height-s);
           --textarea-padding-block-current: calc(var(--space-100) - (var(--stroke-size-100) / 2));

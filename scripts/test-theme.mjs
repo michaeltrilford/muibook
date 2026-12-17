@@ -77,10 +77,21 @@ for (const colour of ["#ffd35c", "#635bff"]) {
 }
 // Old saved drafts and explicit Subtle must continue to generate identical CSS.
 assert.equal(runTool("generate_theme", { ...args, expression: "subtle" }).css, theme.css);
+const blue = { detailed: true, colour: ["#0000ff", "#000000", "#ffffff"] };
+const purple = runTool("generate_theme", { ...blue, expression: "surprise", variation: 30 });
+assert.equal(purple.modes.light.surface, "#c2b0ff");
+for (const t of Object.values(purple.modes)) {
+  assert.equal(t["input-background"], t["surface-elevated-100"]);
+  assert.equal(t["feedback-info-seed"], "#ffffff");
+  for (const key of ["input-background", "feedback-info-background"]) {
+    const [r, g, b] = t[key].slice(1).match(/../g).map(channel => parseInt(channel, 16));
+    assert.ok(b > r && r > g, key + " retains the rolled purple hue");
+  }
+}
 const lime = { detailed: true, colour: "#B6FF00" };
 for (const expression of ["tinted", "bold", "immersive", "surprise"]) {
   for (const contrast of ["AA", "AAA"]) {
-    for (const config of [lime, args, { detailed: true, palette: "ramp", colour: ["#ffffff", "#000000"] }]) {
+    for (const config of [lime, blue, args, { detailed: true, palette: "ramp", colour: ["#ffffff", "#000000"] }]) {
       const result = runTool("generate_theme", { ...config, expression, contrast });
       assert.deepEqual(Object.keys(result.modes), ["light", "dark"]);
       assert.equal(result.checks.length, theme.checks.length);
