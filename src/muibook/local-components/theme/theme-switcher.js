@@ -1,3 +1,5 @@
+import { savedBrand } from "./brand.js";
+
 class ThemeSwitcher extends HTMLElement {
   constructor() {
     super();
@@ -52,10 +54,20 @@ class ThemeSwitcher extends HTMLElement {
     };
   }
 
-  connectedCallback() {
+  refreshBrand = () => {
+    if (savedBrand) this.brandCapabilities.custom = { theme: true };
     this.render();
     this.setupListeners();
     this.applySettings();
+  };
+
+  connectedCallback() {
+    window.addEventListener("muibook-brand-applied", this.refreshBrand);
+    this.refreshBrand();
+  }
+
+  disconnectedCallback() {
+    window.removeEventListener("muibook-brand-applied", this.refreshBrand);
   }
 
   render() {
@@ -91,6 +103,7 @@ class ThemeSwitcher extends HTMLElement {
             {"value": "sensei", "label": "Sensei"},
             {"value": "jal", "label": "JAL"},
             {"value": "ana", "label": "ANA"}
+            ${savedBrand ? ',{"value":"custom","label":"Custom"}' : ""}
           ]'>
         </mui-select>
       </mui-grid>

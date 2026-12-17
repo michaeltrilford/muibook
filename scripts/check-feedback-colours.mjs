@@ -1,0 +1,278 @@
+// Run with node scripts/check-feedback-colours.mjs --brands to include all migrated brands’ component pairs. Set CHROME_BIN outside macOS.
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const brands = ["mui", "ana", "jal", "paperclip", "sensei"];
+const files = ["public/css/mui-brand.css", "public/css/mui-tokens.css",
+  ...brands.slice(1).flatMap(brand => ["brand", "index"].map(name => `src/muibook/css/themes/${brand}/${name}.css`)),
+  "src/muibook/css/app-theme.css"];
+
+// Resolve the CSS cascade and gamut-map into sRGB without screenshots.
+function sample(brands, componentBrands) {
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const root = document.documentElement;
+  const probe = document.createElement("span");
+  document.body.append(probe);
+  function rgb(token, backdrop) {
+    const value = getComputedStyle(root).getPropertyValue(token).trim();
+    if (!CSS.supports("color", value)) throw Error(token + " is invalid: " + value);
+    probe.style.color = "var(" + token + ")";
+    ctx.clearRect(0, 0, 1, 1);
+    if (backdrop) {
+      ctx.fillStyle = "rgb(" + backdrop.join(",") + ")";
+      ctx.fillRect(0, 0, 1, 1);
+    }
+    ctx.fillStyle = getComputedStyle(probe).color;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+    if (a !== 255) throw Error(token + " requires a backdrop");
+    return [r, g, b];
+  }
+  const pairs = [];
+  for (const brand of brands) {
+    root.dataset.brand = brand;
+    for (const theme of ["light", "dark"]) {
+      root.dataset.theme = theme;
+      for (const bg of ["surface-elevated-100", "progress-track-background"]) {
+        pairs.push({ brand, theme, role: "app-contrast-positive", fg: "graphic", bg,
+          ink: rgb("--app-contrast-positive"), surface: rgb("--" + bg) });
+      }
+      const check = (role, bg, fg = "text", backdrop) => {
+        const surface = rgb("--" + bg, backdrop && rgb("--" + backdrop));
+        pairs.push({ brand, theme, role, fg, bg, backdrop, ink: rgb("--" + role, surface), surface });
+      };
+      if (brand === "mui") {
+        for (const surface of ["surface", "surface-elevated-100"]) {
+          for (const role of ["info", "positive", "warning", "attention", "secondary"]) {
+            check("text-color-" + role, surface);
+          }
+          check("outline-color", surface, "graphic");
+          check("form-default-border-color", surface, "graphic");
+          for (const state of ["", "-hover", "-focus"]) {
+            check("action-secondary-border-color" + state, "action-secondary-background" + state, "graphic", surface);
+          }
+        }
+        for (const state of ["", "-hover", "-focus"]) {
+          check("action-attention-text-color" + state, "action-attention-background" + state);
+          check("form-default-placeholder-color" + state, "input-background");
+        }
+        for (const type of ["default", "success", "warning", "error"]) {
+          for (const state of ["", "-hover"]) {
+            check("form-" + type + "-text-color" + state, "input-background");
+            check("form-" + type + "-border-color" + state, "input-background", "graphic");
+          }
+        }
+      }
+      if (componentBrands.includes(brand)) {
+        const surfaces = ["surface", ...["elevated", "recessed"].flatMap(type =>
+          [50, 100, 200, 300].map(level => "surface-" + type + "-" + level))];
+        if (brand === "paperclip") {
+          const base = rgb(theme === "light" ? "--white" : "--blue");
+          for (const surface of surfaces) {
+            if (String(rgb("--" + surface)) !== String(base)) throw Error("Paperclip Punks must stay flat in " + theme + " at " + surface);
+          }
+        }
+        if (brand === "sensei") {
+          // Nested cards share the parent card's elevated fill.
+          check("border-color", "surface-elevated-100", "graphic");
+          check("border-color", "surface", "graphic");
+          const levels = ["surface-recessed-300", "surface-recessed-200", "surface-recessed-100",
+            "surface-recessed-50", "surface", "surface-elevated-50", "surface-elevated-100",
+            "surface-elevated-200", "surface-elevated-300"].map(key => luminance(rgb("--" + key)));
+          if (levels.some((value, i) => i && value <= levels[i - 1])) throw Error("Sensei surface order in " + theme);
+          for (const bg of ["app-navbar-surface", "app-navbar-surface-100", "app-container-surface",
+            "app-story-card", "app-story-canvas-100", "app-rail-background", "app-story-wallet-card"]) {
+            for (const fg of ["text-color", "text-color-secondary", "app-heading-color", "link-text-color-default"]) check(fg, bg);
+            for (const fg of ["outline-color", "icon-color-default"]) check(fg, bg, "graphic");
+          }
+          for (const bg of ["app-navbar-surface", "app-navbar-surface-100"]) {
+            check("app-logo-color", bg, "graphic");
+            check("app-nav-accent", bg);
+            check("app-navbar-section-chevron", bg, "graphic");
+          }
+          for (const bg of ["menu-background", "addon-background", "range-input-bubble-background",
+            "chip-background", "chip-background-hover", "chip-background-focus", "chip-background-menu"]) {
+            check("text-color", bg);
+            check("icon-color-default", bg, "graphic");
+          }
+          check("menu-section-header", "menu-background");
+          for (const bg of ["drawer-background", "dialog-background", "slat-card-background",
+            "slat-card-background-hover", "action-avatar-background", "action-avatar-background-hover"]) {
+            check("text-color", bg);
+            check("heading-text-color", bg);
+          }
+          for (const state of ["", "-hover", "-focus"]) {
+            check("chip-icon-fill", "chip-background" + state, "graphic");
+            for (const bg of ["black", "white"]) {
+              check("action-overlay-text-color" + state, "action-overlay-background" + state, "text", bg);
+            }
+          }
+          for (const bg of ["code-background", "code-background-surface", "dropdown-button-background-hover",
+            "chip-input-background", "chip-dismiss-action-background"]) {
+            check("text-color", bg);
+          }
+          for (const name of ["purple", "violet", "pink", "magenta", "red", "orange", "amber", "yellow",
+            "lime", "green", "teal", "cyan", "blue", "indigo"]) {
+            check("badge-text-color", "badge-background-" + name);
+            check("text-color", "avatar-background-" + name);
+          }
+          check("badge-text-color", "badge-background-grey");
+          for (const bg of ["black", "white"]) check("badge-text-color-overlay", "badge-background-overlay", "text", bg);
+          for (const role of ["neutral", "positive", "warning", "attention"]) {
+            check("text-color", "avatar-background-" + role);
+          }
+          for (const fg of ["radio-border-color", "radio-border-color-hover", "radio-border-color-checked",
+            "radio-dot-color-checked"]) check(fg, "radio-background", "graphic");
+          for (const state of ["background-active", "success-color", "warning-color", "error-color"]) {
+            check("stepper-icon-color", "stepper-" + state, "graphic");
+          }
+          for (const surface of surfaces) {
+            for (const fg of ["form-default-border-color", "checkbox-background-checked", "radio-border-color",
+              "radio-border-color-checked", "switch-track-background", "switch-track-background-checked",
+              "range-input-thumb-color", "stepper-border-color", "action-attention-background",
+              "progress-bar-background", "progress-bar-background-positive", "progress-bar-background-warning",
+              "progress-bar-background-attention"]) check(fg, surface, "graphic");
+            for (const state of ["-hover", "-focus"]) {
+              check("action-attention-background" + state, surface, "graphic");
+              check("outline-color", "action-secondary-background" + state, "graphic", surface);
+              check("outline-color", "action-tertiary-background" + state, "graphic", surface);
+            }
+            check("media-player-range-color", "media-player-range-track-color", "graphic", surface);
+            check("range-input-accent-color", "range-input-track-color", "graphic", surface);
+            check("range-input-thumb-color", "range-input-track-color", "graphic", surface);
+            for (const type of ["success", "warning", "error"]) {
+              check("form-" + type + "-border-color", surface, "graphic");
+            }
+          }
+        }
+        if (["ana", "jal", "sensei"].includes(brand)) {
+          if (brand === "jal" || brand === "sensei") {
+            check("app-floating-menu-color", "app-floating-menu-background");
+            check("app-floating-menu-color", "app-floating-menu-background-hover");
+          }
+          check("app-heading-color", "app-container-surface");
+          check("app-nav-accent", "app-navbar-surface");
+          check("app-navbar-section-chevron", "app-navbar-surface", "graphic");
+          check("app-story-snippet-code-text", "app-story-snippet-code-bg");
+          check("tab-text-color-active", "app-story-tab-bar-background-active");
+          check("tab-text-color", "app-story-tab-bar-background");
+          check("tab-background-active", "tab-background", "graphic");
+          check("tab-background-active", "surface-elevated-100", "graphic");
+          if (String(rgb("--tab-background")) === String(rgb("--surface-elevated-100"))) {
+            throw Error(brand + " tab track matches the card in " + theme);
+          }
+          for (const surface of surfaces) {
+            for (const state of ["", "-hover", "-focus"]) {
+              check("action-primary-background" + state, surface, "graphic");
+              check("action-secondary-border-color" + state, surface, "graphic");
+            }
+          }
+          for (const role of ["neutral", "info", "positive", "warning", "attention"]) {
+            check("text-color", "feedback-" + role + "-background");
+          }
+        }
+        for (const surface of surfaces) {
+          for (const name of ["text-color", "text-color-info", "text-color-positive", "text-color-warning",
+            "text-color-attention", "text-color-secondary", "heading-text-color", "link-text-color-default",
+            "link-text-color-default-hover", "link-text-color-default-focus", "stepper-text-color-active"]) {
+            check(name, surface);
+          }
+          for (const name of ["icon-color-default", "outline-color", "action-secondary-border-color"]) {
+            check(name, surface, "graphic");
+          }
+          for (const type of ["primary", "secondary", "tertiary", "attention"]) {
+            for (const state of ["", "-hover", "-focus"]) {
+              check("action-" + type + "-text-color" + state, "action-" + type + "-background" + state, "text", surface);
+            }
+          }
+        }
+        for (const type of ["default", "success", "warning", "error"]) {
+          for (const state of ["", "-hover"]) {
+            check("form-" + type + "-text-color" + state, "input-background");
+            check("form-" + type + "-border-color" + state, "input-background", "graphic");
+          }
+        }
+        for (const state of ["", "-hover", "-focus"]) check("form-default-placeholder-color" + state, "input-background");
+        for (const role of ["neutral", "positive", "warning", "attention"]) check("badge-text-color", "badge-background-" + role);
+        for (const state of ["", "-active"]) {
+          check("tab-text-color" + state, "tab-background" + state);
+          check("tab-icon" + state, "tab-background" + state, "graphic");
+        }
+        check("chip-text-color-active", "chip-background-active");
+        for (const state of ["", "-hover"]) check("form-default-border-color" + state, "checkbox-background", "graphic");
+        for (const role of ["positive", "warning", "attention"]) {
+          check("progress-bar-background-" + role, "progress-track-background", "graphic");
+        }
+        check("checkbox-icon-color-checked", "checkbox-background-checked", "graphic");
+        check("switch-thumb-bg", "switch-track-background", "graphic");
+        check("switch-thumb-bg", "switch-track-background-checked", "graphic");
+        check("switch-icon", "switch-thumb-bg", "graphic");
+        check("progress-bar-background", "progress-track-background", "graphic");
+        check("drawer-resize-rail-inner-background", "drawer-resize-rail-background", "graphic");
+      }
+      for (const role of ["neutral", "positive", "info", "warning", "attention"]) {
+        const prefix = "--feedback-" + role + "-";
+        for (const bg of ["background", "action-background"]) {
+          for (const fg of ["text", "icon", ...(componentBrands.includes(brand) ? ["border-color"] : [])]) {
+            pairs.push({ brand, theme, role, fg, bg, ink: rgb(prefix + fg, rgb(prefix + bg)), surface: rgb(prefix + bg) });
+          }
+        }
+      }
+    }
+  }
+  root.dataset.brand = "mui";
+  root.dataset.theme = "light";
+  root.style.setProperty("--feedback-info-seed", "#4d34c8");
+  root.style.setProperty("--tint", "color-mix(in oklab, #4d34c8 30%, var(--white))");
+  root.style.setProperty("--shade", "color-mix(in oklab, #4d34c8 30%, var(--black))");
+  for (const [strength, end] of [[0, "--white"], [150, "--tint"], [500, "--feedback-info-seed"], [850, "--shade"], [1000, "--black"]]) {
+    root.style.setProperty("--feedback-background-strength", strength);
+    if (String(rgb("--feedback-info-background")) !== String(rgb(end))) throw Error("Wrong endpoint " + end);
+  }
+  root.style.setProperty("--feedback-neutral-border-opacity", "7%");
+  probe.style.color = "var(--feedback-neutral-border-color)";
+  ctx.clearRect(0, 0, 1, 1);
+  ctx.fillStyle = getComputedStyle(probe).color;
+  ctx.fillRect(0, 0, 1, 1);
+  if (ctx.getImageData(0, 0, 1, 1).data[3] !== Math.round(0.07 * 255)) throw Error("Wrong opacity");
+  document.body.textContent = JSON.stringify(pairs);
+}
+
+function luminance(rgb) {
+  const [r, g, b] = rgb.map(channel => channel / 255)
+    .map(v => v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+const dir = mkdtempSync(join(tmpdir(), "mui-feedback-"));
+try {
+  const css = files.map(file => readFileSync(file, "utf8")).join("\n");
+  const file = join(dir, "check.html");
+  writeFileSync(file, `<!doctype html><style>${css}</style><body><script>${luminance}
+window.onerror = message => document.body.textContent = message; (${sample})(${JSON.stringify(brands)}, ${JSON.stringify(process.argv.includes("--brands") ? brands.slice(1) : process.argv.includes("--sensei") ? ["sensei"] : [])})</script>`);
+  const html = execFileSync(process.env.CHROME_BIN || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    ["--headless", "--disable-background-networking", "--user-data-dir=" + dir, "--dump-dom", pathToFileURL(file).href],
+    { encoding: "utf8", maxBuffer: 4e6, timeout: 30000 });
+  const pairs = JSON.parse(html.match(/<body>(\[.*\])<\/body>/)?.[1] ?? "null");
+  if (!pairs?.length) throw Error("Colour sampling did not complete: " + html.split("<body>").pop().slice(0, 200));
+  for (const pair of pairs) {
+    const [low, high] = [pair.ink, pair.surface].map(luminance).sort((a, b) => a - b);
+    pair.ratio = (high + 0.05) / (low + 0.05);
+    pair.threshold = pair.fg === "text" ? 4.5 : 3;
+    if (pair.ratio < pair.threshold) {
+      console.error(pair);
+      process.exitCode = 1;
+    }
+  }
+  if (process.argv.includes("--json")) console.log(JSON.stringify(pairs));
+  else for (const fg of new Set(pairs.map(pair => pair.fg))) {
+    const rows = pairs.filter(pair => pair.fg === fg);
+    console.log(fg, rows.length, "pairs, lowest contrast", Math.min(...rows.map(row => row.ratio)));
+  }
+} finally {
+  rmSync(dir, { recursive: true, force: true });
+}

@@ -52,7 +52,9 @@ export const cssCustomFormat = {
     const variables = dictionary.allTokens
       .map((token) => {
         const varName = token.path.join("-");
-        return `  --${varName}: ${token.value};`;
+        // Expose the brand colour alongside its existing numbered step.
+        const base = token.baseColour ? `  --${token.path[0]}: ${token.value};\n` : "";
+        return `${base}  --${varName}: ${token.value};`;
       })
       .join("\n");
 

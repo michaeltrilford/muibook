@@ -4,12 +4,20 @@
 
 html[data-brand="jal"] {
   --font-family: "Noto Sans JP", "メイリオ", sans-serif;
+  --grey: #8a8a8a;
+  --red: #b11b24;
+  --blue: #2567b7;
+  --green: #4caf50;
+  --yellow: #ffc107;
+  --gold: #c39a1e;
+  --white: #ffffff;
+  --black: #000000;
   --grey-50: #fafafa;
   --grey-100: #f4f4f4;
   --grey-200: #e0e0e0;
   --grey-300: #c2c2c2;
   --grey-400: #a3a3a3;
-  --grey-500: #8a8a8a;
+  --grey-500: var(--grey);
   --grey-600: #707070;
   --grey-700: #494949;
   --grey-800: #3a3a3a;
@@ -24,7 +32,7 @@ html[data-brand="jal"] {
   --red-200: #ffb2b9;
   --red-300: #d34856;
   --red-400: #c32c3b;
-  --red-500: #b11b24;
+  --red-500: var(--red);
   --red-600: #9e1b32;
   --red-700: #801528;
   --red-800: #6a0c21;
@@ -34,7 +42,7 @@ html[data-brand="jal"] {
   --blue-200: #a2d4f2;
   --blue-300: #74b8ec;
   --blue-400: #4184e2;
-  --blue-500: #2567b7;
+  --blue-500: var(--blue);
   --blue-600: #1e549c;
   --blue-700: #163f7d;
   --blue-800: #0e2a5f;
@@ -44,7 +52,7 @@ html[data-brand="jal"] {
   --green-200: #a5d6a7;
   --green-300: #81c784;
   --green-400: #66bb6a;
-  --green-500: #4caf50;
+  --green-500: var(--green);
   --green-600: #43a047;
   --green-700: #388e3c;
   --green-800: #2c6e2f;
@@ -54,7 +62,7 @@ html[data-brand="jal"] {
   --yellow-200: #ffe080;
   --yellow-300: #ffd44d;
   --yellow-400: #ffc92b;
-  --yellow-500: #ffc107;
+  --yellow-500: var(--yellow);
   --yellow-600: #e6aa00;
   --yellow-700: #d39600;
   --yellow-800: #bb8200;
@@ -64,11 +72,9 @@ html[data-brand="jal"] {
   --gold-200: #f0dd9f;
   --gold-300: #e6c96d;
   --gold-400: #dcb23e;
-  --gold-500: #c39a1e;
+  --gold-500: var(--gold);
   --gold-600: #9c6d16;
   --gold-700: #8c713f;
   --gold-800: #856514;
   --gold-900: #735010;
-  --white: #ffffff;
-  --black: #000000;
 }

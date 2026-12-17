@@ -9,10 +9,12 @@
 /* ==================== */
 
 html[data-theme="light"] {
+  --app-contrast-positive: #328542;
   --app-story-canvas-100: var(--grey-50);
 }
 
 html[data-theme="dark"] {
+  --app-contrast-positive: var(--progress-bar-background-positive);
   --app-story-canvas-100: var(--grey-1000);
 }
 
@@ -24,7 +26,7 @@ html[data-theme="dark"] {
 /*   Theme Storefront: MUI                                                         */
 /*   Component theme alignment across storefront                                   */
 /* =============================================================================== */
-html[data-brand="mui"][data-theme="light"] {
+html:is([data-brand="mui"], [data-brand="custom"])[data-theme="light"] {
   --app-logo-color: var(--grey-800);
   --app-heading-color: var(--black);
   --app-nav-accent: var(--black);
@@ -60,7 +62,7 @@ html[data-brand="mui"][data-theme="light"] {
   --app-floating-menu-background-hover: var(--app-navbar-surface-100);
   --app-story-tab-bar-background: var(--grey-100);
 }
-html[data-brand="mui"][data-theme="dark"] {
+html:is([data-brand="mui"], [data-brand="custom"])[data-theme="dark"] {
   --app-logo-color: var(--mui-brand-300);
   --app-heading-color: var(--mui-brand-300);
   --app-nav-accent: var(--mui-brand-300);
@@ -102,56 +104,57 @@ html[data-brand="mui"][data-theme="dark"] {
 /*   Component theme alignment across storefront                                   */
 /* =============================================================================== */
 html[data-brand="jal"][data-theme="light"] {
+  --app-story-tab-bar-background-active: var(--tab-background-active);
   --app-logo-color: var(--red-400);
-  --app-heading-color: var(--red-500);
-  --app-nav-accent: var(--red-500);
-  --app-story-snippet-code-bg: var(--red-300);
+  --app-heading-color: var(--heading-text-color);
+  --app-nav-accent: var(--red);
+  --app-story-snippet-code-bg: var(--red);
   --app-story-snippet-code-text: var(--white);
   /* App Surface */
   --app-container-surface: var(--white);
-  --app-navbar-surface-opacity: var(--white-opacity-800);
+  --app-navbar-surface-opacity: color-mix(in srgb, var(--app-navbar-surface) 92%, transparent);
   --app-navbar-surface: var(--white);
   --app-navbar-surface-100: color-mix(in srgb, var(--app-navbar-surface) 96%, black);
   --app-navbar-border-color: var(--grey-200);
   --app-navbar-border: var(--stroke-size-100) solid var(--app-navbar-border-color);
   --app-navbar-accordion-chevron-hover: var(--grey-50);
-  --app-story-card: var(--grey-200);
-  --app-story-canvas-100: var(--grey-50);
+  --app-story-card: var(--white);
+  --app-story-canvas-100: var(--surface);
   --app-story-banner-border-color: var(--app-navbar-border-color);
-  --app-navbar-section-chevron: var(--red-300);
+  --app-navbar-section-chevron: var(--red);
   --app-muitube-background: var(--grey-50);
   --app-rail-background: var(--grey-100);
-  --app-floating-menu-color: var(--red-600);
-  --app-floating-menu-background: var(--white-opacity-50);
-  --app-floating-menu-background-hover: var(--white-opacity-60);
-  --app-story-tab-bar-background: var(--grey-100);
+  --app-floating-menu-color: var(--red-700);
+  --app-floating-menu-background: var(--white);
+  --app-floating-menu-background-hover: var(--grey-100);
+  --app-story-tab-bar-background: var(--tab-background);
 }
 
 html[data-brand="jal"][data-theme="dark"] {
   --app-logo-color: var(--gold-300);
-  --app-heading-color: var(--gold-200);
+  --app-heading-color: var(--heading-text-color);
   --app-nav-accent: var(--gold-200);
   --app-story-snippet-code-bg: var(--gold-300);
   --app-story-snippet-code-text: var(--black);
   /* App Surface */
   --app-container-surface: var(--grey-1000);
-  --app-navbar-surface-opacity: var(--grey-1000-opacity-80);
+  --app-navbar-surface-opacity: color-mix(in srgb, var(--app-navbar-surface) 92%, transparent);
   --app-navbar-surface: var(--grey-1000);
   --app-navbar-surface-100: color-mix(in srgb, var(--app-navbar-surface) 76%, black);
   --app-navbar-accordion-chevron-hover: var(--grey-900);
-  --app-story-card: var(--grey-1000);
-  --app-story-canvas-100: var(--grey-1100);
+  --app-story-card: var(--surface-elevated-100);
+  --app-story-canvas-100: var(--surface-recessed-100);
   --app-navbar-border-color: var(--grey-900);
   --app-navbar-border: var(--stroke-size-100) solid var(--app-navbar-border-color);
   --app-story-banner-border-color: var(--app-navbar-border-color);
-  --app-navbar-section-chevron: var(--gold-400);
+  --app-navbar-section-chevron: var(--gold-300);
   --app-muitube-background: var(--grey-1000);
   --app-rail-background: var(--black);
-  --app-floating-menu-color: var(--gold-900);
-  --app-floating-menu-background: var(--white-opacity-50);
-  --app-floating-menu-background-hover: var(--white-opacity-60);
-  --app-story-tab-bar-background: var(--grey-1100);
-  --app-story-tab-bar-background-active: var(--gold-200);
+  --app-floating-menu-color: var(--gold-200);
+  --app-floating-menu-background: var(--grey-900);
+  --app-floating-menu-background-hover: var(--grey-800);
+  --app-story-tab-bar-background: var(--tab-background);
+  --app-story-tab-bar-background-active: var(--tab-background-active);
 }
 
 /* =============================================================================== */
@@ -159,59 +162,59 @@ html[data-brand="jal"][data-theme="dark"] {
 /*   Component theme alignment across storefront                                   */
 /* =============================================================================== */
 html[data-brand="ana"][data-theme="light"] {
-  --app-logo-color: var(--blue-500);
-  --app-heading-color: var(--blue-500);
-  --app-nav-accent: var(--blue-500);
-  --app-story-snippet-code-bg: var(--blue-500);
+  --app-logo-color: var(--blue);
+  --app-heading-color: var(--heading-text-color);
+  --app-nav-accent: var(--link-text-color-default);
+  --app-story-snippet-code-bg: var(--blue);
   --app-story-snippet-code-text: var(--white);
   /* App Surface */
-  --app-container-surface: var(--white);
-  --app-navbar-surface-opacity: var(--white-opacity-80);
+  --app-container-surface: var(--surface);
+  --app-navbar-surface-opacity: color-mix(in srgb, var(--app-navbar-surface) 90%, transparent);
   --app-navbar-surface: var(--white);
-  --app-navbar-surface-100: color-mix(in srgb, var(--app-navbar-surface) 96%, black);
-  --app-navbar-border-color: var(--grey-200);
+  --app-navbar-surface-100: var(--surface);
+  --app-navbar-border-color: var(--border-color);
   --app-navbar-border: var(--stroke-size-100) solid var(--app-navbar-border-color);
   /* Home Page */
-  --home-page-body-text: var(--blue-500);
+  --home-page-body-text: var(--blue);
   --app-navbar-accordion-chevron-hover: var(--grey-50);
-  --app-story-card: var(--grey-200);
-  --app-story-canvas-100: var(--grey-50);
+  --app-story-card: var(--white);
+  --app-story-canvas-100: var(--surface);
   --app-story-banner-border-color: var(--app-navbar-border-color);
-  --app-navbar-section-chevron: var(--blue-300);
-  --app-muitube-background: var(--grey-50);
-  --app-floating-menu-color: var(--blue-500);
+  --app-navbar-section-chevron: var(--link-text-color-default);
+  --app-muitube-background: var(--surface);
+  --app-floating-menu-color: var(--link-text-color-default);
   --app-floating-menu-background: var(--white-opacity-10);
   --app-floating-menu-background-hover: var(--white-opacity-20);
-  --app-story-tab-bar-background: var(--grey-100);
-  --app-story-tab-bar-background-active: var(--blue-500);
+  --app-story-tab-bar-background: var(--tab-background);
+  --app-story-tab-bar-background-active: var(--tab-background-active);
 }
 
 html[data-brand="ana"][data-theme="dark"] {
   --app-logo-color: var(--white);
-  --app-heading-color: var(--blue-200);
-  --app-nav-accent: var(--blue-200);
-  --app-story-snippet-code-bg: var(--blue-200);
-  --app-story-snippet-code-text: var(--black);
+  --app-heading-color: var(--heading-text-color);
+  --app-nav-accent: var(--link-text-color-default);
+  --app-story-snippet-code-bg: var(--mist);
+  --app-story-snippet-code-text: var(--blue);
   /* App Surface */
-  --app-container-surface: var(--grey-800);
-  --app-navbar-surface-opacity: var(--grey-800-opacity-80);
-  --app-navbar-surface: var(--grey-800);
-  --app-navbar-surface-100: color-mix(in srgb, var(--app-navbar-surface) 76%, black);
-  --app-navbar-border-color: var(--grey-600);
+  --app-container-surface: var(--surface);
+  --app-navbar-surface-opacity: color-mix(in srgb, var(--app-navbar-surface) 90%, transparent);
+  --app-navbar-surface: var(--surface-elevated-50);
+  --app-navbar-surface-100: var(--surface-elevated-100);
+  --app-navbar-border-color: var(--border-color);
   --app-navbar-border: var(--stroke-size-100) solid var(--app-navbar-border-color);
   /* Home Page */
   --home-page-body-text: var(--white);
   --app-navbar-accordion-chevron-hover: var(--grey-900);
-  --app-story-card: var(--grey-800);
-  --app-story-canvas-100: var(--grey-700);
+  --app-story-card: var(--surface-elevated-100);
+  --app-story-canvas-100: var(--surface-recessed-100);
   --app-story-banner-border-color: var(--app-navbar-border-color);
-  --app-navbar-section-chevron: var(--blue-300);
-  --app-muitube-background: var(--grey-800);
-  --app-floating-menu-color: var(--blue-200);
+  --app-navbar-section-chevron: var(--link-text-color-default);
+  --app-muitube-background: var(--surface);
+  --app-floating-menu-color: var(--link-text-color-default);
   --app-floating-menu-background: var(--white-opacity-0);
   --app-floating-menu-background-hover: var(--black-opacity-10);
-  --app-story-tab-bar-background: var(--grey-700);
-  --app-story-tab-bar-background-active: var(--white);
+  --app-story-tab-bar-background: var(--tab-background);
+  --app-story-tab-bar-background-active: var(--tab-background-active);
 }
 
 /* =============================================================================== */
@@ -222,7 +225,7 @@ html[data-brand="sensei"][data-theme="light"] {
   --app-logo-color: var(--green-1100);
   --app-heading-color: var(--green-1100);
   --app-nav-accent: var(--green-1400);
-  --app-story-snippet-code-bg: var(--green-500);
+  --app-story-snippet-code-bg: var(--green);
   --app-story-snippet-code-text: var(--green-1200);
   /* App Surface */
   --app-container-surface: var(--green-400);
@@ -237,20 +240,21 @@ html[data-brand="sensei"][data-theme="light"] {
   --app-story-canvas-100: var(--green-300);
   --app-story-wallet-card: var(--surface-elevated-100);
   --app-story-banner-border-color: var(--app-navbar-border-color);
-  --app-navbar-section-chevron: var(--green-800);
+  --app-navbar-section-chevron: var(--green-1100);
   --app-muitube-background: var(--green-400);
   --app-rail-background: var(--green-300);
-  --app-floating-menu-color: var(--green-1000);
+  --app-floating-menu-color: var(--green-1100);
   --app-floating-menu-background: var(--app-container-surface);
   --app-floating-menu-background-hover: var(--app-navbar-surface-100);
-  --app-story-tab-bar-background: var(--green-300);
+  --app-story-tab-bar-background: var(--tab-background);
+  --app-story-tab-bar-background-active: var(--tab-background-active);
 }
 
 html[data-brand="sensei"][data-theme="dark"] {
   --app-logo-color: var(--green-500);
   --app-heading-color: var(--green-400);
   --app-nav-accent: var(--green-400);
-  --app-story-snippet-code-bg: var(--green-500);
+  --app-story-snippet-code-bg: var(--green);
   --app-story-snippet-code-text: var(--green-1200);
   /* App Surface */
   --app-container-surface: var(--green-1400);
@@ -271,8 +275,8 @@ html[data-brand="sensei"][data-theme="dark"] {
   --app-floating-menu-color: var(--green-300);
   --app-floating-menu-background: var(--app-container-surface);
   --app-floating-menu-background-hover: var(--app-navbar-surface-100);
-  --app-story-tab-bar-background: var(--green-1200);
-  --app-story-tab-bar-background-active: var(--green-300);
+  --app-story-tab-bar-background: var(--tab-background);
+  --app-story-tab-bar-background-active: var(--tab-background-active);
 }
 
 /* =============================================================================== */
@@ -280,39 +284,40 @@ html[data-brand="sensei"][data-theme="dark"] {
 /*   Component theme alignment across storefront                                   */
 /* =============================================================================== */
 html[data-brand="paperclip"][data-theme="light"] {
-  --app-logo-color: var(--blue-500);
-  --app-heading-color: var(--blue-500);
-  --app-nav-accent: var(--blue-500);
-  --app-story-snippet-code-bg: var(--blue-500);
+  --app-logo-color: var(--blue);
+  --app-heading-color: var(--blue);
+  --app-nav-accent: var(--blue);
+  --app-story-snippet-code-bg: var(--blue);
   --app-story-snippet-code-text: var(--white);
   --app-story-code-text: var(--white);
   --app-container-surface: var(--white);
-  --app-navbar-surface-opacity: var(--white-opacity-90);
+  --app-navbar-surface-opacity: var(--surface);
   --app-navbar-surface: var(--white);
   --app-navbar-surface-100: var(--white);
-  --app-navbar-border-color: var(--blue-500);
-  --app-navbar-border: var(--stroke-size-100) solid var(--app-navbar-border-color);
+  --app-navbar-border-color: var(--blue);
+  --app-navbar-border: var(--border-thin);
   --app-navbar-accordion-chevron-hover: var(--blue-100);
-  --home-page-body-text: var(--blue-500);
+  --home-page-body-text: var(--blue);
   --app-story-card: var(--white);
-  --app-story-canvas-100: var(--blue-100);
-  --app-story-card-canvas-guide-color: var(--blue-500);
+  --app-story-canvas-100: var(--surface);
+  --app-story-card-canvas-guide-color: var(--blue);
   --app-story-wallet-card: var(--surface-elevated-100);
   --app-story-banner-border-color: var(--app-navbar-border-color);
-  --app-story-type-header-background: var(--blue-100);
+  --app-story-type-header-background: var(--surface);
   --app-navbar-section-chevron: var(--blue-600);
   --app-faux-container-background: var(--white);
-  --app-story-code-text: var(--blue-500);
+  --app-story-code-text: var(--blue);
   --app-avatar-background: var(--blue-700);
   --app-story-wallet-card: var(--white);
-  --app-illustration-background-inverse: var(--blue-500);
-  --app-wallet-slat-background: var(--blue-100);
+  --app-illustration-background-inverse: var(--blue);
+  --app-wallet-slat-background: var(--surface);
   --app-muitube-background: var(--white);
-  --app-rail-background: var(--blue-100);
-  --app-floating-menu-color: var(--blue-500);
+  --app-rail-background: var(--surface);
+  --app-floating-menu-color: var(--blue);
   --app-floating-menu-background: var(--app-container-surface);
   --app-floating-menu-background-hover: var(--app-navbar-surface-100);
-  --app-story-tab-bar-background: var(--blue-500);
+  --app-story-tab-bar-background: var(--tab-background);
+  --app-story-tab-bar-background-active: var(--tab-background-active);
 }
 
 html[data-brand="paperclip"][data-theme="dark"] {
@@ -322,31 +327,42 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --app-story-snippet-code-bg: var(--blue-700);
   --app-story-snippet-code-text: var(--white);
   --app-story-code-text: var(--white);
-  --app-container-surface: var(--blue-500);
-  --app-navbar-surface-opacity: var(--blue-500);
-  --app-navbar-surface: var(--blue-500);
-  --app-navbar-surface-100: var(--blue-500);
-  --app-navbar-border-color: var(--blue-400);
-  --app-navbar-border: var(--stroke-size-100) solid var(--app-navbar-border-color);
-  --app-navbar-accordion-chevron-hover: var(--blue-500);
+  --app-container-surface: var(--blue);
+  --app-navbar-surface-opacity: var(--surface);
+  --app-navbar-surface: var(--blue);
+  --app-navbar-surface-100: var(--blue);
+  --app-navbar-border-color: var(--white);
+  --app-navbar-border: var(--border-thin);
+  --app-navbar-accordion-chevron-hover: var(--blue);
   --home-page-body-text: var(--white);
-  --app-story-card: var(--blue-500);
-  --app-story-canvas-100: var(--blue-600);
-  --app-story-card-canvas-guide-color: var(--blue-400);
+  --app-story-card: var(--blue);
+  --app-story-canvas-100: var(--surface);
+  --app-story-card-canvas-guide-color: var(--white);
   --app-story-wallet-card: var(--surface-elevated-100);
   --app-story-banner-border-color: var(--app-navbar-border-color);
-  --app-story-type-header-background: var(--blue-500);
+  --app-story-type-header-background: var(--surface);
   --app-navbar-section-chevron: var(--white);
-  --app-faux-container-background: var(--blue-500);
+  --app-faux-container-background: var(--blue);
   --app-story-code-text: var(--white);
   --app-avatar-background: var(--blue-900);
-  --app-story-wallet-card: var(--blue-500);
+  --app-story-wallet-card: var(--blue);
   --app-illustration-background-inverse: var(--white);
-  --app-wallet-slat-background: var(--blue-600);
-  --app-muitube-background: var(--blue-500);
-  --app-rail-background: var(--blue-800);
+  --app-wallet-slat-background: var(--surface);
+  --app-muitube-background: var(--blue);
+  --app-rail-background: var(--surface);
   --app-floating-menu-color: var(--white);
   --app-floating-menu-background: var(--app-container-surface);
   --app-floating-menu-background-hover: var(--app-navbar-surface-100);
-  --app-story-tab-bar-background: var(--white);
+  --app-story-tab-bar-background: var(--tab-background);
+  --app-story-tab-bar-background-active: var(--tab-background-active);
+}
+
+
+html[data-brand="custom"][data-theme] {
+  --app-heading-color: var(--heading-text-color);
+  --app-nav-accent: var(--link-text-color-default);
+  --app-container-surface: var(--surface);
+  --app-navbar-surface: var(--surface-elevated-100);
+  --app-navbar-surface-100: var(--surface-recessed-50);
+  --app-story-canvas-100: var(--surface);
 }

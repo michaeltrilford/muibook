@@ -1,0 +1,92 @@
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { runTool, themeTools } from "../src/theme/tools.js";
+
+const args = { detailed: true, brand: "Acme", colour: ["#635BFF","#008878","#B64276"], radius: "rounded", contrast: "AAA", font: "Inter" };
+const compact = runTool("generate_theme", { colour: "#635BFF" });
+assert.ok(compact.css && compact.checksPassed > 0 && !compact.modes);
+assert.ok(compact.css.includes("--radius-200: 32px;"));
+assert.ok(runTool("generate_theme", { colour: "#635BFF", radius: "soft" }).css.includes("--radius-200: 8px;"));
+const theme = runTool("generate_theme", args);
+for (const [radius, medium] of [["large", 24], ["extra-large", 32]]) {
+  const { primitives, modes, css } = runTool("generate_theme", { ...args, radius });
+  assert.equal(primitives["radius-200"], medium + "px");
+  assert.ok(css.includes("--radius-600: " + primitives["radius-600"]));
+  for (const tokens of Object.values(modes)) {
+    for (const family of ["elevated", "recessed"]) {
+      for (const level of [50, 100, 200, 300]) {
+        const background = tokens["surface-" + family + "-" + level];
+        assert.ok(runTool("check_contrast", { foreground: tokens["text-color"], background }).aaa);
+      }
+    }
+  }
+}
+assert.equal(theme.primitives["brand-colour-3"], "#B64276");
+for (const options of [args, { colour: "#635BFF" }, { colour: "#ffffff" }, { colour: "#000000" }, { colour: ["#ffeeee","#ff0000","#330000"], palette:"ramp" }]) {
+  const { checks, modes } = runTool("generate_theme", { ...options, detailed: true });
+  for (const mode of ["light", "dark"]) {
+    const t = modes[mode];
+    const order = ["surface-recessed-300", "surface-recessed-200", "surface-recessed-100", "surface-recessed-50",
+      "surface", "surface-elevated-50", "surface-elevated-100", "surface-elevated-200", "surface-elevated-300"];
+    const brightness = order.map(name => runTool("check_contrast", {foreground: t[name], background: "#000000"}).ratio);
+    assert.ok(brightness.every((value, i) => !i || value > brightness[i-1]), mode + " surface order");
+    const inset = t["surface-recessed-100"];
+    const depth = runTool("check_contrast", { foreground: t.surface, background: inset });
+    assert.ok(depth.ratio < 1.13, mode + " subtle content inset");
+    for (const role of ["text-color", "text-color-secondary", "link-text-color-default"]) {
+      const reading = runTool("check_contrast", { foreground: t[role], background: inset });
+      assert.ok(reading.ratio >= (options.contrast === "AAA" ? 7 : 4.5), mode + " inset " + role);
+    }
+    const separation = runTool("check_contrast", { foreground: t["surface-elevated-100"], background: t.surface });
+    assert.ok(separation.ratio > (mode === "dark" ? 1.35 : 1.12), mode + " card separation");
+    assert.ok(t["text-color"] && t["surface"] && t["feedback-info-text"]);
+    for (const check of checks.filter(c => c.mode === mode)) {
+      const result = runTool("check_contrast", { foreground: t[check.token], background: t[check.background] });
+      assert.ok(result.ratio >= check.target);
+      assert.equal(result.ratio, check.ratio);
+    }
+  }
+}
+for (const colour of ["#ffd35c", "#635bff"]) {
+  for (const contrast of ["AA", "AAA"]) {
+    const { modes } = runTool("generate_theme", { colour, contrast, detailed: true });
+    for (const t of Object.values(modes)) {
+      const roles = [t["action-primary-background"], t["action-secondary-text-color"], t["link-text-color-default"]];
+      assert.equal(new Set(roles).size, 3);
+      if (contrast === "AA") assert.equal(roles[0], colour);
+      for (const state of ["", "-hover", "-focus"]) {
+        const background = t["action-primary-background" + state];
+        const foreground = t["action-primary-text-color" + state];
+        const border = t["action-primary-border-color" + state];
+        assert.ok(runTool("check_contrast", { foreground, background })[contrast.toLowerCase()]);
+        for (const [name, surface] of Object.entries(t)) {
+          if (!name.startsWith("surface")) continue;
+          const edge = border === "transparent" ? background : border;
+          assert.ok(runTool("check_contrast", { foreground: edge, background: surface }).nonText);
+        }
+      }
+    }
+  }
+}
+assert.throws(() => runTool("generate_theme", {colour:"#abcdef",font:'";}body{'}));
+assert.throws(() => runTool("generate_theme",{colour:["#000000","#ffffff"],palette:"ramp"}));
+assert.equal(runTool("check_contrast",{foreground:"#000000",background:"#ffffff",opacity:0}).ratio,1);
+assert.ok(runTool("check_contrast",{foreground:"#ffffff",background:"#000000"}).lc < 0);
+assert.equal(runTool("generate_colour",{colour:"#635BFF",opacity:50}).css,"#635bff80");
+assert.equal(runTool("suggest_colour",{colour:"#635BFF",background:"#ffffff"}).strength,500);
+assert.ok(runTool("suggest_colour",{colour:"#635BFF",background:"#777777",contrast:"AAA"}).error);
+if (process.argv.includes("--mcp")) {
+  const calls = { generate_theme:{ ...args, radius: "extra-large" }, check_contrast:{foreground:"#000000",background:"#ffffff"},
+    generate_colour:{colour:"#635BFF"}, suggest_colour:{colour:"#635BFF",background:"#ffffff"} };
+  const requests = [{method:"tools/list"}, ...themeTools.map(({name})=>({method:"tools/call",params:{name,arguments:calls[name]}}))];
+  const input = requests.map((req,id)=>JSON.stringify({jsonrpc:"2.0",id:id+1,...req})).join("\n")+"\n";
+  const proc = spawnSync(process.execPath,[fileURLToPath(new URL("../../muibook-knowledge/mcp-server.js",import.meta.url))],{input, encoding:"utf8"});
+  assert.equal(proc.status,0,proc.stderr);
+  const [list,...results] = proc.stdout.trim().split("\n").map(line=>JSON.parse(line).result);
+  themeTools.forEach(({name}, i)=>{
+    assert.ok(list.tools.some(t=>t.name===name));
+    assert.deepEqual(results[i].structuredContent,runTool(name,calls[name]));
+  });
+}
+console.log("Theme checks passed");

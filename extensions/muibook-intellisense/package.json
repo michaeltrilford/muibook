@@ -1,0 +1,33 @@
+{
+  "name": "muibook-intellisense",
+  "publisher": "muibook",
+  "displayName": "Muibook IntelliSense",
+  "description": "Author dynamic colour tokens with strength suggestions, swatches, contrast checks and CSS fallbacks.",
+  "version": "0.1.0",
+  "private": true,
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Programming Languages", "Snippets"],
+  "repository": { "type": "git", "url": "https://github.com/michaeltrilford/muibook.git", "directory": "extensions/muibook-intellisense" },
+  "main": "./dist/extension.cjs",
+  "activationEvents": ["onLanguage:css", "onLanguage:scss", "onLanguage:less"],
+  "capabilities": { "untrustedWorkspaces": { "supported": true } },
+  "contributes": {
+    "commands": [
+      { "command": "muibook.copyColourFallback", "title": "Muibook: Copy CSS colour fallback" },
+      { "command": "muibook.insertColourFunction", "title": "Muibook: Insert --colour() definition" }
+    ],
+    "menus": { "editor/context": [
+      { "command": "muibook.copyColourFallback", "when": "editorLangId == css || editorLangId == scss || editorLangId == less", "group": "9_cutcopypaste" }
+    ] }
+  },
+  "scripts": {
+    "test": "node --test test.cjs",
+    "build": "node build.cjs",
+    "package": "npm test && npm run build && vsce package --no-dependencies --out ../../public/downloads/muibook-intellisense.vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "3.6.2",
+    "culori": "4.0.2",
+    "esbuild": "0.25.5"
+  }
+}

@@ -2,6 +2,10 @@
 
 Use this map as the front door for the Muibook knowledge bundle. The bundle is split into small, intentional surfaces so agents can load the right context without treating every file as the same kind of truth.
 
+## Brand themes
+
+For a brand brief, call `generate_theme` to create both modes. Use `generate_colour`, `check_contrast` and `suggest_colour` for individual pairings. See the brand workflow in `mcp-instructions.md` and the interactive builder at `/theme-builder`.
+
 ## System Parts
 
 - `custom-elements.json`: generated Custom Elements Manifest for public component APIs, attributes, properties, methods, events, slots, CSS custom properties, CSS parts, and component UX documentation.

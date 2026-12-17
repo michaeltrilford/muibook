@@ -1,0 +1,11 @@
+@function --colour(
+  --base <color>,
+  --strength <number>: 500,
+  --opacity <percentage>: 100%
+) returns <color> {
+  --light: clamp(0%, (500 - var(--strength)) * 0.2%, 100%);
+  --dark: clamp(0%, (var(--strength) - 500) * 0.2%, 100%);
+  --tint: color-mix(in oklab, var(--base), var(--white, white) var(--light));
+  --shade: color-mix(in oklab, var(--tint), var(--black, black) var(--dark));
+  result: color-mix(in oklab, var(--shade) var(--opacity), transparent);
+}

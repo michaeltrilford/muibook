@@ -1,5 +1,20 @@
 # Muibook Backlog
 
+## Dynamic colour tokens
+
+Upcoming · Reviewed 17 December 2026 · [Storefront preview](/src/muibook/story/tokens/dynamic.js) at `/dynamic-design-tokens`
+
+Author semantic tokens with `--feedback-info-background: --colour(var(--blue), 60, 7%)`. Keep exact ramp aliases and existing component consumers. Strength runs from theme white (0) through the base (500, default) to theme black (1000). Opacity defaults to 100%. A strength need not match the same numbered brand swatch.
+
+- [x] Compare the original JAL light info alert with a live mix from Blue 500. Scope the [native function](src/muibook/story/tokens/colour-preview.css) and JS fallback to the story.
+- [x] Package the experimental VS Code extension and offer a VSIX download on the playground. Share preferred values with the knowledge exports.
+- [ ] Prototype Vite/PostCSS expansion into CSS for dev, docs and published styles. Preserve runtime theme variables, optional arguments and fixed tokens. Consumers should need no plugin or JS.
+- [ ] Compare native and compiled output at 0, 137, 500 and 1000 with default, 0%, 7% and 100% opacity. Verify theme switching and shadow DOM consumption.
+- [ ] Pilot feedback roles across Mui, Sensei, Paperclip, ANA and JAL in both modes. Run `node scripts/check-feedback-colours.mjs` and check composited translucent surfaces before expanding.
+- [ ] Recheck [browser support](https://web-platform-dx.github.io/web-features-explorer/features/function/) at each release and update the storefront. Chrome, Chrome Android and Edge 139+ support @function. Firefox and Safari including iOS still need the fallback at review time.
+- [ ] Retire compilation only when all target browsers pass native parity checks. Keep the authoring API unchanged.
+
+
 # Planned — September 8th
 
 ## TODO | 1. Scope Header Bar action stretching to the profile composition

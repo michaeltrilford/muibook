@@ -1,5 +1,22 @@
 ## Header [Start]
 
+## v27.2.0
+
+_Status: Upcoming_
+
+## Header [End]
+
+### Added
+
+- Mui now exposes `--grey`, `--red`, `--orange`, `--green` and `--blue` in CSS using the existing 500 values.
+- Feedback colours support adjustable seed colours and strengths for backgrounds, text and icons.
+
+### Fixed & Improved
+
+- Improved Mui contrast for status text, form controls, focus outlines and buttons in light and dark modes. Existing colour ramps are unchanged.
+
+## Header [Start]
+
 ## v27.1.0
 
 _Status: Released_

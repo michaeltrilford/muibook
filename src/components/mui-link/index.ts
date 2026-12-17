@@ -326,6 +326,12 @@ class MuiLink extends HTMLElement {
         outline-offset: var(--action-focus-outline-offset);
       }
 
+      /* Inset focus sits on the action fill, so use its contrasting label colour. */
+      :host([variant="primary"]:not([focus-ring="outset"]):not([has-video])) a:focus-visible,
+      :host([variant="attention"]:not([focus-ring="outset"]):not([has-video])) a:focus-visible {
+        outline: var(--stroke-size-200) solid currentColor;
+      }
+
       :host([size="xx-small"]:not([variant="unstyled"])) a {
         font-size: var(--text-font-size-xxs);
         line-height: var(--text-line-height-xxs);

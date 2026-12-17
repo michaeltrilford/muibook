@@ -6,6 +6,22 @@ When the Muibook MCP server is available, use it before generating, reviewing, s
 
 Call `start_here` first. It returns the knowledge map, available files, available skill guides, and recommended next tool calls.
 
+## Apply a brand across Muibook
+
+Use `generate_theme` for brand requests. Pass the supplied six-digit hex colour, brand name, optional font family, corners and text target. A single seed is enough. Preserve supplied colours as primitives and let the engine adjust semantic roles. Keep warning, success and attention meanings distinct.
+
+```json
+{"brand":"Acme","colour":["#635BFF","#008878","#B64276"],"palette":"roles","font":"Inter","radius":"rounded","contrast":"AA"}
+```
+
+- `roles` assigns primary, secondary and accent in that order. Missing roles reuse the previous colour. For an explicitly ordered light-to-dark range use `palette: "ramp"` with up to 12 anchors. Ask if the intent is ambiguous.
+- Choose a radius preset from `square`, `soft`, `rounded`, `large` and `extra-large`. Medium controls use 0, 8, 16, 24 and 32px respectively. Cards and smaller controls use the corresponding smaller steps.
+- Use `--surface` for the page, `--surface-elevated-100` for a card and `--surface-recessed-100` for a separate inset on the page. Use `--surface` for a grouped field area within an elevated card. Avoid nesting recessed 100 inside elevated 100. Each family offers levels 50, 100, 200 and 300. Inspect both modes in the Theme builder preview.
+- Load the returned CSS after Muibook's base styles. Set `data-brand` on the document root to the returned `id` and `data-theme` to `light` or `dark`. Load the requested font separately. Reuse existing component semantics.
+- Use `detailed: true` to inspect resolved modes and each role's weakest tested pairing. Check actual backgrounds, focus, hover and custom content separately. Generated checks cover selected roles and do not certify a complete site.
+- Use `generate_colour` for 0–1000 strength and optional 0–100 opacity. Use `check_contrast` for a foreground and background, supplying a backdrop for translucent backgrounds. Treat signed APCA Lc as experimental. Use `suggest_colour` to find the nearest passing strength and report when no solution exists.
+- In a compatible WebMCP browser, `generate_theme` previews on the Theme builder page (`/theme-builder`). Only use `apply_theme` when asked to apply the brand on the site. This replaces the browser's saved custom brand. The installed MCP returns CSS for integration in the user's project.
+
 ## Framework integration: portalled Menu actions
 
 `mui-dropdown` portals its open `mui-menu` outside the authored DOM tree so the

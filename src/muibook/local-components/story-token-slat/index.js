@@ -1,3 +1,13 @@
+const connectedRows = new Set();
+const themeObserver = new MutationObserver(() => refreshTokenValues(connectedRows));
+
+// Read all resolved values before changing the DOM.
+export function refreshTokenValues(rows) {
+  const computed = getComputedStyle(document.documentElement);
+  const values = Array.from(rows, row => [row, computed.getPropertyValue(row.getAttribute("token")).trim()]);
+  for (const [row, value] of values) row.updateValue(value);
+}
+
 class storyTokenSlat extends HTMLElement {
   static get observedAttributes() {
     return ["token", "variant", "font-size", "line-height", "font-weight"];
@@ -9,23 +19,24 @@ class storyTokenSlat extends HTMLElement {
   }
 
   connectedCallback() {
+    if (!connectedRows.size) {
+      themeObserver.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+    }
+    connectedRows.add(this);
     this.update();
-
-    // Observe data-theme changes
-    this.themeObserver = new MutationObserver(() => {
-      this.update();
-    });
-
-    this.themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
   }
 
   disconnectedCallback() {
-    if (this.themeObserver) {
-      this.themeObserver.disconnect();
-    }
+    connectedRows.delete(this);
+    if (!connectedRows.size) themeObserver.disconnect();
+  }
+
+  updateValue(value) {
+    if (this.output === value) return;
+    this.output = value;
+    this.shadowRoot.querySelectorAll(".token-value").forEach(label => {
+      label.textContent = value;
+    });
   }
 
   update() {
@@ -38,7 +49,6 @@ class storyTokenSlat extends HTMLElement {
     const computed = getComputedStyle(document.documentElement);
     const resolvedToken = computed.getPropertyValue(token)?.trim();
 
-    const output = resolvedToken;
 
     const styles = /*css*/ `
       :host {
@@ -155,7 +165,7 @@ class storyTokenSlat extends HTMLElement {
         visualPreview = /*html*/ `<div class="text-preview" style="font-family: var(${token});">Aa</div>`;
         break;
       case "size":
-        visualPreview = /*html*/ `<div class="spacer" style="height: ${output}; width: var(${token});"></div>`;
+        visualPreview = /*html*/ `<div class="spacer" style="height: var(${token}); width: var(${token});"></div>`;
         break;
       case "radius":
         visualPreview = /*html*/ `<div class="radius-preview" style="border-radius: var(${token});"></div>`;
@@ -197,7 +207,7 @@ class storyTokenSlat extends HTMLElement {
           <div slot="end">
             <mui-grid col="1fr 1fr">
               ${visualPreview}
-              <mui-body size="x-small">${output}</mui-body>
+              <mui-body class="token-value" size="x-small"></mui-body>
             </mui-grid>
           </div>
         </mui-slat>
@@ -206,7 +216,7 @@ class storyTokenSlat extends HTMLElement {
         <mui-h-stack slot="show-below" space="var(--space-200)" alignX="space-between" alignY="center" >
           <mui-v-stack space="var(--space-200)">
             <mui-body size="x-small"><story-code-snippet>${token}</story-code-snippet></mui-body>
-            <mui-body size="x-small">${output}</mui-body>
+            <mui-body class="token-value" size="x-small"></mui-body>
           </mui-v-stack>
           <mui-h-stack>
             ${visualPreview}
@@ -216,6 +226,8 @@ class storyTokenSlat extends HTMLElement {
       </mui-responsive>
 
     `;
+    this.output = undefined;
+    this.updateValue(resolvedToken);
   }
 }
 

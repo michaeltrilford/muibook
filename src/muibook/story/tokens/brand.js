@@ -1,3 +1,45 @@
+import mui from "../../../../public/css/mui-brand.css?raw";
+import ana from "../../css/themes/ana/brand.css?raw";
+import jal from "../../css/themes/jal/brand.css?raw";
+import paperclip from "../../css/themes/paperclip/brand.css?raw";
+import sensei from "../../css/themes/sensei/brand.css?raw";
+import { refreshTokenValues } from "../../local-components/story-token-slat/index.js";
+import { groupColours } from "./brand-colours.js";
+
+const sources = { mui, ana, jal, paperclip, sensei };
+const names = { mui: "Mui", ana: "ANA", jal: "JAL", sensei: "Sensei", paperclip: "Paperclip Punks", custom: "Custom" };
+
+const palettes = new Map();
+
+function palette(brand) {
+  const source = brand === "custom"
+    ? document.getElementById("muibook-custom-css")?.textContent ?? ""
+    : sources[brand];
+  const cached = palettes.get(brand);
+  if (cached && cached.source === source) return cached;
+
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(source);
+  const computed = getComputedStyle(document.documentElement);
+  const tokens = new Set();
+  for (const rule of sheet.cssRules) {
+    // Custom themes also contain separate light and dark semantic rules.
+    if (!rule.style || rule.selectorText.includes("[data-theme")) continue;
+    for (const token of rule.style) {
+      if (token.startsWith("--") && CSS.supports("color", computed.getPropertyValue(token).trim())) {
+        tokens.add(token);
+      }
+    }
+  }
+  const result = { source, ...groupColours(tokens) };
+  palettes.set(brand, result);
+  return result;
+}
+
+function rows(tokens, slot = "") {
+  return tokens.map(token => `<story-token-slat ${slot ? `slot="${slot}"` : ""} token="${token}" variant="color"></story-token-slat>`).join("");
+}
+
 class tokensBrand extends HTMLElement {
   constructor() {
     super();
@@ -20,7 +62,21 @@ class tokensBrand extends HTMLElement {
         row-gap: var(--space-100);
       }
 
+      mui-accordion-core { border-top: var(--border-thin); }
+      .family { text-transform: capitalize; }
+      .strip {
+        display:flex;
+        margin-inline-start: auto;
+        width:46%;
+        height:1.5em;
+        border-radius:var(--radius-100);
+        overflow:hidden;
+        outline:var(--border-thin);
+      }
+      .strip span { flex:1; }
       #colors {
+        display:grid;
+        gap:var(--space-500);
         scroll-margin-top: var(--space-600);
       }
     `;
@@ -30,7 +86,7 @@ class tokensBrand extends HTMLElement {
 
       <story-template
         title="Brand"
-        description="Brand values include core attributes such as color, typography, spacing, and size. These tokens don’t carry meaning or intent; they simply establish the brand’s visual foundation."
+        description="Explore the selected brand’s colours, typography, spacing and sizes. Switch brands to compare their foundations."
         figma="https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-527&t=fSFYVey9aCoE5oQa-1"
         github="https://github.com/michaeltrilford/muibook/blob/main/public/css/mui-tokens.css"
       >
@@ -39,8 +95,10 @@ class tokensBrand extends HTMLElement {
             slot="message"
             heading="Quicklinks"
             limit="10"
-            links="font-family::Font Family|||font-scale::Font Scale|||line-height::Line Height|||font-weight::Font Weight|||radius::Radius|||space::Space|||stroke::Stroke|||speed::Speed|||colors::Colors"
+            links="colors::Colours|||font-family::Font Family|||font-scale::Font Scale|||line-height::Line Height|||font-weight::Font Weight|||radius::Radius|||space::Space|||stroke::Stroke|||speed::Speed"
           ></story-quicklinks>
+
+          <section id="colors"></section>
 
           <spec-card id="font-family" title="Font Family">
             <story-token-slat
@@ -131,128 +189,6 @@ class tokensBrand extends HTMLElement {
             <story-token-slat slot="body" token="--speed-400" variant="animation"></story-token-slat>
           </spec-card>
 
-          <mui-message id="colors" variant="info" heading="Adjusting the brand select won’t change colors on this page">
-            <mui-v-stack space="var(--space-200)">
-              <mui-body size="small">
-                This page displays colors from the core MUI brand. Since brand tokens can vary, users are expected to bring their own color ranges and map them to the appropriate tokens that apply styles to components.
-                </mui-body>
-
-                <mui-body size="small">
-                What matters is how those brand values are mapped to the
-                <mui-link size="small" href="/semantic-design-tokens">Semantic</mui-link> and
-                <mui-link size="small" href="/components-design-tokens">Components</mui-link> tokens — these pages will reflect the selected theme.
-              </mui-body>
-            </mui-v-stack>
-          </mui-message>
-
-          <spec-card title="Colors / Black">
-            <story-token-slat slot="body" token="--black" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-0" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-5" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-10" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-20" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-30" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-40" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-50" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-60" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-70" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-80" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-90" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--black-opacity-100" variant="color"></story-token-slat>
-          </spec-card>
-
-
-          <spec-card title="Colors / White">
-            <story-token-slat slot="body" token="--white" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-0" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-5" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-10" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-20" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-30" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-40" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-50" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-60" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-70" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-80" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-90" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--white-opacity-100" variant="color"></story-token-slat>
-          </spec-card>
-
-
-          <spec-card title="Colors / Grey">
-
-            <story-token-slat slot="body" token="--grey-50" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-100" variant="color">
-              <div slot="visual" style="width: 16px; height: 16px; background: var(--grey-100); border-radius: 4px;"></div>
-            </story-token-slat>
-
-            <story-token-slat slot="body" token="--grey-200" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-300" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-400" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-500" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-600" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-700" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-800" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-900" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-1000" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-1100" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-1200" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-1300" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--grey-1400" variant="color"></story-token-slat>
-          </spec-card>
-
-          <spec-card title="Colors / Red">
-            <story-token-slat slot="body" token="--red-100" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--red-200" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--red-300" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--red-400" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--red-500" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--red-600" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--red-700" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--red-800" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--red-900" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--red-1000" variant="color"></story-token-slat>
-          </spec-card>
-
-          <spec-card title="Colors / Orange">
-            <story-token-slat slot="body" token="--orange-100" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--orange-200" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--orange-300" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--orange-400" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--orange-500" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--orange-600" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--orange-700" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--orange-800" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--orange-900" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--orange-1000" variant="color"></story-token-slat>
-          </spec-card>
-
-          <spec-card title="Colors / Green">
-            <story-token-slat slot="body" token="--green-100" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--green-200" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--green-300" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--green-400" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--green-500" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--green-600" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--green-700" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--green-800" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--green-900" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--green-1000" variant="color"></story-token-slat>
-          </spec-card>
-
-          <spec-card title="Colors / Blue">
-            <story-token-slat slot="body" token="--blue-100" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--blue-200" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--blue-300" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--blue-400" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--blue-500" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--blue-600" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--blue-700" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--blue-800" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--blue-900" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--blue-1000" variant="color"></story-token-slat>
-          </spec-card>
-
       </story-template>
     `;
 
@@ -274,6 +210,64 @@ class tokensBrand extends HTMLElement {
       }
     });
   }
+  connectedCallback() {
+    this.rampObserver = new MutationObserver(records => {
+      for (const { target } of records) {
+        if (!target.open) continue;
+        const detail = target.querySelector('[slot="detail"]');
+        if (!detail.childElementCount) detail.innerHTML = rows(this.palette.ramps.get(target.dataset.family));
+      }
+    });
+    this.refreshPalette();
+    this.observer = new MutationObserver(this.refreshPalette);
+    this.observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-brand"] });
+    window.addEventListener("muibook-brand-applied", this.refreshPalette);
+  }
+
+  disconnectedCallback() {
+    this.observer.disconnect();
+    this.rampObserver.disconnect();
+    this.palette = null;
+    window.removeEventListener("muibook-brand-applied", this.refreshPalette);
+  }
+
+  refreshPalette = () => {
+    const brand = document.documentElement.dataset.brand || "mui";
+    const next = palette(brand);
+    if (next === this.palette) return;
+    if (this.palette) {
+      refreshTokenValues(this.shadowRoot.querySelectorAll("story-token-slat:not([variant='color'])"));
+    }
+    this.palette = next;
+    this.rampObserver.disconnect();
+    const { colours, ramps } = next;
+    const container = this.shadowRoot.getElementById("colors");
+    const expanded = new Set([...container.querySelectorAll("mui-accordion-core[open]")].map(el => el.dataset.family));
+    container.innerHTML = `
+      <spec-card title="${names[brand]} colours" description="These are the base colours defined by this brand. Explore the numbered swatches below or try generating colours in Dynamic tokens.">
+        ${rows(colours, "body")}
+        <mui-link slot="footer" size="small" href="/dynamic-design-tokens">Explore dynamic tokens</mui-link>
+      </spec-card>
+      ${ramps.size ? `<spec-card title="Colour ramps" description="Expand a family to see its original token names and values.">
+        ${Array.from(ramps, ([family, tokens]) => `
+          <mui-accordion-core slot="body" data-family="${family}" ${expanded.has(family) ? "open" : ""}>
+            <mui-card-header slot="summary">
+              <mui-h-stack alignY="center" space="var(--space-400)">
+                <mui-heading class="family" size="4">${family.replaceAll("-", " ")}</mui-heading>
+                <span class="strip" aria-hidden="true">
+                  ${tokens.map(token => `<span style="background:var(${token})"></span>`).join("")}
+                </span>
+                <mui-icon-down-chevron aria-hidden="true"></mui-icon-down-chevron>
+              </mui-h-stack>
+            </mui-card-header>
+            <div slot="detail">${expanded.has(family) ? rows(tokens) : ""}</div>
+          </mui-accordion-core>`).join("")}
+      </spec-card>` : ""}
+    `;
+    container.querySelectorAll("mui-accordion-core").forEach(accordion => {
+      this.rampObserver.observe(accordion, { attributeFilter: ["open"] });
+    });
+  };
 }
 
 customElements.define("tokens-brand", tokensBrand);

@@ -1,6 +1,6 @@
 {
   "name": "@muibook/components",
-  "version": "27.1.0",
+  "version": "27.2.0",
   "type": "module",
   "description": "A library of MUI-based design system components.",
   "author": "Michael Trilford",
@@ -797,6 +797,8 @@
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",
     "@types/node": "22.15.24",
+    "colorjs.io": "0.7.1",
+    "esbuild": "0.25.5",
     "style-dictionary": "4.4.0",
     "typescript": "5.8.3",
     "vite": "6.3.5"

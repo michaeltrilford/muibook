@@ -5,6 +5,14 @@ class appNavbar extends HTMLElement {
     const shadowRoot = this.attachShadow({ mode: "open" });
 
     const styles = /*css*/ `
+      #design-tokens > mui-rule {
+        margin: var(--space-200) var(--space-500);
+      }
+      #design-tokens > [hidden] + mui-rule,
+      #design-tokens > mui-rule:not(:has(~ app-navbar-link:not([hidden]))) {
+        display: none;
+      }
+
       :host { 
         display: block;
         position: static;
@@ -158,7 +166,7 @@ class appNavbar extends HTMLElement {
           <app-navbar-link link="/overrides" title="Overrides"></app-navbar-link>
         </app-navbar-section>
         <app-navbar-section heading="Showcase">
-        <app-navbar-link link="/showcase" title="Projects"></app-navbar-link>
+          <app-navbar-link link="/showcase" title="Projects"></app-navbar-link>
         </app-navbar-section>
         <app-navbar-section heading="React Helpers">
           <app-navbar-link link="/typed-elements" title="Typed Elements"></app-navbar-link>
@@ -170,6 +178,10 @@ class appNavbar extends HTMLElement {
 
     const Required = /*html*/ `
       <app-navbar-group id="design-tokens" groupname="Design Tokens">
+        <app-navbar-link link="/theme-builder" title="Theme builder"></app-navbar-link>
+        <app-navbar-link link="/brand-showcase" title="Brand showcase"></app-navbar-link>
+        <app-navbar-link link="/dynamic-design-tokens" title="Dynamic tokens"></app-navbar-link>
+        <mui-rule length="auto"></mui-rule>
         <app-navbar-link link="/brand-design-tokens" title="Brand" badge="Tier 1"></app-navbar-link>
         <app-navbar-link link="/semantic-design-tokens" title="Semantic" badge="Tier 2"></app-navbar-link>
         <app-navbar-link link="/components-design-tokens" title="Components" badge="Tier 3"></app-navbar-link>

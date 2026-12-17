@@ -377,6 +377,11 @@ class MuiChip extends HTMLElement {
         flex-shrink: 0;
       }
 
+      :host([variant="clickable"]:active) ::slotted(.mui-icon),
+      :host([variant="clickable"][active]) ::slotted(.mui-icon) {
+        fill: var(--chip-text-color-active, var(--chip-icon-fill));
+      }
+
       :host([size="x-small"]) ::slotted(.mui-icon) {
         padding: var(--space-025);
       }

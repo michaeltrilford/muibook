@@ -29,6 +29,10 @@ html[data-brand="sensei"] {
   --white-opacity-80: oklch(0.98 0 0 / 0.8);
   --white-opacity-90: oklch(0.98 0 0 / 0.9);
   --white-opacity-100: oklch(0.98 0 0);
+  --grey: oklch(0.54 0 0);
+  --red: oklch(0.54 0.15 19.0);
+  --orange: oklch(0.8 0.17 73.0);
+  --green: oklch(0.8 0.22 143.21);
   --grey-100: oklch(0.97 0 0);
   --grey-200: oklch(0.91 0 0);
   --grey-300: oklch(0.81 0 0);
@@ -64,7 +68,7 @@ html[data-brand="sensei"] {
   --green-200: oklch(0.93 0.06 145.02);
   --green-300: oklch(0.88 0.1 144.61);
   --green-400: oklch(0.84 0.14 144.15);
-  --green-500: oklch(0.8 0.22 143.21);
+  --green-500: var(--green);
   --green-600: oklch(0.77 0.25 142.61);
   --green-700: oklch(0.69 0.23 142.56);
   --green-800: oklch(0.62 0.21 142.53);
@@ -72,7 +76,7 @@ html[data-brand="sensei"] {
   --green-1000: oklch(0.47 0.16 142.49);
   --green-1100: oklch(0.38 0.13 142.49);
   --green-1200: oklch(0.31 0.11 142.49);
-  --green-1300: oklch(0.24 0.08 142.49) ;
+  --green-1300: oklch(0.24 0.08 142.49);
   --green-1400: oklch(0.17 0.06 142.49);
   --green-1500: oklch(0.13 0.04 142.49);
   --green-400-opacity-80: oklch(0.84 0.14 144.15 / 0.8);

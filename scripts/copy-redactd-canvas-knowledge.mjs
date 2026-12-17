@@ -17,6 +17,7 @@ const filesToCopy = [
   { src: "public/custom-elements.json", dest: "custom-elements.json" },
   { src: "public/dynamic-attrs.json", dest: "dynamic-attrs.json" },
   { src: "DESIGN.md", dest: "DESIGN.md" },
+  { src: "extensions/muibook-intellisense/preferences.json", dest: "dynamic-colours.json" },
   { src: "src/knowledge/json-rules.ts", dest: "json-rules.ts" },
   { src: "src/knowledge/compositions.ts", dest: "compositions.ts" },
   { src: "skills/muibook-components/SKILL.md", dest: "skills/muibook-components/SKILL.md" },

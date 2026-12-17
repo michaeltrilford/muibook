@@ -1,5 +1,5 @@
 {
-  "source": ["token-build/tokens/sensei.json"],
+  "source": ["token-build/tokens/sensei.json", "token-build/tokens/sensei-legacy.json"],
   "platforms": {
     "css": {
       "transformGroup": "css",

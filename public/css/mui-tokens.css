@@ -81,6 +81,50 @@
   --slide-frame-shadow: var(--shadow-medium);
 }
 
+/* Feedback colour seeds */
+html[data-theme] {
+  --feedback-neutral-seed: var(--grey-500);
+  --feedback-positive-seed: var(--green-500);
+  --feedback-info-seed: var(--blue-500);
+  --feedback-warning-seed: var(--orange-500);
+  --feedback-attention-seed: var(--red-500);
+
+  /* Integer strengths 0–1000. The seed peaks at 500 and fades to either endpoint. */
+  --feedback-background-mix: clamp(0%, min(var(--feedback-background-strength), 1000 - var(--feedback-background-strength)) * 0.2%, 100%);
+  --feedback-background-end: color-mix(in oklab, var(--white), var(--black) clamp(0%, (var(--feedback-background-strength) - 500) * 100%, 100%));
+  --feedback-action-background-mix: clamp(0%, min(var(--feedback-action-background-strength), 1000 - var(--feedback-action-background-strength)) * 0.2%, 100%);
+  --feedback-action-background-end: color-mix(in oklab, var(--white), var(--black) clamp(0%, (var(--feedback-action-background-strength) - 500) * 100%, 100%));
+  --feedback-text-mix: clamp(0%, min(var(--feedback-text-strength), 1000 - var(--feedback-text-strength)) * 0.2%, 100%);
+  --feedback-text-end: color-mix(in oklab, var(--white), var(--black) clamp(0%, (var(--feedback-text-strength) - 500) * 100%, 100%));
+  --feedback-icon-mix: clamp(0%, min(var(--feedback-icon-strength), 1000 - var(--feedback-icon-strength)) * 0.2%, 100%);
+  --feedback-icon-end: color-mix(in oklab, var(--white), var(--black) clamp(0%, (var(--feedback-icon-strength) - 500) * 100%, 100%));
+
+  --feedback-neutral-background: color-mix(in oklab, var(--feedback-neutral-seed) var(--feedback-background-mix), var(--feedback-background-end));
+  --feedback-neutral-action-background: color-mix(in oklab, var(--feedback-neutral-seed) var(--feedback-action-background-mix), var(--feedback-action-background-end));
+  --feedback-neutral-text: color-mix(in oklab, var(--feedback-neutral-seed) var(--feedback-text-mix), var(--feedback-text-end));
+  --feedback-neutral-icon: color-mix(in oklab, var(--feedback-neutral-seed) var(--feedback-icon-mix), var(--feedback-icon-end));
+
+  --feedback-positive-background: color-mix(in oklab, var(--feedback-positive-seed) var(--feedback-background-mix), var(--feedback-background-end));
+  --feedback-positive-action-background: color-mix(in oklab, var(--feedback-positive-seed) var(--feedback-action-background-mix), var(--feedback-action-background-end));
+  --feedback-positive-text: color-mix(in oklab, var(--feedback-positive-seed) var(--feedback-text-mix), var(--feedback-text-end));
+  --feedback-positive-icon: color-mix(in oklab, var(--feedback-positive-seed) var(--feedback-icon-mix), var(--feedback-icon-end));
+
+  --feedback-info-background: color-mix(in oklab, var(--feedback-info-seed) var(--feedback-background-mix), var(--feedback-background-end));
+  --feedback-info-action-background: color-mix(in oklab, var(--feedback-info-seed) var(--feedback-action-background-mix), var(--feedback-action-background-end));
+  --feedback-info-text: color-mix(in oklab, var(--feedback-info-seed) var(--feedback-text-mix), var(--feedback-text-end));
+  --feedback-info-icon: color-mix(in oklab, var(--feedback-info-seed) var(--feedback-icon-mix), var(--feedback-icon-end));
+
+  --feedback-warning-background: color-mix(in oklab, var(--feedback-warning-seed) var(--feedback-background-mix), var(--feedback-background-end));
+  --feedback-warning-action-background: color-mix(in oklab, var(--feedback-warning-seed) var(--feedback-action-background-mix), var(--feedback-action-background-end));
+  --feedback-warning-text: color-mix(in oklab, var(--feedback-warning-seed) var(--feedback-text-mix), var(--feedback-text-end));
+  --feedback-warning-icon: color-mix(in oklab, var(--feedback-warning-seed) var(--feedback-icon-mix), var(--feedback-icon-end));
+
+  --feedback-attention-background: color-mix(in oklab, var(--feedback-attention-seed) var(--feedback-background-mix), var(--feedback-background-end));
+  --feedback-attention-action-background: color-mix(in oklab, var(--feedback-attention-seed) var(--feedback-action-background-mix), var(--feedback-action-background-end));
+  --feedback-attention-text: color-mix(in oklab, var(--feedback-attention-seed) var(--feedback-text-mix), var(--feedback-text-end));
+  --feedback-attention-icon: color-mix(in oklab, var(--feedback-attention-seed) var(--feedback-icon-mix), var(--feedback-icon-end));
+}
+
 /* ==================================================================================================== */
 /* 2. LIGHT MODE                                                                                        */
 /* ==================================================================================================== */
@@ -121,40 +165,19 @@ html[data-theme="light"] {
   --form-default-placeholder-color-hover: var(--grey-700);
   --form-default-placeholder-color-focus: var(--grey-700);
 
-  /* Feedback - Border (Alerts & Messages) */
-  --feedback-neutral-border-color: var(--black-opacity-20);
+  /* Feedback · strengths run from white (0) through the seed (500) to black (1000). */
+  --feedback-background-strength: 80;
+  --feedback-action-background-strength: 145;
+  --feedback-text-strength: 770;
+  --feedback-icon-strength: 680;
+
+  /* Borders also supply the progress indicator palette. */
+  --feedback-neutral-border-opacity: 20%;
+  --feedback-neutral-border-color: color-mix(in oklab, var(--black) var(--feedback-neutral-border-opacity), transparent);
   --feedback-positive-border-color: var(--green-600);
   --feedback-info-border-color: var(--blue-600);
   --feedback-warning-border-color: var(--orange-600);
   --feedback-attention-border-color: var(--red-600);
-
-  /* Feedback - Background (Alerts & Messages) */
-  --feedback-neutral-background: var(--white);
-  --feedback-positive-background: var(--green-100);
-  --feedback-info-background: var(--blue-100);
-  --feedback-warning-background: var(--orange-100);
-  --feedback-attention-background: var(--red-100);
-
-  /* Feedback - Icon (Alerts & Messages) */
-  --feedback-neutral-icon: var(--grey-600);
-  --feedback-positive-icon: var(--green-600);
-  --feedback-info-icon: var(--blue-600);
-  --feedback-warning-icon: var(--orange-600);
-  --feedback-attention-icon: var(--red-600);
-
-  /* Feedback - Text (Alerts & Messages) */
-  --feedback-neutral-text: var(--grey-900);
-  --feedback-positive-text: var(--green-900);
-  --feedback-info-text: var(--blue-900);
-  --feedback-warning-text: var(--orange-900);
-  --feedback-attention-text: var(--red-900);
-
-  /* Feedback - Action (Button & Link) */
-  --feedback-neutral-action-background: var(--grey-200);
-  --feedback-positive-action-background: var(--green-200);
-  --feedback-info-action-background: var(--blue-200);
-  --feedback-warning-action-background: var(--orange-200);
-  --feedback-attention-action-background: var(--red-200);
 
   /* Action - Primary (Button & Link) */
   --action-primary-background: var(--grey-900);
@@ -570,40 +593,19 @@ html[data-theme="dark"] {
   --form-default-placeholder-color-hover: var(--grey-400);
   --form-default-placeholder-color-focus: var(--grey-400);
 
-  /* Feedback - Border (Alerts & Messages) */
-  --feedback-neutral-border-color: var(--white-opacity-20);
+  /* Feedback · strengths run from white (0) through the seed (500) to black (1000). */
+  --feedback-background-strength: 840;
+  --feedback-action-background-strength: 790;
+  --feedback-text-strength: 125;
+  --feedback-icon-strength: 215;
+
+  /* Borders also supply the progress indicator palette. */
+  --feedback-neutral-border-opacity: 20%;
+  --feedback-neutral-border-color: color-mix(in oklab, var(--white) var(--feedback-neutral-border-opacity), transparent);
   --feedback-positive-border-color: var(--green-400);
   --feedback-info-border-color: var(--blue-400);
   --feedback-warning-border-color: var(--orange-400);
   --feedback-attention-border-color: var(--red-400);
-
-  /* Feedback - Background (Alerts & Messages) */
-  --feedback-neutral-background: var(--grey-800);
-  --feedback-positive-background: var(--green-800);
-  --feedback-info-background: var(--blue-800);
-  --feedback-warning-background: var(--orange-800);
-  --feedback-attention-background: var(--red-800);
-
-  /* Feedback - Icon (Alerts & Messages) */
-  --feedback-neutral-icon: var(--grey-200);
-  --feedback-positive-icon: var(--green-200);
-  --feedback-info-icon: var(--blue-200);
-  --feedback-warning-icon: var(--orange-200);
-  --feedback-attention-icon: var(--red-200);
-
-  /* Feedback - Text (Alerts & Messages) */
-  --feedback-neutral-text: var(--grey-50);
-  --feedback-positive-text: var(--green-100);
-  --feedback-info-text: var(--blue-100);
-  --feedback-warning-text: var(--orange-100);
-  --feedback-attention-text: var(--red-100);
-
-  /* Feedback - Action (Button & Link) */
-  --feedback-neutral-action-background: var(--grey-900);
-  --feedback-positive-action-background: var(--green-900);
-  --feedback-info-action-background: var(--blue-900);
-  --feedback-warning-action-background: var(--orange-900);
-  --feedback-attention-action-background: var(--red-900);
 
   /* Action - Primary (Button & Link) */
   --action-primary-background: var(--grey-200);
@@ -977,6 +979,41 @@ html[data-theme="dark"] {
   /* Work Log */
   --work-log-shimmer-color-primary: var(--white);
   --work-log-shimmer-color-secondary: var(--grey-500);
+}
+
+/* Mui only. Mix from the existing ramp steps in OKLab to fine-tune contrast
+   on the page and default cards without changing the shared primitives. */
+html:where(:not([data-brand]), [data-brand="mui"])[data-theme="light"] {
+  --action-attention-background: color-mix(in oklab, var(--red-500), var(--black) 6%);
+  --outline-color: color-mix(in oklab, var(--blue-500), var(--black) 17%);
+  --text-color-info: color-mix(in oklab, var(--blue-600), var(--black) 21%);
+  --text-color-positive: color-mix(in oklab, var(--green-600), var(--black) 18%);
+  --text-color-warning: color-mix(in oklab, var(--orange-600), var(--black) 23%);
+
+  --form-default-placeholder-color: color-mix(in oklab, var(--grey-500), var(--black) 11%);
+  --form-default-border-color: color-mix(in oklab, var(--grey-300), var(--black) 26%);
+  --form-default-border-color-hover: var(--grey-600);
+  --form-success-border-color: color-mix(in oklab, var(--green-600), var(--black) 3%);
+  --form-warning-border-color: color-mix(in oklab, var(--orange-600), var(--black) 9%);
+  --form-success-text-color: color-mix(in oklab, var(--green-700), var(--black) 9%);
+  --form-warning-text-color: color-mix(in oklab, var(--orange-700), var(--black) 16%);
+  --form-warning-text-color-hover: color-mix(in oklab, var(--orange-800), var(--black) 9%);
+  --chip-input-background: var(--grey-300);
+}
+
+html:where(:not([data-brand]), [data-brand="mui"])[data-theme="dark"] {
+  --text-color-attention: color-mix(in oklab, var(--red-400), var(--white) 31%);
+  --form-error-text-color: var(--text-color-attention);
+  --form-default-placeholder-color: color-mix(in oklab, var(--grey-500), var(--white) 27%);
+  --form-default-border-color: color-mix(in oklab, var(--grey-600), var(--white) 35%);
+  --form-default-border-color-hover: var(--grey-400);
+  --chip-input-background: var(--grey-600);
+}
+
+html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
+  --action-secondary-border-color: var(--form-default-border-color);
+  --action-secondary-border-color-hover: var(--form-default-border-color-hover);
+  --action-secondary-border-color-focus: var(--form-default-border-color-hover);
 }
 
 /* ==================================================================================================== */

@@ -11,7 +11,24 @@
 /* ==================================================================================================== */
 /* 1. BRAND PRIMITIVES  ------> paperclip/brand.css                                                     */
 /* ==================================================================================================== */
+/* Feedback colour seeds */
 html[data-brand="paperclip"] {
+  /* Paperclip Punks uses one flat surface per mode at every depth. */
+  --surface-elevated-50: var(--surface);
+  --surface-elevated-100: var(--surface);
+  --surface-elevated-200: var(--surface);
+  --surface-elevated-300: var(--surface);
+  --surface-recessed-50: var(--surface);
+  --surface-recessed-100: var(--surface);
+  --surface-recessed-200: var(--surface);
+  --surface-recessed-300: var(--surface);
+
+  --feedback-neutral-seed: var(--blue);
+  --feedback-positive-seed: var(--blue);
+  --feedback-info-seed: var(--blue);
+  --feedback-warning-seed: var(--blue);
+  --feedback-attention-seed: var(--blue);
+
   --heading-font-family: "Space Mono", monospace;
 
   --categorical-purple-200: #d9e3f1;
@@ -70,245 +87,225 @@ html[data-brand="paperclip"] mui-avatar[size="large"] {
 html[data-brand="paperclip"][data-theme="light"] {
   --chip-background-menu: var(--white);
   --work-log-shimmer-color-primary: var(--blue-1000);
-  --work-log-shimmer-color-secondary: var(--blue-500);
+  --work-log-shimmer-color-secondary: var(--blue);
 
-  --paperclip-standalone-background: var(--blue-500);
-  --paperclip-standalone-border-color: var(--blue-500);
+  --paperclip-standalone-background: var(--blue);
+  --paperclip-standalone-border-color: var(--blue);
   --paperclip-standalone-text-color: var(--white);
-  --paperclip-standalone-avatar-background: linear-gradient(180deg, var(--blue-500), var(--blue-500));
+  --paperclip-standalone-avatar-background: linear-gradient(180deg, var(--blue), var(--blue));
 
   /* Form */
-  --form-default-text-color: var(--blue-500);
-  --form-success-text-color: var(--blue-500);
-  --form-warning-text-color: var(--blue-500);
-  --form-error-text-color: var(--blue-500);
-  --form-default-text-color-hover: var(--blue-500);
-  --form-success-text-color-hover: var(--blue-500);
-  --form-warning-text-color-hover: var(--blue-500);
-  --form-error-text-color-hover: var(--blue-500);
-  --form-default-border-color: var(--blue-300);
-  --form-success-border-color: var(--blue-300);
-  --form-warning-border-color: var(--blue-300);
-  --form-error-border-color: var(--blue-300);
-  --form-default-border-color-hover: var(--blue-800);
-  --form-success-border-color-hover: var(--blue-800);
-  --form-warning-border-color-hover: var(--blue-800);
-  --form-error-border-color-hover: var(--blue-800);
-  --form-default-placeholder-color: var(--blue-500);
-  --form-default-placeholder-color-hover: var(--blue-500);
-  --form-default-placeholder-color-focus: var(--blue-500);
-  --form-default-placeholder-color-disabled: var(--blue-500);
-  --input-inside-before-color: var(--blue-500);
-  --input-inside-before-color-focus: var(--blue-500);
+  --form-default-text-color: var(--blue);
+  --form-success-text-color: var(--blue);
+  --form-warning-text-color: var(--blue);
+  --form-error-text-color: var(--blue);
+  --form-default-text-color-hover: var(--blue);
+  --form-success-text-color-hover: var(--blue);
+  --form-warning-text-color-hover: var(--blue);
+  --form-error-text-color-hover: var(--blue);
+  --form-default-border-color: var(--blue);
+  --form-success-border-color: var(--blue);
+  --form-warning-border-color: var(--blue);
+  --form-error-border-color: var(--blue);
+  --form-default-border-color-hover: var(--blue);
+  --form-success-border-color-hover: var(--blue);
+  --form-warning-border-color-hover: var(--blue);
+  --form-error-border-color-hover: var(--blue);
+  --form-default-placeholder-color: var(--blue);
+  --form-default-placeholder-color-hover: var(--blue);
+  --form-default-placeholder-color-focus: var(--blue);
+  --form-default-placeholder-color-disabled: var(--blue);
+  --input-inside-before-color: var(--blue);
+  --input-inside-before-color-focus: var(--blue);
 
-  /* Feedback */
-  --feedback-neutral-border-color: var(--blue-500);
-  --feedback-positive-border-color: var(--blue-500);
-  --feedback-info-border-color: var(--blue-500);
-  --feedback-warning-border-color: var(--blue-500);
-  --feedback-attention-border-color: var(--blue-500);
-  --feedback-neutral-background: var(--white);
-  --feedback-positive-background: var(--white);
-  --feedback-info-background: var(--white);
-  --feedback-warning-background: var(--white);
-  --feedback-attention-background: var(--white);
-  --feedback-neutral-icon: var(--blue-500);
-  --feedback-positive-icon: var(--blue-500);
-  --feedback-info-icon: var(--blue-500);
-  --feedback-warning-icon: var(--blue-500);
-  --feedback-attention-icon: var(--blue-500);
-  --feedback-neutral-text: var(--blue-500);
-  --feedback-positive-text: var(--blue-500);
-  --feedback-info-text: var(--blue-500);
-  --feedback-warning-text: var(--blue-500);
-  --feedback-attention-text: var(--blue-500);
-  --feedback-neutral-action-background: var(--blue-500);
-  --feedback-positive-action-background: var(--blue-500);
-  --feedback-info-action-background: var(--blue-500);
-  --feedback-warning-action-background: var(--blue-500);
-  --feedback-attention-action-background: var(--blue-500);
+  /* Feedback · strengths run from white (0) through the seed (500) to black (1000). */
+  --feedback-background-strength: 0;
+  --feedback-action-background-strength: var(--feedback-background-strength);
+  --feedback-text-strength: 500;
+  --feedback-icon-strength: 500;
+
+  /* Borders also supply the progress indicator palette. */
+  --feedback-neutral-border-color: var(--blue);
+  --feedback-positive-border-color: var(--blue);
+  --feedback-info-border-color: var(--blue);
+  --feedback-warning-border-color: var(--blue);
+  --feedback-attention-border-color: var(--blue);
 
   /* Action */
-  --action-primary-background: var(--blue-500);
-  --action-primary-background-hover: var(--blue-600);
-  --action-primary-background-focus: var(--blue-600);
-  --action-primary-background-disabled: var(--blue-200);
+  --action-primary-background: var(--blue);
+  --action-primary-background-hover: var(--white);
+  --action-primary-background-focus: var(--blue);
+  --action-primary-background-disabled: var(--white);
   --action-primary-text-color: var(--white);
-  --action-primary-text-color-hover: var(--white);
+  --action-primary-text-color-hover: var(--blue);
   --action-primary-text-color-focus: var(--white);
-  --action-primary-text-color-disabled: var(--blue-400);
+  --action-primary-text-color-disabled: var(--blue);
 
-  --action-secondary-border-color: var(--blue-500);
-  --action-secondary-border-color-hover: var(--blue-500);
-  --action-secondary-border-color-focus: var(--blue-500);
-  --action-secondary-border-color-disabled: var(--blue-200);
-  --action-secondary-background: var(--white-opacity-0);
-  --action-secondary-background-hover: var(--blue-100);
-  --action-secondary-background-focus: var(--blue-100);
-  --action-secondary-background-disabled: var(--blue-100);
-  --action-secondary-text-color: var(--blue-500);
-  --action-secondary-text-color-hover: var(--blue-600);
-  --action-secondary-text-color-focus: var(--blue-600);
-  --action-secondary-text-color-disabled: var(--blue-300);
+  --action-secondary-border-color: var(--blue);
+  --action-secondary-border-color-hover: var(--blue);
+  --action-secondary-border-color-focus: var(--blue);
+  --action-secondary-border-color-disabled: var(--blue);
+  --action-secondary-background: transparent;
+  --action-secondary-background-hover: var(--blue);
+  --action-secondary-background-focus: transparent;
+  --action-secondary-background-disabled: transparent;
+  --action-secondary-text-color: var(--blue);
+  --action-secondary-text-color-hover: var(--white);
+  --action-secondary-text-color-focus: var(--blue);
+  --action-secondary-text-color-disabled: var(--blue);
 
-  --action-tertiary-background: var(--white-opacity-0);
-  --action-tertiary-background-hover: var(--blue-100);
-  --action-tertiary-background-focus: var(--blue-100);
-  --action-tertiary-background-disabled: var(--white-opacity-0);
-  --action-tertiary-text-color: var(--blue-500);
-  --action-tertiary-text-color-hover: var(--blue-500);
-  --action-tertiary-text-color-focus: var(--blue-500);
-  --action-tertiary-text-color-disabled: var(--blue-300);
+  --action-tertiary-background: transparent;
+  --action-tertiary-background-hover: var(--blue);
+  --action-tertiary-background-focus: transparent;
+  --action-tertiary-background-disabled: transparent;
+  --action-tertiary-text-color: var(--blue);
+  --action-tertiary-text-color-hover: var(--white);
+  --action-tertiary-text-color-focus: var(--blue);
+  --action-tertiary-text-color-disabled: var(--blue);
 
   --action-overlay-border-color: color-mix(in srgb, var(--blue-100) 30%, transparent);
   --action-overlay-border-color-hover: color-mix(in srgb, var(--blue-100) 40%, transparent);
   --action-overlay-border-color-focus: color-mix(in srgb, var(--blue-100) 40%, transparent);
-  --action-overlay-background: color-mix(in srgb, var(--blue-500) 70%, transparent);
-  --action-overlay-background-hover: color-mix(in srgb, var(--blue-500) 80%, transparent);
-  --action-overlay-background-focus: color-mix(in srgb, var(--blue-500) 80%, transparent);
+  --action-overlay-background: color-mix(in srgb, var(--blue) 70%, transparent);
+  --action-overlay-background-hover: color-mix(in srgb, var(--blue) 80%, transparent);
+  --action-overlay-background-focus: color-mix(in srgb, var(--blue) 80%, transparent);
   --action-overlay-background-disabled: color-mix(in srgb, var(--blue-400) 40%, transparent);
 
-  --action-attention-background: var(--blue-800);
-  --action-attention-background-hover: var(--blue-800);
-  --action-attention-background-focus: var(--blue-900);
-  --action-attention-background-disabled: var(--blue-400);
+  --action-attention-background: var(--blue);
+  --action-attention-background-hover: var(--white);
+  --action-attention-background-focus: var(--blue);
+  --action-attention-background-disabled: var(--white);
   --action-attention-text-color: var(--white);
-  --action-attention-text-color-hover: var(--white);
+  --action-attention-text-color-hover: var(--blue);
   --action-attention-text-color-focus: var(--white);
-  --action-attention-text-color-disabled: var(--blue-300);
+  --action-attention-text-color-disabled: var(--blue);
 
-  --action-avatar-background: var(--blue-500);
-  --action-avatar-background-hover: var(--blue-500);
+  --action-avatar-background: var(--blue);
+  --action-avatar-background-hover: var(--blue);
 
   /* Surface */
   --surface: var(--white);
-  --surface-elevated-100: var(--white);
-  --surface-elevated-200: var(--blue-100);
-  --surface-elevated-300: var(--blue-100);
-  --surface-recessed-100: var(--blue-500);
-  --surface-recessed-200: var(--blue-500);
-  --surface-recessed-300: var(--blue-500);
-  --code-text-color: var(--blue-500);
+  --code-text-color: var(--blue);
   --code-background: var(--blue-100);
-  --media-player-seek-color: var(--blue-500);
+  --media-player-seek-color: var(--blue);
   --media-player-seek-time-background: var(--white);
-  --media-player-seek-time-border-color: var(--blue-500);
-  --range-input-accent-color: var(--blue-500);
+  --media-player-seek-time-border-color: var(--blue);
+  --range-input-accent-color: var(--blue);
   --range-input-bubble-background: var(--media-player-seek-time-background);
   --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
-  --preview-chip-dismiss-secondary-background: var(--blue-500);
+  --preview-chip-dismiss-secondary-background: var(--blue);
   --preview-chip-dismiss-secondary-background-hover: var(--blue-600);
-  --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--blue-500);
+  --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--blue);
   --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--blue-600);
 
   /* Charts */
   --financial-chart-background: var(--white);
-  --financial-chart-border-color: var(--blue-500);
-  --financial-chart-text-color: var(--blue-500);
-  --financial-chart-text-color-secondary: var(--blue-500);
-  --financial-chart-grid-color: color-mix(in srgb, var(--blue-500) 10%, transparent);
-  --financial-chart-crosshair-color: color-mix(in srgb, var(--blue-500) 50%, transparent);
-  --financial-chart-positive-color: var(--blue-500);
-  --financial-chart-negative-color: var(--blue-500);
-  --financial-chart-series-color: var(--blue-500);
-  --financial-chart-area-top-color: color-mix(in srgb, var(--blue-500) 38%, transparent);
-  --financial-chart-area-bottom-color: color-mix(in srgb, var(--blue-500) 2%, transparent);
-  --financial-chart-positive-area-top-color: color-mix(in srgb, var(--blue-500) 38%, transparent);
-  --financial-chart-positive-area-bottom-color: color-mix(in srgb, var(--blue-500) 2%, transparent);
-  --financial-chart-negative-area-top-color: color-mix(in srgb, var(--blue-500) 38%, transparent);
-  --financial-chart-negative-area-bottom-color: color-mix(in srgb, var(--blue-500) 2%, transparent);
-  --financial-chart-volume-positive-color: color-mix(in srgb, var(--blue-500) 45%, transparent);
-  --financial-chart-volume-negative-color: color-mix(in srgb, var(--blue-500) 45%, transparent);
+  --financial-chart-border-color: var(--blue);
+  --financial-chart-text-color: var(--blue);
+  --financial-chart-text-color-secondary: var(--blue);
+  --financial-chart-grid-color: color-mix(in srgb, var(--blue) 10%, transparent);
+  --financial-chart-crosshair-color: color-mix(in srgb, var(--blue) 50%, transparent);
+  --financial-chart-positive-color: var(--blue);
+  --financial-chart-negative-color: var(--blue);
+  --financial-chart-series-color: var(--blue);
+  --financial-chart-area-top-color: color-mix(in srgb, var(--blue) 38%, transparent);
+  --financial-chart-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
+  --financial-chart-positive-area-top-color: color-mix(in srgb, var(--blue) 38%, transparent);
+  --financial-chart-positive-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
+  --financial-chart-negative-area-top-color: color-mix(in srgb, var(--blue) 38%, transparent);
+  --financial-chart-negative-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
+  --financial-chart-volume-positive-color: color-mix(in srgb, var(--blue) 45%, transparent);
+  --financial-chart-volume-negative-color: color-mix(in srgb, var(--blue) 45%, transparent);
   --financial-chart-action-background-hover: var(--blue-100);
-  --financial-chart-action-background-active: var(--blue-500);
+  --financial-chart-action-background-active: var(--blue);
   --financial-chart-action-text-color-active: var(--white);
 
   --market-sparkline-background: var(--white);
-  --market-sparkline-text-color: var(--blue-500);
-  --market-sparkline-positive-color: var(--blue-500);
-  --market-sparkline-negative-color: var(--blue-500);
-  --market-sparkline-neutral-color: var(--blue-500);
-  --market-sparkline-positive-area-top-color: color-mix(in srgb, var(--blue-500) 32%, transparent);
-  --market-sparkline-positive-area-bottom-color: color-mix(in srgb, var(--blue-500) 2%, transparent);
-  --market-sparkline-negative-area-top-color: color-mix(in srgb, var(--blue-500) 32%, transparent);
-  --market-sparkline-negative-area-bottom-color: color-mix(in srgb, var(--blue-500) 2%, transparent);
-  --market-sparkline-neutral-area-top-color: color-mix(in srgb, var(--blue-500) 32%, transparent);
-  --market-sparkline-neutral-area-bottom-color: color-mix(in srgb, var(--blue-500) 2%, transparent);
+  --market-sparkline-text-color: var(--blue);
+  --market-sparkline-positive-color: var(--blue);
+  --market-sparkline-negative-color: var(--blue);
+  --market-sparkline-neutral-color: var(--blue);
+  --market-sparkline-positive-area-top-color: color-mix(in srgb, var(--blue) 32%, transparent);
+  --market-sparkline-positive-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
+  --market-sparkline-negative-area-top-color: color-mix(in srgb, var(--blue) 32%, transparent);
+  --market-sparkline-negative-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
+  --market-sparkline-neutral-area-top-color: color-mix(in srgb, var(--blue) 32%, transparent);
+  --market-sparkline-neutral-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
 
   --financial-bar-chart-background: var(--white);
-  --financial-bar-chart-text-color: var(--blue-500);
-  --financial-bar-chart-border-color: var(--blue-500);
-  --financial-bar-chart-grid-color: color-mix(in srgb, var(--blue-500) 10%, transparent);
-  --financial-bar-chart-crosshair-color: color-mix(in srgb, var(--blue-500) 50%, transparent);
-  --financial-bar-chart-neutral-color: var(--blue-500);
-  --financial-bar-chart-positive-color: var(--blue-500);
-  --financial-bar-chart-negative-color: var(--blue-500);
-  --financial-bar-chart-baseline-color: var(--blue-500);
+  --financial-bar-chart-text-color: var(--blue);
+  --financial-bar-chart-border-color: var(--blue);
+  --financial-bar-chart-grid-color: color-mix(in srgb, var(--blue) 10%, transparent);
+  --financial-bar-chart-crosshair-color: color-mix(in srgb, var(--blue) 50%, transparent);
+  --financial-bar-chart-neutral-color: var(--blue);
+  --financial-bar-chart-positive-color: var(--blue);
+  --financial-bar-chart-negative-color: var(--blue);
+  --financial-bar-chart-baseline-color: var(--blue);
 
   --comparison-chart-background: var(--white);
-  --comparison-chart-text-color: var(--blue-500);
-  --comparison-chart-border-color: var(--blue-500);
-  --comparison-chart-grid-color: color-mix(in srgb, var(--blue-500) 10%, transparent);
-  --comparison-chart-crosshair-color: color-mix(in srgb, var(--blue-500) 50%, transparent);
-  --comparison-chart-reference-color: var(--blue-500);
-  --comparison-chart-series-1: var(--blue-500);
-  --comparison-chart-series-2: var(--blue-500);
-  --comparison-chart-series-3: var(--blue-500);
-  --comparison-chart-series-4: var(--blue-500);
-  --comparison-chart-series-5: var(--blue-500);
-  --comparison-chart-series-6: var(--blue-500);
+  --comparison-chart-text-color: var(--blue);
+  --comparison-chart-border-color: var(--blue);
+  --comparison-chart-grid-color: color-mix(in srgb, var(--blue) 10%, transparent);
+  --comparison-chart-crosshair-color: color-mix(in srgb, var(--blue) 50%, transparent);
+  --comparison-chart-reference-color: var(--blue);
+  --comparison-chart-series-1: var(--blue);
+  --comparison-chart-series-2: var(--blue);
+  --comparison-chart-series-3: var(--blue);
+  --comparison-chart-series-4: var(--blue);
+  --comparison-chart-series-5: var(--blue);
+  --comparison-chart-series-6: var(--blue);
 
   /* Stroke */
-  --outline-color: var(--blue-500);
-  --border-color: var(--blue-500);
+  --outline-color: var(--blue);
+  --border-color: var(--blue);
 
   /* Text */
-  --text-color: var(--blue-500);
-  --text-color-info: var(--blue-500);
-  --text-color-positive: var(--blue-500);
-  --text-color-warning: var(--blue-500);
-  --text-color-attention: var(--blue-500);
-  --text-color-secondary: var(--blue-500);
+  --text-color: var(--blue);
+  --text-color-info: var(--blue);
+  --text-color-positive: var(--blue);
+  --text-color-warning: var(--blue);
+  --text-color-attention: var(--blue);
+  --text-color-secondary: var(--blue);
 
   /* Components */
-  --switch-track-background: var(--blue-500);
-  --switch-track-background-checked: var(--blue-500);
+  --switch-track-background: var(--blue);
+  --switch-track-background-checked: var(--blue);
   --switch-thumb-bg: var(--white);
-  --switch-thumb-bg-checked: var(--blue-500);
-  --switch-icon: var(--blue-500);
+  --switch-thumb-bg-checked: var(--blue);
+  --switch-icon: var(--blue);
   --switch-icon-checked: var(--white);
 
-  --icon-color-default: var(--blue-500);
-  --icon-color-inverted: var(--blue-500);
-  --heading-text-color: var(--blue-500);
-  --link-text-color-default: var(--blue-500);
-  --link-text-color-default-hover: var(--blue-500);
-  --link-text-color-default-focus: var(--blue-500);
-  --link-text-color-default-disabled: var(--blue-500);
+  --icon-color-default: var(--blue);
+  --icon-color-inverted: var(--blue);
+  --heading-text-color: var(--blue);
+  --link-text-color-default: var(--blue);
+  --link-text-color-default-hover: var(--blue);
+  --link-text-color-default-focus: var(--blue);
+  --link-text-color-default-disabled: var(--blue);
 
   --input-background: var(--white);
-  --input-background-disabled: var(--blue-100);
+  --input-background-disabled: var(--white);
   --checkbox-background: var(--white);
-  --checkbox-background-checked: var(--blue-500);
+  --checkbox-background-checked: var(--blue);
   --checkbox-icon-color-checked: var(--white);
-  --checkbox-background-disabled: var(--blue-500);
-  --checkbox-background-checked-disabled: var(--blue-500);
+  --checkbox-background-disabled: var(--blue);
+  --checkbox-background-checked-disabled: var(--blue);
   --checkbox-icon-color-checked-disabled: var(--white);
   --radio-background: var(--white);
-  --radio-border-color: var(--blue-500);
-  --radio-border-color-hover: var(--blue-500);
-  --radio-border-color-checked: var(--blue-500);
-  --radio-dot-color-checked: var(--blue-500);
-  --radio-background-disabled: var(--blue-500);
-  --radio-border-color-disabled: var(--blue-500);
-  --radio-dot-color-checked-disabled: var(--blue-500);
+  --radio-border-color: var(--blue);
+  --radio-border-color-hover: var(--blue);
+  --radio-border-color-checked: var(--blue);
+  --radio-dot-color-checked: var(--blue);
+  --radio-background-disabled: var(--blue);
+  --radio-border-color-disabled: var(--blue);
+  --radio-dot-color-checked-disabled: var(--blue);
   --addon-background: var(--blue-100);
 
   --badge-text-color: var(--white);
-  --badge-background-neutral: var(--blue-500);
-  --badge-background-positive: color-mix(in srgb, var(--blue-500) 90%, var(--blue-500) 10%);
-  --badge-background-warning: color-mix(in srgb, var(--blue-500) 88%, var(--blue-500) 12%);
-  --badge-background-attention: color-mix(in srgb, var(--blue-500) 88%, var(--blue-500) 12%);
+  --badge-background-neutral: var(--blue);
+  --badge-background-positive: var(--blue);
+  --badge-background-warning: var(--blue);
+  --badge-background-attention: var(--blue);
   --badge-background-overlay: color-mix(in srgb, var(--blue-600) 70%, transparent);
   --badge-background-grey: var(--paperclip-standalone-background);
   --badge-background-purple: var(--paperclip-standalone-background);
@@ -327,31 +324,31 @@ html[data-brand="paperclip"][data-theme="light"] {
   --badge-background-indigo: var(--paperclip-standalone-background);
   --badge-text-color-overlay: var(--white);
 
-  --tab-border-color: var(--blue-500);
-  --tab-border-color-surface: var(--blue-500);
-  --tab-background: var(--blue-500);
-  --tab-background-surface: var(--blue-500);
+  --tab-border-color: var(--blue);
+  --tab-border-color-surface: var(--blue);
+  --tab-background: var(--blue);
+  --tab-background-surface: var(--blue);
   --tab-icon: var(--white);
   --tab-text-color: var(--white);
   --tab-background-active: var(--white);
   --tab-background-active-surface: var(--white);
-  --tab-icon-active: var(--blue-500);
-  --tab-text-color-active: var(--blue-600);
-  --tab-shadow-active-color: color-mix(in srgb, var(--blue-500) 10%, transparent);
-  --tab-shadow-active: 0 0 var(--stroke-size-400) var(--stroke-size-400) var(--tab-shadow-active-color);
+  --tab-icon-active: var(--blue);
+  --tab-text-color-active: var(--blue);
+  --tab-shadow-active-color: color-mix(in srgb, var(--blue) 10%, transparent);
+  --tab-shadow-active: none;
   --tab-dot-color: var(--white);
-  --tab-dot-color-active: var(--white);
+  --tab-dot-color-active: var(--blue);
 
   --slat-background: var(--white);
   --slat-background-hover: var(--blue-100);
   --slat-card-background: var(--white);
   --slat-card-background-hover: var(--blue-100);
-  --slat-avatar-background: var(--blue-500);
-  --slat-avatar-background-hover: var(--blue-500);
-  --slat-card-avatar-background: var(--blue-500);
-  --slat-card-avatar-background-hover: var(--blue-500);
+  --slat-avatar-background: var(--blue);
+  --slat-avatar-background-hover: var(--blue);
+  --slat-card-avatar-background: var(--blue);
+  --slat-card-avatar-background-hover: var(--blue);
 
-  --paperclip-avatar-base: var(--blue-500);
+  --paperclip-avatar-base: var(--blue);
   --paperclip-avatar-ink: color-mix(in srgb, var(--white) 20%, transparent);
   --paperclip-avatar-ink-soft: color-mix(in srgb, var(--white) 12%, transparent);
   --paperclip-avatar-pattern-neutral:
@@ -490,17 +487,17 @@ html[data-brand="paperclip"][data-theme="light"] {
   --avatar-background-blue: var(--paperclip-avatar-pattern-blue);
   --avatar-background-indigo: var(--paperclip-avatar-pattern-indigo);
 
-  --status-positive-background: color-mix(in srgb, var(--blue-500) 92%, var(--blue-500) 8%);
-  --status-positive-border-color: var(--blue-500);
+  --status-positive-background: var(--blue);
+  --status-positive-border-color: var(--blue);
   --status-positive-text-color: var(--white);
-  --status-info-background: color-mix(in srgb, var(--blue-500) 92%, var(--blue-500) 8%);
-  --status-info-border-color: var(--blue-500);
+  --status-info-background: var(--blue);
+  --status-info-border-color: var(--blue);
   --status-info-text-color: var(--white);
-  --status-warning-background: color-mix(in srgb, var(--blue-500) 92%, var(--blue-500) 8%);
-  --status-warning-border-color: var(--blue-500);
+  --status-warning-background: var(--blue);
+  --status-warning-border-color: var(--blue);
   --status-warning-text-color: var(--white);
-  --status-attention-background: color-mix(in srgb, var(--blue-500) 88%, var(--blue-500) 12%);
-  --status-attention-border-color: var(--blue-500);
+  --status-attention-background: var(--blue);
+  --status-attention-border-color: var(--blue);
   --status-attention-text-color: var(--white);
 
   --status-grey-background: var(--paperclip-standalone-background);
@@ -554,49 +551,49 @@ html[data-brand="paperclip"][data-theme="light"] {
   --chip-background-focus: var(--white);
   --chip-background-active: var(--white);
   --chip-border-color: var(--blue-400);
-  --chip-border-color-hover: var(--blue-500);
-  --chip-border-color-focus: var(--blue-500);
-  --chip-border-color-active: var(--blue-500);
+  --chip-border-color-hover: var(--blue);
+  --chip-border-color-focus: var(--blue);
+  --chip-border-color-active: var(--blue);
   --chip-text-color: var(--blue-400);
-  --chip-text-color-focus: var(--blue-500);
-  --chip-text-color-hover: var(--blue-500);
-  --chip-text-color-active: var(--blue-500);
-  --chip-icon-fill: var(--blue-500);
+  --chip-text-color-focus: var(--blue);
+  --chip-text-color-hover: var(--blue);
+  --chip-text-color-active: var(--blue);
+  --chip-icon-fill: var(--blue);
   --chip-filter: none;
   --chip-dismiss-action-background: var(--blue-100);
   --chip-dismiss-action-background-hover: color-mix(in srgb, var(--blue-100) 0%, transparent);
   --chip-dismiss-action-filter: none;
 
   --menu-background: var(--white);
-  --menu-border-color: var(--blue-500);
-  --menu-shadow-color: color-mix(in srgb, var(--blue-500) 10%, transparent);
-  --dropdown-button-background-hover: var(--blue-500);
+  --menu-border-color: var(--blue);
+  --menu-shadow-color: color-mix(in srgb, var(--blue) 10%, transparent);
+  --dropdown-button-background-hover: var(--blue);
 
-  --progress-bar-background: var(--blue-500);
+  --progress-bar-background: var(--blue);
   --progress-track-background: var(--blue-100);
-  --progress-loading-bar-100: var(--blue-500);
+  --progress-loading-bar-100: var(--blue);
   --progress-loading-bar-200: var(--blue-300);
-  --progress-syncing-bar-background: var(--blue-500);
+  --progress-syncing-bar-background: var(--blue);
 
-  --stepper-color: var(--blue-500);
-  --stepper-background-active: var(--blue-500);
-  --stepper-background-inactive: var(--blue-500);
-  --stepper-border-color: var(--blue-500);
-  --stepper-text-color-active: var(--blue-500);
+  --stepper-color: var(--blue);
+  --stepper-background-active: var(--blue);
+  --stepper-background-inactive: var(--blue);
+  --stepper-border-color: var(--blue);
+  --stepper-text-color-active: var(--blue);
   --stepper-icon-color: var(--white);
-  --stepper-success-color: var(--blue-500);
-  --stepper-warning-color: var(--blue-500);
-  --stepper-error-color: var(--blue-500);
+  --stepper-success-color: var(--blue);
+  --stepper-warning-color: var(--blue);
+  --stepper-error-color: var(--blue);
 
   --drawer-resize-rail-background: var(--white);
-  --drawer-resize-rail-inner-background: var(--blue-500);
+  --drawer-resize-rail-inner-background: var(--blue);
 
-  --illustration-main-color-default: var(--blue-500);
+  --illustration-main-color-default: var(--blue);
   --illustration-main-color-inverted: var(--white);
 
   --video-thumbnail-card-hover-background: var(--white);
   --video-thumbnail-card-hover-edge-width: var(--stroke-size-100);
-  --video-thumbnail-card-hover-edge-color-token: var(--blue-500);
+  --video-thumbnail-card-hover-edge-color-token: var(--blue);
 }
 
 /* ==================================================================================================== */
@@ -607,7 +604,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --work-log-shimmer-color-primary: var(--blue-100);
   --work-log-shimmer-color-secondary: var(--blue-300);
 
-  --paperclip-standalone-background: var(--blue-500);
+  --paperclip-standalone-background: var(--blue);
   --paperclip-standalone-border-color: var(--white);
   --paperclip-standalone-text-color: var(--white);
   --paperclip-standalone-avatar-background: linear-gradient(180deg, var(--blue-700), var(--blue-700));
@@ -621,10 +618,10 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --form-success-text-color-hover: var(--white);
   --form-warning-text-color-hover: var(--white);
   --form-error-text-color-hover: var(--white);
-  --form-default-border-color: var(--blue-300);
-  --form-success-border-color: var(--blue-300);
-  --form-warning-border-color: var(--blue-300);
-  --form-error-border-color: var(--blue-300);
+  --form-default-border-color: var(--white);
+  --form-success-border-color: var(--white);
+  --form-warning-border-color: var(--white);
+  --form-error-border-color: var(--white);
   --form-default-border-color-hover: var(--white);
   --form-success-border-color-hover: var(--white);
   --form-warning-border-color-hover: var(--white);
@@ -636,108 +633,88 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --input-inside-before-color: var(--white);
   --input-inside-before-color-focus: var(--white);
 
-  /* Feedback */
+  /* Feedback · strengths run from white (0) through the seed (500) to black (1000). */
+  --feedback-background-strength: 500;
+  --feedback-action-background-strength: var(--feedback-background-strength);
+  --feedback-text-strength: 0;
+  --feedback-icon-strength: 0;
+
+  /* Borders also supply the progress indicator palette. */
   --feedback-neutral-border-color: var(--white);
   --feedback-positive-border-color: var(--white);
   --feedback-info-border-color: var(--white);
   --feedback-warning-border-color: var(--white);
   --feedback-attention-border-color: var(--white);
-  --feedback-neutral-background: var(--blue-500);
-  --feedback-positive-background: var(--blue-500);
-  --feedback-info-background: var(--blue-500);
-  --feedback-warning-background: var(--blue-500);
-  --feedback-attention-background: var(--blue-500);
-  --feedback-neutral-icon: var(--white);
-  --feedback-positive-icon: var(--white);
-  --feedback-info-icon: var(--white);
-  --feedback-warning-icon: var(--white);
-  --feedback-attention-icon: var(--white);
-  --feedback-neutral-text: var(--white);
-  --feedback-positive-text: var(--white);
-  --feedback-info-text: var(--white);
-  --feedback-warning-text: var(--white);
-  --feedback-attention-text: var(--white);
-  --feedback-neutral-action-background: var(--blue-500);
-  --feedback-positive-action-background: var(--blue-500);
-  --feedback-info-action-background: var(--blue-500);
-  --feedback-warning-action-background: var(--blue-500);
-  --feedback-attention-action-background: var(--blue-500);
 
   /* Action */
   --action-primary-background: var(--white);
-  --action-primary-background-hover: var(--white);
+  --action-primary-background-hover: var(--blue);
   --action-primary-background-focus: var(--white);
-  --action-primary-background-disabled: var(--blue-400);
-  --action-primary-text-color: var(--blue-500);
-  --action-primary-text-color-hover: var(--blue-500);
-  --action-primary-text-color-focus: var(--blue-500);
-  --action-primary-text-color-disabled: var(--blue-500);
+  --action-primary-background-disabled: var(--blue);
+  --action-primary-text-color: var(--blue);
+  --action-primary-text-color-hover: var(--white);
+  --action-primary-text-color-focus: var(--blue);
+  --action-primary-text-color-disabled: var(--white);
 
   --action-secondary-border-color: var(--white);
   --action-secondary-border-color-hover: var(--white);
   --action-secondary-border-color-focus: var(--white);
-  --action-secondary-border-color-disabled: var(--blue-400);
-  --action-secondary-background: color-mix(in srgb, var(--blue-500) 0%, transparent);
-  --action-secondary-background-hover: var(--blue-600);
-  --action-secondary-background-focus: var(--blue-600);
-  --action-secondary-background-disabled: var(--blue-500);
+  --action-secondary-border-color-disabled: var(--white);
+  --action-secondary-background: transparent;
+  --action-secondary-background-hover: var(--white);
+  --action-secondary-background-focus: transparent;
+  --action-secondary-background-disabled: transparent;
   --action-secondary-text-color: var(--white);
-  --action-secondary-text-color-hover: var(--white);
+  --action-secondary-text-color-hover: var(--blue);
   --action-secondary-text-color-focus: var(--white);
-  --action-secondary-text-color-disabled: var(--blue-400);
+  --action-secondary-text-color-disabled: var(--white);
 
-  --action-tertiary-background: var(--black-opacity-0);
-  --action-tertiary-background-hover: var(--blue-600);
-  --action-tertiary-background-focus: var(--black-opacity-0);
-  --action-tertiary-background-disabled: var(--black-opacity-0);
+  --action-tertiary-background: transparent;
+  --action-tertiary-background-hover: var(--white);
+  --action-tertiary-background-focus: transparent;
+  --action-tertiary-background-disabled: transparent;
   --action-tertiary-text-color: var(--white);
-  --action-tertiary-text-color-hover: var(--white);
+  --action-tertiary-text-color-hover: var(--blue);
   --action-tertiary-text-color-focus: var(--white);
-  --action-tertiary-text-color-disabled: var(--blue-400);
+  --action-tertiary-text-color-disabled: var(--white);
 
   --action-overlay-border-color: color-mix(in srgb, var(--blue-100) 30%, transparent);
   --action-overlay-border-color-hover: color-mix(in srgb, var(--blue-100) 40%, transparent);
   --action-overlay-border-color-focus: color-mix(in srgb, var(--blue-100) 40%, transparent);
-  --action-overlay-background: color-mix(in srgb, var(--blue-500) 70%, transparent);
-  --action-overlay-background-hover: color-mix(in srgb, var(--blue-500) 80%, transparent);
-  --action-overlay-background-focus: color-mix(in srgb, var(--blue-500) 80%, transparent);
+  --action-overlay-background: color-mix(in srgb, var(--blue) 70%, transparent);
+  --action-overlay-background-hover: color-mix(in srgb, var(--blue) 80%, transparent);
+  --action-overlay-background-focus: color-mix(in srgb, var(--blue) 80%, transparent);
   --action-overlay-background-disabled: color-mix(in srgb, var(--blue-400) 40%, transparent);
 
-  --action-attention-background: var(--blue-1000);
-  --action-attention-background-hover: var(--blue-1000);
-  --action-attention-background-focus: var(--blue-1000);
-  --action-attention-background-disabled: var(--blue-800);
-  --action-attention-text-color: var(--white);
+  --action-attention-background: var(--white);
+  --action-attention-background-hover: var(--blue);
+  --action-attention-background-focus: var(--white);
+  --action-attention-background-disabled: var(--blue);
+  --action-attention-text-color: var(--blue);
   --action-attention-text-color-hover: var(--white);
-  --action-attention-text-color-focus: var(--white);
-  --action-attention-text-color-disabled: var(--blue-400);
+  --action-attention-text-color-focus: var(--blue);
+  --action-attention-text-color-disabled: var(--white);
 
-  --action-avatar-background: var(--blue-500);
-  --action-avatar-background-hover: var(--blue-500);
+  --action-avatar-background: var(--blue);
+  --action-avatar-background-hover: var(--blue);
 
   /* Surface */
-  --surface: var(--blue-500);
-  --surface-elevated-100: var(--blue-500);
-  --surface-elevated-200: var(--blue-600);
-  --surface-elevated-300: var(--blue-600);
-  --surface-recessed-100: var(--blue-500);
-  --surface-recessed-200: var(--blue-500);
-  --surface-recessed-300: var(--blue-500);
+  --surface: var(--blue);
   --code-text-color: var(--white);
   --code-background: var(--blue-600);
   --media-player-seek-color: var(--white);
-  --media-player-seek-time-background: var(--blue-500);
+  --media-player-seek-time-background: var(--blue);
   --media-player-seek-time-border-color: var(--white);
   --range-input-accent-color: var(--white);
   --range-input-bubble-background: var(--media-player-seek-time-background);
   --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
-  --preview-chip-dismiss-secondary-background: var(--blue-500);
+  --preview-chip-dismiss-secondary-background: var(--blue);
   --preview-chip-dismiss-secondary-background-hover: var(--blue-600);
   --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--white);
   --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--white);
 
   /* Charts */
-  --financial-chart-background: var(--blue-500);
+  --financial-chart-background: var(--blue);
   --financial-chart-border-color: var(--white);
   --financial-chart-text-color: var(--white);
   --financial-chart-text-color-secondary: var(--white);
@@ -756,9 +733,9 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --financial-chart-volume-negative-color: color-mix(in srgb, var(--white) 50%, transparent);
   --financial-chart-action-background-hover: var(--blue-600);
   --financial-chart-action-background-active: var(--white);
-  --financial-chart-action-text-color-active: var(--blue-500);
+  --financial-chart-action-text-color-active: var(--blue);
 
-  --market-sparkline-background: var(--blue-500);
+  --market-sparkline-background: var(--blue);
   --market-sparkline-text-color: var(--white);
   --market-sparkline-positive-color: var(--white);
   --market-sparkline-negative-color: var(--white);
@@ -770,7 +747,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --market-sparkline-neutral-area-top-color: color-mix(in srgb, var(--white) 36%, transparent);
   --market-sparkline-neutral-area-bottom-color: color-mix(in srgb, var(--white) 3%, transparent);
 
-  --financial-bar-chart-background: var(--blue-500);
+  --financial-bar-chart-background: var(--blue);
   --financial-bar-chart-text-color: var(--white);
   --financial-bar-chart-border-color: var(--white);
   --financial-bar-chart-grid-color: color-mix(in srgb, var(--white) 10%, transparent);
@@ -780,7 +757,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --financial-bar-chart-negative-color: var(--white);
   --financial-bar-chart-baseline-color: var(--white);
 
-  --comparison-chart-background: var(--blue-500);
+  --comparison-chart-background: var(--blue);
   --comparison-chart-text-color: var(--white);
   --comparison-chart-border-color: var(--white);
   --comparison-chart-grid-color: color-mix(in srgb, var(--white) 10%, transparent);
@@ -808,8 +785,8 @@ html[data-brand="paperclip"][data-theme="dark"] {
   /* Components */
   --switch-track-background: var(--white);
   --switch-track-background-checked: var(--white);
-  --switch-thumb-bg: var(--blue-500);
-  --switch-thumb-bg-checked: var(--blue-500);
+  --switch-thumb-bg: var(--blue);
+  --switch-thumb-bg-checked: var(--blue);
   --switch-icon: var(--white);
   --switch-icon-checked: var(--white);
 
@@ -821,25 +798,25 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --link-text-color-default-focus: var(--white);
   --link-text-color-default-disabled: var(--white);
 
-  --input-background: var(--blue-500);
-  --input-background-disabled: var(--blue-400);
-  --checkbox-background: var(--blue-500);
-  --checkbox-background-checked: var(--blue-500);
+  --input-background: var(--blue);
+  --input-background-disabled: var(--blue);
+  --checkbox-background: var(--blue);
+  --checkbox-background-checked: var(--blue);
   --checkbox-icon-color-checked: var(--white);
-  --checkbox-background-disabled: var(--blue-500);
-  --checkbox-background-checked-disabled: var(--blue-500);
+  --checkbox-background-disabled: var(--blue);
+  --checkbox-background-checked-disabled: var(--blue);
   --checkbox-icon-color-checked-disabled: var(--white);
-  --radio-background: var(--blue-500);
+  --radio-background: var(--blue);
   --radio-border-color: var(--white);
   --radio-border-color-hover: var(--white);
   --radio-border-color-checked: var(--white);
   --radio-dot-color-checked: var(--white);
-  --radio-background-disabled: var(--blue-500);
+  --radio-background-disabled: var(--blue);
   --radio-border-color-disabled: var(--white);
   --radio-dot-color-checked-disabled: var(--white);
   --addon-background: var(--blue-600);
 
-  --badge-text-color: var(--blue-500);
+  --badge-text-color: var(--blue);
   --badge-background-neutral: var(--white);
   --badge-background-positive: var(--white);
   --badge-background-warning: var(--white);
@@ -860,31 +837,31 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --badge-background-cyan: var(--white);
   --badge-background-blue: var(--white);
   --badge-background-indigo: var(--white);
-  --badge-text-color-overlay: var(--blue-500);
+  --badge-text-color-overlay: var(--blue);
 
   --tab-border-color: var(--white);
   --tab-border-color-surface: var(--white);
-  --tab-background: var(--blue-100);
-  --tab-background-surface: var(--blue-100);
-  --tab-icon: var(--white);
-  --tab-text-color: var(--blue-500);
-  --tab-background-active: var(--blue-500);
-  --tab-background-active-surface: var(--blue-500);
+  --tab-background: var(--white);
+  --tab-background-surface: var(--white);
+  --tab-icon: var(--blue);
+  --tab-text-color: var(--blue);
+  --tab-background-active: var(--blue);
+  --tab-background-active-surface: var(--blue);
   --tab-icon-active: var(--white);
   --tab-text-color-active: var(--white);
-  --tab-shadow-active-color: color-mix(in srgb, var(--blue-500) 40%, transparent);
-  --tab-shadow-active: 0 0 var(--stroke-size-400) var(--stroke-size-400) var(--tab-shadow-active-color);
-  --tab-dot-color: var(--white);
+  --tab-shadow-active-color: color-mix(in srgb, var(--blue) 40%, transparent);
+  --tab-shadow-active: none;
+  --tab-dot-color: var(--blue);
   --tab-dot-color-active: var(--white);
 
-  --slat-background: var(--blue-500);
+  --slat-background: var(--blue);
   --slat-background-hover: var(--blue-600);
-  --slat-card-background: var(--blue-500);
+  --slat-card-background: var(--blue);
   --slat-card-background-hover: var(--blue-600);
-  --slat-avatar-background: var(--blue-500);
-  --slat-avatar-background-hover: var(--blue-500);
-  --slat-card-avatar-background: var(--blue-500);
-  --slat-card-avatar-background-hover: var(--blue-500);
+  --slat-avatar-background: var(--blue);
+  --slat-avatar-background-hover: var(--blue);
+  --slat-card-avatar-background: var(--blue);
+  --slat-card-avatar-background-hover: var(--blue);
 
   --paperclip-avatar-pattern-dark:
     radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--white) 22%, transparent) 0.8px, transparent 1px) 50%
@@ -1027,16 +1004,16 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --avatar-background-blue: var(--paperclip-avatar-pattern-dark-blue);
   --avatar-background-indigo: var(--paperclip-avatar-pattern-dark-indigo);
 
-  --status-positive-background: var(--blue-500);
+  --status-positive-background: var(--blue);
   --status-positive-border-color: var(--white);
   --status-positive-text-color: var(--white);
-  --status-info-background: var(--blue-500);
+  --status-info-background: var(--blue);
   --status-info-border-color: var(--white);
   --status-info-text-color: var(--white);
-  --status-warning-background: var(--blue-500);
+  --status-warning-background: var(--blue);
   --status-warning-border-color: var(--white);
   --status-warning-text-color: var(--white);
-  --status-attention-background: var(--blue-500);
+  --status-attention-background: var(--blue);
   --status-attention-border-color: var(--white);
   --status-attention-text-color: var(--white);
 
@@ -1086,10 +1063,10 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --status-indigo-border-color: var(--paperclip-standalone-border-color);
   --status-indigo-text-color: var(--paperclip-standalone-text-color);
 
-  --chip-background: var(--blue-500);
-  --chip-background-hover: var(--blue-500);
-  --chip-background-focus: var(--blue-500);
-  --chip-background-active: var(--blue-500);
+  --chip-background: var(--blue);
+  --chip-background-hover: var(--blue);
+  --chip-background-focus: var(--blue);
+  --chip-background-active: var(--blue);
   --chip-border-color: var(--blue-300);
   --chip-border-color-hover: var(--white);
   --chip-border-color-focus: var(--white);
@@ -1104,10 +1081,10 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --chip-dismiss-action-background-hover: color-mix(in srgb, var(--blue-700) 0%, transparent);
   --chip-dismiss-action-filter: none;
 
-  --menu-background: var(--blue-500);
+  --menu-background: var(--blue);
   --menu-border-color: var(--white);
-  --menu-shadow-color: color-mix(in srgb, var(--blue-500) 30%, transparent);
-  --dropdown-button-background-hover: var(--blue-500);
+  --menu-shadow-color: color-mix(in srgb, var(--blue) 30%, transparent);
+  --dropdown-button-background-hover: var(--blue);
 
   --progress-bar-background: var(--white);
   --progress-track-background: var(--blue-600);
@@ -1117,10 +1094,10 @@ html[data-brand="paperclip"][data-theme="dark"] {
 
   --stepper-color: var(--white);
   --stepper-background-active: var(--white);
-  --stepper-background-inactive: var(--blue-500);
+  --stepper-background-inactive: var(--blue);
   --stepper-border-color: var(--white);
   --stepper-text-color-active: var(--white);
-  --stepper-icon-color: var(--blue-500);
+  --stepper-icon-color: var(--blue);
   --stepper-success-color: var(--white);
   --stepper-warning-color: var(--white);
   --stepper-error-color: var(--white);
@@ -1128,10 +1105,10 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --drawer-resize-rail-background: var(--blue-700);
   --drawer-resize-rail-inner-background: var(--blue-300);
 
-  --illustration-main-color-inverted: var(--blue-500);
+  --illustration-main-color-inverted: var(--blue);
   --illustration-main-color-default: var(--white);
 
-  --video-thumbnail-card-hover-background: var(--blue-500);
+  --video-thumbnail-card-hover-background: var(--blue);
   --video-thumbnail-card-hover-edge-width: var(--stroke-size-100);
   --video-thumbnail-card-hover-edge-color-token: var(--white);
 }
@@ -1140,6 +1117,84 @@ html[data-brand="paperclip"][data-theme="dark"] {
 /* 4. SET THE FOUNDATION                                                                                */
 /* ==================================================================================================== */
 html[data-brand="paperclip"] {
-  /* Chip */
-  --chip-input-background: var(--form-default-border-color);
+  /* Printed edges carry depth while the paper stays flat. */
+  --border-thin: 2px solid var(--border-color);
+  --stroke-outset: double;
+  --outline-medium: 4px double var(--outline-color);
+  --outline-thick: 6px double var(--outline-color);
+  --shadow-thin: 2px 2px 0 var(--text-color);
+  --shadow-medium: 4px 4px 0 var(--text-color);
+  --shadow-thick: 6px 6px 0 var(--text-color);
+  --chip-input-background: var(--surface);
+  --card-radius: 0;
+  --alert-radius: 0;
+  --badge-radius: 0;
+  --dialog-radius: 0;
+  --message-radius: 0;
+  --menu-radius: 0;
+  --tab-radius: 0;
+  --slat-radius: 0;
+  --checkbox-radius: 0;
+  --chip-radius: 0;
+  --action-radius-x-small: 0;
+  --action-radius-small: 0;
+  --action-radius-medium: 0;
+  --action-radius-large: 0;
+  --form-radius-x-small: 0;
+  --form-radius-small: 0;
+  --form-radius-medium: 0;
+  --form-radius-large: 0;
+  --chip-radius-x-small: 0;
+  --chip-radius-small: 0;
+  --chip-radius-medium: 0;
+  --chip-radius-large: 0;
+  --action-primary-border: var(--border-thin);
+  --action-primary-border-hover: var(--border-thin);
+  --action-primary-border-focus: var(--border-thin);
+  --action-primary-border-disabled: 2px dashed var(--border-color);
+  --action-secondary-border: var(--border-thin);
+  --action-secondary-border-hover: var(--border-thin);
+  --action-secondary-border-focus: var(--border-thin);
+  --action-secondary-border-disabled: 2px dashed var(--border-color);
+  --action-attention-border: var(--border-thin);
+  --action-attention-border-hover: var(--border-thin);
+  --action-attention-border-focus: var(--border-thin);
+  --action-attention-border-disabled: 2px dashed var(--border-color);
+}
+
+html[data-brand="paperclip"] mui-card:not([borderless]) {
+  box-shadow: var(--shadow-medium);
+}
+
+/* Echo the avatar marks in a narrow margin, clear of the alert copy. */
+html[data-brand="paperclip"] mui-alert {
+  display: block;
+  position: relative;
+  padding-inline-start: 14px;
+}
+
+html[data-brand="paperclip"] mui-alert::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 14px;
+  box-sizing: border-box;
+  border: var(--border-thin);
+  border-inline-end: 0;
+  background: radial-gradient(var(--text-color) 1px, transparent 1.2px) 0 0 / 6px 6px;
+}
+
+html[data-brand="paperclip"] mui-alert:is([variant="positive"], :not([variant]))::before {
+  background: repeating-linear-gradient(135deg, var(--text-color) 0 2px, transparent 2px 6px);
+}
+
+html[data-brand="paperclip"] mui-alert[variant="warning"]::before {
+  background: repeating-linear-gradient(90deg, transparent 0 2px, var(--text-color) 2px 4px);
+}
+
+html[data-brand="paperclip"] mui-alert[variant="attention"]::before {
+  background:
+    repeating-linear-gradient(45deg, var(--text-color) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, var(--text-color) 0 1px, transparent 1px 5px);
 }

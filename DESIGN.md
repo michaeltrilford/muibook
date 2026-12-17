@@ -26,6 +26,10 @@ Mui uses OKLCH for perceptually consistent ramps. Lower-numbered steps are light
 
 Black alpha tokens use suffixes 0, 5, 10, 20…100. White alpha tokens use 0, 10, 20…100. The suffix is the opacity percentage.
 
+#### Dynamic colours (experimental)
+
+Reuse semantic tokens first. For projects that define the Muibook CSS function, use `--colour(var(--blue), 137, 7%)` in a semantic token. Prefer strengths from `dynamic-colours.json` (0, 50, then 100 through 1000 in steps of 100) and opacity in 10% steps. Use intermediate values for contrast or precise matching. Strength 500 is the base. Opacity defaults to 100%. Keep exact brand swatches when required. Avoid generating a new ramp for every base. Verify rendered contrast in both modes. If the function is unavailable, use existing tokens or supported CSS.
+
 #### Grey
 
 | Token | Value |

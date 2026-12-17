@@ -177,6 +177,13 @@ class MuiButton extends HTMLElement {
       outline-offset: var(--action-focus-outline-offset);
     }
 
+    /* Inset focus sits on the action fill, so use its contrasting label colour. */
+    :host(:not([variant]):not([focus-ring="outset"]):not([has-video])) button:focus-visible,
+    :host([variant="primary"]:not([focus-ring="outset"]):not([has-video])) button:focus-visible,
+    :host([variant="attention"]:not([focus-ring="outset"]):not([has-video])) button:focus-visible {
+      outline: var(--stroke-size-200) solid currentColor;
+    }
+
     :host button ::slotted(.mui-icon) { fill: var(--action-primary-text-color); }
     :host button:hover ::slotted(.mui-icon) { fill: var(--action-primary-text-color-hover); }
     :host button:focus-visible ::slotted(.mui-icon) { fill: var(--action-primary-text-color-focus); }

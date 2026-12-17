@@ -315,9 +315,10 @@ class MuiTabItem extends HTMLElement {
         cursor: not-allowed;
       }
 
-      :host([active]:focus-visible) {
-        outline: var(--outline-thick);
-        outline-offset: -5px;
+      :host([active]:not([variant="dots"]):focus-visible) {
+        /* This ring sits on the selected fill, inside the optional highlight inset. */
+        outline: var(--stroke-size-200) solid currentColor;
+        outline-offset: calc(-1 * (var(--tab-active-inset-width, 0px) + var(--stroke-size-300)));
       }
 
       :host([variant="dots"]:focus-visible) {

@@ -1,0 +1,6 @@
+node_modules/**
+**/*.cjs
+!dist/extension.cjs
+*.json
+!package.json
+.vscodeignore

@@ -8,6 +8,7 @@ const sourceDir = path.resolve(__dirname, "..");
 const destDir = path.resolve(sourceDir, "../muibook-knowledge");
 
 await import("./build-knowledge-indexes.mjs");
+await import("./bundle-theme.mjs");
 
 const filesToCopy = [
   { src: "public/custom-elements.json", dest: "custom-elements.json" },
@@ -17,6 +18,7 @@ const filesToCopy = [
   { src: "public/CHANGELOG.md", dest: "CHANGELOG.md" },
   { src: "AGENTS.md", dest: "AGENTS.md" },
   { src: "DESIGN.md", dest: "DESIGN.md" },
+  { src: "extensions/muibook-intellisense/preferences.json", dest: "dynamic-colours.json" },
   { src: "src/knowledge/icons/sf-symbols-changes.md", dest: "icons/sf-symbols-changes.md" },
   { src: "src/knowledge/icons/sf-symbols-26A5353q.tsv", dest: "icons/sf-symbols-26A5353q.tsv" },
   { src: "src/knowledge/README.md", dest: "README.md" },

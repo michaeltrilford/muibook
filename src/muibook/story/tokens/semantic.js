@@ -110,8 +110,8 @@ class tokensSemantic extends HTMLElement {
         <story-quicklinks
           slot="message"
           heading="Quicklinks"
-          limit="10"
-          links="surface::Surface|||text::Text|||font-weight::Font Weight|||border::Border|||shadow::Shadow|||outline::Outline|||backdrop::Backdrop|||categorical::Categorical|||feedback::Feedback|||form::Form|||action::Action"
+          limit="12"
+          links="surface::Surface|||text::Text|||font-weight::Font Weight|||border::Border|||shadow::Shadow|||outline::Outline|||backdrop::Backdrop|||categorical::Categorical|||dynamic-colours::Dynamic colours|||feedback::Feedback|||form::Form|||action::Action"
         ></story-quicklinks>
 
           <spec-card id="surface" title="Surface" description="Surface tokens define the background layers of the interface. The base surface represents the app or page level, with elevated surfaces moving forward and recessed surfaces moving backwards. Use surface tokens primarily for components that sit flush with the background, such as cards or slats, rather than on every element. This ensures typography is easily adjusted and allows users to craft color contrast through themes and brand ranges. Light and dark modes aren’t simple color inversions; they’re carefully designed to preserve consistent elevation and stacking across all surfaces.">
@@ -340,6 +340,10 @@ class tokensSemantic extends HTMLElement {
             <story-token-slat slot="body" token="--categorical-cyan" variant="color"></story-token-slat>
             <story-token-slat slot="body" token="--categorical-blue" variant="color"></story-token-slat>
             <story-token-slat slot="body" token="--categorical-indigo" variant="color"></story-token-slat>
+          </spec-card>
+
+          <spec-card id="dynamic-colours" title="Dynamic colours" description="Feedback tokens derive backgrounds, text and icons from a small set of brand colours.">
+            <mui-link slot="body" href="/dynamic-design-tokens">Try the dynamic token preview</mui-link>
           </spec-card>
 
           <spec-card id="feedback" title="Feedback" description="User feedback (alerts, messages)">

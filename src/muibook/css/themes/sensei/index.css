@@ -12,65 +12,79 @@
 /* 1. BRAND PRIMITIVES  ------> sensei/brand.css                                                        */
 /* ==================================================================================================== */
 
+/* Feedback colour seeds */
+html[data-brand="sensei"] {
+  --action-overlay-background: var(--green-1400-opacity-80);
+  --action-overlay-background-hover: var(--green-1400);
+  --action-overlay-background-focus: var(--green-1400);
+  --badge-background-overlay: var(--green-1400-opacity-80);
+  --badge-text-color-overlay: var(--white);
+  --radio-background: var(--checkbox-background);
+  --radio-border-color-checked: var(--outline-color);
+  --radio-dot-color-checked: var(--outline-color);
+  --range-input-track-color: var(--progress-track-background);
+  --range-input-thumb-color: var(--text-color);
+  --menu-section-header: var(--text-color-secondary);
+  --stepper-icon-color: var(--surface-elevated-300);
+  --stepper-warning-color: var(--text-color-warning);
+  --stepper-error-color: var(--text-color-attention);
+
+  /* Both modes use the shade half (500–1000) for control boundaries. */
+  --sensei-control: color-mix(in oklab, var(--green) calc((1000 - var(--sensei-control-strength)) * 0.2%), var(--black));
+  --feedback-neutral-seed: var(--green);
+  --feedback-positive-seed: var(--green);
+  --feedback-info-seed: var(--green);
+  --feedback-warning-seed: var(--orange-500);
+  --feedback-attention-seed: var(--red-500);
+}
+
 /* ==================================================================================================== */
 /* 2. LIGHT MODE                                                                                        */
 /* ==================================================================================================== */
 html[data-brand="sensei"][data-theme="light"] {
+  /* Sensei strengths on the shade side of the scale. Green 500 is the base. */
+  --sensei-content-strength: 850;
+  --sensei-control-strength: 765;
+  --sensei-content-mix: calc((1000 - var(--sensei-content-strength)) * 0.2%);
+  --sensei-content: color-mix(in oklab, var(--green) var(--sensei-content-mix), var(--black));
+
   --chip-background-menu: var(--green-200);
   --work-log-shimmer-color-primary: var(--green-1400);
   --work-log-shimmer-color-secondary: var(--green-900);
 
   /* Form */
   --form-default-text-color: var(--green-1000);
-  --form-success-text-color: var(--green-700);
-  --form-warning-text-color: var(--orange-700);
+  --form-success-text-color: var(--green-1000);
+  --form-warning-text-color: var(--orange-900);
   --form-error-text-color: var(--red-700);
   --form-default-text-color-hover: var(--green-1100);
-  --form-success-text-color-hover: var(--green-800);
-  --form-warning-text-color-hover: var(--orange-800);
+  --form-success-text-color-hover: var(--green-1100);
+  --form-warning-text-color-hover: var(--orange-1000);
   --form-error-text-color-hover: var(--red-800);
-  --form-default-border-color: var(--green-700);
-  --form-success-border-color: var(--green-600);
-  --form-warning-border-color: var(--orange-600);
+  --form-default-border-color: var(--sensei-control);
+  --form-success-border-color: var(--sensei-control);
+  --form-warning-border-color: var(--orange-900);
   --form-error-border-color: var(--red-600);
   --form-default-border-color-hover: var(--green-1100);
-  --form-success-border-color-hover: var(--green-700);
-  --form-warning-border-color-hover: var(--orange-700);
+  --form-success-border-color-hover: var(--green-1000);
+  --form-warning-border-color-hover: var(--orange-800);
   --form-error-border-color-hover: var(--red-700);
-  --form-default-placeholder-color: var(--green-900);
-  --form-default-placeholder-color-hover: var(--green-1000);
-  --form-default-placeholder-color-focus: var(--green-1000);
+  --form-default-placeholder-color: var(--green-1000);
+  --form-default-placeholder-color-hover: var(--green-1100);
+  --form-default-placeholder-color-focus: var(--green-1100);
   --form-default-placeholder-color-disabled: var(--green-600);
-  /* Feedback - Border (Alerts & Messages) */
-  --feedback-neutral-border-color: var(--green-700);
-  --feedback-positive-border-color: var(--green-700);
+  /* Feedback · strengths run from white (0) through the seed (500) to black (1000). */
+  --feedback-background-strength: 150;
+  --feedback-action-background-strength: 205;
+  --feedback-text-strength: 810;
+  --feedback-icon-strength: 750;
+
+  /* Borders also supply the progress indicator palette. */
+  --feedback-neutral-border-color: var(--sensei-control);
+  --feedback-positive-border-color: var(--sensei-control);
   --feedback-info-border-color: var(--grey-500);
-  --feedback-warning-border-color: var(--orange-600);
+  --feedback-warning-border-color: var(--orange-800);
   --feedback-attention-border-color: var(--red-600);
-  /* Feedback - Background (Alerts & Messages) */
-  --feedback-neutral-background: var(--green-300);
-  --feedback-positive-background: var(--green-200);
-  --feedback-info-background: var(--green-100);
-  --feedback-warning-background: var(--orange-100);
-  --feedback-attention-background: var(--red-100);
-  /* Feedback - Icon (Alerts & Messages) */
-  --feedback-neutral-icon: var(--green-900);
-  --feedback-positive-icon: var(--green-800);
-  --feedback-info-icon: var(--grey-500);
-  --feedback-warning-icon: var(--orange-700);
-  --feedback-attention-icon: var(--red-600);
-  /* Feedback - Text (Alerts & Messages) */
-  --feedback-neutral-text: var(--green-1100);
-  --feedback-positive-text: var(--green-900);
-  --feedback-info-text: var(--grey-600);
-  --feedback-warning-text: var(--orange-900);
-  --feedback-attention-text: var(--red-900);
-  /* Feedback - Action (Button & Link) */
-  --feedback-neutral-action-background: var(--green-200);
-  --feedback-positive-action-background: var(--green-300);
-  --feedback-info-action-background: var(--grey-200);
-  --feedback-warning-action-background: var(--orange-200);
-  --feedback-attention-action-background: var(--red-200);
   /* Action - Primary (Button & Link) */
   --action-primary-border-color: var(--black-opacity-0);
   --action-primary-border-color-hover: var(--black-opacity-0);
@@ -128,18 +142,20 @@ html[data-brand="sensei"][data-theme="light"] {
   --action-avatar-background-hover: var(--green-300);
   /* Surface */
   --surface: var(--green-200);
-  --surface-elevated-100: var(--green-300);
-  --surface-elevated-200: var(--green-400);
-  --surface-elevated-300: var(--green-500);
+  --surface-elevated-50: color-mix(in oklab, var(--surface) 75%, var(--green-100));
+  --surface-elevated-100: var(--green-100);
+  --surface-elevated-200: color-mix(in oklab, var(--green-100) 60%, var(--white));
+  --surface-elevated-300: var(--white);
+  --surface-recessed-50: color-mix(in oklab, var(--surface) 50%, var(--green-300));
   --surface-recessed-100: var(--green-300);
-  --surface-recessed-200: var(--green-400);
-  --surface-recessed-300: var(--green-500);
+  --surface-recessed-200: color-mix(in oklab, var(--green-300) 50%, var(--green-400));
+  --surface-recessed-300: var(--green-400);
   /* Stroke */
-  --outline-color: var(--green-900);
-  --border-color: var(--green-700);
+  --outline-color: var(--sensei-control);
+  --border-color: var(--green-900);
   /* Text */
   --text-color: var(--green-1400);
-  --text-color-info: var(--green-800);
+  --text-color-info: var(--sensei-content);
   --illustration-main-color-default: var(--heading-text-color);
   --illustration-main-color-inverted: var(--green-300);
   --illustration-shadow-color-default: color-mix(in srgb, var(--green-1200) 42%, transparent);
@@ -149,17 +165,17 @@ html[data-brand="sensei"][data-theme="light"] {
   --illustration-size-medium: 9.6rem;
   --illustration-size-large: 11.2rem;
   --illustration-size-x-large: 12.8rem;
-  --text-color-positive: var(--green-700);
-  --text-color-warning: var(--orange-600);
+  --text-color-positive: var(--sensei-content);
+  --text-color-warning: color-mix(in oklab, var(--orange-500) var(--sensei-content-mix), var(--black));
   --text-color-attention: var(--red-600);
-  --text-color-secondary: var(--green-900);
+  --text-color-secondary: var(--sensei-content);
   /* Overlay */
   --backdrop-overlay: var(--green-1400-opacity-80);
   /* ================================================================================================== */
   /* Components                                                                                         */
   /* ================================================================================================== */
   /* Switch */
-  --switch-track-background: var(--green-800);
+  --switch-track-background: var(--sensei-control);
   --switch-track-background-checked: var(--green-1200);
   --switch-thumb-bg: var(--green-300);
   --switch-icon: var(--green-1000);
@@ -168,9 +184,25 @@ html[data-brand="sensei"][data-theme="light"] {
   --icon-color-inverted: var(--green-100);
   /* Badge */
   --badge-text-color: var(--white);
-  --badge-background-neutral: var(--green-900);
-  --badge-background-positive: var(--green-600);
-  --badge-background-warning: var(--orange-600);
+  /* Named badges share white text, including the lighter yellow and lime hues. */
+  --badge-background-grey: var(--grey-700);
+  --badge-background-purple: color-mix(in oklab, var(--categorical-purple-800) 68%, var(--black));
+  --badge-background-violet: color-mix(in oklab, var(--categorical-violet-800) 68%, var(--black));
+  --badge-background-pink: color-mix(in oklab, var(--categorical-pink-800) 68%, var(--black));
+  --badge-background-magenta: color-mix(in oklab, var(--categorical-magenta-800) 68%, var(--black));
+  --badge-background-red: color-mix(in oklab, var(--categorical-red-800) 68%, var(--black));
+  --badge-background-orange: color-mix(in oklab, var(--categorical-orange-800) 68%, var(--black));
+  --badge-background-amber: color-mix(in oklab, var(--categorical-amber-800) 68%, var(--black));
+  --badge-background-yellow: color-mix(in oklab, var(--categorical-yellow-800) 61%, var(--black));
+  --badge-background-lime: color-mix(in oklab, var(--categorical-lime-800) 68%, var(--black));
+  --badge-background-green: color-mix(in oklab, var(--categorical-green-800) 68%, var(--black));
+  --badge-background-teal: color-mix(in oklab, var(--categorical-teal-800) 68%, var(--black));
+  --badge-background-cyan: color-mix(in oklab, var(--categorical-cyan-800) 68%, var(--black));
+  --badge-background-blue: color-mix(in oklab, var(--categorical-blue-800) 68%, var(--black));
+  --badge-background-indigo: color-mix(in oklab, var(--categorical-indigo-800) 68%, var(--black));
+  --badge-background-neutral: var(--green-1000);
+  --badge-background-positive: var(--sensei-control);
+  --badge-background-warning: var(--orange-800);
   --badge-background-attention: var(--red-600);
   /* Heading */
   --heading-text-color: var(--green-1100);
@@ -178,14 +210,14 @@ html[data-brand="sensei"][data-theme="light"] {
   --link-text-color-default: var(--green-1100);
   --link-text-color-default-hover: var(--green-1400);
   --link-text-color-default-focus: var(--green-1400);
-  --link-text-color-default-disabled: var(--green-500);
+  --link-text-color-default-disabled: var(--green);
   /* Input */
-  --input-background: var(--green-200);
+  --input-background: var(--surface-elevated-300);
   --input-background-disabled: var(--green-200);
 
   /* Checkbox */
   --checkbox-background: var(--green-100);
-  --checkbox-background-checked: var(--green-900);
+  --checkbox-background-checked: var(--sensei-control);
   --checkbox-icon-color-checked: var(--green-200);
 
   --checkbox-background-disabled: var(--green-100);
@@ -195,18 +227,18 @@ html[data-brand="sensei"][data-theme="light"] {
   /* Addon */
   --addon-background: var(--green-200);
   /* Tabs */
-  --tab-border-color: var(--green-700);
-  --tab-border-color-surface: var(--green-700);
+  --tab-border-color: var(--outline-color);
+  --tab-border-color-surface: var(--tab-border-color);
 
-  --tab-background: var(--green-300);
-  --tab-background-surface: var(--green-300);
+  --tab-background: var(--surface-recessed-100);
+  --tab-background-surface: var(--tab-background);
   --tab-icon: var(--green-1100);
   --tab-text-color: var(--green-1100);
 
-  --tab-background-active: var(--green-200);
-  --tab-background-active-surface: var(--green-200);
-  --tab-icon-active: var(--green-1000);
-  --tab-text-color-active: var(--green-1000);
+  --tab-background-active: var(--green-1100);
+  --tab-background-active-surface: var(--tab-background-active);
+  --tab-icon-active: var(--tab-text-color-active);
+  --tab-text-color-active: var(--white);
   --tab-shadow-active: var(--black-opacity-10);
   --tabs-ghost-box-shadow: none;
 
@@ -238,7 +270,7 @@ html[data-brand="sensei"][data-theme="light"] {
   --media-player-seek-color: var(--grey-1200);
   --media-player-seek-time-background: var(--surface-elevated-100);
   --media-player-seek-time-border-color: var(--border-color);
-  --range-input-accent-color: var(--media-player-seek-color);
+  --range-input-accent-color: var(--text-color);
   --range-input-bubble-background: var(--media-player-seek-time-background);
   --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
   --skeleton-background: var(--surface-elevated-200);
@@ -248,19 +280,20 @@ html[data-brand="sensei"][data-theme="light"] {
   --skeleton-gap: var(--space-200);
 
   /* Dropdown */
-  --menu-background: var(--green-300);
+  --menu-background: var(--surface-elevated-100);
   --menu-border-color: var(--black-opacity-20);
   --menu-shadow-color: var(--green-400);
   --dropdown-button-background-hover: var(--green-200);
 
   /* Progress */
-  --progress-bar-background: var(--green-900);
-  --progress-track-background: var(--green-400);
-  --progress-loading-bar-100: var(--green-500);
+  --progress-bar-background: var(--sensei-control);
+  --progress-bar-background-positive: color-mix(in oklab, var(--green) 51%, var(--black));
+  --progress-track-background: var(--green-300);
+  --progress-loading-bar-100: var(--green);
   --progress-loading-bar-200: var(--green-400);
 
   /* Stepper */
-  --stepper-color: var(--green-1000);
+  --stepper-color: var(--sensei-content);
   --stepper-background-active: var(--stepper-color);
   --stepper-background-inactive: var(--green-400);
   --stepper-border-color: var(--stepper-color);
@@ -268,13 +301,19 @@ html[data-brand="sensei"][data-theme="light"] {
 
   /* Drawer */
   --drawer-resize-rail-background: var(--green-400);
-  --drawer-resize-rail-inner-background: var(--green-800);
+  --drawer-resize-rail-inner-background: var(--sensei-control);
 }
 
 /* ==================================================================================================== */
 /* 3. DARK MODE                                                                                         */
 /* ==================================================================================================== */
 html[data-brand="sensei"][data-theme="dark"] {
+  /* Tints move towards Sensei white. Control outlines stay on the shade side. */
+  --sensei-content-strength: 275;
+  --sensei-control-strength: 525;
+  --sensei-content-mix: calc(var(--sensei-content-strength) * 0.2%);
+  --sensei-content: color-mix(in oklab, var(--green) var(--sensei-content-mix), var(--white));
+
   --chip-background-menu: var(--green-1400);
   --work-log-shimmer-color-primary: var(--green-100);
   --work-log-shimmer-color-secondary: var(--green-400);
@@ -288,54 +327,36 @@ html[data-brand="sensei"][data-theme="dark"] {
   --form-success-text-color-hover: var(--green-300);
   --form-warning-text-color-hover: var(--orange-300);
   --form-error-text-color-hover: var(--red-300);
-  --form-default-border-color: var(--border-color);
+  --form-default-border-color: var(--green-600);
   --form-success-border-color: var(--green-400);
   --form-warning-border-color: var(--orange-400);
-  --form-error-border-color: var(--red-400);
-  --form-default-border-color-hover: var(--green-1100);
+  --form-error-border-color: var(--red-300);
+  --form-default-border-color-hover: var(--green-700);
   --form-success-border-color-hover: var(--green-300);
   --form-warning-border-color-hover: var(--orange-300);
   --form-error-border-color-hover: var(--red-300);
   --form-default-placeholder-color: var(--green-400);
-  --form-default-placeholder-color-hover: var(--green-500);
-  --form-default-placeholder-color-focus: var(--green-500);
+  --form-default-placeholder-color-hover: var(--green);
+  --form-default-placeholder-color-focus: var(--green);
   --form-default-placeholder-color-disabled: var(--green-1200);
-  /* Feedback - Border (Alerts & Messages) */
-  --feedback-neutral-border-color: var(--green-1200);
-  --feedback-positive-border-color: var(--green-800);
-  --feedback-info-border-color: var(--green-1100);
+  /* Feedback · strengths run from white (0) through the seed (500) to black (1000). */
+  --feedback-background-strength: 905;
+  --feedback-action-background-strength: 845;
+  --feedback-text-strength: 105;
+  --feedback-icon-strength: 185;
+
+  /* Borders also supply the progress indicator palette. */
+  --feedback-neutral-border-color: var(--sensei-control);
+  --feedback-positive-border-color: var(--sensei-control);
+  --feedback-info-border-color: var(--sensei-control);
   --feedback-warning-border-color: var(--orange-400);
-  --feedback-attention-border-color: var(--red-400);
-  /* Feedback - Background (Alerts & Messages) */
-  --feedback-neutral-background: var(--green-1300);
-  --feedback-positive-background: var(--green-1000);
-  --feedback-info-background: var(--green-1200);
-  --feedback-warning-background: var(--orange-800);
-  --feedback-attention-background: var(--red-800);
-  /* Feedback - Icon (Alerts & Messages) */
-  --feedback-neutral-icon: var(--green-300);
-  --feedback-positive-icon: var(--green-200);
-  --feedback-info-icon: var(--green-300);
-  --feedback-warning-icon: var(--orange-200);
-  --feedback-attention-icon: var(--red-200);
-  /* Feedback - Text (Alerts & Messages) */
-  --feedback-neutral-text: var(--green-100);
-  --feedback-positive-text: var(--green-100);
-  --feedback-info-text: var(--green-300);
-  --feedback-warning-text: var(--orange-100);
-  --feedback-attention-text: var(--red-100);
-  /* Feedback - Action (Button & Link) */
-  --feedback-neutral-action-background: var(--green-900);
-  --feedback-positive-action-background: var(--green-900);
-  --feedback-info-action-background: var(--green-1300);
-  --feedback-warning-action-background: var(--orange-900);
-  --feedback-attention-action-background: var(--red-900);
+  --feedback-attention-border-color: var(--red-300);
   /* Action - Primary (Button & Link) */
   --action-primary-border-color: var(--black-opacity-0);
   --action-primary-border-color-hover: var(--black-opacity-0);
   --action-primary-border-color-focus: var(--black-opacity-0);
   --action-primary-border-color-disabled: var(--black-opacity-0);
-  --action-primary-background: var(--green-500);
+  --action-primary-background: var(--green);
   --action-primary-background-hover: var(--green-400);
   --action-primary-background-focus: var(--green-400);
   --action-primary-background-disabled: var(--green-800);
@@ -345,17 +366,17 @@ html[data-brand="sensei"][data-theme="dark"] {
   --action-primary-text-color-disabled: var(--green-400);
   /* Action - Secondary (Button & Link) */
   --action-secondary-border-color: var(--green-400);
-  --action-secondary-border-color-hover: var(--green-500);
-  --action-secondary-border-color-focus: var(--green-500);
-  --action-secondary-border-color-disabled: var(--green-500);
+  --action-secondary-border-color-hover: var(--green);
+  --action-secondary-border-color-focus: var(--green);
+  --action-secondary-border-color-disabled: var(--green);
   --action-secondary-background: var(--black-opacity-0);
   --action-secondary-background-hover: var(--green-1200);
   --action-secondary-background-focus: var(--green-1200);
   --action-secondary-background-disabled: var(--green-1400);
-  --action-secondary-text-color: var(--green-400);
-  --action-secondary-text-color-hover: var(--green-500);
-  --action-secondary-text-color-focus: var(--green-500);
-  --action-secondary-text-color-disabled: var(--green-500);
+  --action-secondary-text-color: var(--sensei-content);
+  --action-secondary-text-color-hover: var(--green);
+  --action-secondary-text-color-focus: var(--green);
+  --action-secondary-text-color-disabled: var(--green);
   /* Action - Tertiary (Button & Link) */
   --action-tertiary-border-color: var(--black-opacity-0);
   --action-tertiary-border-color-hover: var(--black-opacity-0);
@@ -374,32 +395,34 @@ html[data-brand="sensei"][data-theme="dark"] {
   --action-attention-border-color-hover: var(--black-opacity-0);
   --action-attention-border-color-focus: var(--black-opacity-0);
   --action-attention-border-color-disabled: var(--black-opacity-0);
-  --action-attention-background: var(--red-600);
-  --action-attention-background-hover: var(--red-700);
-  --action-attention-background-focus: var(--red-700);
+  --action-attention-background: var(--red-300);
+  --action-attention-background-hover: var(--red-200);
+  --action-attention-background-focus: var(--red-200);
   --action-attention-background-disabled: var(--red-900);
-  --action-attention-text-color: var(--white);
-  --action-attention-text-color-hover: var(--white);
-  --action-attention-text-color-focus: var(--white);
+  --action-attention-text-color: var(--red-1000);
+  --action-attention-text-color-hover: var(--red-1000);
+  --action-attention-text-color-focus: var(--red-1000);
   --action-attention-text-color-disabled: var(--red-300);
   /* Action - Avatar (Button & Link) */
   --action-avatar-background: var(--green-1100);
   --action-avatar-background-hover: var(--green-1300);
 
   /* Surface */
-  --surface: var(--green-1200);
-  --surface-elevated-100: var(--green-1300);
-  --surface-elevated-200: var(--green-1400);
-  --surface-elevated-300: var(--green-1500);
-  --surface-recessed-100: var(--green-1000);
-  --surface-recessed-200: var(--green-1100);
-  --surface-recessed-300: var(--green-1200);
+  --surface: var(--green-1300);
+  --surface-elevated-50: color-mix(in oklab, var(--surface) 50%, var(--green-1200));
+  --surface-elevated-100: var(--green-1200);
+  --surface-elevated-200: color-mix(in oklab, var(--green-1200) 50%, var(--green-1100));
+  --surface-elevated-300: var(--green-1100);
+  --surface-recessed-50: color-mix(in oklab, var(--surface) 50%, var(--green-1400));
+  --surface-recessed-100: var(--green-1400);
+  --surface-recessed-200: color-mix(in oklab, var(--green-1400) 50%, var(--green-1500));
+  --surface-recessed-300: var(--green-1500);
   /* Stroke */
-  --outline-color: var(--green-700);
-  --border-color: var(--green-1200);
+  --outline-color: var(--sensei-control);
+  --border-color: var(--green-800);
   /* Text */
   --text-color: var(--green-200);
-  --text-color-info: var(--green-900);
+  --text-color-info: var(--sensei-content);
   --illustration-main-color-default: var(--heading-text-color);
   --illustration-main-color-inverted: var(--green-1100);
   --illustration-shadow-color-default: color-mix(in srgb, var(--green-900) 42%, transparent);
@@ -409,10 +432,10 @@ html[data-brand="sensei"][data-theme="dark"] {
   --illustration-size-medium: 9.6rem;
   --illustration-size-large: 11.2rem;
   --illustration-size-x-large: 12.8rem;
-  --text-color-positive: var(--green-500);
-  --text-color-warning: var(--orange-400);
-  --text-color-attention: var(--red-400);
-  --text-color-secondary: var(--green-400);
+  --text-color-positive: var(--sensei-content);
+  --text-color-warning: var(--orange-200);
+  --text-color-attention: var(--red-100);
+  --text-color-secondary: var(--sensei-content);
   /* Overlay */
   --backdrop-overlay: var(--green-1400-opacity-80);
   /* ================================================================================================== */
@@ -420,7 +443,7 @@ html[data-brand="sensei"][data-theme="dark"] {
   /* ================================================================================================== */
   /* Switch */
   --switch-track-background: var(--green-300);
-  --switch-track-background-checked: var(--green-500);
+  --switch-track-background-checked: var(--green);
   --switch-thumb-bg: var(--green-1300);
   --switch-icon: var(--green-400);
   /* Icon */
@@ -436,15 +459,15 @@ html[data-brand="sensei"][data-theme="dark"] {
   --heading-text-color: var(--green-300);
   /* Link */
   --link-text-color-default: var(--green-200);
-  --link-text-color-default-hover: var(--green-400);
-  --link-text-color-default-focus: var(--green-400);
+  --link-text-color-default-hover: var(--sensei-content);
+  --link-text-color-default-focus: var(--sensei-content);
   --link-text-color-default-disabled: var(--green-800);
   /* Input */
-  --input-background: var(--green-1400);
+  --input-background: var(--surface-recessed-100);
   --input-background-disabled: var(--green-1400);
   /* Checkbox */
   --checkbox-background: var(--green-1400);
-  --checkbox-background-checked: var(--green-500);
+  --checkbox-background-checked: var(--green);
   --checkbox-icon-color-checked: var(--green-1400);
   --checkbox-background-disabled: var(--green-1300);
   --checkbox-background-checked-disabled: var(--green-800);
@@ -452,18 +475,18 @@ html[data-brand="sensei"][data-theme="dark"] {
   /* Addon */
   --addon-background: var(--green-1400);
   /* Tabs */
-  --tab-border-color: var(--green-1200);
-  --tab-border-color-surface: var(--green-1200);
+  --tab-border-color: var(--outline-color);
+  --tab-border-color-surface: var(--tab-border-color);
 
-  --tab-background: var(--green-1500);
-  --tab-background-surface: var(--green-1500);
+  --tab-background: var(--surface-recessed-100);
+  --tab-background-surface: var(--tab-background);
   --tab-icon: var(--green-400);
   --tab-text-color: var(--green-400);
 
   --tab-background-active: var(--green-300);
-  --tab-background-active-surface: var(--green-300);
-  --tab-icon-active: var(--green-1200);
-  --tab-text-color-active: var(--green-1200);
+  --tab-background-active-surface: var(--tab-background-active);
+  --tab-icon-active: var(--tab-text-color-active);
+  --tab-text-color-active: var(--green-1400);
   --tab-shadow-active: var(--green-1400);
   --tabs-ghost-box-shadow: none;
 
@@ -471,8 +494,23 @@ html[data-brand="sensei"][data-theme="dark"] {
   --carousel-background: var(--surface-elevated-100);
 
   /* Avatar */
-  --avatar-background-neutral: var(--green-900);
-  --avatar-background-positive: var(--green-900);
+  /* Named avatars inherit the light body text in dark mode. */
+  --avatar-background-purple: color-mix(in oklab, var(--categorical-purple-800) 65%, var(--black));
+  --avatar-background-violet: color-mix(in oklab, var(--categorical-violet-800) 65%, var(--black));
+  --avatar-background-pink: color-mix(in oklab, var(--categorical-pink-800) 65%, var(--black));
+  --avatar-background-magenta: color-mix(in oklab, var(--categorical-magenta-800) 65%, var(--black));
+  --avatar-background-red: color-mix(in oklab, var(--categorical-red-800) 65%, var(--black));
+  --avatar-background-orange: color-mix(in oklab, var(--categorical-orange-800) 65%, var(--black));
+  --avatar-background-amber: color-mix(in oklab, var(--categorical-amber-800) 65%, var(--black));
+  --avatar-background-yellow: color-mix(in oklab, var(--categorical-yellow-800) 54%, var(--black));
+  --avatar-background-lime: color-mix(in oklab, var(--categorical-lime-800) 65%, var(--black));
+  --avatar-background-green: color-mix(in oklab, var(--categorical-green-800) 65%, var(--black));
+  --avatar-background-teal: color-mix(in oklab, var(--categorical-teal-800) 65%, var(--black));
+  --avatar-background-cyan: color-mix(in oklab, var(--categorical-cyan-800) 65%, var(--black));
+  --avatar-background-blue: color-mix(in oklab, var(--categorical-blue-800) 65%, var(--black));
+  --avatar-background-indigo: color-mix(in oklab, var(--categorical-indigo-800) 65%, var(--black));
+  --avatar-background-neutral: var(--green-1100);
+  --avatar-background-positive: var(--green-1000);
   --avatar-background-warning: var(--orange-900);
   --avatar-background-attention: var(--red-900);
 
@@ -480,11 +518,11 @@ html[data-brand="sensei"][data-theme="dark"] {
   --chip-background: var(--green-1200);
   --chip-background-hover: var(--green-1400);
   --chip-background-focus: var(--green-1400);
-  --chip-background-active: var(--green-500);
+  --chip-background-active: var(--green);
   --chip-border-color: var(--green-1200);
   --chip-border-color-hover: var(--green-1200);
   --chip-border-color-focus: var(--green-1200);
-  --chip-border-color-active: var(--green-500);
+  --chip-border-color-active: var(--green);
   --chip-text-color-active: var(--green-1400);
   --chip-icon-fill: var(--white);
   --chip-dismiss-action-background: var(--green-1300);
@@ -495,7 +533,7 @@ html[data-brand="sensei"][data-theme="dark"] {
   --media-player-seek-color: var(--white);
   --media-player-seek-time-background: var(--surface-recessed-100);
   --media-player-seek-time-border-color: var(--white-opacity-20);
-  --range-input-accent-color: var(--media-player-seek-color);
+  --range-input-accent-color: var(--text-color);
   --range-input-bubble-background: var(--media-player-seek-time-background);
   --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
   --skeleton-background: var(--surface-elevated-200);
@@ -505,19 +543,19 @@ html[data-brand="sensei"][data-theme="dark"] {
   --skeleton-gap: var(--space-200);
 
   /* Dropdown */
-  --menu-background: var(--green-1400);
+  --menu-background: var(--surface-elevated-100);
   --menu-border-color: var(--black-opacity-20);
   --menu-shadow-color: var(--black-opacity-20);
   --dropdown-button-background-hover: var(--green-1300);
 
   /* Progress */
-  --progress-bar-background: var(--green-500);
-  --progress-track-background: var(--green-1400);
+  --progress-bar-background: var(--green);
+  --progress-track-background: var(--green-1300);
   --progress-loading-bar-100: var(--green-1100);
   --progress-loading-bar-200: var(--green-1200);
 
   /* Stepper */
-  --stepper-color: var(--green-500);
+  --stepper-color: var(--sensei-content);
   --stepper-background-active: var(--stepper-color);
   --stepper-background-inactive: var(--green-1300);
   --stepper-border-color: var(--stepper-color);
@@ -525,7 +563,7 @@ html[data-brand="sensei"][data-theme="dark"] {
 
   /* Drawer */
   --drawer-resize-rail-background: var(--green-1500);
-  --drawer-resize-rail-inner-background: var(--green-1100);
+  --drawer-resize-rail-inner-background: var(--green-900);
 }
 
 /* ==================================================================================================== */
@@ -573,7 +611,7 @@ html[data-brand="sensei"] {
   /* Tab */
   --tab-radius: var(--radius-400);
   /* Chip */
-  --chip-input-background: var(--form-default-border-color);
+  --chip-input-background: var(--input-background);
   --chip-icon-fill: var(--icon-color-default);
   /* Dialog */
   --dialog-radius: var(--radius-400);
