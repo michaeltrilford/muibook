@@ -1,7 +1,8 @@
-import { ramp, nearest, threshold, checkContrast, surfaceTone } from "./colour.js";
+import { ramp, nearest, threshold, checkContrast, surfaceTone, surfacePalette } from "./colour.js";
 
 // Shared by the builder, CSS export and both tool schemas.
 const radiusSteps = [100, 150, 200, 300, 400, 500, 600];
+export const expressions = ["subtle", "tinted", "bold", "immersive", "surprise"];
 export const defaultRadius = "extra-large";
 export const radiusPresets = {
   square: [0, 0, 0, 0, 0, 0, 0],
@@ -13,10 +14,13 @@ export const radiusPresets = {
 
 export function generateTheme({
   brand = "My brand", colour, palette = "roles", font = "", radius = defaultRadius, contrast = "AA",
+  expression = "subtle", variation = 30,
 }) {
   if (typeof brand !== "string" || !/^[\p{L}\p{N} .&_-]{1,60}$/u.test(brand) || !brand.trim()) throw Error("Enter a short brand name.");
   if (typeof font !== "string" || !/^[\p{L}\p{N} _-]{0,64}$/u.test(font)) throw Error("Enter one font family name.");
   if (!["roles", "ramp"].includes(palette) || !["AA", "AAA"].includes(contrast)) throw Error("Invalid palette or contrast target.");
+  if (!expressions.includes(expression)) throw Error("Choose a brand expression.");
+  if (!Number.isInteger(variation) || variation < 0 || variation > 359) throw Error("Choose a variation from 0 to 359.");
   if (typeof radius !== "string" || !Object.hasOwn(radiusPresets, radius)) {
     throw Error("Choose a corner radius from " + Object.keys(radiusPresets).join(", "));
   }
@@ -38,13 +42,7 @@ export function generateTheme({
     const t = modes[mode] = {};
     const dark = mode === "dark";
     const shade = n => dark ? 1000 - n : n;
-    // Reserve lightness on both sides of the page for four visible steps.
-    // The extremes still leave enough headroom for AAA text.
-    const page = dark ? 0.235 : 0.91;
-    const elevated = dark ? [0.295, 0.345, 0.39, 0.435] : [0.935, 0.96, 0.98, 1];
-    // Keep text-bearing insets near the page tone. Reserve deeper steps for wells and tracks.
-    const recessed = dark ? [0.215, 0.195, 0.115, 0.075] : [0.895, 0.88, 0.82, 0.79];
-    const surface = lightness => surfaceTone(primary(500), lightness);
+    const { page, elevated, recessed, tone: surface } = surfacePalette(primary(500), dark, expression, variation);
     t.surface = surface(page);
     for (const [i, level] of [50, 100, 200, 300].entries()) {
       t["surface-elevated-" + level] = surface(elevated[i]);

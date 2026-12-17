@@ -1,9 +1,10 @@
+import { reviewPrompt } from "./theme-review.js";
 import { applyBrand, savedBrand } from "../../local-components/theme/brand.js";
-import { defaultRadius, generateTheme, radiusPresets, themeCSS } from "../../../theme/generate.js";
+import { defaultRadius, expressions, generateTheme, radiusPresets, themeCSS } from "../../../theme/generate.js";
 import base from "../../../../public/css/mui-brand.css?raw";
 import tokens from "../../../../public/css/mui-tokens.css?raw";
 
-const defaults = { brand: "My brand", colour: "#635BFF", palette: "roles", radius: defaultRadius, contrast: "AA", font: "" };
+const defaults = { brand: "My brand", colour: "#635BFF", palette: "roles", expression: "subtle", radius: defaultRadius, contrast: "AA", font: "" };
 const select = (id, label, choices) => `<mui-select id="${id}" size="small" label="${label}"
   options='${JSON.stringify(choices.map(([value, label]) => ({ value, label })))}'></mui-select>`;
 
@@ -19,6 +20,14 @@ const themePrompt = (draft, theme) => [
   "```css\n" + theme.css + "\n```",
 ].join("\n\n");
 
+const expressionOptions = expressions.map(key => [key, key === "surprise" ? "Surprise me" : key[0].toUpperCase() + key.slice(1)]);
+const expressionHints = {
+  subtle: "A hint of brand colour on neutral surfaces.",
+  tinted: "A soft wash of colour across the page and cards.",
+  bold: "A colourful page with quieter cards.",
+  immersive: "Carry the brand colour through every surface.",
+  surprise: "Roll again for a new surface colour.",
+};
 const corners = Object.keys(radiusPresets).map(key => [key, key[0].toUpperCase() + key.slice(1).replace("-", " ")]);
 const layers = ["elevated", "recessed"];
 const surfaceStack = layer => {
@@ -79,14 +88,17 @@ class BrandBuilder extends HTMLElement {
         .colour-row {display:grid; grid-template-columns:minmax(0,1fr) var(--action-size-small); align-items:end; gap:var(--space-200);}
         .palette, #pickers {display:grid; gap:var(--space-300); min-width:0;}
         .palette {padding:var(--space-400); background:var(--surface); border-radius:var(--card-radius);}
+        .expression {display:grid; gap:var(--space-200);}
+        #expression {min-width:0; flex:1 1 12rem;}
         .palette [hidden] {display:none;}
         .handoff {background:var(--surface); border-radius:var(--card-radius); padding:var(--space-500);}
         .handoff > .row, .summary {gap:var(--space-400);}
-        .summary[hidden], #status:empty {display:none;}
+        .summary [hidden], #status:empty {display:none;}
         .summary mui-progress-ring {--progress-bar-background-positive:var(--app-contrast-positive);}
         .actions {border-top:1px solid var(--border-color); padding-top:var(--space-400);}
         #status {font-size:0.9em;overflow-wrap:anywhere;}
-        #report {max-height:24rem;overflow:auto;}
+        #report-table {max-height:24rem;overflow:auto;}
+        #report-table:not(:empty) {margin-top:var(--space-300);}
         table {font-size:0.9em;text-align:start;width:100%;font-variant-numeric:tabular-nums;}
         th,td {text-align:start;padding:var(--space-100);white-space:nowrap;}
         @container (max-width: 1000px) {.layout {grid-template-columns:1fr}}
@@ -110,7 +122,7 @@ class BrandBuilder extends HTMLElement {
                 </div>
               </div>
               <div class="layout">
-                <div class="fields">
+                <div class="fields" id="settings">
                   <mui-input id="brand" label="Brand name" size="small"></mui-input>
                   <div class="palette" role="group" aria-label="Brand colours">
                     ${select("palette","Colour mapping",[["roles","Brand roles"],["ramp","Light to dark ramp"]])}
@@ -120,6 +132,15 @@ class BrandBuilder extends HTMLElement {
                       <mui-button id="remove" size="x-small" variant="tertiary" hidden>Remove last</mui-button>
                     </div>
                     <mui-body id="ramp-hint" size="small" hidden>Choose up to 12 stops from light to dark.</mui-body>
+                  </div>
+                  <div class="expression">
+                    <mui-h-stack aligny="flex-end" wrap space="var(--space-200)">
+                      ${select("expression","Brand expression",expressionOptions)}
+                      <mui-button id="roll" size="small" variant="secondary">
+                        <mui-icon-reload slot="before" size="x-small" aria-hidden="true"></mui-icon-reload>Roll dice
+                      </mui-button>
+                    </mui-h-stack>
+                    <mui-body size="small" id="expression-hint" aria-live="polite"></mui-body>
                   </div>
                   <mui-input id="font" label="Font family (optional)" placeholder="System font" size="small"></mui-input>
                   <div class="pair">
@@ -148,16 +169,25 @@ class BrandBuilder extends HTMLElement {
                   </div>
                   <div class="fields handoff">
                     <div class="row spread">
-                      <div class="row summary" id="summary" hidden>
-                        <mui-progress-ring size="medium" progress="100" color="positive" label="Contrast checks passed"></mui-progress-ring>
+                      <div class="row summary" id="summary">
+                        <mui-progress-ring size="medium" id="coverage-ring" label="Token contrast checks"></mui-progress-ring>
                         <div>
-                          <mui-heading level="3" size="5" id="score"></mui-heading>
+                          <mui-h-stack aligny="center" space="var(--space-200)" wrap>
+                            <mui-heading level="3" size="5" id="score"></mui-heading>
+                            <mui-badge id="review-state" variant="warning" size="small" aria-live="polite" hidden></mui-badge>
+                          </mui-h-stack>
                           <mui-body size="small" id="coverage"></mui-body>
                         </div>
                       </div>
-                      <mui-button id="check" size="small" variant="tertiary" aria-expanded="false" aria-controls="report">View checks</mui-button>
+                      <mui-h-stack aligny="center" space="var(--space-100)" wrap>
+                        <mui-button id="review" size="small" variant="tertiary"><mui-icon-ai slot="before" size="x-small" aria-hidden="true"></mui-icon-ai>Copy review prompt</mui-button>
+                        <mui-button id="check" size="small" variant="tertiary" aria-expanded="false" aria-controls="report">View checks</mui-button>
+                      </mui-h-stack>
                     </div>
-                    <div id="report" hidden></div>
+                    <div id="report" hidden>
+                      <mui-checkbox id="reviewed" size="small">I reviewed this theme on my site in light and dark modes</mui-checkbox>
+                      <div id="report-table"></div>
+                    </div>
                     <div class="row spread actions">
                       <div class="row">
                         <mui-button size="small" variant="primary" id="apply">Apply across Muibook</mui-button>
@@ -175,16 +205,49 @@ class BrandBuilder extends HTMLElement {
       </story-template>`;
     const get = id => root.getElementById(id);
     const status = message => get("status").textContent = message;
-    let draft, result;
+    // Compare the rendered theme and contrast target, so undoing an edit
+    // restores the matching review. Never infer a site review from a copy.
+    let draft, result, currentTheme, reviewedTheme, copiedTheme;
+    const updateReview = () => {
+      const badge = get("review-state");
+      const reviewed = Boolean(currentTheme && reviewedTheme === currentTheme);
+      const label = reviewedTheme && !reviewed ? "Site review out of date"
+        : copiedTheme && copiedTheme !== currentTheme ? "Prompt out of date" : "";
+      badge.hidden = !label;
+      if (badge.textContent !== label) badge.textContent = label;
+      get("reviewed").toggleAttribute("checked", reviewed);
+    };
+    const updateSummary = (checking = false) => {
+      get("score").textContent = get("contrast").value + " token contrast";
+      const ring = get("coverage-ring");
+      if (!result) {
+        ring.setAttribute("progress", "0");
+        ring.removeAttribute("color");
+        get("coverage").textContent = checking ? "Checking…" : "Checks unavailable. Fix the theme settings.";
+        get("report-table").textContent = "";
+      }
+      for (const id of ["apply","download","copy","review","check","reviewed"]) get(id).toggleAttribute("disabled", !result);
+      if (!checking) {
+        currentTheme = result ? draft.contrast + "\n" + result.css : null;
+        updateReview();
+      }
+    };
+    get("reviewed").addEventListener("change", event => {
+      if (!result) return;
+      reviewedTheme = event.detail.checked ? currentTheme : null;
+      copiedTheme = null;
+      updateReview();
+    });
     const showReport = () => {
       if (!result || get("report").hidden) return;
-      get("report").innerHTML = `<table><caption>Weakest tested pairing per role · APCA is experimental</caption>
+      get("report-table").innerHTML = `<table><caption>Weakest tested pairing per role · APCA is experimental</caption>
         <thead><tr><th>Mode</th><th>Token</th><th>Against</th><th>Ratio</th><th>Target</th><th>Lc</th></tr></thead>
         <tbody>${result.checks.map(c => `<tr><td>${c.mode}</td><td>${c.token}</td><td>${c.background}</td><td>${c.ratio.toFixed(2)}</td><td>${c.target}</td><td>${c.lc.toFixed(1)}</td></tr>`).join("")}</tbody></table>`;
     };
     const pickers = get("pickers");
     const roles = ["Primary", "Secondary", "Accent"];
     let values = [];
+    let variation;
     const fields = Object.keys(defaults).filter(id => id !== "colour");
     const syncPickers = (colours, palette) => {
       const ramp = palette === "ramp";
@@ -233,10 +296,16 @@ class BrandBuilder extends HTMLElement {
       clearTimeout(this.timer);
       const params = Object.fromEntries(fields.map(id => [id, get(id).value]));
       params.colour = [...values];
+      if (params.expression === "surprise") params.variation = variation;
+      const hint = get("expression-hint");
+      hint.textContent = expressionHints[params.expression];
       syncPickers(params.colour, params.palette);
       try {
         result = supplied ?? generateTheme(params);
         draft = params;
+        if (params.expression === "surprise") {
+          hint.textContent = `Light ${result.modes.light.surface} · Dark ${result.modes.dark.surface}. ${expressionHints.surprise}`;
+        }
         get("generated").textContent = themeCSS("preview", result.primitives, result.modes).replaceAll("html[", ".sample[");
         for (const sample of root.querySelectorAll(".sample")) {
           sample.querySelector("mui-heading").textContent = result.brand;
@@ -247,25 +316,35 @@ class BrandBuilder extends HTMLElement {
         const radii = result.primitives;
         get("radii").textContent = `Small controls use ${radii["radius-100"]}, cards use ${radii["radius-150"]} and medium controls use ${radii["radius-200"]}.`;
         status("");
-        get("summary").hidden = false;
-        get("score").textContent = params.contrast + " contrast";
-        get("coverage").textContent = result.checks.length + " checks passed across light and dark modes";
+        const total = result.checks.length;
+        const passed = result.checks.filter(c => c.ratio >= c.target).length;
+        const ring = get("coverage-ring");
+        ring.setAttribute("progress", total ? 100 * passed / total : 0);
+        ring.setAttribute("color", total && passed === total ? "positive" : "attention");
+        const expression = expressionOptions.find(([key]) => key === params.expression)[1];
+        const surface = result.modes.light.surface;
+        get("coverage").textContent = `${passed} of ${total} checks passed in light and dark · ${expression} · Light surface ${surface}`;
         showReport();
       } catch (error) {
         result = null;
-        get("report").textContent = "";
-        get("summary").hidden = true;
         status(error.message + " Preview shows the last valid theme.");
       }
-      for (const id of ["apply","download","copy","check"]) get(id).toggleAttribute("disabled", !result);
+      updateSummary();
       return result;
     };
     this.load = (args, theme) => {
       for (const id of fields) get(id).value = args[id] ?? defaults[id];
+      variation = args.variation ?? 30;
       values = [args.colour ?? defaults.colour].flat();
       draw(theme);
     };
     this.onPreview = event => this.load(event.detail.args, event.detail.theme);
+    get("roll").onclick = () => {
+      // Keep consecutive rolls visually distinct without changing the inputs.
+      variation = (variation + 60 + Math.floor(Math.random() * 241)) % 360;
+      get("expression").value = "surprise";
+      draw();
+    };
     get("add").onclick = () => {
       if (values.length >= (get("palette").value === "ramp" ? 12 : roles.length)) return;
       values.push(values.at(-1));
@@ -278,7 +357,10 @@ class BrandBuilder extends HTMLElement {
       draw();
       if (values.length === 1) get("add").focus();
     };
-    root.addEventListener("input", () => {
+    get("settings").addEventListener("input", () => {
+      result = null;
+      status("");
+      updateSummary(true);
       clearTimeout(this.timer);
       this.timer = setTimeout(draw, 150);
     });
@@ -297,6 +379,19 @@ class BrandBuilder extends HTMLElement {
         applyBrand(draft, result);
         status(result.brand + " applied across Muibook");
       } catch { status("Could not save this brand. Check browser storage permissions."); }
+    };
+    get("review").onclick = async () => {
+      if (!draw()) return;
+      const prompt = reviewPrompt(draft, result);
+      const snapshot = currentTheme;
+      try {
+        await navigator.clipboard.writeText(prompt);
+        copiedTheme = snapshot;
+        updateReview();
+        if (result && currentTheme === snapshot) status("Prompt copied. After reviewing your site, confirm under View checks.");
+      } catch {
+        status("Could not copy the review prompt. Check clipboard permissions and try again.");
+      }
     };
     get("copy").onclick = async () => {
       if (!draw()) return;

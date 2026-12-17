@@ -1,9 +1,17 @@
-import { ColorSpace, contrastAPCA, contrastWCAG21, sRGB, OKLab } from "colorjs.io/fn";
+import { ColorSpace, contrastAPCA, sRGB, OKLab } from "colorjs.io/fn";
 
 ColorSpace.register(sRGB);
 
+// WCAG uses fixed sRGB weights. XYZ conversion can flip borderline results.
+function relativeLuminance({ coords }) {
+  const [r, g, b] = coords.map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
 export function measure(ink, background) {
-  const ratio = contrastWCAG21(background, ink);
+  const a = relativeLuminance(ink);
+  const b = relativeLuminance(background);
+  const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
   return { ratio, lc: contrastAPCA(background, ink), aa: ratio >= 4.5, aaa: ratio >= 7, nonText: ratio >= 3 };
 }
 
@@ -22,6 +30,53 @@ export function surfaceTone(seed, lightness, tint = 0.018) {
   const chroma = Math.min(tint, lightness * 0.12, (1 - lightness) * 0.35);
   const scale = chroma / Math.max(0.12, Math.hypot(a, b));
   return hex(OKLab.to(sRGB, [lightness, a * scale, b * scale]));
+}
+
+// Reduce chroma before clipping channels so vivid surfaces retain their hue
+// and their lightness order, even at the ends of the stack.
+function inGamutTone(lightness, hue, chroma) {
+  const render = c => OKLab.to(sRGB, [lightness, c * Math.cos(hue), c * Math.sin(hue)]);
+  const fits = coords => coords.every(v => v >= -1e-6 && v <= 1.000001);
+  const desired = render(chroma);
+  if (fits(desired)) return hex(desired);
+  let low = 0, high = chroma;
+  for (let i = 0; i < 12; i++) {
+    const mid = (low + high) / 2;
+    if (fits(render(mid))) low = mid;
+    else high = mid;
+  }
+  return hex(render(low));
+}
+
+export function surfacePalette(seed, dark, expression, variation) {
+  if (expression === "subtle") {
+    return { page: dark ? 0.235 : 0.91,
+      elevated: dark ? [0.295, 0.345, 0.39, 0.435] : [0.935, 0.96, 0.98, 1],
+      recessed: dark ? [0.215, 0.195, 0.115, 0.075] : [0.895, 0.88, 0.82, 0.79],
+      tone: lightness => surfaceTone(seed, lightness) };
+  }
+  const [l, a, b] = sRGB.to(OKLab, rgb(seed));
+  const surprise = expression === "surprise";
+  const tinted = expression === "tinted";
+  const hue = Math.atan2(b, a) + (surprise ? variation * Math.PI / 180 : 0);
+  const saturation = Math.hypot(a, b);
+  const chroma = surprise ? 0.19 : tinted ? Math.min(0.075, saturation * 0.5) : saturation;
+  // Keep room for four elevations and four insets. A seed already in the
+  // page range can be used unchanged, including highlighter greens.
+  const page = tinted ? (dark ? 0.25 : 0.91)
+    : dark ? Math.max(0.24, Math.min(0.34, l)) : Math.max(0.8, Math.min(0.94, l));
+  const steps = (end, fractions = [0.18, 0.4, 0.68, 1]) => fractions.map(f => page + (end - page) * f);
+  // Allow for the drop in luminance when a bright page transitions to a calmer card.
+  const elevated = dark ? steps(0.425) : steps(0.99, [0.32, 0.55, 0.78, 1]);
+  const recessed = steps(dark ? 0.1 : 0.745);
+  return {
+    page, elevated, recessed,
+    tone(lightness) {
+      // Bold gives cards a calmer surface. Immersive carries the colour through.
+      const soften = lightness > page && (expression === "bold" || surprise);
+      return inGamutTone(lightness, hue, soften ? Math.min(0.04, chroma * 0.35) : chroma);
+    },
+  };
 }
 
 function validate(value, max) {

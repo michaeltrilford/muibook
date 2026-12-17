@@ -1,4 +1,4 @@
-import { defaultRadius, generateTheme, radiusPresets } from "./generate.js";
+import { defaultRadius, expressions, generateTheme, radiusPresets } from "./generate.js";
 import { generateColour, suggestColour, checkContrast } from "./colour.js";
 
 const hex = { type: "string", pattern: "^#[a-fA-F0-9]{6}$" };
@@ -15,6 +15,8 @@ export const themeTools = [
     inputSchema: schema({
       detailed: { type: "boolean", description: "Include every pairing and resolved token map." },
       colour: colours, palette: choice("roles", "ramp"), brand: { type: "string" }, font: { type: "string" },
+      expression: { ...choice(...expressions), default: "subtle" },
+      variation: { type: "integer", minimum: 0, maximum: 359, default: 30, description: "Hue rotation in degrees for a repeatable surprise surface palette." },
       radius: { ...choice(...Object.keys(radiusPresets)), default: defaultRadius }, contrast: choice("AA", "AAA"),
     }, "colour"),
   },

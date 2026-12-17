@@ -4,6 +4,12 @@ import { fileURLToPath } from "node:url";
 import { runTool, themeTools } from "../src/theme/tools.js";
 
 const args = { detailed: true, brand: "Acme", colour: ["#635BFF","#008878","#B64276"], radius: "rounded", contrast: "AAA", font: "Inter" };
+// This rounds to 4.50 but falls just below the AA threshold.
+const borderline = runTool("check_contrast", { foreground: "#eeaafd", background: "#564e57" });
+assert.equal(borderline.aa, false);
+assert.ok(Math.abs(borderline.ratio - 4.49995798) < 1e-8);
+const corrected = runTool("generate_theme", { colour: "#d746f5", detailed: true });
+assert.ok(corrected.checks.find(c => c.mode === "dark" && c.token === "text-color-secondary").ratio >= 4.5);
 const compact = runTool("generate_theme", { colour: "#635BFF" });
 assert.ok(compact.css && compact.checksPassed > 0 && !compact.modes);
 assert.ok(compact.css.includes("--radius-200: 32px;"));
@@ -69,6 +75,33 @@ for (const colour of ["#ffd35c", "#635bff"]) {
     }
   }
 }
+// Old saved drafts and explicit Subtle must continue to generate identical CSS.
+assert.equal(runTool("generate_theme", { ...args, expression: "subtle" }).css, theme.css);
+const lime = { detailed: true, colour: "#B6FF00" };
+for (const expression of ["tinted", "bold", "immersive", "surprise"]) {
+  for (const contrast of ["AA", "AAA"]) {
+    for (const config of [lime, args, { detailed: true, palette: "ramp", colour: ["#ffffff", "#000000"] }]) {
+      const result = runTool("generate_theme", { ...config, expression, contrast });
+      assert.deepEqual(Object.keys(result.modes), ["light", "dark"]);
+      assert.equal(result.checks.length, theme.checks.length);
+      for (const check of result.checks) {
+        const t = result.modes[check.mode];
+        const { ratio } = runTool("check_contrast", { foreground: t[check.token], background: t[check.background] });
+        assert.ok(ratio >= check.target, expression + " " + check.token);
+      }
+      if (config === lime && ["bold", "immersive"].includes(expression)) {
+        assert.equal(result.modes.light.surface, "#b6ff00");
+      }
+    }
+  }
+}
+const roll = variation => runTool("generate_theme", { ...lime, expression: "surprise", variation });
+const first = roll(7);
+assert.equal(first.css, roll(7).css);
+assert.notEqual(first.modes.light.surface, roll(180).modes.light.surface);
+assert.deepEqual(first.primitives, roll(180).primitives);
+assert.throws(() => roll(360));
+assert.throws(() => runTool("generate_theme", { ...lime, expression: "invalid" }));
 assert.throws(() => runTool("generate_theme", {colour:"#abcdef",font:'";}body{'}));
 assert.throws(() => runTool("generate_theme",{colour:["#000000","#ffffff"],palette:"ramp"}));
 assert.equal(runTool("check_contrast",{foreground:"#000000",background:"#ffffff",opacity:0}).ratio,1);
