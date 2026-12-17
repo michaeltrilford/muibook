@@ -9,7 +9,7 @@ description: Lightweight, generated knowledge of current Muibook Web Components,
 
 # Muibook Components
  
-Use this single-file snapshot of Muibook 27.1.0 when the full knowledge MCP is unavailable or unnecessary.
+Use this single-file snapshot of Muibook 27.2.0 when the full knowledge MCP is unavailable or unnecessary.
  
 This skill provides component knowledge. When paired with `redactd-canvas-muibook`, that skill
 owns the Redactd tree contract, validation, browser transport, and paste workflow.
@@ -1459,17 +1459,20 @@ Semantic token names:
 --categorical-magenta-200, --categorical-magenta-800, --categorical-red-200, --categorical-red-800, --categorical-orange-200, --categorical-orange-800
 --categorical-amber-200, --categorical-amber-800, --categorical-yellow-200, --categorical-yellow-800, --categorical-lime-200, --categorical-lime-800
 --categorical-green-200, --categorical-green-800, --categorical-teal-200, --categorical-teal-800, --categorical-cyan-200, --categorical-cyan-800
---categorical-blue-200, --categorical-blue-800, --categorical-indigo-200, --categorical-indigo-800, --categorical-purple, --categorical-violet
---categorical-pink, --categorical-magenta, --categorical-red, --categorical-orange, --categorical-amber, --categorical-yellow
---categorical-lime, --categorical-green, --categorical-teal, --categorical-cyan, --categorical-blue, --categorical-indigo
---form-default-text-color, --form-success-text-color, --form-warning-text-color, --form-error-text-color, --form-default-text-color-hover, --form-success-text-color-hover
---form-warning-text-color-hover, --form-error-text-color-hover, --form-default-border-color, --form-success-border-color, --form-warning-border-color, --form-error-border-color
---form-default-border-color-hover, --form-success-border-color-hover, --form-warning-border-color-hover, --form-error-border-color-hover, --form-default-placeholder-color-hover, --form-default-placeholder-color-focus
---feedback-neutral-border-color, --feedback-positive-border-color, --feedback-info-border-color, --feedback-warning-border-color, --feedback-attention-border-color, --feedback-neutral-background
---feedback-positive-background, --feedback-info-background, --feedback-warning-background, --feedback-attention-background, --feedback-neutral-icon, --feedback-positive-icon
---feedback-info-icon, --feedback-warning-icon, --feedback-attention-icon, --feedback-neutral-text, --feedback-positive-text, --feedback-info-text
---feedback-warning-text, --feedback-attention-text, --feedback-neutral-action-background, --feedback-positive-action-background, --feedback-info-action-background, --feedback-warning-action-background
---feedback-attention-action-background, --action-primary-background, --action-primary-background-hover, --action-primary-background-focus, --action-primary-background-disabled, --action-primary-text-color
+--categorical-blue-200, --categorical-blue-800, --categorical-indigo-200, --categorical-indigo-800, --feedback-neutral-seed, --feedback-positive-seed
+--feedback-info-seed, --feedback-warning-seed, --feedback-attention-seed, --feedback-background-mix, --feedback-background-end, --feedback-action-background-mix
+--feedback-action-background-end, --feedback-text-mix, --feedback-text-end, --feedback-icon-mix, --feedback-icon-end, --feedback-neutral-background
+--feedback-neutral-action-background, --feedback-neutral-text, --feedback-neutral-icon, --feedback-positive-background, --feedback-positive-action-background, --feedback-positive-text
+--feedback-positive-icon, --feedback-info-background, --feedback-info-action-background, --feedback-info-text, --feedback-info-icon, --feedback-warning-background
+--feedback-warning-action-background, --feedback-warning-text, --feedback-warning-icon, --feedback-attention-background, --feedback-attention-action-background, --feedback-attention-text
+--feedback-attention-icon, --categorical-purple, --categorical-violet, --categorical-pink, --categorical-magenta, --categorical-red
+--categorical-orange, --categorical-amber, --categorical-yellow, --categorical-lime, --categorical-green, --categorical-teal
+--categorical-cyan, --categorical-blue, --categorical-indigo, --form-default-text-color, --form-success-text-color, --form-warning-text-color
+--form-error-text-color, --form-default-text-color-hover, --form-success-text-color-hover, --form-warning-text-color-hover, --form-error-text-color-hover, --form-default-border-color
+--form-success-border-color, --form-warning-border-color, --form-error-border-color, --form-default-border-color-hover, --form-success-border-color-hover, --form-warning-border-color-hover
+--form-error-border-color-hover, --form-default-placeholder-color-hover, --form-default-placeholder-color-focus, --feedback-background-strength, --feedback-action-background-strength, --feedback-text-strength
+--feedback-icon-strength, --feedback-neutral-border-opacity, --feedback-neutral-border-color, --feedback-positive-border-color, --feedback-info-border-color, --feedback-warning-border-color
+--feedback-attention-border-color, --action-primary-background, --action-primary-background-hover, --action-primary-background-focus, --action-primary-background-disabled, --action-primary-text-color
 --action-primary-text-color-hover, --action-primary-text-color-focus, --action-secondary-border-color, --action-secondary-border-color-hover, --action-secondary-border-color-focus, --action-secondary-border-color-disabled
 --action-secondary-background, --action-secondary-background-hover, --action-secondary-background-focus, --action-secondary-background-disabled, --action-secondary-text-color, --action-secondary-text-color-hover
 --action-secondary-text-color-focus, --action-secondary-text-color-disabled, --action-tertiary-background, --action-tertiary-background-hover, --action-tertiary-background-focus, --action-tertiary-background-disabled

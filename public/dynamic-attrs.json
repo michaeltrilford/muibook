@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T12:46:19.798Z",
+  "generatedAt": "2026-12-17T10:27:15.331Z",
   "components": {
     "mui-avatar-chip": {
       "version": 1,
@@ -28,16 +28,6 @@
         }
       ]
     },
-    "mui-avatar-group": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "card-slot",
-          "description": "Applied to an Avatar Group used in Card Body, allowing the avatar ring color to match the card surface."
-        }
-      ]
-    },
     "mui-body": {
       "version": 1,
       "destinationOnly": true,
@@ -57,6 +47,16 @@
         {
           "name": "menu-inset",
           "description": "Applied with menu-slot when Menu is inset, allowing Body padding to account for the inset offset."
+        }
+      ]
+    },
+    "mui-avatar-group": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "card-slot",
+          "description": "Applied to an Avatar Group used in Card Body, allowing the avatar ring color to match the card surface."
         }
       ]
     },
@@ -205,6 +205,16 @@
         }
       ]
     },
+    "mui-date-picker": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct Date Picker inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
+        }
+      ]
+    },
     "mui-context-bar": {
       "version": 1,
       "destinationOnly": true,
@@ -224,16 +234,6 @@
         }
       ]
     },
-    "mui-date-picker": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct Date Picker inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
-        }
-      ]
-    },
     "mui-drawer": {
       "version": 1,
       "destinationOnly": true,
@@ -248,6 +248,16 @@
         }
       ]
     },
+    "mui-field": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "has-message",
+          "description": "Set when supporting message content exists, allowing the field layout to reserve space and connect the message treatment."
+        }
+      ]
+    },
     "mui-dropdown": {
       "version": 1,
       "destinationOnly": true,
@@ -258,16 +268,6 @@
             "header-bar"
           ],
           "description": "Set to `header-bar` when Dropdown is used in Header Bar, allowing the trigger Button to inherit Header Bar sizing and chrome."
-        }
-      ]
-    },
-    "mui-field": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "has-message",
-          "description": "Set when supporting message content exists, allowing the field layout to reserve space and connect the message treatment."
         }
       ]
     },
@@ -324,16 +324,6 @@
         {
           "name": "has-right",
           "description": "Set when right slot content exists, allowing the component to render and size the right header column and its optional resize rail."
-        }
-      ]
-    },
-    "mui-input": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },
@@ -406,6 +396,16 @@
         }
       ]
     },
+    "mui-input": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
+        }
+      ]
+    },
     "mui-menu": {
       "version": 1,
       "destinationOnly": true,
@@ -438,6 +438,20 @@
         }
       ]
     },
+    "mui-search-input": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "has-after",
+          "description": "Set when after slot content exists, allowing Search Input to show the compact action row and reveal search over those controls."
+        },
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct Search Input inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
+        }
+      ]
+    },
     "mui-select": {
       "version": 1,
       "destinationOnly": true,
@@ -467,20 +481,6 @@
         {
           "name": "in-drawer",
           "description": "Set when rendered inside a drawer, allowing the component to inherit drawer-aware divider treatment."
-        }
-      ]
-    },
-    "mui-search-input": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "has-after",
-          "description": "Set when after slot content exists, allowing Search Input to show the compact action row and reveal search over those controls."
-        },
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct Search Input inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },
@@ -536,26 +536,6 @@
         }
       ]
     },
-    "mui-textarea": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
-        }
-      ]
-    },
-    "mui-time-picker": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct Time Picker inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
-        }
-      ]
-    },
     "mui-accordion-block": {
       "version": 1,
       "destinationOnly": true,
@@ -574,17 +554,13 @@
         }
       ]
     },
-    "mui-card-footer": {
+    "mui-textarea": {
       "version": 1,
       "destinationOnly": true,
       "attributes": [
         {
-          "name": "inner-space",
-          "description": "Set when there is visible slotted content that is not Code, allowing Footer inset padding. Code stays flush to the card edge."
-        },
-        {
-          "name": "has-button-group",
-          "description": "Set when a Button Group is present, removing Card Footer top padding while preserving size-aware inline and bottom spacing."
+          "name": "menu-slot",
+          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },
@@ -607,6 +583,44 @@
         {
           "name": "inner-space-top",
           "description": "Set by Card when a Header is present, allowing Card to collapse Body top padding so the sections sit flush."
+        }
+      ]
+    },
+    "mui-time-picker": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct Time Picker inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
+        }
+      ]
+    },
+    "mui-card-footer": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "inner-space",
+          "description": "Set when there is visible slotted content that is not Code, allowing Footer inset padding. Code stays flush to the card edge."
+        },
+        {
+          "name": "has-button-group",
+          "description": "Set when a Button Group is present, removing Card Footer top padding while preserving size-aware inline and bottom spacing."
+        }
+      ]
+    },
+    "mui-tab-item": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "has-before",
+          "description": "Set when before slot content exists, allowing the component to adjust leading spacing, layout columns, and slot-aware styling."
+        },
+        {
+          "name": "has-after",
+          "description": "Set when after slot content exists, allowing the component to adjust trailing spacing, layout columns, and slot-aware styling."
         }
       ]
     },
@@ -659,17 +673,16 @@
         }
       ]
     },
-    "mui-row": {
+    "mui-tab-bar": {
       "version": 1,
       "destinationOnly": true,
       "attributes": [
         {
-          "name": "in-card",
-          "description": "Set when rendered inside a card context, allowing the component to inherit card-aware spacing and divider treatment."
-        },
-        {
-          "name": "card-slot",
-          "description": "Applied to a Table Row used in Card Body, allowing the row to use horizontal padding matched to the current Card size."
+          "name": "usage",
+          "values": [
+            "surface"
+          ],
+          "description": "Set to `surface` when Tab Bar sits inside Card, Card Body, Drawer, Dialog, or Carousel, allowing the tab treatment to match that framed surface."
         }
       ]
     },
@@ -693,30 +706,17 @@
         }
       ]
     },
-    "mui-tab-item": {
+    "mui-row": {
       "version": 1,
       "destinationOnly": true,
       "attributes": [
         {
-          "name": "has-before",
-          "description": "Set when before slot content exists, allowing the component to adjust leading spacing, layout columns, and slot-aware styling."
+          "name": "in-card",
+          "description": "Set when rendered inside a card context, allowing the component to inherit card-aware spacing and divider treatment."
         },
         {
-          "name": "has-after",
-          "description": "Set when after slot content exists, allowing the component to adjust trailing spacing, layout columns, and slot-aware styling."
-        }
-      ]
-    },
-    "mui-tab-bar": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "usage",
-          "values": [
-            "surface"
-          ],
-          "description": "Set to `surface` when Tab Bar sits inside Card, Card Body, Drawer, Dialog, or Carousel, allowing the tab treatment to match that framed surface."
+          "name": "card-slot",
+          "description": "Applied to a Table Row used in Card Body, allowing the row to use horizontal padding matched to the current Card size."
         }
       ]
     }
