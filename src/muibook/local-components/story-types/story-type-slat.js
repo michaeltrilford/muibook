@@ -74,7 +74,7 @@ class storyTypeSlat extends HTMLElement {
                     <span class="title">Name:</span> ${name}
                     ${
                       required
-                        ? '<span aria-hidden="true" style="color: var(--red-500)">*</span><span class="visually-hidden">(required)</span>'
+                        ? '<span aria-hidden="true" style="color: var(--text-color-attention)">*</span><span class="visually-hidden">(required)</span>'
                         : ''
                     }
                   </mui-h-stack>
@@ -97,7 +97,7 @@ class storyTypeSlat extends HTMLElement {
                 <span class="title">Name:</span> ${name}
                 ${
                   required
-                    ? '<span aria-hidden="true" style="color: var(--red-500)">*</span><span class="visually-hidden">(required)</span>'
+                    ? '<span aria-hidden="true" style="color: var(--text-color-attention)">*</span><span class="visually-hidden">(required)</span>'
                     : ''
                 }
               </mui-h-stack>

@@ -7,7 +7,7 @@ import "./css/themes/sensei/brand.css";
 import "./css/themes/sensei/index.css";
 import "./css/themes/paperclip/brand.css";
 import "./css/themes/paperclip/index.css";
-import "./css/app-theme.css";
+import "./css/storefront-theme.js";
 
 // Utils
 import "./utils/tabbing-true";

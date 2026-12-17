@@ -55,7 +55,7 @@ class storyTypeRow extends HTMLElement {
               <mui-h-stack space="var(--space-050)">
               ${name} ${
       required
-        ? /*html*/ '<span aria-hidden="true" style="color: var(--red-500)">*</span><span class="visually-hidden">(required)</span>'
+        ? /*html*/ '<span aria-hidden="true" style="color: var(--text-color-attention)">*</span><span class="visually-hidden">(required)</span>'
         : ""
     }
             </mui-h-stack></mui-body>

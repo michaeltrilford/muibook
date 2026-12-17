@@ -1,4 +1,5 @@
 // Run with node scripts/check-feedback-colours.mjs --brands to include all migrated brands’ component pairs. Set CHROME_BIN outside macOS.
+import { fallbackCSS, supportsColour } from "../src/muibook/css/storefront-colours.js";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -8,7 +9,7 @@ import { pathToFileURL } from "node:url";
 const brands = ["mui", "ana", "jal", "paperclip", "sensei"];
 const files = ["public/css/mui-brand.css", "public/css/mui-tokens.css",
   ...brands.slice(1).flatMap(brand => ["brand", "index"].map(name => `src/muibook/css/themes/${brand}/${name}.css`)),
-  "src/muibook/css/app-theme.css"];
+  "src/muibook/css/app.css", "src/muibook/story/tokens/colour-preview.css"];
 
 // Resolve the CSS cascade and gamut-map into sRGB without screenshots.
 function sample(brands, componentBrands) {
@@ -19,7 +20,7 @@ function sample(brands, componentBrands) {
   document.body.append(probe);
   function rgb(token, backdrop) {
     const value = getComputedStyle(root).getPropertyValue(token).trim();
-    if (!CSS.supports("color", value)) throw Error(token + " is invalid: " + value);
+    if (!CSS.supports("color", value)) throw Error(root.dataset.brand + " " + root.dataset.theme + " " + token + " is invalid: " + value);
     probe.style.color = "var(" + token + ")";
     ctx.clearRect(0, 0, 1, 1);
     if (backdrop) {
@@ -45,6 +46,29 @@ function sample(brands, componentBrands) {
         const surface = rgb("--" + bg, backdrop && rgb("--" + backdrop));
         pairs.push({ brand, theme, role, fg, bg, backdrop, ink: rgb("--" + role, surface), surface });
       };
+      for (const bg of ["app-navbar-surface", "app-navbar-surface-100"]) {
+        check("app-navbar-section-chevron", bg, "graphic");
+      }
+      check("app-story-snippet-code-text", "app-story-snippet-code-bg");
+      check("text-color-attention", "app-story-card");
+      const native = document.getElementById("native");
+      native.disabled = false;
+      const roles = Array.from(native.sheet.cssRules)
+        .filter(rule => rule.selectorText && root.matches(rule.selectorText))
+        .flatMap(rule => Array.from(rule.style).filter(key => rule.style.getPropertyValue(key).includes("--colour(")));
+      native.disabled = true;
+      const sampleRoles = () => roles.map(key => rgb(key, [255, 255, 255]));
+      const fallback = sampleRoles();
+      native.disabled = false;
+      if (supportsColour()) {
+        const actual = sampleRoles();
+        actual.forEach((channels, i) => {
+          if (channels.some((v, c) => Math.abs(v - fallback[i][c]) > 1)) {
+            throw Error("Native/fallback mismatch: " + [brand, theme, roles[i]]);
+          }
+        });
+      } else if (location.hash === "#native") throw Error("Native --colour unavailable");
+      native.disabled = true;
       if (brand === "mui") {
         for (const surface of ["surface", "surface-elevated-100"]) {
           for (const role of ["info", "positive", "warning", "attention", "secondary"]) {
@@ -251,11 +275,16 @@ function luminance(rgb) {
 const dir = mkdtempSync(join(tmpdir(), "mui-feedback-"));
 try {
   const css = files.map(file => readFileSync(file, "utf8")).join("\n");
+  const theme = readFileSync("src/muibook/css/app-theme.css", "utf8");
+  const fallback = fallbackCSS(theme);
+  if (fallback.includes("--colour(")) throw Error("Uncompiled storefront call");
   const file = join(dir, "check.html");
-  writeFileSync(file, `<!doctype html><style>${css}</style><body><script>${luminance}
+  writeFileSync(file, `<!doctype html><style>${css}\n${fallback}</style><style id="native">${theme}</style><body><script>
+document.getElementById("native").disabled = true;${luminance}
+${supportsColour}
 window.onerror = message => document.body.textContent = message; (${sample})(${JSON.stringify(brands)}, ${JSON.stringify(process.argv.includes("--brands") ? brands.slice(1) : process.argv.includes("--sensei") ? ["sensei"] : [])})</script>`);
   const html = execFileSync(process.env.CHROME_BIN || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    ["--headless", "--disable-background-networking", "--user-data-dir=" + dir, "--dump-dom", pathToFileURL(file).href],
+    ["--headless", "--disable-background-networking", "--user-data-dir=" + dir, "--dump-dom", pathToFileURL(file).href + (process.argv.includes("--native") ? "#native" : "")],
     { encoding: "utf8", maxBuffer: 4e6, timeout: 30000 });
   const pairs = JSON.parse(html.match(/<body>(\[.*\])<\/body>/)?.[1] ?? "null");
   if (!pairs?.length) throw Error("Colour sampling did not complete: " + html.split("<body>").pop().slice(0, 200));

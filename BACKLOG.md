@@ -6,7 +6,7 @@ Upcoming · Reviewed 17 December 2026 · [Storefront preview](/src/muibook/story
 
 Author semantic tokens with `--feedback-info-background: --colour(var(--blue), 60, 7%)`. Keep exact ramp aliases and existing component consumers. Strength runs from theme white (0) through the base (500, default) to theme black (1000). Opacity defaults to 100%. A strength need not match the same numbered brand swatch.
 
-- [x] Compare the original JAL light info alert with a live mix from Blue 500. Scope the [native function](src/muibook/story/tokens/colour-preview.css) and JS fallback to the story.
+- [x] Compare the original JAL light info alert with a live mix from Blue 500. The storefront and playground now share the [native function](src/muibook/story/tokens/colour-preview.css) and [fallback](src/muibook/css/storefront-colours.js).
 - [x] Package the experimental VS Code extension and offer a VSIX download on the playground. Share preferred values with the knowledge exports.
 - [ ] Prototype Vite/PostCSS expansion into CSS for dev, docs and published styles. Preserve runtime theme variables, optional arguments and fixed tokens. Consumers should need no plugin or JS.
 - [ ] Compare native and compiled output at 0, 137, 500 and 1000 with default, 0%, 7% and 100% opacity. Verify theme switching and shadow DOM consumption.
@@ -14,6 +14,125 @@ Author semantic tokens with `--feedback-info-background: --colour(var(--blue), 6
 - [ ] Recheck [browser support](https://web-platform-dx.github.io/web-features-explorer/features/function/) at each release and update the storefront. Chrome, Chrome Android and Edge 139+ support @function. Firefox and Safari including iOS still need the fallback at review time.
 - [ ] Retire compilation only when all target browsers pass native parity checks. Keep the authoring API unchanged.
 
+
+### Storefront colour migration audit
+
+17 December 2026 · Direct numbered palette references in `src/muibook`, excluding theme stylesheets, app theme mappings and standalone stories. Keep these counts separate from downstream apps.
+
+The storefront now uses semantic aliases where available and dynamic colours for remaining shades. At startup it probes native support once and expands calls to OKLab mixes where needed. Verify with `node scripts/check-feedback-colours.mjs --brands --native`.
+
+- Migrated 67 numbered references across 24 grey, red, blue, orange and green names plus five JAL gold references in `src/muibook/css/app-theme.css`. No direct references to these numbered families remain in this file.
+- Migrated five shared UI references. Four required markers now use `--text-color-attention` and the demo slot uses `--app-demo-background`.
+- Left 76 core references in `story/` across live examples, displayed snippets and preview code. Counts exclude local `--mui-brand-*` accents and individual brand theme files.
+- Brand artwork has five more references. The JAL home logo uses `--gold-900` in `pages/home-page/index.js:171`. The JAL crane and Sensei landscape use `--gold-300`, `--red-400`, `--green-1100` and `--green-400` in `pages/brand-showcase/showcase.css:80–81,118–119`.
+
+### Downstream colour migration audit
+
+17 December 2026 · 46 distinct names across 413 references. 412 references have no inline fallback. Project counts overlap.
+
+| Project | Distinct names | References | Distinct 100 steps | Green 100 references |
+| --- | ---: | ---: | ---: | ---: |
+| MaiBaggu | 43 | 157 | 5 | 2 |
+| Redactd | 23 | 107 | 1 | 0 |
+| RedactdPro | 24 | 130 | 1 | 0 |
+| RedactdStream | 8 | 18 | 1 | 0 |
+| guru-outcomes | 1 | 1 | 0 | 0 |
+| guru-guides | 0 | 0 | 0 | 0 |
+| guru-guides-plugin | 0 | 0 | 0 | 0 |
+| guru-guides-web | 0 | 0 | 0 | 0 |
+| guru-onboarding | 0 | 0 | 0 | 0 |
+| RedactdDesktop | 0 | 0 | 0 | 0 |
+| RedactdDesignLoopCLI | 0 | 0 | 0 | 0 |
+| Redactd-PDF | 0 | 0 | 0 | 0 |
+
+Count literal CSS `var()` references in each project's app source under `src/` matching Mui's numbered grey, red, orange, green and blue primitives. Exclude names declared in the same project, generated bundles, knowledge copies and theme-engine snapshots. This is a static migration inventory. It does not resolve CSS scope, runtime-generated names or references inside installed packages.
+
+- [ ] Start with MaiBaggu. Positive feedback and status text use `--green-100` in `src/maibaggu-theme.css` at lines 54 and 226.
+- [ ] Review Redactd and RedactdPro authoring options, exports and saved documents. Check the separate downloadable `src/theme-engine/reference/mui-tokens.css` in both projects before retiring any ramp.
+- [ ] Check Guru Outcomes' single `--red-500` reference with its `--theme-tertiary` fallback. The app sets that value in `src/App.tsx`.
+- [ ] Recount after migration and check light and dark contrast before removing any public primitive.
+
+<details>
+<summary>Numbered steps and source files by project</summary>
+
+#### MaiBaggu
+
+- Grey — 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400
+- Red — 100, 200, 300, 400, 600, 700, 800, 900
+- Orange — 100, 200, 300, 400, 800, 900, 1000
+- Green — 100, 200, 300, 400, 800, 900
+- Blue — 100, 200, 300, 400, 500, 800, 900
+
+Source files with first line and reference count
+
+- `src/maibaggu-theme.css:12` (157)
+
+#### Redactd
+
+- Grey — 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200
+- Red — 400, 900
+- Orange — 400, 500, 900
+- Green — 400, 500, 900
+- Blue — 400, 500, 900
+
+Source files with first line and reference count
+
+- `src/index.css:67` (79)
+- `src/author/Compositions.ts:876` (8)
+- `src/author/Config.ts:9961` (8)
+- `src/author/Exporter.ts:698` (2)
+- `src/styles.module.css:1328` (2)
+- `src/App.tsx:1175` (1)
+- `src/Auth.module.css:3` (1)
+- `src/author/Components/app/AppMessage.tsx:27` (1)
+- `src/builder/CloudDocumentsDialog.tsx:437` (1)
+- `src/builder/DesignLoopPage.tsx:2202` (1)
+- `src/builder/UIBuilder.tsx:241` (1)
+- `src/builder/iframe.css:165` (1)
+- `src/builder/sources/SourcesDialog.tsx:345` (1)
+
+#### RedactdPro
+
+- Grey — 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200
+- Red — 400, 900
+- Orange — 400, 500, 900
+- Green — 400, 500, 900
+- Blue — 400, 500, 900
+
+Source files with first line and reference count
+
+- `src/index.css:67` (79)
+- `src/canvas/canvas.css:499` (21)
+- `src/author/Compositions.ts:876` (8)
+- `src/author/Config.ts:9997` (8)
+- `src/author/Exporter.ts:698` (2)
+- `src/canvas/CanvasApp.tsx:441` (2)
+- `src/lib/config-manager.ts:1083` (2)
+- `src/styles.module.css:900` (2)
+- `src/App.tsx:1183` (1)
+- `src/Auth.module.css:3` (1)
+- `src/author/Components/app/AppMessage.tsx:27` (1)
+- `src/editor/CloudDocumentsDialog.tsx:437` (1)
+- `src/editor/iframe.css:174` (1)
+- `src/editor/sources/SourcesDialog.tsx:345` (1)
+
+#### RedactdStream
+
+- Grey — 100, 300, 600, 700, 800, 900, 1000, 1200
+
+Source files with first line and reference count
+
+- `src/styles.css:31` (18)
+
+#### guru-outcomes
+
+- Red — 500
+
+Source files with first line and reference count
+
+- `src/App.module.css:88` (1)
+
+</details>
 
 # Planned — September 8th
 

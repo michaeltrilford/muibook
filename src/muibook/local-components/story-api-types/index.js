@@ -395,7 +395,7 @@ class StoryApiTypes extends HTMLElement {
     this.shadowRoot.innerHTML = /*html*/ `
       <style>
         :host { display: block; }
-        .required { color: var(--red-500); padding-left: var(--space-050); }
+        .required { color: var(--text-color-attention); padding-left: var(--space-050); }
         .visually-hidden {
           position: absolute;
           width: 1px;

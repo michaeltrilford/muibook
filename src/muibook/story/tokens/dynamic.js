@@ -1,3 +1,4 @@
+import { colourFallback } from "../../css/storefront-colours.js";
 import { sRGB } from "colorjs.io/fn";
 import { measure } from "../../../theme/colour.js";
 import { previewCSS, previewTheme, themeOptions } from "./preview-themes.js";
@@ -459,12 +460,8 @@ class TokensDynamic extends HTMLElement {
           if (field.value !== String(strength)) field.value = String(strength);
           if (!token) continue;
           const percent = Number(root.getElementById(opacityId(id))?.value ?? 100);
-          const seedPercent = Math.min(strength, 1000 - strength) / 5;
-          const end = strength <= 500 ? "white" : "black";
           const call = `--colour(var(${seed}), ${strength}${percent === 100 ? "" : `, ${percent}%`})`;
-          const mix = `color-mix(in oklab, var(${seed}) ${seedPercent}%, var(--${end}))`;
-          const fallback = percent === 100 ? mix : `color-mix(in oklab, ${mix} ${percent}%, transparent)`;
-          const value = native ? call : fallback;
+          const value = native ? call : colourFallback(seed, strength, percent);
           live.style.setProperty(token, value);
           recipes.push(`${token}: ${call};`);
           if (id === selected) root.getElementById("active").textContent = `/* ${label} */

@@ -16,7 +16,7 @@ class storyDemo extends HTMLElement {
         box-sizing: border-box;
         justify-content: center;
         align-items: center;
-        background: var(--grey-200);
+        background: var(--app-demo-background);
         border-radius: var(--radius-200);
         width: var(--width); 
         height: var(--height);
