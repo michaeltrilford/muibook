@@ -9,7 +9,7 @@ description: Lightweight, generated knowledge of current Muibook Web Components,
 
 # Muibook Components
  
-Use this single-file snapshot of Muibook 27.2.0 when the full knowledge MCP is unavailable or unnecessary.
+Use this single-file snapshot of Muibook 27.3.0 when the full knowledge MCP is unavailable or unnecessary.
  
 This skill provides component knowledge. When paired with `redactd-canvas-muibook`, that skill
 owns the Redactd tree contract, validation, browser transport, and paste workflow.
@@ -1383,7 +1383,7 @@ Partners:
 - `mui-preview-chip` — Displays a compact preview of pasted or attached prompt context and optionally opens fuller content. Attributes: value, badge, label, accent, bg-image, image-tint, inverted, badge-only, show-text, animated, animation-mode, variant, clickable, loading, loading-label. Slots: none.
 - `mui-progress` — Displays determinate progress or an indeterminate pending or syncing state. Attributes: progress, state. Slots: none.
 - `mui-progress-ring` — Displays circular determinate progress with optional generated center text. Use for compact progress summaries in dashboards, cards, tables, and responsive summaries. Attributes: progress, value, max, label, size, display, display-value, color, tooltip, tooltip-trigger, tooltip-placement. Slots: none.
-- `mui-prompt` — Provides a rich prompt composer with actions, previews, loading, and feedback states. Attributes: placeholder, value, disabled, rows, enter-submit, actions-fan, fan-open, preview-overflow-to-preview, preview-scrollbar, preview-threshold-chars, preview-auto-clickable, preview-loading, preview-loading-label, preview-dialog-width, preview-dialog-title, preview-dialog-bordered, context-mode, effects-off, color-layout, color-top-start, color-top-mid, color-top-end, color-top-accent, aria-label, aria-labelledby, aria-describedby, error-message, debug, loading, loading-label, ring-option, ring, --preview-chip-dialog-border, ring, ring-start, ring-mid, ring-end. Slots: context-above, context-below, preview, input, actions, actions-right.
+- `mui-prompt` — Provides a rich prompt composer with actions, previews, loading, and feedback states. Attributes: placeholder, value, disabled, rows, enter-submit, actions-fan, fan-open, preview-overflow-to-preview, preview-scrollbar, preview-threshold-chars, preview-auto-clickable, preview-loading, preview-loading-label, preview-dialog-width, preview-dialog-title, preview-dialog-bordered, context-mode, effects-off, color-layout, color-top-start, color-top-mid, color-top-end, color-top-accent, aria-label, aria-labelledby, aria-describedby, error-message, debug, loading, loading-label, ring-option, ring, --preview-chip-dialog-border, ring-start, ring-mid, ring-end. Slots: context-above, context-below, preview, input, actions, actions-right.
 - `mui-quote` — Presents quoted content with blockquote styling. Attributes: none. Slots: default.
 - `mui-radio` — Selects one labelled option, typically coordinated by `mui-radio-group`. Attributes: checked, disabled, id, name, value, aria-label, size. Slots: default.
 - `mui-radio-group` — Coordinates a labelled group of `mui-radio` choices and owns the selected value. Attributes: name, value, disabled, size, label, description, hide-label, optional. Slots: default, description.

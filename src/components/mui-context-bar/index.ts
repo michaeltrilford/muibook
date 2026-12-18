@@ -89,6 +89,9 @@ class MuiContextBar extends HTMLElement {
   private getSizeManagedElements(root: HTMLElement) {
     const elements = [root, ...(Array.from(root.querySelectorAll("*")) as HTMLElement[])];
     return elements.filter((el) => {
+      // Menus size their own items. Observing those items here can make the
+      // two size observers repeatedly undo each other's changes.
+      if (el.closest("mui-menu, mui-context-bar") !== this) return false;
       const tagName = el.tagName.toLowerCase();
       return tagName === "mui-body" || tagName === "mui-link" || tagName === "mui-button" || tagName === "mui-status";
     });
