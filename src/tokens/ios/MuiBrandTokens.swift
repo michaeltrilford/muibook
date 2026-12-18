@@ -2,7 +2,7 @@
 // MuiBrandTokens.swift
 //
 
-// Don't edit directly • Generated on Thu, 17 Dec 2026 21:34:28 GMT • muibook.com
+// Don't edit directly • Generated on Fri, 18 Dec 2026 08:25:14 GMT • muibook.com
 
 import UIKit
 

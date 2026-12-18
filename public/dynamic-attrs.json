@@ -1,20 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T21:34:30.706Z",
+  "generatedAt": "2026-12-18T08:25:16.066Z",
   "components": {
-    "mui-avatar": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "usage",
-          "values": [
-            "color-input"
-          ],
-          "description": "Set to `color-input` when Avatar is slotted before or after Color Input, allowing dimensions and initials to match the field action size."
-        }
-      ]
-    },
     "mui-avatar-chip": {
       "version": 1,
       "destinationOnly": true,
@@ -25,6 +12,19 @@
             "media-player"
           ],
           "description": "Set to `media-player` when Avatar Chip is slotted into Media Player metadata, allowing avatar scale to match that surface."
+        }
+      ]
+    },
+    "mui-avatar": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "usage",
+          "values": [
+            "color-input"
+          ],
+          "description": "Set to `color-input` when Avatar is slotted before or after Color Input, allowing dimensions and initials to match the field action size."
         }
       ]
     },
@@ -438,20 +438,6 @@
         }
       ]
     },
-    "mui-search-input": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "has-after",
-          "description": "Set when after slot content exists, allowing Search Input to show the compact action row and reveal search over those controls."
-        },
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct Search Input inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
-        }
-      ]
-    },
     "mui-rule": {
       "version": 1,
       "destinationOnly": true,
@@ -471,6 +457,20 @@
         {
           "name": "in-drawer",
           "description": "Set when rendered inside a drawer, allowing the component to inherit drawer-aware divider treatment."
+        }
+      ]
+    },
+    "mui-search-input": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "has-after",
+          "description": "Set when after slot content exists, allowing Search Input to show the compact action row and reveal search over those controls."
+        },
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct Search Input inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },

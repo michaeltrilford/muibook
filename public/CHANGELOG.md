@@ -1,5 +1,17 @@
 ## Header [Start]
 
+## v27.3.1
+
+_Status: Upcoming_
+
+## Header [End]
+
+### Fixed & Improved
+
+- Fixed a browser freeze when a Context Bar and a nested Menu repeatedly changed the same buttons’ sizes. The Menu now controls its own items.
+
+## Header [Start]
+
 ## v27.3.0
 
 _Status: Released_
