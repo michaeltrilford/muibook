@@ -20,7 +20,7 @@ Use `generate_theme` for brand requests. Pass the supplied six-digit hex colour,
 - Load the returned CSS after Muibook's base styles. Set `data-brand` on the document root to the returned `id` and `data-theme` to `light` or `dark`. Load the requested font separately. Reuse existing component semantics.
 - Use `detailed: true` to inspect resolved modes and each role's weakest tested pairing. Check actual backgrounds, focus, hover and custom content separately. Generated checks cover selected roles and do not certify a complete site.
 - Use `generate_colour` for 0–1000 strength and optional 0–100 opacity. Use `check_contrast` for a foreground and background, supplying a backdrop for translucent backgrounds. Treat signed APCA Lc as experimental. Use `suggest_colour` to find the nearest passing strength and report when no solution exists.
-- In a compatible WebMCP browser, `generate_theme` previews on the Theme builder page (`/theme-builder`). Only use `apply_theme` when asked to apply the brand on the site. This replaces the browser's saved custom brand. The installed MCP returns CSS for integration in the user's project.
+- In a compatible WebMCP browser, `generate_theme` previews on the Theme builder page (`/theme-builder`). Only use `apply_theme` when asked to preview across Muibook. This replaces the current browser-local preview and persists across reloads. Select the brand name in the navigation to edit it or **End theme preview** to clear it and restore the previous brand. The installed MCP returns CSS for integration in the user's project.
 
 ## Framework integration: portalled Menu actions
 

@@ -2,6 +2,28 @@ import { generateTheme, themeCSS } from "../../../theme/generate.js";
 import { runTool, themeTools } from "../../../theme/tools.js";
 
 const key = "muibook.custom.brand";
+export const brandOptions = [
+  { value: "mui", label: "Mui" },
+  { value: "paperclip", label: "Paperclip" },
+  { value: "sensei", label: "Sensei" },
+  { value: "jal", label: "JAL" },
+  { value: "ana", label: "ANA" },
+];
+
+function builtInBrand(value) {
+  if (value === "paperclip-punks") return "paperclip";
+  return brandOptions.some(option => option.value === value) ? value : "mui";
+}
+
+export function currentBrand() {
+  try {
+    const value = localStorage.getItem("brand");
+    return value === "custom" && savedBrand ? "custom" : builtInBrand(value);
+  } catch {
+    return "mui";
+  }
+}
+
 function install(theme) {
   let style = document.getElementById("muibook-custom-css");
   if (!style) {
@@ -13,30 +35,48 @@ function install(theme) {
 }
 
 export let savedBrand;
+let previousBrand = "mui";
 try {
-  const params = JSON.parse(localStorage.getItem(key));
-  if (params) {
+  const saved = JSON.parse(localStorage.getItem(key));
+  if (saved) {
+    // Older previews stored just the generator settings.
+    const { previousBrand: previous, ...params } = saved;
     install(generateTheme(params));
     savedBrand = params;
+    previousBrand = builtInBrand(previous);
   }
 } catch {
   // An invalid saved configuration must not prevent loading a built-in brand.
 }
 
-export function applyBrand(params, theme) {
-  localStorage.setItem(key, JSON.stringify(params));
+function activate(brand) {
+  document.documentElement.dataset.brand = brand;
+  window.dispatchEvent(new Event("muibook-brand-applied"));
+}
+
+export function applyBrand(params, theme = generateTheme(params)) {
+  const current = currentBrand();
+  if (current !== "custom") previousBrand = current;
+  localStorage.setItem(key, JSON.stringify({ ...params, previousBrand }));
   localStorage.setItem("brand", "custom");
   savedBrand = params;
   install(theme);
-  document.documentElement.dataset.brand = "custom";
-  window.dispatchEvent(new Event("muibook-brand-applied"));
+  activate("custom");
+}
+
+export function endBrandPreview() {
+  localStorage.setItem("brand", previousBrand);
+  localStorage.removeItem(key);
+  savedBrand = undefined;
+  document.getElementById("muibook-custom-css")?.remove();
+  activate(previousBrand);
 }
 
 export function registerThemeTools(context) {
   if (!context?.registerTool) return;
   const controller = new AbortController();
   const generate = themeTools.find(tool => tool.name === "generate_theme");
-  const apply = { ...generate, name: "apply_theme", description: "Apply and save a generated brand across this Muibook site in this browser. Only when requested. Replaces the saved custom brand. Use the brand menu to switch back." };
+  const apply = { ...generate, name: "apply_theme", description: "Preview a generated theme across Muibook in this browser only when requested. Replaces the current preview and persists across reloads. Select the brand name to edit or End theme preview to restore the previous brand." };
   for (const spec of [...themeTools, apply]) {
     try {
       context.registerTool({

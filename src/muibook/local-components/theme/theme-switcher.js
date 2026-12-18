@@ -1,18 +1,10 @@
-import { savedBrand } from "./brand.js";
+import { applyBrand, brandOptions, currentBrand, endBrandPreview, savedBrand } from "./brand.js";
+import { isCurrentRoute, navigateToRoute } from "../../utils/routes.js";
 
 class ThemeSwitcher extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
-    // Define brand capabilities
-    this.brandCapabilities = {
-      mui: { theme: true },
-      jal: { theme: true },
-      ana: { theme: true },
-      sensei: { theme: true },
-      paperclip: { theme: true },
-    };
-
     // Define font links per brand
     this.brandFontLinks = {
       jal: [
@@ -55,13 +47,14 @@ class ThemeSwitcher extends HTMLElement {
   }
 
   refreshBrand = () => {
-    if (savedBrand) this.brandCapabilities.custom = { theme: true };
-    this.render();
-    this.setupListeners();
-    this.applySettings();
+    const brand = document.documentElement.dataset.brand;
+    if (brand === "custom") this.renderPreview();
+    else this.renderSelect(brand);
+    this.updateSwitchers(brand);
   };
 
   connectedCallback() {
+    document.documentElement.dataset.brand = currentBrand();
     window.addEventListener("muibook-brand-applied", this.refreshBrand);
     this.refreshBrand();
   }
@@ -70,85 +63,117 @@ class ThemeSwitcher extends HTMLElement {
     window.removeEventListener("muibook-brand-applied", this.refreshBrand);
   }
 
-  render() {
-    this.shadowRoot.innerHTML = /*html*/ `
+  renderPreview() {
+    const root = this.shadowRoot;
+    root.innerHTML = /*html*/ `
       <style>
-        :host {display: block;}
-        .grid {gap: var(--space-000);}
-        .vh {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          margin: -1px;
-          padding: 0;
-          overflow: hidden;
-          clip: rect(0 0 0 0);
-          white-space: nowrap;
-          border: 0;
+        :host { display: block; min-width: 0; }
+        .preview {
+          box-sizing: border-box;
+          display: flex;
+          align-items: center;
+          min-height: var(--action-size-small);
+          padding-inline-end: var(--space-050);
+          border: var(--border-thin);
+          border-color: var(--form-default-border-color);
+          border-radius: var(--form-radius-small);
+          background: var(--app-navbar-surface-100);
+          color: var(--form-default-text-color);
         }
-        mui-select {
-          --input-background: var(--app-navbar-surface-100);
+        .preview:hover { border-color: var(--form-default-border-color-hover); }
+        a {
+          flex: 1;
+          min-width: 0;
+          align-self: stretch;
+          display: flex;
+          align-items: center;
+          gap: var(--space-200);
+          padding-inline: var(--space-200) var(--space-100);
+          border-radius: inherit;
+          color: inherit;
+          font: var(--text-font-size-s) / var(--text-line-height-s) var(--font-family);
+          text-decoration: none;
         }
-        
+        a::before {
+          content: "";
+          flex: none;
+          width: var(--space-300);
+          height: var(--space-300);
+          border-radius: 50%;
+          background: var(--brand-colour-1);
+          box-shadow: 0 0 0 var(--stroke-size-100) var(--form-default-border-color);
+        }
+        a:hover { text-decoration: underline; }
+        a:focus-visible {
+          outline: var(--stroke-size-200) solid var(--outline-color);
+          outline-offset: calc(-1 * var(--stroke-size-200));
+        }
+        span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       </style>
-      <mui-grid class="grid" col="1fr" space="var(--space-100)">
-        <mui-select
-          size="small"
-          id="brand-switcher" 
-          label="Brand"
-          hide-label
-          options='[
-            {"value": "mui", "label": "Mui"},
-            {"value": "paperclip", "label": "Paperclip"},
-            {"value": "sensei", "label": "Sensei"},
-            {"value": "jal", "label": "JAL"},
-            {"value": "ana", "label": "ANA"}
-            ${savedBrand ? ',{"value":"custom","label":"Custom"}' : ""}
-          ]'>
-        </mui-select>
-      </mui-grid>
+      <div class="preview" role="group" aria-label="Theme preview">
+        <a href="/theme-builder"><span></span></a>
+        <mui-hint size="small" placement="bottom" disable-on-touch>
+          <mui-button slot="trigger" size="x-small" variant="tertiary" icon-only aria-label="End theme preview">
+            <mui-icon-close size="x-small"></mui-icon-close>
+          </mui-button>
+          End theme preview
+        </mui-hint>
+      </div>
     `;
-  }
-
-  setupListeners() {
-    const brandSwitcher = this.shadowRoot.getElementById("brand-switcher");
-
-    brandSwitcher.addEventListener("change", (e) => {
-      const val = e.detail.value;
-      localStorage.setItem("brand", val);
-      document.documentElement.setAttribute("data-brand", val);
-      // Update theme switchers based on brand capabilities
-      this.updateSwitchers(val);
+    const edit = root.querySelector("a");
+    const name = savedBrand.brand?.trim() || "My brand";
+    edit.querySelector("span").textContent = name;
+    edit.title = `Edit ${name} in Theme Builder`;
+    edit.setAttribute("aria-label", edit.title);
+    edit.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      // Reopening the current route would discard any unpreviewed edits.
+      if (!isCurrentRoute(edit.pathname)) navigateToRoute(edit.pathname);
+      else window.scrollTo(0, 0);
+      this.dispatchEvent(new CustomEvent("app-navbar-link-activate", { bubbles: true, composed: true }));
+    });
+    root.querySelector("mui-button").addEventListener("click", () => {
+      endBrandPreview();
+      // The select renders its native control asynchronously.
+      requestAnimationFrame(() => root.getElementById("brand-switcher")?.focus());
     });
   }
 
-  applySettings() {
-    const storedBrand = localStorage.getItem("brand") || "mui";
-    const normalizedBrand = storedBrand === "paperclip-punks" ? "paperclip" : storedBrand;
-    const brand = this.brandCapabilities[normalizedBrand] ? normalizedBrand : "mui";
-    if (brand !== storedBrand) localStorage.setItem("brand", brand);
-    document.documentElement.setAttribute("data-brand", brand);
-
-    const brandSwitcher = this.shadowRoot.getElementById("brand-switcher");
-    if (brandSwitcher) {
-      brandSwitcher.setAttribute("value", brand);
-    }
-
-    this.updateSwitchers(brand);
+  renderSelect(brand) {
+    // Older custom brands can be saved without being active.
+    const options = savedBrand ? [...brandOptions, { value: "custom", label: "Custom" }] : brandOptions;
+    this.shadowRoot.innerHTML = /*html*/ `
+      <style>
+        :host { display: block; min-width: 0; }
+        mui-select { --input-background: var(--app-navbar-surface-100); }
+      </style>
+      <mui-select
+        size="small"
+        id="brand-switcher"
+        label="Brand"
+        hide-label
+        value="${brand}"
+        options='${JSON.stringify(options)}'>
+      </mui-select>
+    `;
+    this.shadowRoot.getElementById("brand-switcher").addEventListener("change", event => {
+      const value = event.detail.value;
+      if (value === "custom") return applyBrand(savedBrand);
+      localStorage.setItem("brand", value);
+      document.documentElement.dataset.brand = value;
+      this.updateSwitchers(value);
+    });
   }
 
   updateSwitchers(brand) {
-    const capabilities = this.brandCapabilities[brand] || {
-      theme: true,
-    };
-
     this.removeFontLinks();
     this.injectFontLinksForBrand(brand);
 
     // Dispatch event to inform dark-mode-toggle about theme capability
     this.dispatchEvent(
       new CustomEvent("brand-theme-capability", {
-        detail: { themeEnabled: capabilities.theme },
+        detail: { themeEnabled: true },
         bubbles: true,
         composed: true,
       }),

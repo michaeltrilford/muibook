@@ -108,7 +108,7 @@ class BrandBuilder extends HTMLElement {
       <style id="generated"></style>
       <story-template
         title="Theme builder"
-        description="Build light and dark themes from your brand colours. Check contrast, apply the theme across Muibook or download the CSS."
+        description="Build light and dark themes from your brand colours. Check contrast, preview your theme across Muibook or download the CSS."
         github="https://github.com/michaeltrilford/muibook/blob/main/src/theme/generate.js"
       >
         <div class="builder">
@@ -149,7 +149,7 @@ class BrandBuilder extends HTMLElement {
                   </div>
                   <mui-body id="apca-hint" size="small" hidden>Experimental APCA targets absolute Lc 75 for regular text and 60 for large bold headings. Check font size and weight on your site. WCAG AA still applies.</mui-body>
                   <mui-body id="radii" size="small"></mui-body>
-                  <mui-body size="small">Use a font available on your device or load it in your app. Applying saves one custom brand in this browser. Switch back from the brand menu.</mui-body>
+                  <mui-body size="small">Use a font available on your device or load it in your app.</mui-body>
                 </div>
                 <div class="fields">
                   <div class="samples">
@@ -191,11 +191,12 @@ class BrandBuilder extends HTMLElement {
                     </div>
                     <div class="row spread actions">
                       <div class="row">
-                        <mui-button size="small" variant="primary" id="apply">Apply across Muibook</mui-button>
+                        <mui-button size="small" variant="primary" id="apply">Preview across Muibook</mui-button>
                         <mui-button size="small" id="download" variant="secondary">Download CSS</mui-button>
                       </div>
                       <mui-button size="small" id="copy" variant="secondary"><mui-icon-ai slot="before" size="x-small" aria-hidden="true"></mui-icon-ai>Copy for AI</mui-button>
                     </div>
+                    <mui-body size="small">Your preview stays in this browser. Select the brand name in the navigation to edit it, or × to return to your previous brand.</mui-body>
                     <span id="status" role="status"></span>
                   </div>
                 </div>
@@ -388,8 +389,8 @@ class BrandBuilder extends HTMLElement {
       if (!draw()) return;
       try {
         applyBrand(draft, result);
-        status(result.brand + " applied across Muibook");
-      } catch { status("Could not save this brand. Check browser storage permissions."); }
+        status("Previewing " + result.brand + " across Muibook");
+      } catch { status("Could not start the preview. Check browser storage permissions."); }
     };
     get("review").onclick = async () => {
       if (!draw()) return;
@@ -420,14 +421,20 @@ class BrandBuilder extends HTMLElement {
     };
   }
 
+  onBrandChange = () => {
+    if (!savedBrand) this.shadowRoot.getElementById("status").textContent = "Theme preview ended. You can still edit this draft.";
+  };
+
   connectedCallback() {
     window.addEventListener("muibook-theme-preview", this.onPreview);
+    window.addEventListener("muibook-brand-applied", this.onBrandChange);
     this.load(savedBrand ?? defaults);
   }
 
   disconnectedCallback() {
     clearTimeout(this.timer);
     window.removeEventListener("muibook-theme-preview", this.onPreview);
+    window.removeEventListener("muibook-brand-applied", this.onBrandChange);
   }
 }
 customElements.define("mui-brand-builder", BrandBuilder);

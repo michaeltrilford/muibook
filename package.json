@@ -761,7 +761,7 @@
     "dev": "vite",
     "build": "npm run build:json-rules && npm run sync-skills && npm run build:agent && npm run cem && npm run build:muibook-skill && npm run build:knowledge-indexes && rm -rf dist && tsc && vite build && npm run build:theme && npm run copy-cem && npm run copy-knowledge && npm run copy-knowledge:redactd-canvas",
     "build:theme": "esbuild src/theme/generate.js --bundle --format=esm --target=es2020 --minify --legal-comments=inline --outfile=dist/esm/theme/index.js && mkdir -p dist/types/theme && cp src/theme/generate.d.ts dist/types/theme/index.d.ts",
-    "test:theme": "node scripts/test-theme.mjs && node scripts/test-theme-export.mjs",
+    "test:theme": "node scripts/test-theme.mjs && node scripts/test-theme-export.mjs && node scripts/test-theme-preview.mjs",
     "build:agent": "node scripts/build-agent-knowledge.mjs",
     "build:json-rules": "node scripts/build-json-rules.mjs",
     "preview": "vite preview",
