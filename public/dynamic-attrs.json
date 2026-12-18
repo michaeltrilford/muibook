@@ -1,20 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T08:25:16.066Z",
+  "generatedAt": "2026-12-18T08:27:20.065Z",
   "components": {
-    "mui-avatar-chip": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "usage",
-          "values": [
-            "media-player"
-          ],
-          "description": "Set to `media-player` when Avatar Chip is slotted into Media Player metadata, allowing avatar scale to match that surface."
-        }
-      ]
-    },
     "mui-avatar": {
       "version": 1,
       "destinationOnly": true,
@@ -25,6 +12,19 @@
             "color-input"
           ],
           "description": "Set to `color-input` when Avatar is slotted before or after Color Input, allowing dimensions and initials to match the field action size."
+        }
+      ]
+    },
+    "mui-avatar-chip": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "usage",
+          "values": [
+            "media-player"
+          ],
+          "description": "Set to `media-player` when Avatar Chip is slotted into Media Player metadata, allowing avatar scale to match that surface."
         }
       ]
     },
@@ -438,6 +438,20 @@
         }
       ]
     },
+    "mui-search-input": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "has-after",
+          "description": "Set when after slot content exists, allowing Search Input to show the compact action row and reveal search over those controls."
+        },
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct Search Input inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
+        }
+      ]
+    },
     "mui-rule": {
       "version": 1,
       "destinationOnly": true,
@@ -457,20 +471,6 @@
         {
           "name": "in-drawer",
           "description": "Set when rendered inside a drawer, allowing the component to inherit drawer-aware divider treatment."
-        }
-      ]
-    },
-    "mui-search-input": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "has-after",
-          "description": "Set when after slot content exists, allowing Search Input to show the compact action row and reveal search over those controls."
-        },
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct Search Input inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },
@@ -610,25 +610,6 @@
         }
       ]
     },
-    "mui-slat-group": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "usage",
-          "values": [
-            {
-              "value": "card",
-              "description": "Set by Card Body so the group switches to card spacing and offsets."
-            },
-            {
-              "value": "accordion",
-              "description": "Set by Accordion Block so the group switches to accordion spacing and offsets."
-            }
-          ]
-        }
-      ]
-    },
     "mui-slat": {
       "version": 1,
       "destinationOnly": true,
@@ -656,6 +637,25 @@
         {
           "name": "result-slot-last",
           "description": "Applied to the last Slat in Result Bar, allowing its exposed bottom radius to match the result surface."
+        }
+      ]
+    },
+    "mui-slat-group": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "usage",
+          "values": [
+            {
+              "value": "card",
+              "description": "Set by Card Body so the group switches to card spacing and offsets."
+            },
+            {
+              "value": "accordion",
+              "description": "Set by Accordion Block so the group switches to accordion spacing and offsets."
+            }
+          ]
         }
       ]
     },
