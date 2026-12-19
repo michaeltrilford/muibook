@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- Open /scripts/test-file-upload.html under npm run dev. No files leave the browser. -->
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<title>File Upload checks</title>
+<link rel="stylesheet" href="/css/mui-brand.css">
+<link rel="stylesheet" href="/css/mui-tokens.css">
+<output>Checking…</output>
+<main style="width: 300px">
+  <mui-file-upload acceptedFileTypes=".txt" currentFileName="Select a file"></mui-file-upload>
+</main>
+<script type="module">
+  import "../src/components/mui-file-upload";
+  const result = document.querySelector("output");
+  const picker = document.querySelector("mui-file-upload");
+  const root = picker.shadowRoot;
+  const get = selector => root.querySelector(selector);
+  const file = new File(["a"], "<b>test</b>.TXT", { type: "text/plain" });
+  const large = new File(["x".repeat(1001)], "large.txt", { type: "text/plain" });
+  const image = new File(['<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"/>'], "test.svg", { type: "image/svg+xml" });
+  const events = [];
+  for (const name of ["file-upload", "file-reject", "file-remove", "file-retry", "file-cancel"]) {
+    document.addEventListener(name, event => events.push(event));
+  }
+  function drop(...files) {
+    const dataTransfer = new DataTransfer();
+    files.forEach(f => dataTransfer.items.add(f));
+    get(".picker").dispatchEvent(new DragEvent("drop", { dataTransfer, cancelable: true }));
+  }
+  let count = 0;
+  function check(value, label) {
+    if (!value) throw Error(label);
+    result.textContent = ++count + " checks passed";
+  }
+  check(get("input").accept === ".txt" && get(".label").textContent === "Select a file", "Legacy aliases");
+  picker.addFiles([file]);
+  check(events[0].detail.file === file && events[0].composed && events[0].bubbles, "Original file event");
+  check(get(".label").textContent === file.name && !get("b"), "Names stay text");
+  picker.addFiles([image]);
+  check(events.at(-1).detail.reason === "type" && picker.files[0] === file, "Rejected replacement");
+  picker.setAttribute("current-file-name", "Choose again");
+  check(get(".label").textContent === file.name, "Preserve live label");
+  picker.reset();
+  check(get(".label").textContent === "Choose again" && !picker.files.length, "Reset");
+  picker.setAttribute("variant", "dropzone");
+  picker.setAttribute("multiple", "");
+  picker.setAttribute("max-files", "2");
+  picker.setAttribute("max-file-size", "1KB");
+  picker.setAttribute("accepted-file-types", "image/*,.txt");
+  picker.setAttribute("preview", "");
+  drop(large, file, image);
+  check(picker.files.length === 2 && events.some(e => e.detail.reason === "size"), "Mixed batch");
+  check(get("img")?.src.startsWith("blob:"), "Image preview");
+  await get("img").decode();
+  check(get("img").naturalWidth > 0, "Thumbnail decoded");
+  picker.addFiles([new File(["b"], "extra.txt")]);
+  check(events.at(-1).detail.reason === "count", "Cumulative limit");
+  const original = get("img").src;
+  picker.removeAttribute("preview");
+  check(!get("img"), "Preview removed");
+  picker.setAttribute("preview", "");
+  check(get("img").src !== original, "Preview recreated");
+  const row = get("li");
+  const first = picker.files[0];
+  picker.setFileState(first, { status: "uploading", progress: 47 });
+  check(get("mui-progress").getAttribute("aria-valuenow") === "47", "Progress");
+  check(get("li + li").dataset.state === "selected", "Files update independently");
+  get("[data-action=cancel]").click();
+  check(events.at(-1).type === "file-cancel" && row.dataset.state === "cancelled", "Cancel");
+  get("[data-action=retry]").click();
+  check(events.at(-1).type === "file-retry" && events.at(-1).detail.file === first, "Retry");
+  picker.setFileState(first, { status: "error", message: "Offline" });
+  check(get(".status").textContent === "Offline", "App error");
+  picker.setFileState(first, { status: "success" });
+  check(get(".status").textContent === "Uploaded", "Success");
+  picker.setAttribute("disabled", "");
+  drop(file);
+  check(get("input").disabled && get(".picker").disabled && picker.files.length === 2, "Disabled");
+  picker.removeAttribute("disabled");
+  get("[data-action=remove]").click();
+  check(events.at(-1).type === "file-remove" && picker.files.length === 1, "Remove");
+  check(!picker.setFileState(first, { status: "success" }), "Ignore stale progress");
+  picker.remove();
+  check(!get("img"), "Release on disconnect");
+  document.querySelector("main").append(picker);
+  check(!!get("img") && picker.files.length === 1, "Reconnect");
+  picker.addFiles([file]);
+  picker.removeAttribute("multiple");
+  check(!get("input").multiple && picker.files.length === 2, "Switching modes preserves existing files");
+  picker.addFiles([large]);
+  check(picker.files.length === 2, "Failed single selection preserves the batch");
+  picker.addFiles([new File(["only"], "only.txt")]);
+  check(picker.files.length === 1 && picker.files[0].name === "only.txt", "New single selection replaces the batch");
+  picker.setAttribute("variant", "compact");
+  check(get(".browse").textContent === "Attach file" && get("li").hidden === false, "Compact attachment");
+  picker.reset();
+  for (const name of ["multiple", "max-files", "max-file-size", "preview", "accepted-file-types", "current-file-name", "variant"]) {
+    picker.removeAttribute(name);
+  }
+  check(!get("input").multiple && get("input").accept === ".txt" && get(".label").textContent === "Select a file", "Attribute removal");
+  result.dataset.done = "true";
+</script>
+</html>

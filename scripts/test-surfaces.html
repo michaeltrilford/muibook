@@ -1,0 +1,256 @@
+<!doctype html>
+<!-- Run with npm run dev at /scripts/test-surfaces.html. No test dependencies. -->
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<title>Card, Alert and Message update checks</title>
+<link rel="stylesheet" href="/css/mui-brand.css">
+<link rel="stylesheet" href="/css/mui-tokens.css">
+<link rel="stylesheet" href="/css/mui-base.css">
+<link rel="stylesheet" href="/css/mui-reset.css">
+<link rel="stylesheet" href="/src/muibook/css/themes/paperclip/brand.css">
+<link rel="stylesheet" href="/src/muibook/css/themes/paperclip/index.css">
+<output>Checking…</output>
+<main>
+  <mui-card><mui-card-body size="small">Draft</mui-card-body></mui-card>
+  <mui-alert>Saved</mui-alert>
+  <mui-message heading="Draft"><mui-body>Changes pending</mui-body></mui-message>
+</main>
+<script type="module">
+  import "../src/components/mui-card";
+  import "../src/components/mui-alert";
+  import "../src/components/mui-message";
+  import "../src/components/mui-button";
+  import "../src/components/mui-select";
+  import "../src/components/mui-link";
+
+  const result = document.querySelector("output");
+  const [card, alert, message] = document.querySelector("main").children;
+  const html = document.documentElement;
+  const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
+  const section = el => el.shadowRoot.querySelector("section");
+  const accent = el => getComputedStyle(section(el), "::before");
+  const padding = el => parseFloat(getComputedStyle(section(el)).paddingInlineStart);
+  let count = 0;
+  function check(test, description) {
+    if (!test) throw new Error(description);
+    count++;
+  }
+  try {
+    await frame();
+    const body = card.firstElementChild;
+    const radiusButton = document.createElement("mui-button");
+    radiusButton.textContent = "Roll dice";
+    const select = document.createElement("mui-select");
+    select.setAttribute("label", "Brand expression");
+    document.body.append(radiusButton, select);
+    const corners = () => [radiusButton.shadowRoot.querySelector("button"), select.shadowRoot.querySelector("select")]
+      .map(el => getComputedStyle(el).borderTopLeftRadius).join(" ");
+    for (const mode of ["light", "dark"]) {
+      html.dataset.theme = mode;
+      for (const [size, px] of [["x-small", 6], ["small", 8], ["medium", 12], ["large", 16]]) {
+        radiusButton.setAttribute("size", size);
+        select.setAttribute("size", size);
+        await frame();
+        check(corners() === `${px}px ${px}px`, mode + " Mui controls " + size);
+        html.dataset.brand = "paperclip";
+        check(corners() === "0px 0px", mode + " Paperclip controls stay square " + size);
+        delete html.dataset.brand;
+      }
+      const background = getComputedStyle(card).backgroundColor;
+      check(getComputedStyle(card).borderTopLeftRadius === "16px", mode + " Mui card radius");
+      check(getComputedStyle(card).boxShadow === "none" && parseFloat(getComputedStyle(card).borderWidth) > 0, "Default card");
+      for (const surface of ["elevated", "recessed"]) {
+        card.surface = surface;
+        const css = getComputedStyle(card);
+        body.style.boxShadow = "var(--surface-" + surface + "-shadow)";
+        check(css.borderWidth === "0px" && css.boxShadow !== "none" &&
+          css.boxShadow === getComputedStyle(body).boxShadow, surface + " shadow");
+        body.style.removeProperty("box-shadow");
+        for (const level of [50, 100, 200, 300]) {
+          card.surfaceLevel = level;
+          body.style.backgroundColor = "var(--surface-" + surface + "-" + level + ")";
+          check(css.backgroundColor === getComputedStyle(body).backgroundColor, surface + " " + level);
+        }
+        card.removeAttribute("surface-level");
+        body.style.backgroundColor = "var(--surface-" + surface + "-100)";
+        check(css.backgroundColor === getComputedStyle(body).backgroundColor, "Level removal");
+      }
+      card.removeAttribute("surface");
+      check(getComputedStyle(card).backgroundColor === background && getComputedStyle(card).boxShadow === "none", "Surface removal");
+      for (const el of [alert, message]) {
+        const initial = padding(el);
+        el.startAccent = "pattern";
+        check(padding(el) === initial + 14, `${el.localName} pattern padding ${initial} → ${padding(el)}`);
+        check(accent(el).backgroundImage.includes("gradient"), `${el.localName} pattern image`);
+        const patterns = new Set();
+        for (const intent of ["info", "positive", "warning", "attention"]) {
+          el.setAttribute("variant", intent);
+          patterns.add(accent(el).backgroundImage);
+        }
+        check(patterns.size === 4, "Variant patterns");
+        el.startAccent = "solid";
+        check(padding(el) === initial + 14 && accent(el).backgroundColor === accent(el).color, "Solid strip");
+        el.removeAttribute("start-accent");
+        el.removeAttribute("variant");
+        check(padding(el) === initial, "Accent removal");
+        html.dataset.brand = "paperclip";
+        const themed = padding(el);
+        el.startAccent = "none";
+        check(themed === padding(el) + 14, "Paperclip opt out");
+        el.startAccent = null;
+        check(padding(el) === themed, "Paperclip restore");
+        delete html.dataset.brand;
+      }
+    }
+    radiusButton.remove();
+    select.remove();
+    card.setAttribute("size", "large");
+    card.setAttribute("usage", "grid");
+    card.prepend(document.createElement("mui-card-header"));
+    await frame();
+    check(body.getAttribute("size") === "large" && body.hasAttribute("inner-space-top"), "Inserted header");
+    card.firstElementChild.remove();
+    card.removeAttribute("size");
+    card.removeAttribute("usage");
+    await frame();
+    check(body.getAttribute("size") === "small" && !body.hasAttribute("inner-space-top") && !card.style.getPropertyValue("--card-grid-rows"), "Card restoration");
+
+    const stack = document.createElement("mui-card");
+    stack.innerHTML = `<mui-card-body size="small">
+      <mui-card surface="recessed"><mui-card-body size="small">
+        <mui-card surface="elevated"><mui-card-body>Content</mui-card-body></mui-card>
+      </mui-card-body></mui-card>
+    </mui-card-body>`;
+    document.querySelector("main").append(stack);
+    const [middle, leaf] = stack.querySelectorAll("mui-card");
+    const radius = el => parseFloat(getComputedStyle(el).borderTopLeftRadius);
+    const settle = async () => { await frame(); await frame(); };
+    const checkCentres = (a, b) => {
+      const inset = b.getBoundingClientRect().left - a.getBoundingClientRect().left;
+      check(Math.abs(radius(a) - radius(b) - inset) < 0.1, "Nested card radii follow the actual gap");
+    };
+    await settle();
+    check([stack, middle, leaf].every(el => radius(el) === 16), "Nested Mui cards use the default radius");
+    stack.concentric = true;
+    await settle();
+    checkCentres(stack, middle);
+    checkCentres(middle, leaf);
+    check(radius(middle) === 32, "Small elevated or recessed card adds 16px to the inner radius");
+    stack.surface = "elevated";
+    stack.setAttribute("size", "medium");
+    await settle();
+    checkCentres(stack, middle);
+    stack.setAttribute("size", "large");
+    await settle();
+    const wide = matchMedia("(min-width: 768px)").matches;
+    const largeInset = wide ? 60 : 48;
+    const largeBody = getComputedStyle(stack.firstElementChild);
+    const equalInsets = () => ["Top", "Right", "Bottom", "Left"].every(side =>
+      parseFloat(largeBody["padding" + side]) === largeInset);
+    check(equalInsets(), "Large concentric layer has equal responsive insets");
+    check(getComputedStyle(stack).borderTopLeftRadius === (radius(middle) + largeInset) + "px", "Circular large corner");
+    stack.concentric = false;
+    await settle();
+    check(parseFloat(largeBody.paddingLeft) === largeInset && parseFloat(largeBody.paddingTop) === (wide ? 36 : 48),
+      "Ordinary large padding returns after removing concentric");
+    stack.concentric = true;
+    await settle();
+    check(equalInsets(), "Concentric padding returns when enabled again");
+    stack.setAttribute("size", "medium");
+    await settle();
+    check(parseFloat(largeBody.paddingTop) === (wide ? 36 : 24), "Changing size restores medium spacing");
+    stack.style.setProperty("--card-radius", "0px");
+    await settle();
+    check(!radius(stack) && !radius(middle) && !radius(leaf), "Square corners stay square");
+    stack.style.setProperty("--card-radius", "12px");
+    await settle();
+    checkCentres(stack, middle);
+    checkCentres(middle, leaf);
+    leaf.remove();
+    await settle();
+    check(radius(middle) === 12, "New leaf restores its own radius");
+    checkCentres(stack, middle);
+    middle.firstElementChild.append(leaf);
+    await settle();
+    checkCentres(middle, leaf);
+    leaf.style.height = "14px";
+    await settle();
+    check(Math.abs(radius(middle) - parseFloat(getComputedStyle(middle.firstElementChild).paddingLeft) - 7) < 0.1, "Short leaf clamps the visible radius");
+    leaf.style.removeProperty("height");
+    const sibling = document.createElement("mui-card");
+    middle.firstElementChild.append(sibling);
+    await settle();
+    check(radius(middle) === 12 && radius(sibling) === 12, "Sibling cards keep the theme radius");
+    sibling.remove();
+    await settle();
+    checkCentres(middle, leaf);
+    stack.removeAttribute("concentric");
+    await settle();
+    check(radius(stack) === 12 && radius(middle) === 12, "Removing concentric restores the theme");
+    stack.remove();
+
+    alert.layout = "stacked";
+    alert.setAttribute("label", "Saved & ready");
+    const label = () => alert.shadowRoot.querySelector(".label");
+    check(label().textContent === "Saved & ready" && getComputedStyle(label()).display === "block", "Stacked label");
+    alert.setAttribute("hide-label", "");
+    check(!label(), "Hidden label");
+    alert.removeAttribute("hide-label");
+    alert.removeAttribute("label");
+    alert.removeAttribute("layout");
+    check(getComputedStyle(label()).display === "inline" && label().textContent === "Success!", "Default label");
+
+    const action = document.createElement("mui-button");
+    action.slot = "action";
+    action.setAttribute("size", "large");
+    action.setAttribute("variant", "primary");
+    action.textContent = "Undo";
+    alert.append(action);
+    for (const size of ["small", "large", "medium"]) alert.setAttribute("size", size);
+    alert.setAttribute("variant", "error");
+    await frame();
+    check(action.getAttribute("size") === "small" && action.hasAttribute("alert-attention-slot") &&
+      !action.hasAttribute("alert-positive-slot") && alert.shadowRoot.querySelector("mui-icon-attention"), "Rapid updates and fixed icon");
+    alert.removeAttribute("variant");
+    alert.removeAttribute("size");
+    check(action.hasAttribute("alert-positive-slot") && !action.hasAttribute("alert-attention-slot") && alert.getAttribute("aria-live") === "polite", "Status restoration");
+    action.removeAttribute("slot");
+    await frame();
+    check(!section(alert).hasAttribute("has-action") && !action.hasAttribute("alert-slot"), "Changed action slot");
+    action.slot = "action";
+    await frame();
+    check(section(alert).hasAttribute("has-action") && action.hasAttribute("alert-positive-slot"), "Restored action slot");
+    alert.textContent = "Updated";
+    await frame();
+    check(!section(alert).hasAttribute("has-action") && !action.hasAttribute("alert-slot") &&
+      action.getAttribute("variant") === "primary" && action.getAttribute("size") === "large", "Removed action");
+
+    message.setAttribute("size", "small");
+    message.setAttribute("icon", "mui-icon-info");
+    message.setAttribute("variant", "warning");
+    message.setAttribute("heading", "Changes pending");
+    check(message.shadowRoot.querySelector("mui-icon-info") && section(message).getAttribute("role") === "alert", "Message icon override");
+    const link = document.createElement("mui-link");
+    link.textContent = "Review";
+    message.replaceChildren(link);
+    await frame();
+    check(link.getAttribute("size") === "x-small", "New slotted link");
+    for (const name of ["size", "icon", "variant", "heading"]) message.removeAttribute(name);
+    await frame();
+    check(message.shadowRoot.querySelector("mui-icon-message") && section(message).getAttribute("role") === "status" &&
+      message.shadowRoot.querySelector(".heading").textContent === "Heading..." && link.getAttribute("size") === "medium", "Message defaults");
+    message.remove();
+    message.replaceChildren(document.createElement("mui-body"));
+    message.setAttribute("size", "medium");
+    document.querySelector("main").append(message);
+    await frame();
+    check(message.firstElementChild.getAttribute("size") === "small" && !link.hasAttribute("alert-slot"), "Reconnected content");
+    result.textContent = count + " update checks passed.";
+    result.dataset.done = "pass";
+  } catch (error) {
+    result.textContent = error.message;
+    result.dataset.done = "fail";
+    throw error;
+  }
+</script>
+</html>

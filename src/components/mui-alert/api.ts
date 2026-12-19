@@ -1,7 +1,23 @@
 export const muiApi = {
   "mui-alert": {
     description: "Surfaces task-related feedback with an intent icon, message content and optional action.",
+    members: [
+      { kind: "field", name: "startAccent", type: { text: "string" }, description: "Reflects start-accent. Assign null to restore the theme default." },
+      { kind: "field", name: "layout", type: { text: "string" }, description: "Reflects layout. Assign null to restore the inline label." },
+    ],
     attributes: [
+      {
+        name: "start-accent",
+        type: { text: '"none" | "solid" | "pattern"' },
+        default: "none",
+        description: "Optional leading strip before the icon. Omit to follow the theme, or set none to suppress a theme pattern. The variant determines the pattern and ink.",
+      },
+      {
+        name: "layout",
+        type: { text: '"inline" | "stacked"' },
+        default: "inline",
+        description: "Places the label before the message or on its own line above it.",
+      },
       {
         name: "variant",
         type: { text: '"positive" | "info" | "warning" | "attention" | "success" | "error"' },
@@ -17,6 +33,8 @@ export const muiApi = {
       { name: "action", description: "Optional `mui-button` or `mui-link` action aligned and sized for the alert." },
     ],
     cssProperties: [
+      { name: "--alert-accent-width", description: "Width of the explicit solid or patterned strip. Defaults to 14px." },
+      { name: "--feedback-start-accent-width", description: "Width of the theme pattern when start-accent is omitted. Defaults to 0px." },
       { name: "--alert-radius", description: "Alert surface corner radius." },
       { name: "--alert-padding-small", description: "Surface padding for small alerts." },
       { name: "--alert-padding-medium", description: "Surface padding for medium alerts." },

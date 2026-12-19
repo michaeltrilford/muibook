@@ -1127,6 +1127,7 @@ html[data-brand="paperclip"] {
   --shadow-thick: 6px 6px 0 var(--text-color);
   --chip-input-background: var(--surface);
   --card-radius: 0;
+  --feedback-start-accent-width: 14px;
   --alert-radius: 0;
   --badge-radius: 0;
   --dialog-radius: 0;
@@ -1162,39 +1163,6 @@ html[data-brand="paperclip"] {
   --action-attention-border-disabled: 2px dashed var(--border-color);
 }
 
-html[data-brand="paperclip"] mui-card:not([borderless]) {
+html[data-brand="paperclip"] mui-card:not([borderless], [surface="elevated"], [surface="recessed"]) {
   box-shadow: var(--shadow-medium);
-}
-
-/* Echo the avatar marks in a narrow margin, clear of the alert copy. */
-html[data-brand="paperclip"] mui-alert {
-  display: block;
-  position: relative;
-  padding-inline-start: 14px;
-}
-
-html[data-brand="paperclip"] mui-alert::before {
-  content: "";
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: 14px;
-  box-sizing: border-box;
-  border: var(--border-thin);
-  border-inline-end: 0;
-  background: radial-gradient(var(--text-color) 1px, transparent 1.2px) 0 0 / 6px 6px;
-}
-
-html[data-brand="paperclip"] mui-alert:is([variant="positive"], :not([variant]))::before {
-  background: repeating-linear-gradient(135deg, var(--text-color) 0 2px, transparent 2px 6px);
-}
-
-html[data-brand="paperclip"] mui-alert[variant="warning"]::before {
-  background: repeating-linear-gradient(90deg, transparent 0 2px, var(--text-color) 2px 4px);
-}
-
-html[data-brand="paperclip"] mui-alert[variant="attention"]::before {
-  background:
-    repeating-linear-gradient(45deg, var(--text-color) 0 1px, transparent 1px 5px),
-    repeating-linear-gradient(-45deg, var(--text-color) 0 1px, transparent 1px 5px);
 }

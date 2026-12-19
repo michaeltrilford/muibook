@@ -202,5 +202,7 @@ export function themeCSS(id, primitives, modes) {
   const selector = 'html[data-brand="' + id + '"]';
   const rules = (suffix, tokens) => selector + suffix + " {\n" +
     Object.entries(tokens).map(([k,v]) => "  --" + k + ": " + v + ";").join("\n") + "\n}";
-  return [rules("", primitives), ...Object.entries(modes).map(([mode, tokens]) => rules('[data-theme="' + mode + '"]', tokens))].join("\n\n");
+  // Custom themes keep the card step chosen in Theme Builder, including saved drafts.
+  const base = primitives["radius-150"] ? { "card-radius": "var(--radius-150)", ...primitives } : primitives;
+  return [rules("", base), ...Object.entries(modes).map(([mode, tokens]) => rules('[data-theme="' + mode + '"]', tokens))].join("\n\n");
 }

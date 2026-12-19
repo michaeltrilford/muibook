@@ -78,7 +78,7 @@ class compWallet extends HTMLElement {
                   <mui-slat variant="row" col="1fr auto">
 
                     <mui-avatar slot="accessory">
-                      <mui-icon-game-controller size="small"></mui-icon-game-controller>
+                      <mui-icon-bag size="small"></mui-icon-bag>
                     </mui-avatar>
 
                     <mui-v-stack slot="start" space="0">
@@ -99,7 +99,7 @@ class compWallet extends HTMLElement {
                   <mui-slat variant="row" col="1fr auto">
 
                     <mui-avatar slot="accessory">
-                      <mui-icon-music-microphone size="small"></mui-icon-music-microphone>
+                      <mui-icon-music-quarter-note size="small"></mui-icon-music-quarter-note>
                     </mui-avatar>
 
                     <mui-v-stack slot="start" space="0">
@@ -122,7 +122,7 @@ class compWallet extends HTMLElement {
                   </mui-slat>
                   <mui-slat variant="action">
                     <mui-avatar slot="accessory">
-                      <mui-icon-rectangle-media-text size="small"></mui-icon-rectangle-media-text>
+                      <mui-icon-document size="small"></mui-icon-document>
                     </mui-avatar>
 
                     <mui-v-stack space="0" slot="start">
@@ -461,16 +461,7 @@ class compWallet extends HTMLElement {
             fileNameEl.style.display = "none";
           }
 
-          // Reset the file-upload component completely
-          if (fileUpload) {
-            fileUpload.currentFileName = "Upload Artwork";
-            fileUpload.selectedFileName = null;
-            if (fileUpload.shadowRoot) {
-              const label = fileUpload.shadowRoot.querySelector(".label");
-              if (label) label.textContent = fileUpload.currentFileName;
-            }
-            fileUpload.value = null;
-          }
+          fileUpload?.reset();
 
           if (dropdown?._currentObjectURL) {
             URL.revokeObjectURL(dropdown._currentObjectURL);
@@ -499,16 +490,7 @@ class compWallet extends HTMLElement {
             fileNameEl.style.display = "none";
           }
 
-          // Reset the file-upload component completely
-          if (fileUpload) {
-            fileUpload.currentFileName = "Upload Artwork";
-            fileUpload.selectedFileName = null;
-            if (fileUpload.shadowRoot) {
-              const label = fileUpload.shadowRoot.querySelector(".label");
-              if (label) label.textContent = fileUpload.currentFileName;
-            }
-            fileUpload.value = null;
-          }
+          fileUpload?.reset();
 
           if (dropdown?._currentObjectURL) {
             URL.revokeObjectURL(dropdown._currentObjectURL);

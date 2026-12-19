@@ -42,7 +42,7 @@ LAYOUT:
 - Rule: length, weight (thin|thick|CSS size), direction (horizontal|vertical)
 
 SURFACES:
-- Card: size (none|small|medium|large), usage (grid|h-stack), style
+- Card: surface (default|elevated|recessed), surface-level (50|100|200|300), concentric, borderless, size (none|small|medium|large), usage (grid|h-stack), style
 - CardHeader: size (none|small|medium|large)
 - CardBody: size (none|small|medium|large), style
 - CardFooter: size (none|small|medium|large)
@@ -106,9 +106,9 @@ export const promptPacks = {
 - RadioGroup: name, value, label, description, size (x-small|small|medium|large), optional, hide-label, disabled; slot description supports rich Body content
 - Switch: label, checked, disabled, size (x-small|small|medium|large)
 - RangeInput: min, max, value, step, bubble, bubble-format (time), disabled
-- ColorInput: label, description, value, id, name, disabled, hide-label, hide-value, size (x-small|small|medium|large), gap, no-copy, copyable; slots description/before/after
+- ColorInput: variant (default|field), label, description, value, id, name, disabled, hide-label, hide-value, size (x-small|small|medium|large), gap, no-copy, copyable
 - ChipInput: label, placeholder, size (x-small|small|medium|large), placement (before|after), breakpoint, allow-custom, mobile-stack, hide-label, disabled, options, value, id
-- FileUpload: acceptedFileTypes, currentFileName
+- FileUpload: variant (default|dropzone|compact), accepted-file-types, current-file-name, multiple, max-files, max-file-size (bytes or 10MB), preview, disabled
 - Addon: text, size (x-small|small|medium|large), slot (before|after), style`,
   accordion: `ACCORDION:
 - AccordionBlock: heading, level (1|2|3|4|5|6), size (xx-small|x-small|small|medium|large), detail-space
@@ -124,8 +124,8 @@ export const promptPacks = {
 - CarouselController: slot default, style
 - CarouselPanel: item, style`,
   feedback: `FEEDBACK:
-- Message: heading, variant (neutral|positive|info|warning|attention), icon, size (small|medium|large); slot default
-- Alert: variant (success|info|warning|error), label; slots default/action
+- Message: heading, start-accent (none|solid|pattern), variant (neutral|positive|info|warning|attention), icon, size (small|medium|large); slot default
+- Alert: variant (positive|info|warning|attention, aliases success|error), label, hide-label, size (small|medium|large), layout (inline|stacked), start-accent (none|solid|pattern)
 - Loader: loading, animation (pulsate|fade-in|translate), direction (up|right|down|left), duration; slot default
 - Spinner: size (xx-small|x-small|small|medium|large|x-large|xx-large), color, duration, label, style
 - Progress: progress, state`,
@@ -177,7 +177,7 @@ Partners:
 - FinancialChart: label, height, data; slot header
 - MarketSparkline: label, height, scale (none|both|time|price), interactive, data; slot header`,
   slides: `PRESENTATION:
-- SlideFrame: title, footer-text, ratio (16:9|4:3|1:1|3:2|9:16), present, active-section, padding, variant (default|plain), radius, notes-open, hide-header, hide-footer, hide-counter, allow-add-section, fullscreen, scroll, style`,
+- SlideFrame: title, footer-text, ratio (positive W:H, default 16:9, A4 landscape 297:210), present, active-section (zero-based), padding, variant (default|plain|ghost), notes-open, hide-header, hide-footer, fullscreen, scroll (opt in for long content even in fullscreen), style`,
   media: `MEDIA:
 - MediaPlayer: src, type (video|audio|youtube|soundcloud), controls (player|none), poster, artwork, media-title, height, no-radius, waveform, center-play, loading, autoplay, muted, loop; slots meta-before/meta-after
 - VideoThumbnail: src, src-light, src-dark, src-mui-light, src-mui-dark, src-jal-light, src-jal-dark, src-ana-light, src-ana-dark, src-sensei-light, src-sensei-dark, src-paperclip-light, src-paperclip-dark, alt, play, overlay
@@ -232,6 +232,7 @@ TEXT NODE RULES FOR MUISCAN:
   - mui-badge: consume non-empty TEXT as Badge.props.text; preserve before/after slot children; do not invent Body; omit the Badge rather than outputting it with missing, empty, or whitespace-only text
   - mui-status: consume TEXT as the status's direct rendered text; preserve before/after icon slot children; do not invent Body, Badge, or Message inside Status
   - mui-chip: consume TEXT as the chip's direct rendered text; preserve before/after slot children; do not invent Body
-  - mui-alert: preserve variant/label, convert default content to Span, consume TEXT into Span.props.text, keep inline children such as Link, do not invent Body
-  - mui-message: map scanned heading directly to Message.props.heading, preserve variant/icon/size, keep remaining children as default message content; if there is no supporting body content, prefer Body or FormMessage instead of Message
+  - mui-card: preserve surface/surface-level/concentric/size/borderless/usage and direct CardHeader, CardBody and CardFooter sections
+  - mui-alert: preserve variant/label/hide-label/layout/start-accent/size, convert default content to Span, consume TEXT into Span.props.text, keep inline children such as Link, do not invent Body
+  - mui-message: map scanned heading directly to Message.props.heading, preserve variant/icon/size/start-accent, keep remaining children as default message content; if there is no supporting body content, prefer Body or FormMessage instead of Message
 - Do not invent wrappers when the target already supports text`;

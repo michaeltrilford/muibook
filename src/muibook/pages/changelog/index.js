@@ -4,9 +4,7 @@ class ChangelogPage extends HTMLElement {
     this.attachShadow({ mode: "open" });
   }
 
-  async connectedCallback() {
-    const res = await fetch("/CHANGELOG.md");
-    const changelog = await res.text();
+  connectedCallback() {
 
     this.shadowRoot.innerHTML = /*html*/ `
       <style>:host { display:block; }</style>
@@ -16,7 +14,7 @@ class ChangelogPage extends HTMLElement {
         github="https://github.com/michaeltrilford/muibook/blob/main/public/CHANGELOG.md"
         x-large
       >
-        <design-changelog>${changelog}</design-changelog>
+        <design-changelog></design-changelog>
       </story-template>
     `;
   }

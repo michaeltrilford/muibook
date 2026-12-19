@@ -38,6 +38,7 @@ figure[data-theme="dark"] { color-scheme:dark; }
 figure[data-theme="light"] { color-scheme:light; }
 figure * { box-sizing:border-box; min-width:0; }
 .columns { --columns:minmax(0,1.6fr) minmax(270px,1fr); }
+.workbench-shell, .workbench-shell > mui-card-body { display:grid; grid-template-columns:minmax(0,1fr); }
 .workbench { display:grid; grid-template-rows:auto 1fr auto; }
 .bench-header, .bench-footer { padding:20px var(--space-500); }
 .bench-header { border-bottom:var(--border-thin); }

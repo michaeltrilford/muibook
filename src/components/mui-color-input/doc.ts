@@ -4,7 +4,7 @@ export const muiDocs: MuiDocs = {
   ColorInput: {
     title: "Color Input",
     description:
-      "Color Input lets users choose a colour with the platform picker while keeping a readable hexadecimal value visible in the control.",
+      "Choose a colour with the platform picker or type and paste a hex value beside the swatch.",
     namedSlots: {
       description: "Use slot='description' for rich supporting guidance, or slot='before' and slot='after' for companion previews, typography samples, badges, and action triggers.",
       list: ["description", "before", "after"],
@@ -17,7 +17,8 @@ export const muiDocs: MuiDocs = {
         "Provide a specific label that describes the colour's role, such as Primary colour, Chart accent, or Background tint, instead of arbitrary technical names.",
         "Use slot='after' or slot='before' to place companion previews or actions beside the control with configurable gap (defaults to var(--space-400)).",
         "Slotted elements (such as mui-avatar, mui-badge, mui-heading, or custom swatches) automatically receive usage='color-input' and the matching size ('x-small', 'small', 'medium', or 'large') to align with the control's height scale and compute WCAG contrast.",
-        "The hexadecimal code is click-to-copy by default with an assistive tooltip ('Copy value') and dispatches a copy event upon copying.",
+        "Use variant='field' when people need to type or paste #RRGGBB values. The swatch keeps the last complete colour while they edit.",
+        "The default swatch supports click to copy. In field mode, select and copy text directly.",
         "Use hide-value to present a clean solid colour swatch when text display is not needed or space is tight.",
         "Use hide-label when the surrounding UI context (such as an inline table cell or explicit visual section) already identifies the colour role.",
         "Use description for persistent neutral guidance or slot='description' with mui-body when the guidance needs rich inline content.",
@@ -35,11 +36,11 @@ export const muiDocs: MuiDocs = {
         "When using hide-value, ensure adjacent content or companion previews provide context for users who cannot distinguish colours.",
       ],
       engineerList: [
-        "The label and native colour input are associated through matching for and id values.",
+        "In field mode the label focuses the hex input. The next tab stop is the picker, named for the same colour role.",
         "When the description attribute or slot is populated, the native input references the generated description wrapper with aria-describedby.",
         "hide-label visually hides the label without removing the native input's accessible name.",
         "The visible hexadecimal text automatically switches between black and white for contrast against the selected colour.",
-        "The disabled state is forwarded to the native colour input.",
+        "The disabled state applies to both the text field and picker.",
         "Keyboard users can tab directly to the colour picker to open the platform palette and tab to the copy button to trigger clipboard copying.",
       ],
     },
@@ -55,6 +56,12 @@ export const muiDocs: MuiDocs = {
     },
     variants: {
       items: [
+        {
+          key: "field",
+          title: "Hex field and swatch",
+          description: "Edit a six-digit hex value beside a square colour picker.",
+          image: "",
+        },
         {
           key: "default",
           title: "Default",
@@ -94,6 +101,15 @@ export const muiDocs: MuiDocs = {
           title: "Default",
           description: "A labelled Color Input with a controlled hexadecimal value.",
           list: ["Provide a role-specific label and initialise value with a six-digit hexadecimal colour."],
+        },
+        {
+          key: "field",
+          title: "Hex field and swatch",
+          description: "Type or paste a value such as #635BFF, or select the swatch to open the colour picker.",
+          list: [
+            "Use input for live previews and check detail.valid before applying detail.value.",
+            "Use change to save a complete colour. Incomplete edits keep the previous swatch and show guidance on commit.",
+          ],
         },
         {
           key: "palette-settings",

@@ -1,3 +1,4 @@
+import { feedbackAccent, FeedbackSlots } from "../../utils/feedback";
 import "../mui-stack/index";
 import "../mui-icons/message";
 import "../mui-icons/check";
@@ -60,7 +61,13 @@ const iconTags: Record<MessageVariant, string> = {
 
 /* Mui Message */
 class MuiMessage extends HTMLElement {
-  private contentSlotListener: (() => void) | null = null;
+  private slots = new FeedbackSlots();
+
+  get startAccent() { return this.getAttribute("start-accent") ?? "none"; }
+  set startAccent(value: string | null) {
+    if (value == null) this.removeAttribute("start-accent");
+    else this.setAttribute("start-accent", value);
+  }
 
   static get observedAttributes() {
     return ["variant", "heading", "icon", "size"];
@@ -68,7 +75,7 @@ class MuiMessage extends HTMLElement {
 
   constructor() {
     super();
-    this.attachShadow({ mode: "open" });
+    this.attachShadow({ mode: "open" }).addEventListener("slotchange", () => this.syncSlots());
   }
 
   connectedCallback() {
@@ -94,29 +101,8 @@ class MuiMessage extends HTMLElement {
     return "medium";
   }
 
-  private setupContentSlot(size: MessageSize) {
-    const contentSlot = this.shadowRoot?.querySelector("slot:not([name])") as HTMLSlotElement | null;
-    if (!contentSlot) return;
-
-    if (this.contentSlotListener) {
-      contentSlot.removeEventListener("slotchange", this.contentSlotListener);
-    }
-
-    const syncContentSizes = () => {
-      const inlineSize = this.getInlineContentSize(size);
-      const nodes = contentSlot.assignedElements({ flatten: true });
-
-      nodes.forEach((el) => {
-        const tag = el.tagName.toLowerCase();
-        if (tag === "mui-body" || tag === "mui-link") {
-          el.setAttribute("size", inlineSize);
-        }
-      });
-    };
-
-    this.contentSlotListener = syncContentSizes;
-    contentSlot.addEventListener("slotchange", this.contentSlotListener);
-    requestAnimationFrame(syncContentSizes);
+  private syncSlots() {
+    if (this.shadowRoot) this.slots.sync(this.shadowRoot, this.getInlineContentSize(this.getMessageSize()));
   }
 
   private render() {
@@ -129,7 +115,7 @@ class MuiMessage extends HTMLElement {
     const headingText = this.getAttribute("heading") || "Heading...";
     const customIcon = this.getAttribute("icon");
 
-    const iconTag = customIcon || iconTags[variant];
+    const iconTag = customIcon && /^mui-icon-[a-z0-9-]+$/.test(customIcon) ? customIcon : iconTags[variant];
     const iconColor = iconColors[variant];
     const headingColor = headingColors[variant];
     const variantStyle = variantStyles[variant];
@@ -150,10 +136,13 @@ class MuiMessage extends HTMLElement {
       }
 
       section {
-        padding: var(--message-padding);
+        --_padding: var(--message-padding);
+        padding: var(--_padding);
         border-radius: var(--message-radius);
         ${variantStyle}
       }
+
+      ${feedbackAccent("message", variant)}
 
       .icon {
         margin-top: var(--space-025);
@@ -178,14 +167,15 @@ class MuiMessage extends HTMLElement {
             <${iconTag} size="${iconSize}" color="var(${iconColor})"></${iconTag}>
           </div>
           <mui-v-stack space="${verticalGap}">
-            <div class="heading" id="message-heading">${headingText}</div>
+            <div class="heading" id="message-heading"></div>
             <slot></slot>
           </mui-v-stack>
         </mui-h-stack>
       </section>
       `;
 
-    this.setupContentSlot(size);
+    this.shadowRoot.getElementById("message-heading")!.textContent = headingText;
+    this.syncSlots();
   }
 }
 

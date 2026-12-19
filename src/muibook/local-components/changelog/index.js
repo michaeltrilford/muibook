@@ -24,6 +24,7 @@ class DesignChangelog extends HTMLElement {
 
       .header-title {
         min-width: 0;
+        flex-wrap: wrap;
       }
 
       .section {
@@ -45,7 +46,7 @@ class DesignChangelog extends HTMLElement {
 
       @media (min-width: 768px) {
         .section {
-          grid-template-columns: 12rem 1fr;
+          grid-template-columns: 12rem minmax(0, 1fr);
           gap: var(--space-800);
         }
       }
@@ -91,6 +92,9 @@ class DesignChangelog extends HTMLElement {
       const trimmed = line.trim();
 
       if (trimmed === "## Header [Start]") {
+        // Some releases have no horizontal rule between headers.
+        flushSection();
+        flushCard();
         inHeader = true;
         headerLines = [];
         continue;
@@ -128,8 +132,15 @@ class DesignChangelog extends HTMLElement {
       }
 
       if (currentSection) {
-        sectionContent.push(line);
-      } else {
+        sectionContent.push(
+          line
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replace(/`([^`]+)`/g, "<code>$1</code>")
+            .replace(/\[([^\]]+)\]\(https:\/\/muibook\.com(\/[a-z0-9-]+)\)/g, '<mui-link size="small" href="$2">$1</mui-link>'),
+        );
+      } else if (trimmed) {
         cardContent.push(line);
       }
     }
@@ -149,9 +160,9 @@ class DesignChangelog extends HTMLElement {
       return `<mui-status size="small" variant="${variant}">${label}</mui-status>`;
     });
 
-    // Replace links
+    // Only package links in release headers get the npm mark.
     html = html.replace(
-      /\[([^\]]+)\]\(([^)]+)\)/g,
+      /\[(Package)\]\(([^)]+)\)/g,
       `
     <mui-responsive breakpoint="400">
       <mui-link slot="show-above" variant="tertiary" href="$2"><npm-mark slot="after"></npm-mark>$1</mui-link>

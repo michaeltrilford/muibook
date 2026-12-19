@@ -18,6 +18,7 @@ const theme = runTool("generate_theme", args);
 for (const [radius, medium] of [["large", 24], ["extra-large", 32]]) {
   const { primitives, modes, css } = runTool("generate_theme", { ...args, radius });
   assert.equal(primitives["radius-200"], medium + "px");
+  assert.ok(css.includes("--card-radius: var(--radius-150);"));
   assert.ok(css.includes("--radius-600: " + primitives["radius-600"]));
   for (const tokens of Object.values(modes)) {
     for (const family of ["elevated", "recessed"]) {

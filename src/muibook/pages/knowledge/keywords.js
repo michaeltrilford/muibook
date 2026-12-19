@@ -1,3 +1,5 @@
+import resourceStyles from "../../css/resource-page.css?raw";
+
 class KnowledgeKeywordsPage extends HTMLElement {
   constructor() {
     super();
@@ -5,10 +7,7 @@ class KnowledgeKeywordsPage extends HTMLElement {
     const styles = /*css*/ `
       :host { display: block; }
 
-      .resource-page mui-code {
-        border-radius: var(--radius-200);
-        --code-background: var(--surface);
-      }
+      ${resourceStyles}
 
       .content-container {
         container-type: inline-size;

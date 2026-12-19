@@ -188,15 +188,15 @@ class storyStack extends HTMLElement {
               Dashboard
             </mui-button>
             <mui-button variant="tertiary" align="start" gap="var(--space-200)">
-              <mui-icon-grid slot="before"></mui-icon-grid>
+              <mui-icon-chart-bar slot="before"></mui-icon-chart-bar>
               Analytics
             </mui-button>
             <mui-button variant="tertiary" align="start" gap="var(--space-200)">
-              <mui-icon-text-below-folder slot="before"></mui-icon-text-below-folder>
+              <mui-icon-folder slot="before"></mui-icon-folder>
               Projects
             </mui-button>
             <mui-button variant="tertiary" align="start" gap="var(--space-200)">
-              <mui-icon-accessibility slot="before"></mui-icon-accessibility>
+              <mui-icon-people slot="before"></mui-icon-people>
               Team
             </mui-button>
             <mui-button variant="tertiary" align="start" gap="var(--space-200)">
@@ -204,7 +204,7 @@ class storyStack extends HTMLElement {
               Calendar
             </mui-button>
             <mui-button variant="tertiary" align="start" gap="var(--space-200)">
-              <mui-icon-rectangle-media-text slot="before"></mui-icon-rectangle-media-text>
+              <mui-icon-document slot="before"></mui-icon-document>
               Documents
             </mui-button>
             <mui-button variant="tertiary" align="start" gap="var(--space-200)">
@@ -349,15 +349,15 @@ class storyStack extends HTMLElement {
           <br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-home slot="before"&gt;&lt;/mui-icon-home&gt;Dashboard&lt;/mui-button&gt;
           <br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-grid slot="before"&gt;&lt;/mui-icon-grid&gt;Analytics&lt;/mui-button&gt;
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-chart-bar slot="before"&gt;&lt;/mui-icon-chart-bar&gt;Analytics&lt;/mui-button&gt;
           <br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-text-below-folder slot="before"&gt;&lt;/mui-icon-text-below-folder&gt;Projects&lt;/mui-button&gt;
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-folder slot="before"&gt;&lt;/mui-icon-folder&gt;Projects&lt;/mui-button&gt;
           <br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-accessibility slot="before"&gt;&lt;/mui-icon-accessibility&gt;Team&lt;/mui-button&gt;
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-people slot="before"&gt;&lt;/mui-icon-people&gt;Team&lt;/mui-button&gt;
           <br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-calendar slot="before"&gt;&lt;/mui-icon-calendar&gt;Calendar&lt;/mui-button&gt;
           <br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-rectangle-media-text slot="before"&gt;&lt;/mui-icon-rectangle-media-text&gt;Documents&lt;/mui-button&gt;
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-document slot="before"&gt;&lt;/mui-icon-document&gt;Documents&lt;/mui-button&gt;
           <br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-gear slot="before"&gt;&lt;/mui-icon-gear&gt;Settings&lt;/mui-button&gt;
           <br />

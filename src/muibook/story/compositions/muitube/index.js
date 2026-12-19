@@ -222,7 +222,7 @@ const videoMenuItems = /*html*/ `
     <mui-rule weight="var(--stroke-size-100)" width="100%" direction="horizontal"></mui-rule>
 
     <mui-v-stack alignx="stretch" aligny="start" space="var(--space-000)" class="video-menu-group">
-      <mui-button variant="tertiary" size="small" align="start" class="video-menu-group-heading" aria-label="Subscriptions">
+      <mui-button variant="tertiary" size="small" align="start" class="video-menu-group-heading" aria-label="You">
         You
         <mui-icon-right-chevron slot="after"></mui-icon-right-chevron>
       </mui-button>
@@ -235,7 +235,7 @@ const videoMenuItems = /*html*/ `
         Your videos
       </mui-button>
       <mui-button variant="tertiary" align="start" gap="var(--space-200)" class="video-menu-item" aria-label="Downloads">
-        <mui-icon-down-arrow-circle slot="before"></mui-icon-down-arrow-circle>
+        <mui-icon-arrow-down-to-line slot="before"></mui-icon-arrow-down-to-line>
         Downloads
       </mui-button>
       <mui-button variant="tertiary" size="small" align="start" gap="var(--space-300)" class="video-menu-more" aria-label="Show more">
@@ -252,11 +252,11 @@ const videoMenuItems = /*html*/ `
         <mui-icon-right-chevron slot="after"></mui-icon-right-chevron>
       </mui-button>
       <mui-button variant="tertiary" align="start" gap="var(--space-200)" class="video-menu-item" aria-label="Music">
-        <mui-icon-music-microphone slot="before"></mui-icon-music-microphone>
+        <mui-icon-music-quarter-note slot="before"></mui-icon-music-quarter-note>
         Music
       </mui-button>
       <mui-button variant="tertiary" align="start" gap="var(--space-200)" class="video-menu-item" aria-label="Movies & TV">
-        <mui-icon-play-rectangle slot="before"></mui-icon-play-rectangle>
+        <mui-icon-movie-clapper slot="before"></mui-icon-movie-clapper>
         Movies & TV
       </mui-button>
       <mui-button variant="tertiary" align="start" gap="var(--space-200)" class="video-menu-item" aria-label="Gaming">
@@ -532,8 +532,8 @@ class compMuiTube extends HTMLElement {
             >
             <mui-h-stack style="min-height: var(--header-min-height); padding: var(--space-400); border-radius: var(--radius-000); background: var(--surface-elevated-100); border-bottom: var(--stroke-size-100) solid var(--border-color); box-sizing: border-box;" alignx="space-between" aligny="center">
               <mui-h-stack alignx="start" aligny="center" space="var(--space-000)">
-                <mui-button variant="tertiary" aria-label="Open menu" size="medium" data-close>
-                  <mui-icon-menu size="medium"></mui-icon-menu>
+                <mui-button variant="tertiary" aria-label="Close menu" size="medium" data-close>
+                  <mui-icon-close size="medium"></mui-icon-close>
                 </mui-button>
                 <mui-h-stack alignx="start" aligny="center" space="var(--space-200)" style="padding: var(--space-000) var(--space-200) var(--space-000) var(--space-200); border-radius: var(--radius-000);">
                   <mui-heading level="1" size="3">Premium</mui-heading>

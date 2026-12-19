@@ -1,15 +1,17 @@
 export const muiApi = {
   "mui-color-input": {
-    description: "Captures a hexadecimal colour value through a native colour picker with accessible labelling and supporting guidance.",
+    description: "Choose a colour with the native picker or edit its six-digit hex value beside the swatch.",
     members: [
+      { kind: "field", name: "variant", type: { text: '"default" | "field"' }, description: "Reflects variant. Remove it to return to the swatch." },
       {
         kind: "field",
         name: "value",
         type: { text: "string" },
-        description: "Gets or sets the current six-digit hexadecimal colour value.",
+        description: "Gets or sets the current value. In field mode this includes unfinished edits.",
       },
     ],
     attributes: [
+      { name: "variant", type: { text: '"default" | "field"' }, default: "default", description: "Use field for an editable #RRGGBB text input beside a square swatch. The default swatch supports click to copy." },
       { name: "value", type: { text: "string" }, default: "#000000", description: "Current six-digit hexadecimal colour value." },
       { name: "name", type: { text: "string" }, description: "Form field name forwarded to the native colour input." },
       { name: "id", type: { text: "string" }, description: "Input identifier used to associate the visible label and supporting description." },
@@ -78,13 +80,13 @@ export const muiApi = {
       },
     ],
     events: [
-      { name: "input", description: "Composed, bubbling event dispatched while the native colour value changes with `detail.value`." },
-      { name: "change", description: "Composed, bubbling event dispatched when colour selection commits with `detail.value`." },
+      { name: "input", description: "Bubbles with detail.value on each edit. In field mode, detail.valid indicates whether the draft is a complete #RRGGBB colour." },
+      { name: "change", description: "Bubbles with detail.value when the user commits a valid hex colour from either control." },
       { name: "copy", description: "Composed, bubbling event dispatched when the colour value is copied to the clipboard with `detail.value`." },
     ],
     methods: [
-      { name: "focus", description: "Moves focus to the internal native colour input." },
-      { name: "blur", description: "Removes focus from the internal native colour input." },
+      { name: "focus", description: "Focuses the hex field when present or the colour picker otherwise." },
+      { name: "blur", description: "Removes focus from the active control." },
     ],
   },
 };

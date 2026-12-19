@@ -3,7 +3,7 @@ import type { MuiDocs } from '../../types/guidelines';
 export const muiDocs: MuiDocs = {
   FileUpload: {
     title: "File Upload",
-    description: "A simple file input that displays the selected file name and emits a file-upload event.",
+    description: "Choose files, check limits and follow each upload. Your application controls when and where files are sent.",
 
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/1rEfpEQEyCvvmkfC4qKrvb/b27ffb14d215b37bb98707c87ed2838c/FileUpload_-_Home_Image.png",
@@ -18,49 +18,55 @@ export const muiDocs: MuiDocs = {
 
     usage: {
       list: [
-        "Use when users need to upload a file, such as documents, images, or other assets.",
-        "Keep labels and instructions clear so users understand what file types and sizes are allowed.",
-        "Display the selected file name once uploaded to confirm selection.",
-        "Validate file type and size before submission and provide helpful error messages.",
-        "Only use this component when uploading is essential to completing a task — avoid optional uploads unless necessary.",
+        "Use the default picker for a single file, a dropzone for batches or compact for a toolbar.",
+        "Set accepted-file-types, max-file-size and max-files to explain the limits before selection. Changes apply to new selections. After removing multiple, the next valid single selection replaces the batch.",
+        "Handle file-upload and file-retry with the same transfer function. Pass the original File to setFileState.",
+        "Stop pending transfers on file-cancel and file-remove. Ignore callbacks from cancelled attempts.",
+        "Validate files again on the server before storing them.",
       ],
     },
-
     accessibility: {
-      designerList: [""],
-      engineerList: [""],
+      designerList: ["Keep the browse action available alongside drag and drop."],
+      engineerList: [
+        "Tab to the picker and use Enter or Space to browse. File actions are keyboard accessible.",
+        "Selection, errors and status changes are announced. Progress is available per file.",
+      ],
     },
-
     anatomy: {
       image:
         "https://images.ctfassets.net/i5uwscj4pkk2/2sqEWKOyrgyXbePd1Y0QY1/36670de55b4f68391d073275b94b11e8/FileUpload_-_Anatomy.png",
-      list: [
-        "Message: This text indicates that no file has been selected.",
-        "Action: Use this element as a call to action for the user to add a file.",
-      ],
+      list: ["File picker", "Limits", "Validation messages", "Selected files", "Progress and actions"],
     },
-
     variants: {
       items: [
-        {
-          key: "",
-          title: "",
-          description: "",
-          image: "",
-        },
+        { key: "default", title: "Default", description: "Single-line form control.", image: "" },
+        { key: "dropzone", title: "Dropzone", description: "File drop area with visible limits.", image: "" },
+        { key: "compact", title: "Compact", description: "Small attachment action.", image: "" },
       ],
     },
-
     stories: {
       items: [
         {
-          "key": "default",
-          "title": "Default",
-          "description": "A simple file input that displays the selected file name and emits a file-upload event.",
-          "list": [
-            "Use File Upload when users need to select files and clearly communicate accepted formats and limits."
-          ]
-        }
+          key: "default",
+          title: "Default",
+          description: "Choose a PDF or an image. Replace or remove it to return to the original label.",
+          list: ["Listen for file-upload and read detail.file. Selecting a file keeps it local."],
+        },
+        {
+          key: "dropzone",
+          title: "Dropzone",
+          description: "Try sample files or drop your own. Transfers are simulated in this browser. The sample brief fails once so you can retry it.",
+          list: [
+            "Add up to five files across multiple selections. Invalid files are skipped individually.",
+            "Use Cancel to stop one transfer or Replace to choose a different file in its place.",
+          ],
+        },
+        {
+          key: "compact",
+          title: "Compact",
+          description: "Attach files to a message or prompt with a small button.",
+          list: ["Use preview to show local thumbnails. Other files display a file type icon."],
+        },
       ],
     },
 

@@ -11,7 +11,8 @@ const DESCRIPTION_SIZES: Record<ColorInputSize, string> = {
   large: "medium",
 };
 
-const normalizeHex = (value: string) => (/^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : "#000000");
+const isHex = (value: string) => /^#[0-9a-f]{6}$/i.test(value);
+const normalizeHex = (value: string) => (isHex(value) ? value.toLowerCase() : "#000000");
 
 const getLuminance = (hex: string) => {
   const value = normalizeHex(hex).slice(1);
@@ -29,6 +30,7 @@ export class MuiColorInput extends HTMLElement {
   static get observedAttributes() {
     return [
       "value",
+      "variant",
       "name",
       "id",
       "label",
@@ -45,6 +47,7 @@ export class MuiColorInput extends HTMLElement {
   }
 
   private inputId = `mui-color-input-${Math.random().toString(36).slice(2, 11)}`;
+  private swatchValue = "#000000";
   private copyTimeout: number | null = null;
   private _documentPointerDownHandler = (event: PointerEvent) => {
     if (event.composedPath().includes(this)) return;
@@ -71,21 +74,26 @@ export class MuiColorInput extends HTMLElement {
   }
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
-    if (!this.isConnected || oldValue === newValue) return;
+    if (oldValue === newValue) return;
+    if (name === "variant" && oldValue === "field" && !isHex(this.getAttribute("value") ?? "#000000")) {
+      this.value = this.swatchValue;
+    }
+    if (!this.isConnected) return;
 
     if (name === "value") {
-      this.syncValue(newValue || "#000000");
+      this.syncValue(this.value);
       return;
     }
 
     if (name === "disabled") {
-      const input = this.shadowRoot?.querySelector("input") as HTMLInputElement | null;
-      if (input) input.disabled = this.hasAttribute("disabled");
+      this.shadowRoot?.querySelectorAll("input").forEach(input => input.disabled = this.hasAttribute("disabled"));
+      const copy = this.shadowRoot?.querySelector<HTMLButtonElement>("button.value");
+      if (copy) copy.disabled = this.hasAttribute("disabled");
       return;
     }
 
     if (name === "name") {
-      const input = this.shadowRoot?.querySelector("input") as HTMLInputElement | null;
+      const input = this.shadowRoot?.querySelector<HTMLInputElement>('input[type="color"]');
       if (input) input.name = newValue || "";
       return;
     }
@@ -93,12 +101,22 @@ export class MuiColorInput extends HTMLElement {
     this.render();
   }
 
+  get variant() {
+    return this.getAttribute("variant") === "field" ? "field" : "default";
+  }
+
+  set variant(value: "default" | "field" | null) {
+    if (value == null) this.removeAttribute("variant");
+    else this.setAttribute("variant", value);
+  }
+
   get value() {
-    return this.getAttribute("value") || "#000000";
+    const raw = this.getAttribute("value");
+    return this.variant === "field" ? raw ?? "#000000" : raw || "#000000";
   }
 
   set value(value: string) {
-    this.setAttribute("value", normalizeHex(value));
+    this.setAttribute("value", this.variant === "field" ? value : normalizeHex(value));
   }
 
   focus(options?: FocusOptions) {
@@ -122,6 +140,10 @@ export class MuiColorInput extends HTMLElement {
 
     if (descriptionWrapper) {
       descriptionWrapper.hidden = !hasDescription;
+      this.shadowRoot?.querySelectorAll("input").forEach(input => {
+        if (hasDescription) input.setAttribute("aria-describedby", descriptionWrapper.id);
+        else input.removeAttribute("aria-describedby");
+      });
     }
 
     if (label) {
@@ -169,8 +191,15 @@ export class MuiColorInput extends HTMLElement {
   }
 
   private syncValue(next: string) {
+    const field = this.shadowRoot?.querySelector<HTMLInputElement>(".hex");
+    if (field) {
+      if (field.value !== next) field.value = next;
+      if (!isHex(next)) return;
+      this.showError(false);
+    }
     const value = normalizeHex(next);
-    const input = this.shadowRoot?.querySelector("input") as HTMLInputElement | null;
+    this.swatchValue = value;
+    const input = this.shadowRoot?.querySelector<HTMLInputElement>('input[type="color"]');
     const control = this.shadowRoot?.querySelector(".control") as HTMLElement | null;
     const swatch = this.shadowRoot?.querySelector(".swatch") as HTMLElement | null;
     const text = this.shadowRoot?.querySelector(".value") as HTMLElement | null;
@@ -200,10 +229,21 @@ export class MuiColorInput extends HTMLElement {
     }
   }
 
+  private showError(show: boolean) {
+    const field = this.shadowRoot?.querySelector<HTMLInputElement>(".hex");
+    const error = this.shadowRoot?.querySelector<HTMLElement>(".error");
+    if (!field || !error) return;
+    error.hidden = !show;
+    if (show) field.setAttribute("aria-invalid", "true");
+    else field.removeAttribute("aria-invalid");
+  }
+
   render() {
     if (!this.shadowRoot) return;
 
-    const value = normalizeHex(this.value);
+    const editable = this.variant === "field";
+    if (!editable || isHex(this.value)) this.swatchValue = normalizeHex(this.value);
+    const value = this.swatchValue;
     const requestedSize = this.getAttribute("size") as ColorInputSize | null;
     const size = requestedSize && COLOR_INPUT_SIZES.includes(requestedSize) ? requestedSize : "medium";
     const contrastColor = readableText(value);
@@ -216,7 +256,7 @@ export class MuiColorInput extends HTMLElement {
     const hasDescription = Boolean(description.trim() || this.querySelector('[slot="description"]'));
     const hidden = this.hasAttribute("hide-label");
     const disabled = this.hasAttribute("disabled");
-    const hideValue = this.hasAttribute("hide-value") || this.hasAttribute("hide-text");
+    const hideValue = editable || this.hasAttribute("hide-value") || this.hasAttribute("hide-text");
     const noCopy = this.hasAttribute("no-copy");
     const heights: Record<ColorInputSize, string> = {
       "x-small": "var(--action-size-x-small)",
@@ -250,15 +290,15 @@ export class MuiColorInput extends HTMLElement {
           line-height: var(--text-line-height);
           font-weight: var(--font-weight-medium);
         }
-        :host([size="x-small"]) label {
+        :host([size="x-small"]) :is(label, .hex) {
           font-size: var(--text-font-size-xs);
           line-height: var(--text-line-height-xs);
         }
-        :host([size="small"]) label {
+        :host([size="small"]) :is(label, .hex) {
           font-size: var(--text-font-size-s);
           line-height: var(--text-line-height-s);
         }
-        :host([size="large"]) label {
+        :host([size="large"]) :is(label, .hex) {
           font-size: var(--text-font-size-l);
           line-height: var(--text-line-height-l);
         }
@@ -331,7 +371,40 @@ export class MuiColorInput extends HTMLElement {
         :host([size="large"]) .swatch {
           padding-inline: var(--action-padding-inline-large) var(--stroke-size-300);
         }
-        input {
+        .field {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) ${heights[size]};
+          gap: var(--space-200);
+          flex: 1 1 auto;
+          min-width: 0;
+        }
+        .hex {
+          box-sizing: border-box;
+          min-width: 0;
+          height: ${heights[size]};
+          padding-inline: var(--space-300);
+          font: inherit;
+          font-size: var(--text-font-size);
+          color: var(--form-default-text-color);
+          background: var(--input-background);
+          border: var(--border-thin);
+          border-color: var(--form-default-border-color);
+          border-radius: var(--form-radius-${size});
+        }
+        :host([size="x-small"]) .hex { padding-inline: var(--space-100); }
+        :host([size="small"]) .hex { padding-inline: calc(var(--space-200) + var(--stroke-size-100)); }
+        :host([size="large"]) .hex { padding-inline: var(--space-400); }
+        .hex:enabled:hover { border-color: var(--form-default-border-color-hover); }
+        .hex:focus { outline: var(--outline-medium); outline-color: var(--outline-color); }
+        .hex[aria-invalid="true"] { border-color: var(--form-error-border-color); }
+        .error {
+          margin-block-start: var(--space-100);
+          color: var(--form-error-text-color);
+          font-size: var(--text-font-size-s);
+          line-height: var(--text-line-height-s);
+        }
+        .field .swatch { padding: 0; }
+        input[type="color"] {
           position: absolute;
           inset: 0;
           width: 100%;
@@ -423,7 +496,7 @@ export class MuiColorInput extends HTMLElement {
           opacity: 0.5;
         }
       </style>
-      <label class="${[hidden ? "vh" : "", hasDescription ? "label-with-description" : ""].filter(Boolean).join(" ")}" for="${id}">${label}</label>
+      <label class="${[hidden ? "vh" : "", hasDescription ? "label-with-description" : ""].filter(Boolean).join(" ")}" for="${id}"></label>
       <div id="${descriptionId}" class="color-input-description"${hasDescription ? "" : " hidden"}>
         <slot name="description">${
           description ? `<mui-body variant="secondary" size="${DESCRIPTION_SIZES[size]}">${description}</mui-body>` : ""
@@ -433,8 +506,11 @@ export class MuiColorInput extends HTMLElement {
         <div class="before-slot" hidden>
           <slot name="before"></slot>
         </div>
+        ${editable ? `<div class="field">
+          <input class="hex" id="${id}" type="text" dir="ltr" placeholder="#635BFF" spellcheck="false"
+            autocomplete="off" autocapitalize="off" aria-errormessage="${id}-error" ${disabled ? "disabled" : ""}>` : ""}
         <div class="control" style="--color-input-value: ${value}; --color-input-contrast: ${contrastColor}; --color-input-hover-mix: ${hoverMix};">
-          <input id="${id}" type="color" value="${value}" ${disabled ? "disabled" : ""} name="${this.getAttribute("name") || ""}" ${
+          <input id="${editable ? id + "-picker" : id}" type="color" value="${value}" ${disabled ? "disabled" : ""} name="${this.getAttribute("name") || ""}" ${
             hasDescription ? `aria-describedby="${descriptionId}"` : ""
           }>
           <div class="swatch">
@@ -444,35 +520,49 @@ export class MuiColorInput extends HTMLElement {
                 : noCopy
                   ? `<span class="value">${value}</span>`
                   : `<mui-hint size="${size}" placement="top" delay="600" initial-delay="600" disable-on-touch>
-                      <button slot="trigger" type="button" class="value copyable" aria-label="Copy colour ${value}">${value}</button>
+                      <button slot="trigger" type="button" class="value copyable" ${disabled ? "disabled" : ""} aria-label="Copy colour ${value}">${value}</button>
                       Copy value
                     </mui-hint>`
             }
           </div>
         </div>
+        ${editable ? "</div>" : ""}
         <div class="after-slot" hidden>
           <slot name="after"></slot>
         </div>
       </div>
+      ${editable ? `<div class="error" id="${id}-error" role="alert" hidden>Use a six-digit hex colour such as #635BFF.</div>` : ""}
     `;
 
-    const labelEl = this.shadowRoot.querySelector("label");
-    labelEl?.addEventListener("click", () => {
-      input.focus();
-    });
+    const labelEl = this.shadowRoot.querySelector("label")!;
+    labelEl.textContent = label;
+    labelEl.addEventListener("click", () => this.focus());
 
-    const input = this.shadowRoot.querySelector("input") as HTMLInputElement;
-    input.addEventListener("input", (event) => {
+    const input = this.shadowRoot.querySelector<HTMLInputElement>('input[type="color"]')!;
+    const field = this.shadowRoot.querySelector<HTMLInputElement>(".hex");
+    if (field) {
+      input.setAttribute("aria-label", `Pick ${label}`);
+      field.value = this.value;
+    }
+    const update = (event: Event) => {
       event.stopPropagation();
-      this.setAttribute("value", input.value);
-      this.dispatchEvent(new CustomEvent("input", { bubbles: true, composed: true, detail: { value: input.value } }));
-    });
-    input.addEventListener("change", (event) => {
-      event.stopPropagation();
-      this.setAttribute("value", input.value);
-      this.dispatchEvent(new CustomEvent("change", { bubbles: true, composed: true, detail: { value: input.value } }));
-      input.blur();
-    });
+      const target = event.currentTarget as HTMLInputElement;
+      const value = target.value.trim();
+      if (target.value !== value) target.value = value;
+      this.value = value;
+      const valid = isHex(value);
+      if (event.type === "change" && !valid) {
+        this.showError(true);
+        return;
+      }
+      const detail = editable ? { value, valid } : { value };
+      this.dispatchEvent(new CustomEvent(event.type, { bubbles: true, composed: true, detail }));
+      if (event.type === "change" && target === input) input.blur();
+    };
+    for (const control of [input, field]) {
+      control?.addEventListener("input", update);
+      control?.addEventListener("change", update);
+    }
 
     const copyButton = this.shadowRoot.querySelector("button.value.copyable") as HTMLButtonElement | null;
     const copyHint = this.shadowRoot.querySelector(".swatch mui-hint") as

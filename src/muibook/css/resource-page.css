@@ -1,0 +1,9 @@
+/* Let mui-code switch to the nested treatment when it has a surface owner. */
+.resource-page {
+  --code-background: var(--app-resource-code-background);
+  --code-background-surface: var(--app-story-code-background);
+}
+
+.resource-page mui-code {
+  border-radius: var(--radius-200);
+}

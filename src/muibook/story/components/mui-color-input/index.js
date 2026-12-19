@@ -38,6 +38,13 @@ class StoryColorInput extends HTMLElement {
         </story-code-block>
       </story-card>
 
+      <story-card id="field" title="${storyMeta.field.title}" description="${storyMeta.field.description}" usage="${storyMeta.field.usage}">
+        <mui-color-input slot="body" variant="field" size="small" label="Primary colour" value="#635BFF"></mui-color-input>
+        <story-code-block slot="footer" scrollable>
+          &lt;mui-color-input variant=&quot;field&quot; size=&quot;small&quot; label=&quot;Primary colour&quot; value=&quot;#635BFF&quot;&gt;&lt;/mui-color-input&gt;
+        </story-code-block>
+      </story-card>
+
       <story-card id="palette-settings" title="${storyMeta["palette-settings"].title}" description="${storyMeta["palette-settings"].description}" usage="${storyMeta["palette-settings"].usage}">
         <mui-v-stack slot="body" class="palette-settings" space="var(--space-600)">
           <mui-v-stack space="var(--space-300)">

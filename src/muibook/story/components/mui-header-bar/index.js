@@ -636,11 +636,11 @@ class storyHeaderBar extends HTMLElement {
             <mui-drawer id="push-drawer" variant="push" open width="280px" side="left" hide-header panel-padding="none" height="60rem">
               <mui-v-stack space="var(--space-100)" width="100%" padding="var(--space-400)">
                 <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-home slot="before"></mui-icon-home>Dashboard</mui-button>
-                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-grid slot="before"></mui-icon-grid>Analytics</mui-button>
-                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-text-below-folder slot="before"></mui-icon-text-below-folder>Projects</mui-button>
-                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-accessibility slot="before"></mui-icon-accessibility>Team</mui-button>
+                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-chart-bar slot="before"></mui-icon-chart-bar>Analytics</mui-button>
+                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-folder slot="before"></mui-icon-folder>Projects</mui-button>
+                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-people slot="before"></mui-icon-people>Team</mui-button>
                 <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-calendar slot="before"></mui-icon-calendar>Calendar</mui-button>
-                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-rectangle-media-text slot="before"></mui-icon-rectangle-media-text>Documents</mui-button>
+                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-document slot="before"></mui-icon-document>Documents</mui-button>
                 <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-gear slot="before"></mui-icon-gear>Settings</mui-button>
               </mui-v-stack>
               <div slot="page">
@@ -679,11 +679,11 @@ class storyHeaderBar extends HTMLElement {
             &nbsp;&nbsp;&lt;mui-drawer id="push-drawer" variant="push" open width="280px" side="left" hide-header panel-padding="none" height="60rem"&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-v-stack space="var(--space-100)" width="100%" padding="var(--space-400)"&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-home slot="before"&gt;&lt;/mui-icon-home&gt;Dashboard&lt;/mui-button&gt;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-grid slot="before"&gt;&lt;/mui-icon-grid&gt;Analytics&lt;/mui-button&gt;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-text-below-folder slot="before"&gt;&lt;/mui-icon-text-below-folder&gt;Projects&lt;/mui-button&gt;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-accessibility slot="before"&gt;&lt;/mui-icon-accessibility&gt;Team&lt;/mui-button&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-chart-bar slot="before"&gt;&lt;/mui-icon-chart-bar&gt;Analytics&lt;/mui-button&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-folder slot="before"&gt;&lt;/mui-icon-folder&gt;Projects&lt;/mui-button&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-people slot="before"&gt;&lt;/mui-icon-people&gt;Team&lt;/mui-button&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-calendar slot="before"&gt;&lt;/mui-icon-calendar&gt;Calendar&lt;/mui-button&gt;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-rectangle-media-text slot="before"&gt;&lt;/mui-icon-rectangle-media-text&gt;Documents&lt;/mui-button&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-document slot="before"&gt;&lt;/mui-icon-document&gt;Documents&lt;/mui-button&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" align="start" gap="var(--space-200)"&gt;&lt;mui-icon-gear slot="before"&gt;&lt;/mui-icon-gear&gt;Settings&lt;/mui-button&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-v-stack&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;div slot="page"&gt;<br />
@@ -756,11 +756,11 @@ class storyHeaderBar extends HTMLElement {
             <mui-drawer id="push-rail-drawer" variant="push" open resize-rail resize-min-drawer-width="240" resize-min-page-width="320" width="280px" side="left" hide-header panel-padding="none" height="60rem">
               <mui-v-stack space="var(--space-100)" width="100%" padding="var(--space-400)">
                 <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-home slot="before"></mui-icon-home>Dashboard</mui-button>
-                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-grid slot="before"></mui-icon-grid>Analytics</mui-button>
-                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-text-below-folder slot="before"></mui-icon-text-below-folder>Projects</mui-button>
-                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-accessibility slot="before"></mui-icon-accessibility>Team</mui-button>
+                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-chart-bar slot="before"></mui-icon-chart-bar>Analytics</mui-button>
+                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-folder slot="before"></mui-icon-folder>Projects</mui-button>
+                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-people slot="before"></mui-icon-people>Team</mui-button>
                 <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-calendar slot="before"></mui-icon-calendar>Calendar</mui-button>
-                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-rectangle-media-text slot="before"></mui-icon-rectangle-media-text>Documents</mui-button>
+                <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-document slot="before"></mui-icon-document>Documents</mui-button>
                 <mui-button variant="tertiary" align="start" gap="var(--space-200)"><mui-icon-gear slot="before"></mui-icon-gear>Settings</mui-button>
               </mui-v-stack>
               <div slot="page">

@@ -1,3 +1,4 @@
+import { connectSurfaceExample, surfaceExample } from "../surface-examples.js";
 import { getComponentDocs } from "../../../utils/story-data";
 import Image from "../../../images/story/image-1080.png";
 
@@ -47,6 +48,26 @@ class storyCards extends HTMLElement {
     `;
     const Columns_Action = `1fr 1fr auto`;
 
+    const nestedCard = (enabled, size) => `<mui-card${enabled ? " concentric" : ""} surface="elevated" size="${size}">
+  <mui-card-body>
+    <mui-card surface="recessed" surface-level="50" size="small">
+      <mui-card-body>
+        <mui-h-stack alignx="space-between" aligny="center" space="var(--space-200)" wrap>
+          <mui-v-stack space="var(--space-000)">
+            <mui-body size="large" weight="bold">HND</mui-body>
+            <mui-body size="small">Tokyo</mui-body>
+          </mui-v-stack>
+          <mui-body>→</mui-body>
+          <mui-v-stack alignx="end" space="var(--space-000)">
+            <mui-body size="large" weight="bold">CTS</mui-body>
+            <mui-body size="small">Sapporo</mui-body>
+          </mui-v-stack>
+        </mui-h-stack>
+      </mui-card-body>
+    </mui-card>
+  </mui-card-body>
+</mui-card>`;
+
     const stories = /*html*/ `
       <mui-v-stack space="var(--space-100)">
         <story-api-types tag="mui-card" title="Card"></story-api-types>
@@ -54,6 +75,21 @@ class storyCards extends HTMLElement {
         <story-api-types tag="mui-card-body" title="Card Body"></story-api-types>
         <story-api-types tag="mui-card-footer" title="Card Footer"></story-api-types>
       </mui-v-stack>
+
+      ${surfaceExample("card", storyMeta.appearance)}
+
+      <story-card id="concentric" title="${storyMeta.concentric.title}" description="${storyMeta.concentric.description}" usage="${storyMeta.concentric.usage}">
+        <mui-v-stack slot="body" space="var(--space-400)" alignx="stretch">
+          <mui-h-stack aligny="center" space="var(--space-200)">
+            <mui-switch label="Concentric corners" checked size="small"></mui-switch>
+            <mui-body size="small">Concentric corners</mui-body>
+          </mui-h-stack>
+          <mui-select label="Outer padding" size="small" value="small"
+            options='[{"label":"None","value":"none"},{"label":"Small","value":"small"},{"label":"Medium","value":"medium"},{"label":"Large","value":"large"}]'></mui-select>
+          ${nestedCard(true, "small")}
+        </mui-v-stack>
+        <story-code-block slot="footer" scrollable></story-code-block>
+      </story-card>
 
       <story-card id="card" title="${storyMeta["card"].title}" description="${storyMeta["card"].description}" usage="${storyMeta["card"].usage}">
         <div slot="body">
@@ -1465,6 +1501,19 @@ class storyCards extends HTMLElement {
         ${stories}
       </story-template>
     `;
+    connectSurfaceExample(this.shadowRoot, "card");
+    const demo = this.shadowRoot.querySelector("#concentric");
+    const outer = demo.querySelector("mui-card");
+    const toggle = demo.querySelector("mui-switch");
+    const padding = demo.querySelector("mui-select");
+    const updateCorners = () => {
+      outer.toggleAttribute("concentric", toggle.checked);
+      outer.setAttribute("size", padding.value);
+      demo.querySelector("story-code-block").textContent = nestedCard(toggle.checked, padding.value);
+    };
+    toggle.addEventListener("change", updateCorners);
+    padding.addEventListener("change", updateCorners);
+    updateCorners();
 
     // Spec Card - Minimal scroll-to handler
     // The common href with hash could not be used because of the hash navigation

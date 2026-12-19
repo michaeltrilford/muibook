@@ -1,3 +1,4 @@
+import { connectSurfaceExample, surfaceExample } from "../surface-examples.js";
 import { getComponentDocs } from "../../../utils/story-data";
 
 class storyMessage extends HTMLElement {
@@ -24,6 +25,8 @@ class storyMessage extends HTMLElement {
 
     const stories = /*html*/ `
       <story-api-types tag="mui-message" title="Message"></story-api-types>
+
+      ${surfaceExample("message", storyMeta.appearance)}
 
       <story-card id="default" title="${storyMeta["default"].title}" description="${storyMeta["default"].description}" usage="${storyMeta["default"].usage}">
         <mui-message heading="Workspace notice" slot="body">
@@ -294,6 +297,7 @@ class storyMessage extends HTMLElement {
         ${stories}
       </story-template>
     `;
+    connectSurfaceExample(this.shadowRoot, "message");
   }
 }
 

@@ -1,5 +1,31 @@
 ## Header [Start]
 
+## v27.4.0
+
+_Status: Upcoming_
+
+## Header [End]
+
+### Added
+
+- [Card](https://muibook.com/card) supports elevated and recessed surfaces at levels 50, 100, 200 and 300. Set `concentric` on the outer card to align nested corners. Large enclosing cards use 60 px of padding on all sides from 768 px. Ordinary cards keep their spacing.
+- [File Upload](https://muibook.com/file-upload) adds dropzone and compact variants, multiple selection, validation and image previews. Apps can show progress and handle cancellation, retry, removal and replacement for each file. The original picker and `file-upload` event still work.
+- [Color Input](https://muibook.com/color-input) adds `variant="field"` for typing or pasting a six-digit hex colour beside the picker. [Theme Builder](https://muibook.com/theme-builder) uses it for brand colours and ramp stops.
+- [Alert](https://muibook.com/alert) and [Message](https://muibook.com/message) support solid and patterned leading accents. Paperclip uses patterns by default. Set `start-accent="none"` to hide them. Alert also supports `layout="stacked"` for a label above the message.
+- The [icon gallery](https://muibook.com/icons) adds 136 icons, including Share, Lock, Person and directional arrows. The gallery now lists all 199 glyphs from the component manifest.
+
+### Fixed & Improved
+
+- The [default Mui theme](https://muibook.com/semantic-design-tokens) now has nine ordered surface levels in each mode. Tested text, status colours, focus rings and controls meet AA contrast targets. The numbered colour swatches are unchanged.
+- Mui cards now use 16 px corners across the library and storefront. The nested examples pair Elevated 100 with Recessed 50. Custom themes keep their chosen card radius.
+- Default Mui form controls and actions now share 6 px, 8 px and 12 px corners at extra-small, small and medium sizes. Large controls keep their 16 px corners.
+- [Slide Frame](https://muibook.com/slide-frame) preserves its aspect ratio and scrolling preference in fullscreen, handles rejected fullscreen requests and keeps keyboard focus during navigation. Try the new A4 landscape preset in the interactive report.
+- Alert and Message respond to changes in slotted content and actions. Removed controls regain their original attributes.
+
+---
+
+## Header [Start]
+
 ## v27.3.1
 
 _Status: Released_

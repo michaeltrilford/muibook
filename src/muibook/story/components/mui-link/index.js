@@ -481,7 +481,7 @@ class storyLink extends HTMLElement {
 
           <mui-link>
             Download
-            <mui-icon-down-arrow-circle slot="before" size="x-small"></mui-icon-down-arrow-circle>
+            <mui-icon-download slot="before" size="x-small"></mui-icon-download>
           </mui-link>
 
           <mui-link>
@@ -496,13 +496,13 @@ class storyLink extends HTMLElement {
           <br />
           &nbsp;&nbsp;Download
           <br>
-          &nbsp;&nbsp;&lt;mui-icon-down-arrow-circle
+          &nbsp;&nbsp;&lt;mui-icon-download
           <br />
           &nbsp;&nbsp;&nbsp;&nbsp;slot="before"
           <br />
           &nbsp;&nbsp;&nbsp;&nbsp;size="x-small"&gt;
           <br />
-          &nbsp;&nbsp;&lt;/mui-icon-down-arrow-circle&gt;
+          &nbsp;&nbsp;&lt;/mui-icon-download&gt;
           <br />
           &lt;/mui-link&gt;
           <br>
@@ -530,7 +530,7 @@ class storyLink extends HTMLElement {
           <mui-link
             variant="primary">
               Download
-              <mui-icon-down-arrow-circle slot="before"></mui-icon-down-arrow-circle>
+              <mui-icon-download slot="before"></mui-icon-download>
           </mui-link>
 
           <mui-link
@@ -546,7 +546,7 @@ class storyLink extends HTMLElement {
           <br />
           &nbsp;&nbsp;Download
           <br>
-          &nbsp;&nbsp;&lt;mui-icon-down-arrow-circle slot="before"&gt;&lt;/mui-icon-down-arrow-circle&gt;
+          &nbsp;&nbsp;&lt;mui-icon-download slot="before"&gt;&lt;/mui-icon-download&gt;
           <br />
           &lt;/mui-link&gt;
           <br>
@@ -564,80 +564,56 @@ class storyLink extends HTMLElement {
       <story-card id="primary-icon-only" title="${storyMeta["primary-icon-only"].title}" description="${storyMeta["primary-icon-only"].description}" usage="${storyMeta["primary-icon-only"].usage}">
         <mui-h-stack slot="body" space="var(--space-100)">
           <mui-button-group>
-            <mui-link variant="primary">Share</mui-link>
-            <mui-link variant="primary"><mui-icon-menu></mui-icon-menu></mui-link>
+            <mui-link variant="primary">Download</mui-link>
+            <mui-link variant="primary"><mui-icon-download role="img" aria-label="Download"></mui-icon-download></mui-link>
           </mui-button-group>
           <mui-badge style="align-self: center; margin: 0 var(--space-400);">VS</mui-badge>
-          <mui-link variant="primary" >
-            <mui-icon-menu size="medium"></mui-icon-menu>
-          </mui-link>
+          <mui-link variant="primary"><mui-icon-download size="medium" role="img" aria-label="Download"></mui-icon-download></mui-link>
         </mui-h-stack>
         <story-code-block slot="footer" scrollable>
-          &lt;mui-link variant="primary"&gt;
-          <br />
-          &nbsp;&nbsp;&lt;mui-icon-add&gt;&lt;/mui-icon-add&gt;
-          <br />
-          &lt;/mui-link&gt;
+          &lt;mui-link variant="primary"&gt;&lt;mui-icon-download size="medium" role="img" aria-label="Download"&gt;&lt;/mui-icon-download&gt;&lt;/mui-link&gt;
         </story-code-block>
       </story-card>
 
       <story-card id="secondary-icon-only" title="${storyMeta["secondary-icon-only"].title}" description="${storyMeta["secondary-icon-only"].description}" usage="${storyMeta["secondary-icon-only"].usage}">
         <mui-h-stack slot="body" space="var(--space-100)">
           <mui-button-group>
-            <mui-link variant="secondary">Share</mui-link>
-            <mui-link variant="secondary"><mui-icon-menu></mui-icon-menu></mui-link>
+            <mui-link variant="secondary">Profile</mui-link>
+            <mui-link variant="secondary"><mui-icon-person role="img" aria-label="Profile"></mui-icon-person></mui-link>
           </mui-button-group>
           <mui-badge style="align-self: center; margin: 0 var(--space-400);">VS</mui-badge>
-          <mui-link variant="secondary" >
-            <mui-icon-menu size="medium"></mui-icon-menu>
-          </mui-link>
+          <mui-link variant="secondary"><mui-icon-person size="medium" role="img" aria-label="Profile"></mui-icon-person></mui-link>
         </mui-h-stack>
         <story-code-block slot="footer" scrollable>
-          &lt;mui-link variant="secondary"&gt;
-          <br />
-          &nbsp;&nbsp;&lt;mui-icon-add&gt;&lt;/mui-icon-add&gt;
-          <br />
-          &lt;/mui-link&gt;
+          &lt;mui-link variant="secondary"&gt;&lt;mui-icon-person size="medium" role="img" aria-label="Profile"&gt;&lt;/mui-icon-person&gt;&lt;/mui-link&gt;
         </story-code-block>
       </story-card>
 
       <story-card id="tertiary-icon-only" title="${storyMeta["tertiary-icon-only"].title}" description="${storyMeta["tertiary-icon-only"].description}" usage="${storyMeta["tertiary-icon-only"].usage}">
         <mui-h-stack slot="body" space="var(--space-100)">
           <mui-button-group>
-            <mui-link variant="tertiary">Share</mui-link>
-            <mui-link variant="tertiary"><mui-icon-menu></mui-icon-menu></mui-link>
+            <mui-link variant="tertiary">Bookmarks</mui-link>
+            <mui-link variant="tertiary"><mui-icon-bookmark role="img" aria-label="Bookmarks"></mui-icon-bookmark></mui-link>
           </mui-button-group>
           <mui-badge style="align-self: center; margin: 0 var(--space-400);">VS</mui-badge>
-          <mui-link variant="tertiary" >
-            <mui-icon-menu size="medium"></mui-icon-menu>
-          </mui-link>
+          <mui-link variant="tertiary"><mui-icon-bookmark size="medium" role="img" aria-label="Bookmarks"></mui-icon-bookmark></mui-link>
         </mui-h-stack>
         <story-code-block slot="footer" scrollable>
-          &lt;mui-link variant="tertiary"&gt;
-          <br />
-          &nbsp;&nbsp;&lt;mui-icon-add&gt;&lt;/mui-icon-add&gt;
-          <br />
-          &lt;/mui-link&gt;
+          &lt;mui-link variant="tertiary"&gt;&lt;mui-icon-bookmark size="medium" role="img" aria-label="Bookmarks"&gt;&lt;/mui-icon-bookmark&gt;&lt;/mui-link&gt;
         </story-code-block>
       </story-card>
 
       <story-card id="attention-icon-only" title="${storyMeta["attention-icon-only"].title}" description="${storyMeta["attention-icon-only"].description}" usage="${storyMeta["attention-icon-only"].usage}">
         <mui-h-stack slot="body" space="var(--space-100)">
           <mui-button-group>
-            <mui-link variant="attention">Share</mui-link>
-            <mui-link variant="attention"><mui-icon-menu></mui-icon-menu></mui-link>
+            <mui-link variant="attention">Alerts</mui-link>
+            <mui-link variant="attention"><mui-icon-warning role="img" aria-label="Alerts"></mui-icon-warning></mui-link>
           </mui-button-group>
           <mui-badge style="align-self: center; margin: 0 var(--space-400);">VS</mui-badge>
-          <mui-link variant="attention" >
-            <mui-icon-warning size="medium"></mui-icon-warning>
-          </mui-link>
+          <mui-link variant="attention"><mui-icon-warning size="medium" role="img" aria-label="Alerts"></mui-icon-warning></mui-link>
         </mui-h-stack>
         <story-code-block slot="footer" scrollable>
-          &lt;mui-link variant="attention"&gt;
-          <br />
-          &nbsp;&nbsp;&lt;mui-icon-add&gt;&lt;/mui-icon-add&gt;
-          <br />
-          &lt;/mui-link&gt;
+          &lt;mui-link variant="attention"&gt;&lt;mui-icon-warning size="medium" role="img" aria-label="Alerts"&gt;&lt;/mui-icon-warning&gt;&lt;/mui-link&gt;
         </story-code-block>
       </story-card>
 

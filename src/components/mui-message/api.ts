@@ -2,7 +2,16 @@ export const muiApi = {
   "mui-message": {
     description:
       "Presents a persistent page-level notification with an intent icon, heading, and slotted supporting body content. Use Form Message for form guidance and Body with an info icon for lightweight inline notes.",
+    members: [
+      { kind: "field", name: "startAccent", type: { text: "string" }, description: "Reflects start-accent. Assign null to restore the theme default." },
+    ],
     attributes: [
+      {
+        name: "start-accent",
+        type: { text: '"none" | "solid" | "pattern"' },
+        default: "none",
+        description: "Optional leading strip before the icon. Omit to follow the theme, or set none to suppress a theme pattern. The variant determines the pattern and ink.",
+      },
       {
         name: "heading",
         type: { text: "string" },
@@ -32,6 +41,8 @@ export const muiApi = {
       },
     ],
     cssProperties: [
+      { name: "--message-accent-width", description: "Width of the explicit solid or patterned strip. Defaults to 14px." },
+      { name: "--feedback-start-accent-width", description: "Width of the theme pattern when start-accent is omitted. Defaults to 0px." },
       { name: "--message-padding", description: "Controls the message inset spacing." },
       { name: "--message-gap-horizontal", description: "Controls horizontal spacing between icon and content." },
       { name: "--message-gap-vertical", description: "Controls vertical spacing between stacked content rows." },

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Muibook icon checks</title>
+<style>
+  :root {
+    font-size: 10px;
+    --icon-color-default: #123456;
+    --icon-color-inverted: #fff;
+    --text-color-secondary: #666;
+  }
+</style>
+<output>Checking the icon build…</output>
+<main></main>
+<script type="module">
+  import { getIconTags } from "../src/muibook/utils/story-data.js";
+
+  const output = document.querySelector("output");
+  const stage = document.querySelector("main");
+  try {
+    const tags = await getIconTags();
+    const { exports } = await (await fetch("/package.json")).json();
+    const entries = Object.keys(exports).filter(key => key.startsWith("./mui-icons/") && key !== "./mui-icons/toggle");
+    if (!entries.length || entries.length !== new Set(tags).size) throw Error("Manifest and package counts differ");
+    const glyphs = await Promise.all(entries.map(async key => {
+      const tag = "mui-icon-" + key.split("/").pop();
+      if (!tags.includes(tag)) throw Error("Missing from gallery " + tag);
+      await import(/* @vite-ignore */ exports[key].import.slice(1));
+      if (!customElements.get(tag)) throw Error("Unregistered " + tag);
+      return document.createElement(tag);
+    }));
+    const paths = new Set();
+    let checked = 0;
+    for (const icon of glyphs) {
+      const check = (pass, message) => {
+        if (!pass) throw Error(icon.localName + " " + message);
+      };
+      stage.replaceChildren(icon);
+      const svg = icon.shadowRoot?.querySelector("svg");
+      check(svg && icon.classList.contains("mui-icon"), "failed to render");
+      // The shared single-path template has a fixed 36 px viewBox.
+      if (svg.children.length !== 1 || svg.firstElementChild.localName !== "path" ||
+          svg.getAttribute("viewBox") !== "0 0 36 36") continue;
+      const path = svg.firstElementChild.getAttribute("d");
+      check(path && svg.getBBox().width > 0, "empty path");
+      paths.add(path);
+      icon.setAttribute("size", "large");
+      icon.setAttribute("color", "#abcdef");
+      check(getComputedStyle(icon).width === "28px", "large size");
+      check(getComputedStyle(icon.shadowRoot.querySelector("path")).fill === "rgb(171, 205, 239)", "custom fill");
+      icon.removeAttribute("size");
+      icon.removeAttribute("color");
+      check(getComputedStyle(icon).width === "21px", "default size");
+      check(getComputedStyle(icon.shadowRoot.querySelector("path")).fill === "rgb(18, 52, 86)", "default fill");
+      checked++;
+    }
+    const storefront = document.createElement("iframe");
+    storefront.title = "Storefront icon gallery";
+    storefront.src = "/icons";
+    stage.replaceChildren(storefront);
+    const deadline = performance.now() + 15000;
+    let gallery;
+    do {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+      const page = storefront.contentDocument.querySelector("app-container")?.shadowRoot;
+      gallery = page?.querySelector("story-icon")?.shadowRoot?.getElementById("icon-type");
+    } while (!gallery && performance.now() < deadline);
+    if (!gallery) throw Error("Icon gallery did not load");
+    const tiles = gallery.querySelectorAll("story-icon-grid");
+    if (tiles.length !== tags.length) throw Error("Unexpected gallery count " + tiles.length);
+    tiles.forEach((tile, i) => {
+      const icon = tile.querySelector('[slot="body"]');
+      if (icon?.localName !== tags[i] || !icon.shadowRoot?.querySelector("svg")) throw Error(tags[i]);
+    });
+    stage.replaceChildren();
+    output.textContent = `Passed. ${glyphs.length} public icons rendered. ${checked} single-path icons checked for size and colour updates. ${paths.size} distinct paths. ${tiles.length} gallery tiles verified.`;
+  } catch (error) {
+    output.textContent = "Failed. " + error.message;
+    throw error;
+  }
+</script>
+</html>

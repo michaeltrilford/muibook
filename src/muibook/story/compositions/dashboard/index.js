@@ -107,8 +107,8 @@ class CompDashboard extends HTMLElement {
                   <mui-body size="small" variant="secondary">Track recurring revenue, activation health, and actions requiring review.</mui-body>
                 </mui-v-stack>
                 <mui-button-group align="right">
-                  <mui-button size="small" variant="secondary">Export report</mui-button>
-                  <mui-button size="small" variant="primary">Create task</mui-button>
+                  <mui-button size="small" variant="secondary"><mui-icon-download slot="before" size="x-small" aria-hidden="true"></mui-icon-download>Export report</mui-button>
+                  <mui-button size="small" variant="primary"><mui-icon-add slot="before" size="x-small" aria-hidden="true"></mui-icon-add>Create task</mui-button>
                 </mui-button-group>
               </mui-h-stack>
 

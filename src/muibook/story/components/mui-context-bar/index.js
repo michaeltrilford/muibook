@@ -114,7 +114,7 @@ class StoryContextBar extends HTMLElement {
             <mui-context-bar>
               <mui-h-stack aligny="center" space="var(--space-100)">
                 <mui-button variant="tertiary" size="x-small">
-                  <mui-icon-text-below-folder slot="before" size="x-small"></mui-icon-text-below-folder>
+                  <mui-icon-folder slot="before" size="x-small"></mui-icon-folder>
                   Choose project
                 </mui-button>
                 <mui-button variant="tertiary" size="x-small">
@@ -133,7 +133,7 @@ class StoryContextBar extends HTMLElement {
                 Create a file or build a site
               </mui-button>
               <mui-button align="start" variant="tertiary" size="x-small">
-                <mui-icon-list-and-film slot="before" size="x-small"></mui-icon-list-and-film>
+                <mui-icon-search slot="before" size="x-small"></mui-icon-search>
                 Research and plan next steps
               </mui-button>
               <mui-button align="start" variant="tertiary" size="x-small">
@@ -156,19 +156,19 @@ class StoryContextBar extends HTMLElement {
             <mui-chip context-chip dismiss size="small" hidden>Web</mui-chip>
           </mui-action-toggle>
 
-          <mui-button slot="actions" variant="tertiary" size="small" aria-label="Attach files">
-            <mui-icon-add size="small"></mui-icon-add>
+          <mui-button slot="actions" variant="tertiary" size="small" icon-only aria-label="Attach files">
+            <mui-icon-paperclip size="small"></mui-icon-paperclip>
           </mui-button>
         `
             : /*html*/ `
           <mui-dropdown slot="actions" position="left" vertical-position="up" size="small">
             <mui-button slot="action" variant="tertiary" icon-only size="small" aria-label="Attach context">
-              <mui-icon-add size="small"></mui-icon-add>
+              <mui-icon-paperclip size="small"></mui-icon-paperclip>
             </mui-button>
             <mui-menu>
-              <mui-button variant="tertiary" size="small">Attach File</mui-button>
-              <mui-button variant="tertiary" size="small">Add Screenshot</mui-button>
-              <mui-button variant="tertiary" size="small">Paste JSON</mui-button>
+              <mui-button variant="tertiary" size="small"><mui-icon-paperclip slot="before" size="x-small" aria-hidden="true"></mui-icon-paperclip>Attach File</mui-button>
+              <mui-button variant="tertiary" size="small"><mui-icon-photo slot="before" size="x-small" aria-hidden="true"></mui-icon-photo>Add Screenshot</mui-button>
+              <mui-button variant="tertiary" size="small"><mui-icon-document slot="before" size="x-small" aria-hidden="true"></mui-icon-document>Paste JSON</mui-button>
             </mui-menu>
           </mui-dropdown>
 
@@ -276,7 +276,7 @@ class StoryContextBar extends HTMLElement {
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-context-bar&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-h-stack aligny="center" space="var(--space-100)"&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" size="x-small"&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-text-below-folder slot="before" size="x-small"&gt;&lt;/mui-icon-text-below-folder&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-folder slot="before" size="x-small"&gt;&lt;/mui-icon-folder&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Choose project<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary" size="x-small"&gt;<br />
@@ -291,7 +291,7 @@ class StoryContextBar extends HTMLElement {
           <br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-v-stack alignx="stretch" space="var(--space-100)" width="100%" style="padding-inline: var(--space-200); box-sizing: border-box;"&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button align="start" variant="tertiary" size="x-small"&gt;&lt;mui-icon-ai slot="before" size="x-small"&gt;&lt;/mui-icon-ai&gt;Create a file or build a site&lt;/mui-button&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button align="start" variant="tertiary" size="x-small"&gt;&lt;mui-icon-list-and-film slot="before" size="x-small"&gt;&lt;/mui-icon-list-and-film&gt;Research and plan next steps&lt;/mui-button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button align="start" variant="tertiary" size="x-small"&gt;&lt;mui-icon-search slot="before" size="x-small"&gt;&lt;/mui-icon-search&gt;Research and plan next steps&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button align="start" variant="tertiary" size="x-small"&gt;&lt;mui-icon-timer slot="before" size="x-small"&gt;&lt;/mui-icon-timer&gt;Automate routine and recurring work&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-v-stack&gt;<br />
           &nbsp;&nbsp;&lt;/mui-v-stack&gt;<br />

@@ -60,8 +60,8 @@ class StoryActionToggle extends HTMLElement {
         <mui-prompt debug slot="body" placeholder="Private Mode" fan-open context-mode="icon">
         <mui-action-toggle slot="actions">
           <mui-hint placement="top">
-            <mui-button slot="trigger" context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">
-              <mui-icon-attention size="small"></mui-icon-attention>
+            <mui-button slot="trigger" context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle private mode">
+              <mui-icon-lock size="small"></mui-icon-lock>
             </mui-button>
             Private mode
           </mui-hint>
@@ -71,7 +71,7 @@ class StoryActionToggle extends HTMLElement {
         <story-code-block slot="footer" scrollable>
           &nbsp;&nbsp;&lt;mui-action-toggle slot="actions"&gt;<br />
           &nbsp;&nbsp;&lt;mui-hint placement="top"&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button slot="trigger" context-toggle ...&gt;&lt;/mui-button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button slot="trigger" context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle private mode"&gt;&lt;mui-icon-lock size="small"&gt;&lt;/mui-icon-lock&gt;&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&lt;/mui-hint&gt;<br />
           &nbsp;&nbsp;&lt;mui-chip context-chip dismiss size="small" hidden&gt;Private Mode&lt;/mui-chip&gt;<br />
           &lt;/mui-action-toggle&gt;

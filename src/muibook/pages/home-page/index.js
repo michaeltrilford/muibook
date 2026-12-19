@@ -1,5 +1,4 @@
 import pkg from "../../../../package.json";
-const version = pkg.version; // e.g., "5.0.0"
 
 import "../../images/mui/mui-logo-mobile";
 import "../../images/mui/mui-logo";
@@ -106,7 +105,10 @@ class HomePage extends HTMLElement {
   render() {
     const { desktop, tablet, phone } = this.getLogos();
 
-    const versionText = `${version}`;
+    const releaseLinks = (size, weight = "regular") => `
+      <mui-link size="${size}" weight="${weight}" href="/changelog">Changelog v${pkg.version}</mui-link> •
+      <mui-link size="${size}" weight="${weight}" href="https://www.npmjs.com/package/@muibook/components">npm</mui-link>
+    `;
     const intro = /*html*/ `
       Muibook is the MichaelUI Design System. Native Web Components with clean, composable patterns to help you write less code.
     `;
@@ -325,7 +327,7 @@ class HomePage extends HTMLElement {
               <mui-responsive variant="container" observe=".main-content__grid" breakpoint-high="1460" breakpoint-low="1200">
                 <mui-grid col="1fr auto" aligny="center" slot="show-above">
                   <mui-body style="max-width: 75ch;" size="large" weight="bold">
-                    ${intro}<mui-link size="large" weight="regular" href='https://www.npmjs.com/package/@muibook/components/v/${versionText}'>${versionText}</mui-link> • <mui-link size="large" weight="regular" href='/changelog'>Changelog</mui-link>
+                    ${intro}${releaseLinks("large")}
                   </mui-body>
                   <mui-h-stack space="var(--space-300)">
                     ${actions}
@@ -333,7 +335,7 @@ class HomePage extends HTMLElement {
                 </mui-grid>
                 <mui-grid slot="show-middle" col="1fr" aligny="end" alignx="end" space="var(--space-600)">
                   <mui-body size="medium" weight="bold" style="text-align: right; max-width: 70ch;">
-                    ${intro}<mui-link size="medium" weight="regular" href='https://www.npmjs.com/package/@muibook/components/v/${versionText}'>${versionText}</mui-link> • <mui-link size="medium" weight="regular" href='/changelog'>Changelog</mui-link>
+                    ${intro}${releaseLinks("medium")}
                   </mui-body>
                   <mui-h-stack space="var(--space-300)">
                     ${actions}
@@ -341,7 +343,7 @@ class HomePage extends HTMLElement {
                 </mui-grid>
                 <mui-grid slot="show-below" col="1fr" aligny="end" alignx="end" space="var(--space-600)">
                   <mui-body size="small" weight="bold" style="text-align: right; max-width: 60ch;">
-                    ${intro}<mui-link size="small" weight="regular" href='https://www.npmjs.com/package/@muibook/components/v/${versionText}'>${versionText}</mui-link> • <mui-link size="medium" weight="regular" href='/changelog'>Changelog</mui-link>
+                    ${intro}${releaseLinks("small")}
                   </mui-body>
                   <mui-h-stack space="var(--space-300)">
                     ${actions}
@@ -363,7 +365,7 @@ class HomePage extends HTMLElement {
               </div>
               <mui-v-stack space="var(--space-500)" style="max-width: 31rem; padding-left: var(--space-300); padding-right: var(--space-300);">
                 <mui-body size="small" weight="bold">
-                  ${intro}<mui-link size="small" weight="bold" href='https://www.npmjs.com/package/@muibook/components/v/${versionText}'>${versionText}</mui-link> • <mui-link size="small" weight="bold" href='/changelog'>Changelog</mui-link>
+                  ${intro}${releaseLinks("small", "bold")}
                 </mui-body>
               </mui-v-stack>
 

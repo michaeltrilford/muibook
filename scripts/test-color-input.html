@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<title>Color Input checks</title>
+<link rel="stylesheet" href="/css/mui-brand.css">
+<link rel="stylesheet" href="/css/mui-tokens.css">
+<output>Checking…</output>
+<main style="width: 300px">
+  <mui-color-input label="Primary colour" value="#635BFF"></mui-color-input>
+</main>
+<script type="module">
+  import "../src/components/mui-color-input";
+  const result = document.querySelector("output");
+  const host = document.querySelector("mui-color-input");
+  const root = host.shadowRoot;
+  const get = selector => root.querySelector(selector);
+  const picker = () => get('input[type="color"]');
+  const text = () => get('input[type="text"]');
+  const log = [];
+  for (const type of ["input", "change"]) {
+    document.addEventListener(type, event => log.push([type, event.detail?.value, event.detail?.valid]));
+  }
+  function edit(control, value, type = "input") {
+    control.value = value;
+    control.dispatchEvent(new Event(type, { bubbles: true, composed: true }));
+  }
+  let count = 0;
+  function check(ok, message) {
+    if (!ok) throw Error(message);
+    count++;
+  }
+  check(!text() && get("button.value") && picker().value === "#635bff", "default swatch");
+  host.variant = "field";
+  check(text().value === "#635BFF" && !get("button.value"), "field replaces copy action");
+  check(get("label").control === text() && picker().getAttribute("aria-label").includes(host.getAttribute("label")), "labels");
+  host.focus();
+  const field = text();
+  edit(field, "#12");
+  check(field === root.activeElement && picker().value === "#635bff", "partial edit preserves focus and last colour");
+  edit(field, "#12", "change");
+  check(log.length === 1 && log[0][2] === false && field.getAttribute("aria-invalid") === "true", "no invalid commit");
+  edit(field, "#Ab12CD");
+  edit(field, "#Ab12CD", "change");
+  check(picker().value === "#ab12cd" && !field.hasAttribute("aria-invalid"), "valid edit");
+  check(log.length === 3 && log[1][2] && log[2][0] === "change" && log[2][1] === "#Ab12CD", "one event per edit");
+  edit(picker(), "#003355");
+  edit(picker(), "#003355", "change");
+  check(field.value === "#003355" && host.value === field.value && log.length === 5, "picker synchronises the field");
+  host.value = "#ff0000";
+  check(field.value === picker().value && log.length === 5, "silent programmatic update");
+  host.setAttribute("disabled", "");
+  check(field.disabled && picker().disabled, "disabled");
+  host.removeAttribute("disabled");
+  check(!field.disabled && !picker().disabled, "enabled");
+  const description = document.createElement("span");
+  description.slot = "description";
+  description.textContent = "Choose the primary colour.";
+  host.append(description);
+  await new Promise(requestAnimationFrame);
+  check([field, picker()].every(n => n.hasAttribute("aria-describedby")), "description added");
+  description.remove();
+  await new Promise(requestAnimationFrame);
+  check([field, picker()].every(n => !n.hasAttribute("aria-describedby")), "description removed");
+  for (const size of ["x-small", "small", "medium", "large"]) {
+    host.setAttribute("size", size);
+    const control = get(".control");
+    check(control.offsetWidth > 0 && text().offsetHeight === control.offsetHeight && control.offsetHeight === control.offsetWidth, size);
+  }
+  edit(text(), "");
+  host.removeAttribute("variant");
+  check(!text() && get("button.value") && host.value === "#ff0000", "return to default with last valid value");
+  host.removeAttribute("value");
+  check(picker().value === "#000000", "reset");
+  result.textContent = count + " checks passed";
+  result.dataset.done = "true";
+</script>
+</html>

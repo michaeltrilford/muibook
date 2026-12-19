@@ -122,7 +122,9 @@ export const compositions = {
                           variant: "primary",
                           size: "large",
                         },
-                        children: [],
+                        children: [
+                          { type: "_Icon", id: "signup_submit_icon", props: { icon: "mui-icon-person-add", slot: "before", size: "x-small" }, children: [] },
+                        ],
                       },
                     ],
                   },
@@ -464,7 +466,9 @@ export const compositions = {
                             type: "Button",
                             id: "signup_submit",
                             props: { text: "Sign up", variant: "primary" },
-                            children: [],
+                            children: [
+                              { type: "_Icon", id: "signup_submit_icon", props: { icon: "mui-icon-person-add", slot: "before", size: "x-small" }, children: [] },
+                            ],
                           },
                         ],
                       },
@@ -577,7 +581,7 @@ export const compositions = {
                                 type: "Avatar",
                                 id: "app_store_icon",
                                 slot: "accessory", props: {},
-                                children: [{ type: "_Icon", id: "app_store_icon_glyph", props: { icon: "mui-icon-game-controller", size: "small" }, children: [] }],
+                                children: [{ type: "_Icon", id: "app_store_icon_glyph", props: { icon: "mui-icon-bag", size: "small" }, children: [] }],
                               },
                               {
                                 type: "VStack",
@@ -617,7 +621,7 @@ export const compositions = {
                                 type: "Avatar",
                                 id: "record_icon",
                                 slot: "accessory", props: {},
-                                children: [{ type: "_Icon", id: "record_icon_glyph", props: { icon: "mui-icon-music-microphone", size: "small" }, children: [] }],
+                                children: [{ type: "_Icon", id: "record_icon_glyph", props: { icon: "mui-icon-music-quarter-note", size: "small" }, children: [] }],
                               },
                               {
                                 type: "VStack",
@@ -668,7 +672,7 @@ export const compositions = {
                                 type: "Avatar",
                                 id: "statement_report_icon",
                                 slot: "accessory", props: {},
-                                children: [{ type: "_Icon", id: "statement_report_glyph", props: { icon: "mui-icon-rectangle-media-text", size: "small" }, children: [] }],
+                                children: [{ type: "_Icon", id: "statement_report_glyph", props: { icon: "mui-icon-document", size: "small" }, children: [] }],
                               },
                               {
                                 type: "VStack",
@@ -1139,8 +1143,18 @@ export const compositions = {
                     id: "account_menu",
                     props: { width: "16rem" },
                     children: [
-                      { type: "Button", id: "account_profile", props: { text: "Profile", variant: "tertiary", align: "start" }, children: [] },
-                      { type: "Button", id: "account_settings", props: { text: "Settings", variant: "tertiary", align: "start" }, children: [] },
+                      {
+                        type: "Button",
+                        id: "account_profile",
+                        props: { text: "Profile", variant: "tertiary", align: "start" },
+                        children: [{ type: "_Icon", id: "account_profile_icon", props: { icon: "mui-icon-person-crop-circle", slot: "before", size: "x-small" }, children: [] }],
+                      },
+                      {
+                        type: "Button",
+                        id: "account_settings",
+                        props: { text: "Settings", variant: "tertiary", align: "start" },
+                        children: [{ type: "_Icon", id: "account_settings_icon", props: { icon: "mui-icon-gear", slot: "before", size: "x-small" }, children: [] }],
+                      },
                       { type: "Button", id: "account_sign_out", props: { text: "Sign out", variant: "tertiary", align: "start" }, children: [] },
                     ],
                   },
@@ -1192,7 +1206,9 @@ export const compositions = {
                     type: "Button",
                     id: "player_buy",
                     slot: "meta-after", props: { text: "Buy now", variant: "overlay" },
-                    children: [],
+                    children: [
+                      { type: "_Icon", id: "player_buy_icon", props: { icon: "mui-icon-cart", slot: "before", size: "x-small" }, children: [] },
+                    ],
                   },
                 ],
               },
@@ -1456,8 +1472,18 @@ export const compositions = {
                 id: "header_actions",
                 props: { align: "right" },
                 children: [
-                  { type: "Button", id: "export_btn", props: { text: "Export report", variant: "secondary" }, children: [] },
-                  { type: "Button", id: "create_btn", props: { text: "Create task", variant: "primary" }, children: [] },
+                  {
+                    type: "Button",
+                    id: "export_btn",
+                    props: { text: "Export report", variant: "secondary" },
+                    children: [{ type: "_Icon", id: "export_btn_icon", props: { icon: "mui-icon-download", slot: "before", size: "x-small" }, children: [] }],
+                  },
+                  {
+                    type: "Button",
+                    id: "create_btn",
+                    props: { text: "Create task", variant: "primary" },
+                    children: [{ type: "_Icon", id: "create_btn_icon", props: { icon: "mui-icon-add", slot: "before", size: "x-small" }, children: [] }],
+                  },
                 ],
               },
             ],

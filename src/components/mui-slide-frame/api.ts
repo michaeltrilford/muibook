@@ -2,18 +2,18 @@ export const muiApi = {
   "mui-slide-frame": {
     description: "Presents slide content in a framed surface with optional chrome, notes and presentation controls.",
     attributes: [
-      { name: "ratio", type: { text: '"16:9" | "4:3" | "3:2" | "1:1" | "9:16"' }, default: "16:9", description: "Sets the slide aspect ratio." },
+      { name: "ratio", type: { text: "`${number}:${number}`" }, default: "16:9", description: "Sets a positive W:H ratio. Presets include 16:9, 4:3, 3:2, 1:1, 9:16 and A4 landscape (297:210)." },
       { name: "padding", type: { text: '"none" | "small" | "medium" | "large"' }, default: "medium", description: "Sets content padding inside the slide surface." },
       { name: "variant", type: { text: '"default" | "plain" | "ghost"' }, default: "default", description: "Sets the frame surface treatment." },
       { name: "title", type: { text: "string" }, description: "Renders a title in the default header chrome." },
       { name: "footer-text", type: { text: "string" }, description: "Renders supporting text in the default footer chrome." },
       { name: "active-section", type: { text: "number" }, default: "0", description: "Selects the visible `mui-slide-section` item." },
-      { name: "notes-open", type: { text: "boolean" }, default: "false", description: "Displays the notes region outside presentation mode." },
+      { name: "notes-open", type: { text: "boolean" }, default: "false", description: "Displays the notes region outside fullscreen." },
       { name: "hide-header", type: { text: "boolean" }, default: "false", description: "Hides header chrome." },
       { name: "hide-footer", type: { text: "boolean" }, default: "false", description: "Hides footer chrome." },
-      { name: "scroll", type: { text: "boolean" }, default: "false", description: "Allows slide surface overflow to scroll." },
+      { name: "scroll", type: { text: "boolean" }, default: "false", description: "Enables scrolling inside the slide in all modes, including fullscreen. Without scroll, overflow is clipped." },
       { name: "present", type: { text: "boolean" }, default: "false", description: "Displays the presentation layout." },
-      { name: "fullscreen", type: { text: "boolean" }, default: "false", description: "Displays the frame in its fullscreen layout state." },
+      { name: "fullscreen", type: { text: "boolean" }, default: "false", description: "Uses the fullscreen layout. Call enterFullscreen() for browser fullscreen." },
     ],
     slots: [
       { name: "", description: "Main slide content or `mui-slide-section` children." },

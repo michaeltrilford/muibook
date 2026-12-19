@@ -29,6 +29,15 @@ async function loadDynamicAttrs() {
   return dynamicAttrsCache;
 }
 
+export async function getIconTags() {
+  const manifest = await loadManifest();
+  return manifest.modules
+    .flatMap((module) => module.declarations ?? [])
+    .map((declaration) => declaration.tagName)
+    .filter((tag) => tag && /^mui-icon-[a-z0-9-]+$/.test(tag) && tag !== "mui-icon-toggle")
+    .sort();
+}
+
 async function loadAllDocs() {
   if (docsCache) return docsCache;
 

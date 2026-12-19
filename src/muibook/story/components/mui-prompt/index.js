@@ -1,5 +1,17 @@
 import { getComponentDocs } from "../../../utils/story-data";
 
+const attachmentActions = /*html*/ `
+  <mui-button slot="action" variant="tertiary" icon-only size="small" aria-label="Add attachment">
+    <mui-icon-paperclip size="small"></mui-icon-paperclip>
+  </mui-button>
+  <mui-menu>
+    <mui-button size="small"><mui-icon-photo slot="before" size="x-small" aria-hidden="true"></mui-icon-photo>Upload Photo</mui-button>
+    <mui-button size="small"><mui-icon-camera slot="before" size="x-small" aria-hidden="true"></mui-icon-camera>Take Photo</mui-button>
+    <mui-button size="small"><mui-icon-upload slot="before" size="x-small" aria-hidden="true"></mui-icon-upload>Upload File</mui-button>
+    <mui-button size="small"><mui-icon-rectangle-dashed slot="before" size="x-small" aria-hidden="true"></mui-icon-rectangle-dashed>Screenshot</mui-button>
+  </mui-menu>
+`;
+
 class StoryPrompt extends HTMLElement {
   constructor() {
     super();
@@ -66,15 +78,7 @@ class StoryPrompt extends HTMLElement {
 
 
             <mui-dropdown slot="actions" position="left" vertical-position="up" size="small">
-              <mui-button slot="action" variant="tertiary" icon-only size="small">
-                <mui-icon-add size="small"></mui-icon-add>
-              </mui-button>
-              <mui-menu>
-                <mui-button variant="tertiary" size='small'>Upload Photo</mui-button>
-                <mui-button variant="tertiary" size='small'>Take Photo</mui-button>
-                <mui-button variant="tertiary" size='small'>Upload File</mui-button>
-                <mui-button variant="tertiary" size='small'>Screenshot</mui-button>
-              </mui-menu>
+              ${attachmentActions}
             </mui-dropdown>
             <mui-action-toggle slot="actions">
               <mui-button context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">
@@ -135,12 +139,12 @@ class StoryPrompt extends HTMLElement {
           <mui-prompt id="promptInDialog" placeholder="Describe what you want to create..." enter-submit>
             <mui-dropdown slot="actions" position="left" vertical-position="up" size="small">
               <mui-button slot="action" variant="tertiary" icon-only size="small" aria-label="Add context">
-                <mui-icon-add size="small"></mui-icon-add>
+                <mui-icon-paperclip size="small"></mui-icon-paperclip>
               </mui-button>
               <mui-menu width="min(100%, 16rem)">
-                <mui-button size="small">Upload image</mui-button>
-                <mui-button size="small">Attach file</mui-button>
-                <mui-button size="small">Add from library</mui-button>
+                <mui-button size="small"><mui-icon-photo slot="before" size="x-small" aria-hidden="true"></mui-icon-photo>Upload image</mui-button>
+                <mui-button size="small"><mui-icon-paperclip slot="before" size="x-small" aria-hidden="true"></mui-icon-paperclip>Attach file</mui-button>
+                <mui-button size="small"><mui-icon-folder slot="before" size="x-small" aria-hidden="true"></mui-icon-folder>Add from library</mui-button>
               </mui-menu>
             </mui-dropdown>
             <mui-dropdown slot="actions" position="right" vertical-position="up" size="small">
@@ -227,15 +231,7 @@ class StoryPrompt extends HTMLElement {
           >
             <mui-h-stack slot="actions" space="var(--space-050)">
               <mui-dropdown position="right" vertical-position="up" size="small">
-                <mui-button slot="action" variant="tertiary" icon-only size="small">
-                  <mui-icon-add size="small"></mui-icon-add>
-                </mui-button>
-                <mui-menu>
-                  <mui-button variant="tertiary" size='small'>Upload Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Take Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Upload File</mui-button>
-                  <mui-button variant="tertiary" size='small'>Screenshot</mui-button>
-                </mui-menu>
+                ${attachmentActions}
               </mui-dropdown>
               <mui-action-toggle>
                 <mui-button context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">
@@ -328,15 +324,7 @@ class StoryPrompt extends HTMLElement {
           >
             <mui-h-stack slot="actions" space="var(--space-050)">
               <mui-dropdown position="right" vertical-position="up" size="small">
-                <mui-button slot="action" variant="tertiary" icon-only size="small">
-                  <mui-icon-add size="small"></mui-icon-add>
-                </mui-button>
-                <mui-menu>
-                  <mui-button variant="tertiary" size="small">Upload Photo</mui-button>
-                  <mui-button variant="tertiary" size="small">Take Photo</mui-button>
-                  <mui-button variant="tertiary" size="small">Upload File</mui-button>
-                  <mui-button variant="tertiary" size="small">Screenshot</mui-button>
-                </mui-menu>
+                ${attachmentActions}
               </mui-dropdown>
               <mui-action-toggle>
                 <mui-button context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">
@@ -392,15 +380,7 @@ class StoryPrompt extends HTMLElement {
           >
             <mui-h-stack slot="actions" space="var(--space-050)">
               <mui-dropdown position="right" vertical-position="up" size="small">
-                <mui-button slot="action" variant="tertiary" icon-only size="small">
-                  <mui-icon-add size="small"></mui-icon-add>
-                </mui-button>
-                <mui-menu>
-                  <mui-button variant="tertiary" size="small">Upload Photo</mui-button>
-                  <mui-button variant="tertiary" size="small">Take Photo</mui-button>
-                  <mui-button variant="tertiary" size="small">Upload File</mui-button>
-                  <mui-button variant="tertiary" size="small">Screenshot</mui-button>
-                </mui-menu>
+                ${attachmentActions}
               </mui-dropdown>
               <mui-action-toggle>
                 <mui-button context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">
@@ -497,15 +477,7 @@ class StoryPrompt extends HTMLElement {
           >
             <mui-h-stack slot="actions" space="var(--space-050)">
               <mui-dropdown position="right" vertical-position="up" size="small">
-                <mui-button slot="action" variant="tertiary" icon-only size="small">
-                  <mui-icon-add size="small"></mui-icon-add>
-                </mui-button>
-                <mui-menu>
-                  <mui-button variant="tertiary" size="small">Upload Photo</mui-button>
-                  <mui-button variant="tertiary" size="small">Take Photo</mui-button>
-                  <mui-button variant="tertiary" size="small">Upload File</mui-button>
-                  <mui-button variant="tertiary" size="small">Screenshot</mui-button>
-                </mui-menu>
+                ${attachmentActions}
               </mui-dropdown>
               <mui-action-toggle>
                 <mui-button context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">
@@ -558,15 +530,7 @@ class StoryPrompt extends HTMLElement {
           >
             <mui-h-stack slot="actions" space="var(--space-050)">
               <mui-dropdown position="right" vertical-position="up" size="small">
-                <mui-button slot="action" variant="tertiary" icon-only size="small">
-                  <mui-icon-add size="small"></mui-icon-add>
-                </mui-button>
-                <mui-menu>
-                  <mui-button variant="tertiary" size='small'>Upload Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Take Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Upload File</mui-button>
-                  <mui-button variant="tertiary" size='small'>Screenshot</mui-button>
-                </mui-menu>
+                ${attachmentActions}
               </mui-dropdown>
               <mui-action-toggle>
                 <mui-button context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">
@@ -620,15 +584,7 @@ class StoryPrompt extends HTMLElement {
           >
             <mui-h-stack slot="actions" space="var(--space-050)">
               <mui-dropdown position="right" vertical-position="up" size="small">
-                <mui-button slot="action" variant="tertiary" icon-only size="small">
-                  <mui-icon-add size="small"></mui-icon-add>
-                </mui-button>
-                <mui-menu>
-                  <mui-button variant="tertiary" size='small'>Upload Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Take Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Upload File</mui-button>
-                  <mui-button variant="tertiary" size='small'>Screenshot</mui-button>
-                </mui-menu>
+                ${attachmentActions}
               </mui-dropdown>
               <mui-action-toggle>
                 <mui-button context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">
@@ -748,15 +704,7 @@ class StoryPrompt extends HTMLElement {
             ></mui-preview-chip>
             <mui-h-stack slot="actions" space="var(--space-050)">
               <mui-dropdown position="right" vertical-position="up" size="small">
-                <mui-button slot="action" variant="tertiary" icon-only size="small">
-                  <mui-icon-add size="small"></mui-icon-add>
-                </mui-button>
-                <mui-menu>
-                  <mui-button variant="tertiary" size='small'>Upload Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Take Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Upload File</mui-button>
-                  <mui-button variant="tertiary" size='small'>Screenshot</mui-button>
-                </mui-menu>
+                ${attachmentActions}
               </mui-dropdown>
               <mui-action-toggle>
                 <mui-button context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">
@@ -942,15 +890,7 @@ class StoryPrompt extends HTMLElement {
             ></mui-preview-chip>
             <mui-h-stack slot="actions" space="var(--space-050)">
               <mui-dropdown position="right" vertical-position="up" size="small">
-                <mui-button slot="action" variant="tertiary" icon-only size="small">
-                  <mui-icon-add size="small"></mui-icon-add>
-                </mui-button>
-                <mui-menu>
-                  <mui-button variant="tertiary" size='small'>Upload Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Take Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Upload File</mui-button>
-                  <mui-button variant="tertiary" size='small'>Screenshot</mui-button>
-                </mui-menu>
+                ${attachmentActions}
               </mui-dropdown>
               <mui-action-toggle>
                 <mui-button context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">
@@ -1015,15 +955,7 @@ class StoryPrompt extends HTMLElement {
             ></mui-preview-chip>
             <mui-h-stack slot="actions" space="var(--space-050)">
               <mui-dropdown position="right" vertical-position="up" size="small">
-                <mui-button slot="action" variant="tertiary" icon-only size="small">
-                  <mui-icon-add size="small"></mui-icon-add>
-                </mui-button>
-                <mui-menu>
-                  <mui-button variant="tertiary" size='small'>Upload Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Take Photo</mui-button>
-                  <mui-button variant="tertiary" size='small'>Upload File</mui-button>
-                  <mui-button variant="tertiary" size='small'>Screenshot</mui-button>
-                </mui-menu>
+                ${attachmentActions}
               </mui-dropdown>
               <mui-action-toggle>
                 <mui-button context-toggle variant="tertiary" icon-only size="small" aria-label="Toggle context">

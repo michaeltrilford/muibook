@@ -1,3 +1,4 @@
+import resourceStyles from "../../css/resource-page.css?raw";
 import Image from "../../images/pages/react-wrapper.jpg";
 
 class ReactInputHelper extends HTMLElement {
@@ -8,10 +9,7 @@ class ReactInputHelper extends HTMLElement {
     const styles = /*css*/ `
       :host { display: block; }
 
-      .resource-page mui-code {
-        border-radius: var(--radius-200);
-        --code-background: var(--surface);
-      }
+      ${resourceStyles}
 
       .content-container {
         container-type: inline-size;

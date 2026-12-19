@@ -95,22 +95,14 @@ class storySlideFrame extends HTMLElement {
       <story-api-types tag="mui-slide-frame" title="Slide Frame"></story-api-types>
 
       <story-card id="default" title="${storyMeta["default"].title}" description="${storyMeta["default"].description}" usage="${storyMeta["default"].usage}">
-        <mui-slide-frame class="shell" slot="body" ratio="16:9" title="Quarterly Product Review" footer-text="Q1 snapshot: growth, adoption, and retention metrics." scroll>
-          <mui-badge slot="header" variant="neutral" size="small">Q1</mui-badge>
-          <mui-body slot="header-description" size="small" variant="secondary">Core metrics and roadmap outcomes.</mui-body>
-          ${quarterlyPageOne}
-          ${quarterlyPageTwo}
-        </mui-slide-frame>
-        <story-code-block slot="footer" scrollable>
-          &lt;mui-slide-frame ratio="16:9" title="Quarterly Product Review" footer-text="Q1 snapshot: growth, adoption, and retention metrics." scroll&gt;<br />
-          &nbsp;&nbsp;&lt;mui-badge slot="header" variant="neutral" size="small"&gt;Q1&lt;/mui-badge&gt;<br />
-          &nbsp;&nbsp;&lt;mui-body slot="header-description" size="small" variant="secondary"&gt;Core metrics and roadmap outcomes.&lt;/mui-body&gt;<br />
-          &nbsp;&nbsp;&lt;!-- Page 1 --&gt;<br />
-          &nbsp;&nbsp;&lt;mui-slide-section&gt;...&lt;/mui-slide-section&gt;<br />
-          &nbsp;&nbsp;&lt;!-- Page 2 --&gt;<br />
-          &nbsp;&nbsp;&lt;mui-slide-section&gt;...&lt;/mui-slide-section&gt;<br />
-          &lt;/mui-slide-frame&gt;
-        </story-code-block>
+        <mui-v-stack slot="body" alignx="stretch" space="var(--space-300)">
+          <mui-h-stack aligny="center" space="var(--space-200)">
+            <mui-switch id="reportMode" size="small" label="Scrollable report"></mui-switch>
+            <mui-body size="small">Scrollable report</mui-body>
+          </mui-h-stack>
+          <mui-slide-frame class="shell" ratio="16:9" padding="small"></mui-slide-frame>
+        </mui-v-stack>
+        <story-code-block slot="footer" scrollable></story-code-block>
       </story-card>
 
       <story-card id="header-hidden" title="${storyMeta["header-hidden"].title}" description="${storyMeta["header-hidden"].description}" usage="${storyMeta["header-hidden"].usage}">
@@ -208,6 +200,30 @@ class storySlideFrame extends HTMLElement {
       </story-template>
     `;
 
+    const example = this.shadowRoot.querySelector("#default");
+    const frame = example.querySelector("mui-slide-frame");
+    const toggle = example.querySelector("#reportMode");
+    const code = example.querySelector("story-code-block");
+    const summaries = [
+      '<mui-heading level="2" size="3">Q1 revenue grew 18.4%</mui-heading>',
+      '<mui-heading level="2" size="3">Q2 focus is faster onboarding</mui-heading>',
+    ];
+    const report = [quarterlyPageOne, quarterlyPageTwo];
+    const slides = summaries.map((text) => `<mui-slide-section>${text}</mui-slide-section>`);
+    const updateCode = () => {
+      const pages = toggle.checked ? report : slides;
+      code.textContent = `<mui-slide-frame ratio="${frame.getAttribute("ratio")}" padding="small"${toggle.checked ? " scroll" : ""}>
+  ${pages.map((page) => page.trim()).join("\n  ")}
+</mui-slide-frame>`;
+    };
+    const updateReport = () => {
+      frame.toggleAttribute("scroll", toggle.checked);
+      frame.innerHTML = (toggle.checked ? report : slides).join("");
+      updateCode();
+    };
+    toggle.addEventListener("change", updateReport);
+    frame.addEventListener("change", updateCode);
+    updateReport();
   }
 }
 

@@ -19,15 +19,15 @@ export const muiDocs: MuiDocs = {
       list: [
         "Use as a presentation shell and compose page content with existing components like Stack, Grid, Card, and Media.",
         "Prefer one <mui-slide-section> per page in the default slot for scalable composition.",
-        "Use ratio='16:9|4:3|1:1|3:2|9:16' (or any valid W:H string) for presentation formats.",
+        "Choose a positive W:H ratio such as 16:9, 4:3 or 297:210 for A4 landscape.",
         "Use title for built-in header text and footer-text for built-in footer copy.",
         "Section counter is built into the footer and updates with active-section.",
         "Use slot='header-after' and slot='footer-after' for trailing actions.",
         "Use slot='header-description' for secondary lines.",
-        "Use variant='default|plain' to control frame chrome.",
-        "Use scroll to opt into surface scrolling when content exceeds the frame.",
+        "Use variant='default|plain|ghost' to control frame chrome.",
+        "Keep slides short enough to fit the chosen ratio. Add scroll for longer content, including in fullscreen.",
         "When multiple sections exist, users can navigate with Left/Right arrows.",
-        "In present mode, press Esc to exit quickly.",
+        "Call enterFullscreen() from a user action. It returns a promise that resolves to false if the browser refuses the request.",
         "Use header/footer slots for frame-level controls, metadata, or actions.",
       ],
     },
@@ -35,7 +35,7 @@ export const muiDocs: MuiDocs = {
       designerList: [""],
       engineerList: [
         "The surface is focusable in present mode and supports keyboard section navigation with Left/Right arrows.",
-        "Esc exits present mode.",
+        "Escape exits fullscreen. In a focused presentation, Escape exits present mode.",
         "Expose external controls for next/previous actions when building guided presentation flows.",
       ],
     },
@@ -58,10 +58,10 @@ export const muiDocs: MuiDocs = {
         {
           "key": "default",
           "title": "Default",
-          "description": "Presents a navigable sequence of slide sections.",
+          "description": "Switch between a short slide deck and a scrollable quarterly report. Try both in fullscreen.",
           "list": [
-            "Each mui-slide-section in the default slot is a slide section/page.",
-            "Use one mui-slide-section per page for clean composition.",
+            "The frame preserves the selected ratio. The slide content stays at its authored size.",
+            "Focus the slide and use Left and Right to change sections. In a scrollable report, Up and Down scroll the page.",
             "Use active-section (0-based) to control which page is visible."
           ]
         },

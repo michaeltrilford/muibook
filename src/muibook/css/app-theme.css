@@ -10,6 +10,8 @@
 
 /* Strength is a position on the dynamic scale, independent of legacy step names. */
 html[data-theme] {
+  --app-resource-code-background: var(--code-background);
+  --app-story-code-background: var(--code-background-surface);
   --app-demo-background: --colour(var(--grey), 105);
 }
 
@@ -104,11 +106,27 @@ html:is([data-brand="mui"], [data-brand="custom"])[data-theme="dark"] {
   --app-story-tab-bar-background: var(--app-rail-background);
 }
 
+/* The default storefront follows the same depth order as the package. */
+html[data-brand="mui"][data-theme] {
+  --app-contrast-positive: var(--progress-bar-background-positive);
+  --app-navbar-section-chevron: var(--text-color-secondary);
+  --app-container-surface: var(--surface);
+  --app-navbar-surface: var(--surface-elevated-100);
+  --app-navbar-surface-100: var(--surface-recessed-50);
+  --app-navbar-surface-opacity: color-mix(in oklab, var(--app-navbar-surface) 90%, transparent);
+  --app-story-card: var(--surface-elevated-100);
+  --app-story-canvas-100: var(--surface-recessed-100);
+  --app-rail-background: var(--surface-recessed-50);
+  --app-story-tab-bar-background: var(--tab-background);
+  --app-story-tab-bar-background-active: var(--tab-background-active);
+}
+
 /* =============================================================================== */
 /*   Theme Storefront: JAL                                                         */
 /*   Component theme alignment across storefront                                   */
 /* =============================================================================== */
 html[data-brand="jal"][data-theme="light"] {
+  --app-resource-code-background: var(--surface);
   --app-story-tab-bar-background-active: var(--tab-background-active);
   --app-logo-color: --colour(var(--red), 450);
   --app-heading-color: var(--heading-text-color);
@@ -227,6 +245,7 @@ html[data-brand="ana"][data-theme="dark"] {
 /*   Component theme alignment across storefront                                   */
 /* =============================================================================== */
 html[data-brand="sensei"][data-theme="light"] {
+  --app-resource-code-background: var(--surface);
   --app-logo-color: var(--heading-text-color);
   --app-heading-color: var(--heading-text-color);
   --app-nav-accent: var(--text-color);
@@ -256,6 +275,7 @@ html[data-brand="sensei"][data-theme="light"] {
 }
 
 html[data-brand="sensei"][data-theme="dark"] {
+  --app-resource-code-background: var(--surface);
   --app-logo-color: var(--green);
   --app-heading-color: var(--tab-text-color);
   --app-nav-accent: var(--tab-text-color);
@@ -288,13 +308,17 @@ html[data-brand="sensei"][data-theme="dark"] {
 /*   Theme Storefront: PAPERCLIP                                                   */
 /*   Component theme alignment across storefront                                   */
 /* =============================================================================== */
+/* Paperclip uses a dedicated code tint because its elevation levels are flat. */
+html[data-brand="paperclip"][data-theme] {
+  --app-story-code-background: var(--code-background);
+}
+
 html[data-brand="paperclip"][data-theme="light"] {
   --app-logo-color: var(--blue);
   --app-heading-color: var(--blue);
   --app-nav-accent: var(--blue);
   --app-story-snippet-code-bg: var(--blue);
   --app-story-snippet-code-text: var(--white);
-  --app-story-code-text: var(--white);
   --app-container-surface: var(--white);
   --app-navbar-surface-opacity: var(--surface);
   --app-navbar-surface: var(--white);
@@ -311,7 +335,6 @@ html[data-brand="paperclip"][data-theme="light"] {
   --app-story-type-header-background: var(--surface);
   --app-navbar-section-chevron: --colour(var(--blue), 565);
   --app-faux-container-background: var(--white);
-  --app-story-code-text: var(--blue);
   --app-avatar-background: --colour(var(--blue), 630);
   --app-story-wallet-card: var(--white);
   --app-illustration-background-inverse: var(--blue);
@@ -331,7 +354,6 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --app-nav-accent: var(--white);
   --app-story-snippet-code-bg: --colour(var(--blue), 630);
   --app-story-snippet-code-text: var(--white);
-  --app-story-code-text: var(--white);
   --app-container-surface: var(--blue);
   --app-navbar-surface-opacity: var(--surface);
   --app-navbar-surface: var(--blue);
@@ -348,7 +370,6 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --app-story-type-header-background: var(--surface);
   --app-navbar-section-chevron: var(--white);
   --app-faux-container-background: var(--blue);
-  --app-story-code-text: var(--white);
   --app-avatar-background: --colour(var(--blue), 761);
   --app-story-wallet-card: var(--blue);
   --app-illustration-background-inverse: var(--white);

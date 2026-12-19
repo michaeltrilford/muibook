@@ -96,7 +96,7 @@ class StoryHint extends HTMLElement {
         <mui-v-stack slot="body" space="var(--space-200)" style="padding: var(--space-400);">
           <mui-hint placement="top" disable-on-touch>
             <mui-button slot="trigger" size="small" icon-only variant="tertiary" aria-label="Download">
-              <mui-icon-down-arrow-circle size="small"></mui-icon-down-arrow-circle>
+              <mui-icon-download size="small"></mui-icon-download>
             </mui-button>
             Download
           </mui-hint>
@@ -106,7 +106,7 @@ class StoryHint extends HTMLElement {
           <br />
           &nbsp;&nbsp;&lt;mui-button slot="trigger" size="small" icon-only variant="tertiary" aria-label="Download"&gt;
           <br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-down-arrow-circle size="small"&gt;&lt;/mui-icon-down-arrow-circle&gt;
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-download size="small"&gt;&lt;/mui-icon-download&gt;
           <br />
           &nbsp;&nbsp;&lt;/mui-button&gt;
           <br />

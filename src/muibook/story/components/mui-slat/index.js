@@ -296,7 +296,7 @@ class storySlat extends HTMLElement {
           <mui-slat slot="body" variant="row">
 
             <mui-avatar slot="accessory" size="medium" label="Espresso & Muffin Bar">
-              <mui-icon-left-sidebar></mui-icon-left-sidebar>
+              <mui-icon-credit-card></mui-icon-credit-card>
             </mui-avatar>
 
             <mui-v-stack slot="start" space="0">
@@ -317,7 +317,7 @@ class storySlat extends HTMLElement {
             <br />
             &nbsp;&nbsp;&lt;mui-avatar slot="accessory"&gt;
             <br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-left-sidebar size="small"&gt;&lt;/mui-icon-left-sidebar&gt;
+            &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-credit-card size="small"&gt;&lt;/mui-icon-credit-card&gt;
             <br />
             &nbsp;&nbsp;&lt;/mui-avatar&gt;
             <br />
@@ -350,7 +350,7 @@ class storySlat extends HTMLElement {
 
             <mui-slat variant="action">
               <mui-avatar slot="accessory" size="small" label="Espresso & Muffin Bar" background="neutral">
-                <mui-icon-left-sidebar size="small"></mui-icon-left-sidebar>
+                <mui-icon-credit-card size="small"></mui-icon-credit-card>
               </mui-avatar>
               <mui-v-stack slot="start" space="0">
                 <mui-body size="medium" weight="bold">Espresso & Muffin Bar</mui-body>
@@ -378,7 +378,7 @@ class storySlat extends HTMLElement {
                   </mui-slat>
                   <mui-slat variant="action" size="medium">
                     <mui-avatar slot="accessory" size="small" label="Espresso & Muffin Bar" background="neutral">
-                      <mui-icon-left-sidebar size="small"></mui-icon-left-sidebar>
+                      <mui-icon-credit-card size="small"></mui-icon-credit-card>
                     </mui-avatar>
                     <mui-v-stack  slot="start" space="0">
                       <mui-body size="medium" weight="bold">Espresso & Muffin Bar</mui-body>
@@ -401,7 +401,7 @@ class storySlat extends HTMLElement {
                 <mui-v-stack space="var(--space-000)">
                   <mui-slat variant="action" size="x-small" radius="none">
                     <mui-avatar slot="accessory" size="small" label="Espresso & Muffin Bar" background="attention">
-                      <mui-icon-left-sidebar size="small"></mui-icon-left-sidebar>
+                      <mui-icon-credit-card size="small"></mui-icon-credit-card>
                     </mui-avatar>
                     <mui-v-stack slot="start" space="0">
                       <mui-body size="medium" weight="bold">Espresso & Muffin Bar</mui-body>
@@ -420,7 +420,7 @@ class storySlat extends HTMLElement {
             <br />
             &nbsp;&nbsp;&lt;mui-slat variant="action"&gt;<br /><br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-avatar slot="accessory"&gt;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-left-sidebar size="small"&gt;&lt;/mui-icon-left-sidebar&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-credit-card size="small"&gt;&lt;/mui-icon-credit-card&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-avatar&gt;<br /><br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-v-stack slot="start" space="0"&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-body size="medium" weight="bold"&gt;Espresso &amp; Muffin Bar&lt;/mui-body&gt;<br />
@@ -451,7 +451,7 @@ class storySlat extends HTMLElement {
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-slat&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-slat variant=&quot;action&quot; size=&quot;medium&quot;&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-avatar slot=&quot;accessory&quot;&gt;<br>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-left-sidebar size=&quot;small&quot;&gt;&lt;/mui-icon-left-sidebar&gt;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-credit-card size=&quot;small&quot;&gt;&lt;/mui-icon-credit-card&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-avatar&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-v-stack slot=&quot;start&quot; space=&quot;0&quot;&gt;<br>
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-body size=&quot;medium&quot; weight=&quot;bold&quot;&gt;Espresso &amp; Muffin Bar&lt;/mui-body&gt;<br>
@@ -477,7 +477,7 @@ class storySlat extends HTMLElement {
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-v-stack space="var(--space-000)"&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-slat variant="action" size="x-small" radius="none"&gt;<br /><br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-avatar slot="accessory"&gt;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-left-sidebar size="small"&gt;&lt;/mui-icon-left-sidebar&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-credit-card size="small"&gt;&lt;/mui-icon-credit-card&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-avatar&gt;<br /><br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-v-stack slot="start" space="0"&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-body size="medium" weight="bold"&gt;Espresso &amp; Muffin Bar&lt;/mui-body&gt;<br />

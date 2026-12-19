@@ -119,19 +119,19 @@ class CompAgentChat extends HTMLElement {
             <mui-chip context-chip dismiss size="small" hidden>Web</mui-chip>
           </mui-action-toggle>
 
-          <mui-button slot="actions" variant="tertiary" size="small" aria-label="Attach files">
-            <mui-icon-add size="small"></mui-icon-add>
+          <mui-button slot="actions" variant="tertiary" size="small" icon-only aria-label="Attach files">
+            <mui-icon-paperclip size="small"></mui-icon-paperclip>
           </mui-button>
         `
             : /*html*/ `
           <mui-dropdown slot="actions" position="left" vertical-position="up" size="small">
             <mui-button slot="action" variant="tertiary" icon-only size="small" aria-label="Attach context">
-              <mui-icon-add size="small"></mui-icon-add>
+              <mui-icon-paperclip size="small"></mui-icon-paperclip>
             </mui-button>
             <mui-menu>
-              <mui-button variant="tertiary" size="small">Attach File</mui-button>
-              <mui-button variant="tertiary" size="small">Add Screenshot</mui-button>
-              <mui-button variant="tertiary" size="small">Paste JSON</mui-button>
+              <mui-button variant="tertiary" size="small"><mui-icon-paperclip slot="before" size="x-small" aria-hidden="true"></mui-icon-paperclip>Attach File</mui-button>
+              <mui-button variant="tertiary" size="small"><mui-icon-photo slot="before" size="x-small" aria-hidden="true"></mui-icon-photo>Add Screenshot</mui-button>
+              <mui-button variant="tertiary" size="small"><mui-icon-document slot="before" size="x-small" aria-hidden="true"></mui-icon-document>Paste JSON</mui-button>
             </mui-menu>
           </mui-dropdown>
 

@@ -1,6 +1,16 @@
 // vite.config.ts
 import { defineConfig } from "vite";
 import path from "path";
+import { exports as packageExports } from "./package.json";
+
+const iconEntries = Object.fromEntries(
+  Object.keys(packageExports)
+    .filter((key) => key.startsWith("./mui-icons/"))
+    .map((key) => {
+      const entry = `components/${key.slice(2)}`;
+      return [entry, path.resolve(__dirname, `src/${entry}.ts`)];
+    }),
+);
 
 export default defineConfig({
   server: {
@@ -89,105 +99,7 @@ export default defineConfig({
         "components/mui-icons": path.resolve(__dirname, "src/components/mui-icons"),
         "components/mui-illustrations": path.resolve(__dirname, "src/components/mui-illustrations"),
         "components/mui-illustrations/trash": path.resolve(__dirname, "src/components/mui-illustrations/trash.ts"),
-        "components/mui-icons/ai": path.resolve(__dirname, "src/components/mui-icons/ai.ts"),
-        "components/mui-icons/accessibility": path.resolve(__dirname, "src/components/mui-icons/accessibility.ts"),
-        "components/mui-icons/attention": path.resolve(__dirname, "src/components/mui-icons/attention.ts"),
-        "components/mui-icons/exclamationmark": path.resolve(__dirname, "src/components/mui-icons/exclamationmark.ts"),
-        "components/mui-icons/add": path.resolve(__dirname, "src/components/mui-icons/add.ts"),
-        "components/mui-icons/check": path.resolve(__dirname, "src/components/mui-icons/check.ts"),
-        "components/mui-icons/close": path.resolve(__dirname, "src/components/mui-icons/close.ts"),
-        "components/mui-icons/calendar": path.resolve(__dirname, "src/components/mui-icons/calendar.ts"),
-        "components/mui-icons/down-chevron": path.resolve(__dirname, "src/components/mui-icons/down-chevron.ts"),
-        "components/mui-icons/globe": path.resolve(__dirname, "src/components/mui-icons/globe.ts"),
-        "components/mui-icons/grid": path.resolve(__dirname, "src/components/mui-icons/grid.ts"),
-        "components/mui-icons/info": path.resolve(__dirname, "src/components/mui-icons/info.ts"),
-        "components/mui-icons/left-arrow": path.resolve(__dirname, "src/components/mui-icons/left-arrow.ts"),
-        "components/mui-icons/left-sidebar": path.resolve(__dirname, "src/components/mui-icons/left-sidebar.ts"),
-        "components/mui-icons/left-chevron": path.resolve(__dirname, "src/components/mui-icons/left-chevron.ts"),
-        "components/mui-icons/menu": path.resolve(__dirname, "src/components/mui-icons/menu.ts"),
-        "components/mui-icons/message": path.resolve(__dirname, "src/components/mui-icons/message.ts"),
-        "components/mui-icons/moon": path.resolve(__dirname, "src/components/mui-icons/moon.ts"),
-        "components/mui-icons/notification": path.resolve(__dirname, "src/components/mui-icons/notification.ts"),
-        "components/mui-icons/right-chevron": path.resolve(__dirname, "src/components/mui-icons/right-chevron.ts"),
-        "components/mui-icons/spinner": path.resolve(__dirname, "src/components/mui-icons/spinner.ts"),
-        "components/mui-icons/stop": path.resolve(__dirname, "src/components/mui-icons/stop.ts"),
-        "components/mui-icons/subtract": path.resolve(__dirname, "src/components/mui-icons/subtract.ts"),
-        "components/mui-icons/sun": path.resolve(__dirname, "src/components/mui-icons/sun.ts"),
-        "components/mui-icons/toggle": path.resolve(__dirname, "src/components/mui-icons/toggle.ts"),
-        "components/mui-icons/up-arrow": path.resolve(__dirname, "src/components/mui-icons/up-arrow.ts"),
-        "components/mui-icons/up-chevron": path.resolve(__dirname, "src/components/mui-icons/up-chevron.ts"),
-        "components/mui-icons/warning": path.resolve(__dirname, "src/components/mui-icons/warning.ts"),
-        "components/mui-icons/down-arrow-circle": path.resolve(
-          __dirname,
-          "src/components/mui-icons/down-arrow-circle.ts",
-        ),
-        "components/mui-icons/ellipsis": path.resolve(__dirname, "src/components/mui-icons/ellipsis.ts"),
-        "components/mui-icons/gear": path.resolve(__dirname, "src/components/mui-icons/gear.ts"),
-        "components/mui-icons/translate": path.resolve(__dirname, "src/components/mui-icons/translate.ts"),
-        "components/mui-icons/home": path.resolve(__dirname, "src/components/mui-icons/home.ts"),
-        "components/mui-icons/play-stack": path.resolve(__dirname, "src/components/mui-icons/play-stack.ts"),
-        "components/mui-icons/game-controller": path.resolve(__dirname, "src/components/mui-icons/game-controller.ts"),
-        "components/mui-icons/movie-clapper": path.resolve(__dirname, "src/components/mui-icons/movie-clapper.ts"),
-        "components/mui-icons/music-microphone": path.resolve(
-          __dirname,
-          "src/components/mui-icons/music-microphone.ts",
-        ),
-        "components/mui-icons/music-quarter-note": path.resolve(
-          __dirname,
-          "src/components/mui-icons/music-quarter-note.ts",
-        ),
-        "components/mui-icons/play-rectangle": path.resolve(__dirname, "src/components/mui-icons/play-rectangle.ts"),
-        "components/mui-icons/list-and-film": path.resolve(__dirname, "src/components/mui-icons/list-and-film.ts"),
-        "components/mui-icons/search": path.resolve(__dirname, "src/components/mui-icons/search.ts"),
-        "components/mui-icons/checkmark": path.resolve(__dirname, "src/components/mui-icons/checkmark.ts"),
-        "components/mui-icons/rectangle-media-text": path.resolve(
-          __dirname,
-          "src/components/mui-icons/rectangle-media-text.ts",
-        ),
-        "components/mui-icons/rectangle": path.resolve(__dirname, "src/components/mui-icons/rectangle.ts"),
-        "components/mui-icons/rectangle-dashed": path.resolve(
-          __dirname,
-          "src/components/mui-icons/rectangle-dashed.ts",
-        ),
-        "components/mui-icons/fullscreen": path.resolve(__dirname, "src/components/mui-icons/fullscreen.ts"),
-        "components/mui-icons/rectangle-left-drawer": path.resolve(
-          __dirname,
-          "src/components/mui-icons/rectangle-left-drawer.ts",
-        ),
-        "components/mui-icons/rectangle-right-drawer": path.resolve(
-          __dirname,
-          "src/components/mui-icons/rectangle-right-drawer.ts",
-        ),
-        "components/mui-icons/panel": path.resolve(__dirname, "src/components/mui-icons/panel.ts"),
-        "components/mui-icons/pause": path.resolve(__dirname, "src/components/mui-icons/pause.ts"),
-        "components/mui-icons/picture-in-picture": path.resolve(
-          __dirname,
-          "src/components/mui-icons/picture-in-picture.ts",
-        ),
-        "components/mui-icons/play-fill": path.resolve(__dirname, "src/components/mui-icons/play-fill.ts"),
-        "components/mui-icons/reload": path.resolve(__dirname, "src/components/mui-icons/reload.ts"),
-        "components/mui-icons/speaker-mute": path.resolve(__dirname, "src/components/mui-icons/speaker-mute.ts"),
-        "components/mui-icons/speaker-one-wave": path.resolve(
-          __dirname,
-          "src/components/mui-icons/speaker-one-wave.ts",
-        ),
-        "components/mui-icons/speaker-two-wave": path.resolve(
-          __dirname,
-          "src/components/mui-icons/speaker-two-wave.ts",
-        ),
-        "components/mui-icons/stop-fill": path.resolve(__dirname, "src/components/mui-icons/stop-fill.ts"),
-        "components/mui-icons/pin": path.resolve(__dirname, "src/components/mui-icons/pin.ts"),
-        "components/mui-icons/pin-slash": path.resolve(__dirname, "src/components/mui-icons/pin-slash.ts"),
-        "components/mui-icons/text-below-folder": path.resolve(
-          __dirname,
-          "src/components/mui-icons/text-below-folder.ts",
-        ),
-        "components/mui-icons/vertical-ellipsis": path.resolve(
-          __dirname,
-          "src/components/mui-icons/vertical-ellipsis.ts",
-        ),
-        "components/mui-icons/timer": path.resolve(__dirname, "src/components/mui-icons/timer.ts"),
-        "components/mui-icons/copy": path.resolve(__dirname, "src/components/mui-icons/copy.ts"),
+        ...iconEntries,
         // AVATAR
         "components/mui-avatar": path.resolve(__dirname, "src/components/mui-avatar"),
         "components/mui-avatar-group": path.resolve(__dirname, "src/components/mui-avatar-group"),

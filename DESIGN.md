@@ -188,6 +188,8 @@ Body colour variants change meaning, not size or weight.
 
 ### Surface
 
+Card defaults to a bordered surface. Use `surface="elevated"` for a highlighted edge and drop shadow or `surface="recessed"` for an inset shadow and lower highlight. Each nested card sets its own `surface-level` (50, 100, 200 or 300, default 100). The level changes the fill. The theme controls the shadows with `--surface-elevated-shadow` and `--surface-recessed-shadow`.
+
 | Semantic token | Light | Dark | Use |
 | --- | --- | --- | --- |
 | `--surface` | `--grey-200` | `--grey-1100` | Base page |
@@ -217,6 +219,8 @@ Body colour variants change meaning, not size or weight.
 Prefer surface contrast and borders before shadow.
 
 ### Feedback
+
+Alert and Message accept `start-accent="solid"` or `start-accent="pattern"` before the icon. The variant supplies the ink and pattern. Keep status information in the text. Omit the attribute to inherit the theme pattern width (`--feedback-start-accent-width`, normally 0px, 14px in Paperclip). Explicit `none` suppresses it. Alert keeps its status icon and offers `layout="stacked"` for a separate label line. Message keeps its heading and optional custom icon.
 
 The value order below is background / border / text.
 

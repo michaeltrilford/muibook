@@ -20,6 +20,7 @@ export const muiDocs: MuiDocs = {
     website: ["https://muibook.com/alert"],
     usage: {
       list: [
+        "Keep the status icon tied to the variant. Use layout=stacked for a separate label line. The optional start-accent appears before the icon. Keep the status clear in the copy.",
         "Success: Confirm completed actions such as form submissions, data saves, or task completion.",
         "Info: For sharing new features, updates, contextual tips, or non-urgent system statuses.",
         "Warning: Alert users to unsaved changes, deprecated features, or risky actions.",
@@ -84,6 +85,12 @@ export const muiDocs: MuiDocs = {
 
     stories: {
       items: [
+        {
+          key: "appearance",
+          title: "Alert layout and accent",
+          description: "Try an inline or stacked label with a solid or patterned leading strip.",
+          list: ["Choose Theme to inherit the brand treatment or None to hide it."],
+        },
         { key: "success", title: "Success", description: "Confirms that an operation completed successfully.", list: ["Use for completed submissions, saves, or tasks.", "Keep the message specific to the completed action."] },
         { key: "info", title: "Info", description: "Provides helpful, non-critical information or updates.", list: ["Use for contextual updates, tips, and non-urgent system information.", "Avoid using Info for content that does not need feedback emphasis."] },
         { key: "warning", title: "Warning", description: "Highlights a potential issue or consequence that requires caution.", list: ["Use for unsaved changes, upcoming changes, or risky actions.", "Explain what users can do to avoid the consequence."] },

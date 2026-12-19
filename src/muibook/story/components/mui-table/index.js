@@ -1,5 +1,22 @@
 import { getComponentDocs } from "../../../utils/story-data";
 
+const rowActions = (name, size) => {
+  const menuSize = size === "xx-small" ? "x-small" : size;
+  const iconSize = menuSize === "x-small" ? "xx-small" : "x-small";
+  return /*html*/ `<mui-dropdown position="right" size="${menuSize}">
+  <mui-button slot="action" variant="tertiary" size="${size}" icon-only aria-label="Actions for ${name}">
+    <mui-icon-ellipsis size="${menuSize}"></mui-icon-ellipsis>
+  </mui-button>
+  <mui-menu>
+    <mui-button><mui-icon-pencil slot="before" size="${iconSize}" aria-hidden="true"></mui-icon-pencil>Edit</mui-button>
+    <mui-button><mui-icon-archive-box slot="before" size="${iconSize}" aria-hidden="true"></mui-icon-archive-box>Archive</mui-button>
+  </mui-menu>
+</mui-dropdown>`;
+};
+
+const rowActionsCode = (name, size) => rowActions(name, size)
+  .replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("  ", "&nbsp;&nbsp;").replaceAll("\n", "<br />");
+
 class storyTable extends HTMLElement {
   constructor() {
     super();
@@ -346,26 +363,14 @@ class storyTable extends HTMLElement {
                     <mui-cell>Whalen</mui-cell>
                     <mui-cell>$1,100.00</mui-cell>
                     <mui-cell action>
-                      <mui-dropdown position="right" size="x-small">
-                        <mui-button slot="action" variant="tertiary" size="xx-small" icon-only><mui-icon-ellipsis size="x-small"></mui-icon-ellipsis></mui-button>
-                        <mui-menu>
-                          <mui-button size="xx-small">Edit</mui-button>
-                          <mui-button size="xx-small">Archive</mui-button>
-                        </mui-menu>
-                      </mui-dropdown>
+                      ${rowActions("Whalen", "xx-small")}
                     </mui-cell>
                   </mui-row>
                   <mui-row columns="${Columns_Action}">
                     <mui-cell>Peters</mui-cell>
                     <mui-cell>$2,350.00</mui-cell>
                     <mui-cell action>
-                      <mui-dropdown position="right" size="x-small">
-                        <mui-button slot="action" variant="tertiary" size="xx-small" icon-only><mui-icon-ellipsis size="x-small"></mui-icon-ellipsis></mui-button>
-                        <mui-menu>
-                          <mui-button size="xx-small">Edit</mui-button>
-                          <mui-button size="xx-small">Archive</mui-button>
-                        </mui-menu>
-                      </mui-dropdown>
+                      ${rowActions("Peters", "xx-small")}
                     </mui-cell>
                   </mui-row>
                 </mui-row-group>
@@ -379,16 +384,7 @@ class storyTable extends HTMLElement {
               &nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br />
               &nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br />
               &nbsp;&nbsp;&lt;mui-cell action&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-dropdown size=&quot;x-small&quot; position="right"&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button slot="action" variant="tertiary" size="xx-small" icon-only&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-ellipsis size="x-small"&gt;&lt;/mui-icon-ellipsis&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-button&gt;<br /><br />
-          &nbsp;&nbsp;&lt;mui-menu&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button size="xx-small"&gt;Edit&lt;/mui-button&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button size="xx-small"&gt;Archive&lt;/mui-button&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;
-          &nbsp;&nbsp;&lt;/mui-menu&gt;<br />
-          &lt;/mui-dropdown&gt;<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;${rowActionsCode("Whalen", "xx-small")}<br />
               &nbsp;&nbsp;&lt;/mui-cell&gt;<br />
               &lt;/mui-row&gt;<br />
               &lt;/mui-table&gt;
@@ -410,26 +406,14 @@ class storyTable extends HTMLElement {
                     <mui-cell>Whalen</mui-cell>
                     <mui-cell>$1,100.00</mui-cell>
                     <mui-cell action>
-                      <mui-dropdown position="right" size="x-small">
-                        <mui-button slot="action" variant="tertiary" size="x-small" icon-only><mui-icon-ellipsis size="x-small"></mui-icon-ellipsis></mui-button>
-                        <mui-menu>
-                          <mui-button size="x-small">Edit</mui-button>
-                          <mui-button size="x-small">Archive</mui-button>
-                        </mui-menu>
-                      </mui-dropdown>
+                      ${rowActions("Whalen", "x-small")}
                     </mui-cell>
                   </mui-row>
                   <mui-row columns="${Columns_Action}">
                     <mui-cell>Peters</mui-cell>
                     <mui-cell>$2,350.00</mui-cell>
                     <mui-cell action>
-                      <mui-dropdown position="right" size="x-small">
-                        <mui-button slot="action" variant="tertiary" size="x-small" icon-only><mui-icon-ellipsis size="x-small"></mui-icon-ellipsis></mui-button>
-                        <mui-menu>
-                          <mui-button size="x-small">Edit</mui-button>
-                          <mui-button size="x-small">Archive</mui-button>
-                        </mui-menu>
-                      </mui-dropdown>
+                      ${rowActions("Peters", "x-small")}
                     </mui-cell>
                   </mui-row>
                 </mui-row-group>
@@ -443,16 +427,7 @@ class storyTable extends HTMLElement {
               &nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br />
               &nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br />
               &nbsp;&nbsp;&lt;mui-cell action&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-dropdown size=&quot;x-small&quot; position="right"&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button slot="action" variant="tertiary" size="x-small" icon-only&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-ellipsis size="x-small"&gt;&lt;/mui-icon-ellipsis&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-button&gt;<br /><br />
-          &nbsp;&nbsp;&lt;mui-menu&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button size="x-small"&gt;Edit&lt;/mui-button&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button size="x-small"&gt;Archive&lt;/mui-button&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;
-          &nbsp;&nbsp;&lt;/mui-menu&gt;<br />
-          &lt;/mui-dropdown&gt;<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;${rowActionsCode("Whalen", "x-small")}<br />
               &nbsp;&nbsp;&lt;/mui-cell&gt;<br />
               &lt;/mui-row&gt;<br />
               &lt;/mui-table&gt;
@@ -474,26 +449,14 @@ class storyTable extends HTMLElement {
                     <mui-cell>Whalen</mui-cell>
                     <mui-cell>$1,100.00</mui-cell>
                     <mui-cell action>
-                      <mui-dropdown position="right" size="small">
-                        <mui-button slot="action" variant="tertiary" size="small" icon-only><mui-icon-ellipsis size="small"></mui-icon-ellipsis></mui-button>
-                        <mui-menu>
-                          <mui-button size="small">Edit</mui-button>
-                          <mui-button size="small">Archive</mui-button>
-                        </mui-menu>
-                      </mui-dropdown>
+                      ${rowActions("Whalen", "small")}
                     </mui-cell>
                   </mui-row>
                   <mui-row columns="${Columns_Action}">
                     <mui-cell>Peters</mui-cell>
                     <mui-cell>$2,350.00</mui-cell>
                     <mui-cell action>
-                      <mui-dropdown position="right" size="small">
-                        <mui-button slot="action" variant="tertiary" size="small" icon-only><mui-icon-ellipsis size="small"></mui-icon-ellipsis></mui-button>
-                        <mui-menu>
-                          <mui-button size="small">Edit</mui-button>
-                          <mui-button size="small">Archive</mui-button>
-                        </mui-menu>
-                      </mui-dropdown>
+                      ${rowActions("Peters", "small")}
                     </mui-cell>
                   </mui-row>
                 </mui-row-group>
@@ -507,16 +470,7 @@ class storyTable extends HTMLElement {
               &nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br />
               &nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br />
               &nbsp;&nbsp;&lt;mui-cell action&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-dropdown size=&quot;small&quot; position="right"&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button slot="action" variant="tertiary" size="small" icon-only&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-ellipsis size="small"&gt;&lt;/mui-icon-ellipsis&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-button&gt;<br /><br />
-          &nbsp;&nbsp;&lt;mui-menu&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button size="small"&gt;Edit&lt;/mui-button&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button size="small"&gt;Archive&lt;/mui-button&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;
-          &nbsp;&nbsp;&lt;/mui-menu&gt;<br />
-          &lt;/mui-dropdown&gt;<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;${rowActionsCode("Whalen", "small")}<br />
               &nbsp;&nbsp;&lt;/mui-cell&gt;<br />
               &lt;/mui-row&gt;<br />
               &lt;/mui-table&gt;
@@ -538,26 +492,14 @@ class storyTable extends HTMLElement {
                     <mui-cell>Whalen</mui-cell>
                     <mui-cell>$1,100.00</mui-cell>
                     <mui-cell action>
-                      <mui-dropdown position="right" size="medium">
-                        <mui-button slot="action" variant="tertiary" size="medium" icon-only><mui-icon-ellipsis size="medium"></mui-icon-ellipsis></mui-button>
-                        <mui-menu>
-                          <mui-button size="medium">Edit</mui-button>
-                          <mui-button size="medium">Archive</mui-button>
-                        </mui-menu>
-                      </mui-dropdown>
+                      ${rowActions("Whalen", "medium")}
                     </mui-cell>
                   </mui-row>
                   <mui-row columns="${Columns_Action}">
                     <mui-cell>Peters</mui-cell>
                     <mui-cell>$2,350.00</mui-cell>
                     <mui-cell action>
-                      <mui-dropdown position="right" size="medium">
-                        <mui-button slot="action" variant="tertiary" size="medium" icon-only><mui-icon-ellipsis size="medium"></mui-icon-ellipsis></mui-button>
-                        <mui-menu>
-                          <mui-button size="medium">Edit</mui-button>
-                          <mui-button size="medium">Archive</mui-button>
-                        </mui-menu>
-                      </mui-dropdown>
+                      ${rowActions("Peters", "medium")}
                     </mui-cell>
                   </mui-row>
                 </mui-row-group>
@@ -571,16 +513,7 @@ class storyTable extends HTMLElement {
               &nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br />
               &nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br />
               &nbsp;&nbsp;&lt;mui-cell action&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-dropdown size=&quot;medium&quot; position="right"&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button slot="action" variant="tertiary" size="medium" icon-only&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-ellipsis size="medium"&gt;&lt;/mui-icon-ellipsis&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-button&gt;<br /><br />
-          &nbsp;&nbsp;&lt;mui-menu&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button size="medium"&gt;Edit&lt;/mui-button&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button size="medium"&gt;Archive&lt;/mui-button&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;
-          &nbsp;&nbsp;&lt;/mui-menu&gt;<br />
-          &lt;/mui-dropdown&gt;<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;${rowActionsCode("Whalen", "medium")}<br />
               &nbsp;&nbsp;&lt;/mui-cell&gt;<br />
               &lt;/mui-row&gt;<br />
               &lt;/mui-table&gt;
@@ -602,26 +535,14 @@ class storyTable extends HTMLElement {
                     <mui-cell>Whalen</mui-cell>
                     <mui-cell>$1,100.00</mui-cell>
                     <mui-cell action>
-                      <mui-dropdown position="right" size="large">
-                        <mui-button slot="action" variant="tertiary" size="large" icon-only><mui-icon-ellipsis size="large"></mui-icon-ellipsis></mui-button>
-                        <mui-menu>
-                          <mui-button size="large">Edit</mui-button>
-                          <mui-button size="large">Archive</mui-button>
-                        </mui-menu>
-                      </mui-dropdown>
+                      ${rowActions("Whalen", "large")}
                     </mui-cell>
                   </mui-row>
                   <mui-row columns="${Columns_Action}">
                     <mui-cell>Peters</mui-cell>
                     <mui-cell>$2,350.00</mui-cell>
                     <mui-cell action>
-                      <mui-dropdown position="right" size="large">
-                        <mui-button slot="action" variant="tertiary" size="large" icon-only><mui-icon-ellipsis size="large"></mui-icon-ellipsis></mui-button>
-                        <mui-menu>
-                          <mui-button size="large">Edit</mui-button>
-                          <mui-button size="large">Archive</mui-button>
-                        </mui-menu>
-                      </mui-dropdown>
+                      ${rowActions("Peters", "large")}
                     </mui-cell>
                   </mui-row>
                 </mui-row-group>
@@ -635,16 +556,7 @@ class storyTable extends HTMLElement {
               &nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br />
               &nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br />
               &nbsp;&nbsp;&lt;mui-cell action&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-dropdown size=&quot;large&quot; position="right"&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button slot="action" variant="tertiary" size="large" icon-only&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-ellipsis size="large"&gt;&lt;/mui-icon-ellipsis&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-button&gt;<br /><br />
-          &nbsp;&nbsp;&lt;mui-menu&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button size="large"&gt;Edit&lt;/mui-button&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button size="large"&gt;Archive&lt;/mui-button&gt;<br />
-              &nbsp;&nbsp;&nbsp;&nbsp;
-          &nbsp;&nbsp;&lt;/mui-menu&gt;<br />
-          &lt;/mui-dropdown&gt;<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;${rowActionsCode("Whalen", "large")}<br />
               &nbsp;&nbsp;&lt;/mui-cell&gt;<br />
               &lt;/mui-row&gt;<br />
               &lt;/mui-table&gt;
@@ -806,26 +718,14 @@ class storyTable extends HTMLElement {
                         <mui-cell>Whalen</mui-cell>
                         <mui-cell>$1,100.00</mui-cell>
                         <mui-cell action>
-                          <mui-dropdown position="right" size="medium">
-                            <mui-button variant="tertiary" slot="action"><mui-icon-ellipsis size="medium"></mui-icon-ellipsis></mui-button>
-                            <mui-menu>
-                              <mui-button>Option one</mui-button>
-                              <mui-button>Option two</mui-button>
-                            </mui-menu>
-                          </mui-dropdown>
+                          ${rowActions("Whalen", "medium")}
                         </mui-cell>
                       </mui-row>
                       <mui-row columns="${Columns_Action}">
-                        <mui-cell>Whalen</mui-cell>
-                        <mui-cell>$1,100.00</mui-cell>
+                        <mui-cell>Peters</mui-cell>
+                        <mui-cell>$2,350.00</mui-cell>
                         <mui-cell action>
-                          <mui-dropdown position="right" size="medium">
-                            <mui-button variant="tertiary" slot="action"><mui-icon-ellipsis size="medium"></mui-icon-ellipsis></mui-button>
-                            <mui-menu>
-                              <mui-button>Option one</mui-button>
-                              <mui-button>Option two</mui-button>
-                            </mui-menu>
-                          </mui-dropdown>
+                          ${rowActions("Peters", "medium")}
                         </mui-cell>
                       </mui-row>
                     </mui-row-group>
@@ -865,18 +765,14 @@ class storyTable extends HTMLElement {
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell action&gt;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button variant="tertiary"&gt;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-ellipsis&gt;&lt;/mui-icon-ellipsis&gt;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-button&gt;<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${rowActionsCode("Whalen", "medium")}<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-row&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-row columns="\${Columns_Action}"&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell action&gt;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-dropdown size=&quot;medium&quot; position="right"&gt;&lt;mui-menu&gt;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-menu&gt;&lt;/mui-dropdown&gt;<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${rowActionsCode("Peters", "medium")}<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-row&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-row-group&gt;<br>
@@ -909,26 +805,14 @@ class storyTable extends HTMLElement {
                         <mui-cell>Figma</mui-cell>
                         <mui-cell>$20.00</mui-cell>
                         <mui-cell action>
-                          <mui-dropdown position="right" size="medium">
-                            <mui-button variant="tertiary" slot="action"><mui-icon-ellipsis size="medium"></mui-icon-ellipsis></mui-button>
-                            <mui-menu>
-                              <mui-button>Option one</mui-button>
-                              <mui-button>Option two</mui-button>
-                            </mui-menu>
-                          </mui-dropdown>
+                          ${rowActions("Figma", "medium")}
                         </mui-cell>
                       </mui-row>
                       <mui-row columns="${Columns_Action}">
                         <mui-cell>Sketch</mui-cell>
                         <mui-cell>$12.00</mui-cell>
                         <mui-cell action>
-                          <mui-dropdown position="right" size="medium">
-                            <mui-button variant="tertiary" slot="action"><mui-icon-ellipsis size="medium"></mui-icon-ellipsis></mui-button>
-                            <mui-menu>
-                              <mui-button>Option one</mui-button>
-                              <mui-button>Option two</mui-button>
-                            </mui-menu>
-                          </mui-dropdown>
+                          ${rowActions("Sketch", "medium")}
                         </mui-cell>
                       </mui-row>
                     </mui-row-group>
@@ -972,18 +856,14 @@ class storyTable extends HTMLElement {
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell action&gt;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-dropdown size=&quot;medium&quot; position="right"&gt;&lt;mui-menu&gt;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-menu&gt;&lt;/mui-dropdown&gt;<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${rowActionsCode("Figma", "medium")}<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-row&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-row columns="\${Columns_Action}"&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell&gt;...&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-cell action&gt;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-dropdown size=&quot;medium&quot; position="right"&gt;&lt;mui-menu&gt;<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br>
-              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-menu&gt;&lt;/mui-dropdown&gt;<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;${rowActionsCode("Sketch", "medium")}<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-cell&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-row&gt;<br>
               &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-row-group&gt;<br>

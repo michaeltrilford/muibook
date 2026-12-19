@@ -46,8 +46,8 @@ class SongPage extends HTMLElement {
                   </mui-avatar-chip>
                 </mui-button>
                 <mui-menu>
-                  <mui-button size="small">Profile</mui-button>
-                  <mui-button size="small">Library</mui-button>
+                  <mui-button size="small"><mui-icon-person-crop-circle slot="before" size="x-small" aria-hidden="true"></mui-icon-person-crop-circle>Profile</mui-button>
+                  <mui-button size="small"><mui-icon-music-quarter-note slot="before" size="x-small" aria-hidden="true"></mui-icon-music-quarter-note>Library</mui-button>
                   <mui-rule></mui-rule>
                   <mui-button size="small">Sign out</mui-button>
                 </mui-menu>
@@ -69,7 +69,7 @@ class SongPage extends HTMLElement {
                   <mui-body slot="primary" weight="bold">Twilight</mui-body>
                   <mui-link slot="secondary" href="#creator-profile" weight="medium">by Mike Trilford</mui-link>
                 </mui-avatar-chip>
-                <mui-link slot="meta-after" href="#buy-album" variant="overlay" size="small">Buy Album</mui-link>
+                <mui-link slot="meta-after" href="#buy-album" variant="overlay" size="small"><mui-icon-cart slot="before" size="x-small" aria-hidden="true"></mui-icon-cart>Buy Album</mui-link>
               </mui-media-player>
 
               <mui-responsive breakpoint="1200">

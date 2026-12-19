@@ -1,4 +1,4 @@
-// Run with node scripts/check-feedback-colours.mjs --brands to include all migrated brands’ component pairs. Set CHROME_BIN outside macOS.
+// Run with node scripts/check-feedback-colours.mjs --brands to extend the default Mui checks to all brands. Set CHROME_BIN outside macOS.
 import { fallbackCSS, supportsColour } from "../src/muibook/css/storefront-colours.js";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -69,28 +69,6 @@ function sample(brands, componentBrands) {
         });
       } else if (location.hash === "#native") throw Error("Native --colour unavailable");
       native.disabled = true;
-      if (brand === "mui") {
-        for (const surface of ["surface", "surface-elevated-100"]) {
-          for (const role of ["info", "positive", "warning", "attention", "secondary"]) {
-            check("text-color-" + role, surface);
-          }
-          check("outline-color", surface, "graphic");
-          check("form-default-border-color", surface, "graphic");
-          for (const state of ["", "-hover", "-focus"]) {
-            check("action-secondary-border-color" + state, "action-secondary-background" + state, "graphic", surface);
-          }
-        }
-        for (const state of ["", "-hover", "-focus"]) {
-          check("action-attention-text-color" + state, "action-attention-background" + state);
-          check("form-default-placeholder-color" + state, "input-background");
-        }
-        for (const type of ["default", "success", "warning", "error"]) {
-          for (const state of ["", "-hover"]) {
-            check("form-" + type + "-text-color" + state, "input-background");
-            check("form-" + type + "-border-color" + state, "input-background", "graphic");
-          }
-        }
-      }
       if (componentBrands.includes(brand)) {
         const surfaces = ["surface", ...["elevated", "recessed"].flatMap(type =>
           [50, 100, 200, 300].map(level => "surface-" + type + "-" + level))];
@@ -100,16 +78,44 @@ function sample(brands, componentBrands) {
             if (String(rgb("--" + surface)) !== String(base)) throw Error("Paperclip Punks must stay flat in " + theme + " at " + surface);
           }
         }
-        if (brand === "sensei") {
+        if (brand === "mui") {
+          // The installed package also works without the storefront brand attribute.
+          const scoped = surfaces.map(name => rgb("--" + name));
+          delete root.dataset.brand;
+          surfaces.forEach((name, i) => {
+            if (String(rgb("--" + name)) !== String(scoped[i])) throw Error("Mui package differs at " + name);
+          });
+          root.dataset.brand = brand;
+          const colours = ["grey", "red", "orange", "green", "blue"];
+          for (const name of colours) {
+            const prefix = "--" + name;
+            const steps = Array.from({ length: 10 }, (_, i) => (i + 1) * 100);
+            if (name === "grey") {
+              steps.unshift(50);
+              steps.push(1100, 1200, 1300, 1400);
+            }
+            if (String(rgb(prefix)) !== String(rgb(prefix + "-500"))) throw Error("Invalid Mui seed " + name);
+            const levels = steps.map(step => luminance(rgb(prefix + "-" + step)));
+            if (levels.some((value, i) => i && value >= levels[i - 1])) throw Error("Mui ramp order in " + name);
+          }
+          for (const surface of surfaces) {
+            for (const state of ["", "-hover", "-focus"]) {
+              check("action-secondary-border-color" + state, "action-secondary-background" + state, "graphic", surface);
+            }
+          }
+        }
+        if (brand === "sensei" || brand === "mui") {
           // Nested cards share the parent card's elevated fill.
           check("border-color", "surface-elevated-100", "graphic");
           check("border-color", "surface", "graphic");
           const levels = ["surface-recessed-300", "surface-recessed-200", "surface-recessed-100",
             "surface-recessed-50", "surface", "surface-elevated-50", "surface-elevated-100",
             "surface-elevated-200", "surface-elevated-300"].map(key => luminance(rgb("--" + key)));
-          if (levels.some((value, i) => i && value <= levels[i - 1])) throw Error("Sensei surface order in " + theme);
-          for (const bg of ["app-navbar-surface", "app-navbar-surface-100", "app-container-surface",
-            "app-story-card", "app-story-canvas-100", "app-rail-background", "app-story-wallet-card"]) {
+          if (levels.some((value, i) => i && value <= levels[i - 1])) throw Error(brand + " surface order in " + theme);
+          const appSurfaces = ["app-navbar-surface", "app-navbar-surface-100", "app-container-surface",
+            "app-story-card", "app-story-canvas-100", "app-rail-background"];
+          if (brand === "sensei") appSurfaces.push("app-story-wallet-card");
+          for (const bg of appSurfaces) {
             for (const fg of ["text-color", "text-color-secondary", "app-heading-color", "link-text-color-default"]) check(fg, bg);
             for (const fg of ["outline-color", "icon-color-default"]) check(fg, bg, "graphic");
           }
@@ -173,8 +179,8 @@ function sample(brands, componentBrands) {
             }
           }
         }
-        if (["ana", "jal", "sensei"].includes(brand)) {
-          if (brand === "jal" || brand === "sensei") {
+        if (["mui", "ana", "jal", "sensei"].includes(brand)) {
+          if (brand === "jal" || brand === "sensei" || brand === "mui") {
             check("app-floating-menu-color", "app-floating-menu-background");
             check("app-floating-menu-color", "app-floating-menu-background-hover");
           }
@@ -279,10 +285,11 @@ try {
   const fallback = fallbackCSS(theme);
   if (fallback.includes("--colour(")) throw Error("Uncompiled storefront call");
   const file = join(dir, "check.html");
+  const componentBrands = process.argv.includes("--brands") ? brands : process.argv.includes("--sensei") ? ["mui", "sensei"] : ["mui"];
   writeFileSync(file, `<!doctype html><style>${css}\n${fallback}</style><style id="native">${theme}</style><body><script>
 document.getElementById("native").disabled = true;${luminance}
 ${supportsColour}
-window.onerror = message => document.body.textContent = message; (${sample})(${JSON.stringify(brands)}, ${JSON.stringify(process.argv.includes("--brands") ? brands.slice(1) : process.argv.includes("--sensei") ? ["sensei"] : [])})</script>`);
+window.onerror = message => document.body.textContent = message; (${sample})(${JSON.stringify(brands)}, ${JSON.stringify(componentBrands)})</script>`);
   const html = execFileSync(process.env.CHROME_BIN || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     ["--headless", "--disable-background-networking", "--user-data-dir=" + dir, "--dump-dom", pathToFileURL(file).href + (process.argv.includes("--native") ? "#native" : "")],
     { encoding: "utf8", maxBuffer: 4e6, timeout: 30000 });

@@ -119,8 +119,9 @@ TEXT NODE RULES FOR MUISCAN:
   - mui-badge: consume non-empty TEXT as Badge.props.text; preserve before/after slot children; do not invent Body; omit the Badge rather than outputting it with missing, empty, or whitespace-only text
   - mui-status: consume TEXT as the status's direct rendered text; preserve before/after icon slot children; do not invent Body, Badge, or Message inside Status
   - mui-chip: consume TEXT as the chip's direct rendered text; preserve before/after slot children; do not invent Body
-  - mui-alert: preserve variant/label, convert default content to Span, consume TEXT into Span.props.text, keep inline children such as Link, do not invent Body
-  - mui-message: map scanned heading directly to Message.props.heading, preserve variant/icon/size, keep remaining children as default message content; if there is no supporting body content, prefer Body or FormMessage instead of Message
+  - mui-card: preserve surface/surface-level/concentric/size/borderless/usage and direct CardHeader, CardBody and CardFooter sections
+  - mui-alert: preserve variant/label/hide-label/layout/start-accent/size, convert default content to Span, consume TEXT into Span.props.text, keep inline children such as Link, do not invent Body
+  - mui-message: map scanned heading directly to Message.props.heading, preserve variant/icon/size/start-accent, keep remaining children as default message content; if there is no supporting body content, prefer Body or FormMessage instead of Message
 - Do not invent wrappers when the target already supports text
 
 ## Component Reference & AST Rules
@@ -136,7 +137,7 @@ LAYOUT:
 - Rule: length, weight (thin|thick|CSS size), direction (horizontal|vertical)
 
 SURFACES:
-- Card: size (none|small|medium|large), usage (grid|h-stack), style. Use CardBody for card content. Size propagates internal padding density to direct CardHeader, CardBody, and CardFooter sections; it does not control width. Use usage=grid on repeated Cards in Grid, or usage=h-stack in an HStack with aligny=stretch, when their headers and footers should align; direct children retain document order, CardBody receives the flexible row, and composed elements such as Rule remain auto-sized. Width is owned by Grid, HStack, Container, the parent layout, or an explicit constrained style.
+- Card: surface (default|elevated|recessed), surface-level (50|100|200|300), concentric, borderless, size (none|small|medium|large), usage (grid|h-stack), style. Only elevated and recessed use surface-level (default 100). Use CardBody for card content. Set concentric once on the outer Card of a single Card > CardBody > Card chain to align nested corners from the inside out. At 768px and above, large enclosing cards in this chain use 60px on all sides. Ordinary large cards retain 36px vertical and 60px horizontal padding. Size propagates internal padding density to direct CardHeader, CardBody, and CardFooter sections; it does not control width. Use usage=grid on repeated Cards in Grid, or usage=h-stack in an HStack with aligny=stretch, when their headers and footers should align; direct children retain document order, CardBody receives the flexible row, and composed elements such as Rule remain auto-sized. Width is owned by Grid, HStack, Container, the parent layout, or an explicit constrained style.
 - CardHeader: size (none|small|medium|large)
 - CardBody: size (none|small|medium|large), style. Size controls internal padding, not Card width; medium is the default, small is compact, large is spacious, and none is edge-to-edge. Card-aware Tables, Accordions, and Slats remain edge-to-edge and inherit their content inset from Card size. At size=none, Slats retain their standard internal row inset while SlatGroup disables its negative alignment offset so rows stay within the Card border. This inset is alignment behavior, not a requirement to derive child density from Card size. Choose child size from the content, available width, readability, and touch-target needs. Treat Card Body size-offset stories as diagnostic references rather than canonical compositions. Medium is the safe default for complete Slat groups; avoid none or small Cards for them unless the content has been validated. Tables and Accordions can work across Card sizes when their content remains usable. Do not set size by default for SlatGroup layouts; leave props empty unless the user explicitly requests a spacing size.
 - CardFooter: size (none|small|medium|large). A contained ButtonGroup removes top padding while preserving size-aware inline and bottom spacing.
@@ -189,9 +190,9 @@ FORMS AND INPUTS:
 - RadioGroup: name, value, label, description, size (x-small|small|medium|large), optional, hide-label, disabled; slot description supports rich Body content
 - Switch: label, checked, disabled, size (x-small|small|medium|large)
 - RangeInput: min, max, value, step, bubble, bubble-format (time), disabled
-- ColorInput: label, description, value, id, name, disabled, hide-label, hide-value, size (x-small|small|medium|large), gap, no-copy, copyable; slots description/before/after. Use for direct visual colour selection with a six-digit hexadecimal value. Slotted elements (such as mui-avatar, mui-badge, or custom swatches) automatically align to control height and inherit size.
+- ColorInput: variant (default|field), label, description, value, id, name, disabled, hide-label, hide-value, size (x-small|small|medium|large), gap, no-copy, copyable. Slots description/before/after. Use variant="field" for an editable #RRGGBB input beside a square swatch, as in Theme Builder. The default swatch supports click to copy. Slotted previews inherit size.
 - ChipInput: label, placeholder, size (x-small|small|medium|large), placement (before|after), breakpoint, allow-custom, mobile-stack, hide-label, disabled, options, value, id
-- FileUpload: acceptedFileTypes, currentFileName
+- FileUpload: variant (default|dropzone|compact), accepted-file-types, current-file-name, multiple, max-files, max-file-size (bytes or 10MB), preview, disabled. Use dropzone for drag and drop or compact for attachments. The host handles transfers and calls setFileState for progress. Never serialise files or upload state as attributes.
 - Addon: text, size (x-small|small|medium|large), slot (before|after), style
 
 ACTIONS:
@@ -214,8 +215,8 @@ NAVIGATION:
 - CarouselPanel: item, style
 
 FEEDBACK:
-- Message: heading, variant (neutral|positive|info|warning|attention), icon, size (small|medium|large); slot default. Use only for persistent page-level or section-level notices. Always provide a concise heading plus default slot body content, usually Body/List/Link. Do not use for inline guidance, styled text blocks, or form helper text.
-- Alert: variant (success|info|warning|error), label; slots default/action
+- Message: heading, start-accent (none|solid|pattern), variant (neutral|positive|info|warning|attention), icon, size (small|medium|large); slot default. Use only for persistent page-level or section-level notices. Always provide a concise heading plus default slot body content, usually Body/List/Link. Do not use for inline guidance, styled text blocks, or form helper text.
+- Alert: variant (positive|info|warning|attention, aliases success|error), label, hide-label, size (small|medium|large), layout (inline|stacked), start-accent (none|solid|pattern). Slots default/action. The icon follows the variant. For Alert and Message, omit start-accent to follow the theme or use none to suppress the pattern.
 - Loader: loading, animation (pulsate|fade-in|translate), direction (up|right|down|left), duration; slot default
 - Spinner: size (xx-small|x-small|small|medium|large|x-large|xx-large), color, duration, label, style
 - Progress: progress, state
@@ -232,7 +233,7 @@ PROMPT COMPONENTS:
 - ActionToggle: mode (icon|chip), style
 
 PRESENTATION:
-- SlideFrame: title, footer-text, ratio (16:9|4:3|1:1|3:2|9:16), present, active-section, padding, variant (default|plain), radius, notes-open, hide-header, hide-footer, hide-counter, allow-add-section, fullscreen, scroll, style
+- SlideFrame: title, footer-text, ratio (positive W:H, default 16:9, A4 landscape 297:210), present, active-section (zero-based), padding, variant (default|plain|ghost), notes-open, hide-header, hide-footer, fullscreen, scroll (opt in for long content even in fullscreen), style
 
 CHARTS:
 - ComparisonChart: mode (absolute|indexed|percent), label, scale (both|time|price|none), height, currency, value-format (currency|percent|decimal), interactive, attribution (logo|none), series; slots header/legend/footer. When embedding in a Card, always use Card size="none" usage="grid" > CardBody size="none" > ComparisonChart. Never use CardHeader or table headers above/inside charts; ComparisonChart provides its own native padded slot="header" region and plot divider strokes. Compose the chart header with an HStack (alignX="space-between", alignY="center", space="var(--space-300)") containing a section Heading on the start/left and action controls (such as a small secondary Button with trailing mui-icon-down-chevron) on the end/right.

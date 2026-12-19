@@ -22,20 +22,24 @@ export function componentBuilder(root) {
   })));
   root.innerHTML = `
     <mui-grid class="columns" col="var(--columns)" space="5cqw">
-      <mui-card class="workbench" size="none">
-        <mui-h-stack class="bench-header" alignx="space-between" aligny="center" space="var(--space-400)" wrap>
-          <mui-logo color="currentColor"></mui-logo>
-          <mui-tab-bar inset stroke="none" active-inset radius="500" aria-label="Component">
-            <mui-tab-item id="button" active>Button</mui-tab-item>
-            <mui-tab-item id="alert">Alert</mui-tab-item>
-            <mui-tab-item id="badge">Badge</mui-tab-item>
-          </mui-tab-bar>
-        </mui-h-stack>
-        <div class="stage"></div>
-        <mui-h-stack class="bench-footer" alignx="space-between" aligny="center" space="var(--space-400)" wrap>
-          <mui-code size="x-small" wrap></mui-code>
-          <mui-button variant="secondary" size="small">Copy HTML</mui-button>
-        </mui-h-stack>
+      <mui-card class="workbench-shell" concentric size="small" surface="recessed" surface-level="50">
+        <mui-card-body>
+          <mui-card class="workbench" surface="elevated" size="none">
+            <mui-h-stack class="bench-header" alignx="space-between" aligny="center" space="var(--space-400)" wrap>
+              <mui-logo color="currentColor"></mui-logo>
+              <mui-tab-bar inset stroke="none" active-inset radius="500" aria-label="Component">
+                <mui-tab-item id="button" active>Button</mui-tab-item>
+                <mui-tab-item id="alert">Alert</mui-tab-item>
+                <mui-tab-item id="badge">Badge</mui-tab-item>
+              </mui-tab-bar>
+            </mui-h-stack>
+            <div class="stage"></div>
+            <mui-h-stack class="bench-footer" alignx="space-between" aligny="center" space="var(--space-400)" wrap>
+              <mui-code size="x-small" wrap></mui-code>
+              <mui-button variant="secondary" size="small">Copy HTML</mui-button>
+            </mui-h-stack>
+          </mui-card>
+        </mui-card-body>
       </mui-card>
       <mui-v-stack class="settings" space="var(--space-400)"></mui-v-stack>
     </mui-grid>`;

@@ -16,6 +16,7 @@ export const muiDocs: MuiDocs = {
 
     usage: {
       list: [
+        "Use surface=elevated for a raised group or surface=recessed for an inset area. Each card chooses its own level. The default stays bordered and ignores surface-level.",
         "Use cards to visually group related content, actions, or components in a structured block.",
         "Use Card for generic content containers; use Form Section when you need semantic fieldset grouping for related form controls.",
         "Use the header for titles or key actions, the body for primary content, and the footer for secondary actions or metadata.",
@@ -28,6 +29,7 @@ export const muiDocs: MuiDocs = {
         "Use usage=grid for repeated Cards in Grid, or usage=h-stack in an H Stack with aligny=stretch, when their headers and footers should align. Direct children retain document order, Card Body expands to absorb available height, and composed elements such as Rule remain auto-sized.",
         "When Card Footer contains a Button Group, its top padding is removed while the remaining padding continues to follow the Footer size.",
         "Let Grid size repeated cards consistently instead of applying individual widths to each Card.",
+        "Use concentric once on the outermost Card. Give each enclosing Card one Card Body containing a single full-width Card with equal insets on opposite edges. Keep headings, actions and other content in the innermost Card.",
         "Cards include a subtle border by default. Use borderless when you need a flush surface.",
         "Avoid overloading cards with too much content — keep them focused and scannable.",
         "Maintain consistent spacing and alignment between multiple cards to support visual rhythm.",
@@ -62,6 +64,22 @@ export const muiDocs: MuiDocs = {
 
     stories: {
       items: [
+        {
+          key: "appearance",
+          title: "Card surfaces",
+          description: "Compare a bordered card with elevated and recessed surfaces.",
+          list: ["Choose a surface level to change the fill independently of the padding."],
+        },
+        {
+          key: "concentric",
+          title: "Concentric corners",
+          description: "Each outer radius adds the padding and border to the inner radius. The inset uses Recessed 50.",
+          list: [
+            "Toggle concentric on the outer Card and change its padding to compare the corners.",
+            "At widths of 768px and above, large enclosing cards use 60px on every side. Ordinary large cards keep 36px vertically and 60px horizontally.",
+            "Use a single nested Card per Card Body. Square themes keep square corners.",
+          ],
+        },
         {
           "key": "card",
           "title": "Card",

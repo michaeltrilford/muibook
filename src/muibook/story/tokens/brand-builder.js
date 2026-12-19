@@ -26,17 +26,16 @@ const expressionHints = {
   tinted: "A soft wash of colour across the page and cards.",
   bold: "A colourful page with quieter cards.",
   immersive: "Carry the brand colour through every surface.",
-  surprise: "Roll again for a new surface colour.",
+  surprise: "",
 };
 const corners = Object.keys(radiusPresets).map(key => [key, key[0].toUpperCase() + key.slice(1).replace("-", " ")]);
 const layers = ["elevated", "recessed"];
 const surfaceStack = layer => {
   const stack = [50, 100, 200, 300].reduceRight((inner, level, i) => `
-    <div class="surface-step" style="background:var(--surface-${layer}-${level}); border-radius:var(--radius-${[300, 200, 150, 100][i]})">
-      <span>${level}</span>
-      ${inner}
-    </div>`, "");
-  return `<div class="surface-stack stack-${layer}" role="group" aria-label="${layer} surface level">
+    <mui-card surface="${layer}" surface-level="${level}"${i === 0 ? " concentric" : ""}>
+      <mui-card-body class="surface-step">${inner || `<span>${level}</span>`}</mui-card-body>
+    </mui-card>`, "");
+  return `<div class="surface-stack" role="group" aria-label="${layer} surface level">
     <strong>${layer === "elevated" ? "Elevated" : "Recessed"}</strong>
     ${stack}
   </div>`;
@@ -50,10 +49,12 @@ class BrandBuilder extends HTMLElement {
       <style>
         :host {display:block;}
         .builder {container-type:inline-size;}
+        .builder > mui-card {border-radius:calc(var(--card-radius) * 2);}
         ${(base + tokens).replaceAll("html", ".sample")}
         .layout, .fields, .pair, .samples {display:grid; gap:var(--space-400); min-width:0;}
         .layout {grid-template-columns:min(32%, 36rem) minmax(0,1fr); gap:var(--space-600);}
-        .pair, .samples {grid-template-columns:repeat(2,minmax(0,1fr));}
+        .samples {grid-template-columns:repeat(2,minmax(0,1fr));}
+        .pair {grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));}
         .fields {align-content:start}
         .samples {container-type:inline-size;}
         .sample {display:flex; flex-direction:column; gap:var(--space-500); padding:clamp(var(--space-400), 3cqi, var(--space-600));
@@ -61,70 +62,93 @@ class BrandBuilder extends HTMLElement {
           background:var(--surface); color:var(--text-color); font-family:var(--font-family);
           border:1px solid var(--border-color); border-radius:var(--radius-200); overflow-wrap:anywhere;}
         .layer {display:grid; gap:var(--space-400); padding:clamp(var(--space-300), 5cqi, var(--space-500)); min-width:0;}
-        .sample {
-          --lift-shadow:rgb(0 0 0 / 14%);
-          --inset-shadow:rgb(0 0 0 / 12%);
-          --edge-light:rgb(255 255 255 / 48%);
-        }
-        .sample[data-theme="dark"] {
-          --lift-shadow:rgb(0 0 0 / 32%);
-          --inset-shadow:rgb(0 0 0 / 42%);
-          --edge-light:rgb(255 255 255 / 9%);
-        }
-        .elevated {background:var(--surface-elevated-100); border-radius:var(--card-radius);
-          box-shadow:inset 0 1px var(--edge-light), 0 5px 10px var(--lift-shadow);}
-        .workspace {background:var(--surface); border-radius:var(--radius-100);}
-        .surface-stacks {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:var(--space-300);}
-        .surface-stack {display:grid; gap:var(--space-200); font-size:1.3rem; text-align:center;}
-        .surface-step {padding:0 var(--space-300) var(--space-300);}
-        .surface-step:not(:has(.surface-step)) {padding-bottom:0;}
-        .stack-elevated .surface-step {box-shadow:inset 0 1px var(--edge-light), 0 3px 6px var(--lift-shadow);}
-        .workspace, .stack-recessed .surface-step {box-shadow:inset 0 2px 5px var(--inset-shadow), 0 1px var(--edge-light);}
-        .surface-step > span {display:grid; place-items:center; min-height:4.4rem;}
+        .workspace {--card-radius:var(--radius-100);}
+        .surface-stacks {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:var(--space-300);}
+        .surface-stack {display:grid; container-type:inline-size; gap:var(--space-200); font-size:1.3rem; text-align:center; --card-radius:var(--radius-150);}
+        .surface-stack mui-card {position:relative; --step:clamp(1.8rem, 10cqi, var(--space-500));}
+        .surface-step {padding:var(--step);}
+        .surface-stack mui-card:has(> .surface-step > mui-card)::before {
+          content:attr(surface-level); position:absolute; inset:0 0 auto; height:var(--step); display:grid; place-items:center;}
+        .surface-step:has(> span) {padding:0; min-height:5rem; display:grid; place-items:center;}
         .row {display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-200);}
         .spread {justify-content:space-between;}
         .swatches {display:flex; gap:var(--stroke-size-200); height:var(--space-600); overflow:hidden; border-radius:var(--radius-100);}
         .swatches span {flex:1;}
-        .colour-row {display:grid; grid-template-columns:minmax(0,1fr) var(--action-size-small); align-items:end; gap:var(--space-200);}
-        .palette, #pickers {display:grid; gap:var(--space-300); min-width:0;}
-        .palette {padding:var(--space-400); background:var(--surface); border-radius:var(--card-radius);}
-        .expression {display:grid; gap:var(--space-200);}
+        .setting-group, #pickers {display:grid; gap:var(--space-300); min-width:0;}
+        .setting-group {padding:var(--space-400);}
         #expression {min-width:0; flex:1 1 12rem;}
-        .palette [hidden], #apca-hint[hidden] {display:none;}
-        .handoff {background:var(--surface); border-radius:var(--card-radius); padding:var(--space-500);}
-        .handoff > .row, .summary {gap:var(--space-400);}
+        .setting-group [hidden] {display:none;}
+        #expression-summary {padding:var(--space-200) var(--space-300); text-align:center;}
+        #surface-colours span {white-space:nowrap;}
+        .toolbar {display:grid; grid-template-columns:minmax(0,1fr); gap:var(--space-300);}
         .summary [hidden], #status:empty {display:none;}
+        #coverage {font-variant-numeric:tabular-nums;}
         .summary mui-progress-ring {--progress-bar-background-positive:var(--app-contrast-positive);}
-        .actions {border-top:1px solid var(--border-color); padding-top:var(--space-400);}
+        .checks-toggle {display:flex; align-items:center; margin-inline-start:var(--space-300); gap:var(--space-200);}
+        #check[aria-expanded="true"] mui-icon-down-chevron {transform:rotate(180deg);}
         #status {font-size:0.9em;overflow-wrap:anywhere;}
         #report-table {max-height:24rem;overflow:auto;}
         #report-table:not(:empty) {margin-top:var(--space-300);}
         table {font-size:0.9em;text-align:start;width:100%;font-variant-numeric:tabular-nums;}
         th,td {text-align:start;padding:var(--space-100);white-space:nowrap;}
         @container (max-width: 1000px) {.layout {grid-template-columns:1fr}}
-        @container (max-width: 620px) {.samples {grid-template-columns:1fr}}
-        @container (max-width: 380px) {.pair {grid-template-columns:1fr}}
+        @container (max-width: 620px) {
+          .samples {grid-template-columns:1fr;}
+          .summary {width:100%; display:grid; grid-template-columns:auto minmax(0,1fr) auto;}
+          .score {display:grid; gap:0;}
+          .checks-toggle {margin-inline-start:0; gap:var(--space-100);}
+          #review-state {grid-column:1/-1; justify-self:start;}
+        }
       </style>
       <style id="generated"></style>
       <story-template
         title="Theme builder"
-        description="Build light and dark themes from your brand colours. Check contrast, preview your theme across Muibook or download the CSS."
+        description="Build and preview light and dark themes from your brand colours."
         github="https://github.com/michaeltrilford/muibook/blob/main/src/theme/generate.js"
       >
         <div class="builder">
           <mui-card><mui-card-body>
             <mui-v-stack space="var(--space-500)">
-              <div class="row spread">
-                <mui-heading level="2" size="3">Build a brand theme</mui-heading>
-                <div class="row">
-                  <mui-link size="small" href="/brand-showcase" target="_blank">Brand showcase</mui-link>
-                  <mui-button id="reset" size="small" variant="tertiary">Reset draft</mui-button>
+              <header class="toolbar">
+                <div class="row spread">
+                  <div class="row summary" id="summary">
+                    <mui-progress-ring size="small" id="coverage-ring" label="Token contrast checks"></mui-progress-ring>
+                    <div class="row score">
+                      <mui-heading level="2" size="5" id="score"></mui-heading>
+                      <mui-body size="small" id="coverage"></mui-body>
+                    </div>
+                    <div class="checks-toggle">
+                      <mui-rule direction="vertical" length="var(--space-500)" aria-hidden="true"></mui-rule>
+                      <mui-button id="check" size="small" variant="tertiary" aria-expanded="false" aria-controls="report">Checks<mui-icon-down-chevron slot="after" size="x-small" aria-hidden="true"></mui-icon-down-chevron></mui-button>
+                    </div>
+                    <mui-badge id="review-state" variant="warning" size="small" aria-live="polite" hidden></mui-badge>
+                  </div>
+                  <div class="row">
+                    <mui-dropdown position="right" size="small">
+                      <mui-button slot="action" id="more" variant="tertiary" size="small" icon-only aria-label="More theme actions">
+                        <mui-icon-ellipsis size="small" aria-hidden="true"></mui-icon-ellipsis>
+                      </mui-button>
+                      <mui-menu>
+                        <mui-button id="copy" variant="tertiary"><mui-icon-ai slot="before" size="x-small" aria-hidden="true"></mui-icon-ai>Copy for AI</mui-button>
+                        <mui-button id="download" variant="tertiary"><mui-icon-download slot="before" size="x-small" aria-hidden="true"></mui-icon-download>Download CSS</mui-button>
+                      </mui-menu>
+                    </mui-dropdown>
+                    <mui-button size="small" variant="primary" id="apply" title="Preview across Muibook">Preview</mui-button>
+                  </div>
                 </div>
-              </div>
+                <span id="status" role="status"></span>
+                <div id="report" hidden>
+                  <div class="row spread">
+                    <mui-checkbox id="reviewed" size="small">I reviewed both modes on my site</mui-checkbox>
+                    <mui-button id="review" size="small" variant="tertiary" title="Copy review prompt"><mui-icon-ai slot="before" size="x-small" aria-hidden="true"></mui-icon-ai>Copy prompt</mui-button>
+                  </div>
+                  <div id="report-table"></div>
+                </div>
+              </header>
               <div class="layout">
                 <div class="fields" id="settings">
                   <mui-input id="brand" label="Brand name" size="small"></mui-input>
-                  <div class="palette" role="group" aria-label="Brand colours">
+                  <mui-card class="setting-group" surface="elevated" surface-level="200" role="group" aria-label="Brand colours">
                     ${select("palette","Colour mapping",[["roles","Brand roles"],["ramp","Light to dark ramp"]])}
                     <div id="pickers"></div>
                     <div class="row spread">
@@ -132,72 +156,53 @@ class BrandBuilder extends HTMLElement {
                       <mui-button id="remove" size="x-small" variant="tertiary" hidden>Remove last</mui-button>
                     </div>
                     <mui-body id="ramp-hint" size="small" hidden>Choose up to 12 stops from light to dark.</mui-body>
-                  </div>
-                  <div class="expression">
+                  </mui-card>
+                  <mui-card class="setting-group" surface="elevated" surface-level="200" role="group" aria-label="Brand expression">
                     <mui-h-stack aligny="flex-end" wrap space="var(--space-200)">
                       ${select("expression","Brand expression",expressionOptions)}
                       <mui-button id="roll" size="small" variant="secondary">
-                        <mui-icon-reload slot="before" size="x-small" aria-hidden="true"></mui-icon-reload>Roll dice
+                        <span slot="before" aria-hidden="true">🎲</span>Roll dice
                       </mui-button>
                     </mui-h-stack>
-                    <mui-body size="small" id="expression-hint" aria-live="polite"></mui-body>
+                    <mui-card id="expression-summary" surface="recessed" surface-level="50" aria-live="polite" aria-atomic="true">
+                      <mui-body size="x-small" id="expression-hint"></mui-body>
+                      <mui-body size="x-small" id="surface-colours" hidden>
+                        <span>Light <mui-code inline id="light-surface"></mui-code></span> ·
+                        <span>Dark <mui-code inline id="dark-surface"></mui-code></span>
+                      </mui-body>
+                    </mui-card>
+                  </mui-card>
+                  <mui-card class="setting-group" surface="elevated" surface-level="200" role="group" aria-label="Appearance and contrast">
+                    <mui-input id="font" label="Font family (optional)" placeholder="System font" size="small"></mui-input>
+                    <mui-body size="small">Use a font available on your device or load it in your app.</mui-body>
+                    <div class="pair">
+                      ${select("radius","Corner radius",corners)}
+                      ${select("contrast","Text contrast",[["AA","AA"],["AAA","AAA"],["APCA","APCA"]])}
+                    </div>
+                    <mui-body id="radii" size="small"></mui-body>
+                    <mui-body id="apca-hint" size="small" hidden>Experimental APCA targets absolute Lc 75 for regular text and 60 for large bold headings. Check font size and weight on your site. WCAG AA still applies.</mui-body>
+                  </mui-card>
+                  <div class="row spread">
+                    <mui-link size="small" href="/brand-showcase" target="_blank">Showcase</mui-link>
+                    <mui-button id="reset" size="small" variant="tertiary">Reset</mui-button>
                   </div>
-                  <mui-input id="font" label="Font family (optional)" placeholder="System font" size="small"></mui-input>
-                  <div class="pair">
-                    ${select("radius","Corner radius",corners)}
-                    ${select("contrast","Text contrast",[["AA","AA"],["AAA","AAA"],["APCA","APCA"]])}
-                  </div>
-                  <mui-body id="apca-hint" size="small" hidden>Experimental APCA targets absolute Lc 75 for regular text and 60 for large bold headings. Check font size and weight on your site. WCAG AA still applies.</mui-body>
-                  <mui-body id="radii" size="small"></mui-body>
-                  <mui-body size="small">Use a font available on your device or load it in your app.</mui-body>
                 </div>
                 <div class="fields">
                   <div class="samples">
                     ${["light","dark"].map(mode => `<section class="sample" data-brand="preview" data-theme="${mode}">
                       <div class="row spread"><strong>${mode === "light" ? "Light" : "Dark"}</strong><mui-badge variant="neutral">Draft</mui-badge></div>
                       <div class="swatches"></div>
-                      <div class="layer elevated">
+                      <mui-card surface="elevated"><mui-card-body class="layer">
                         <mui-heading level="3" size="4"></mui-heading>
                         <mui-body>Manage your workspace and invite your team.</mui-body>
-                        <div class="layer workspace">
+                        <mui-card class="workspace" surface="recessed" surface-level="50"><mui-card-body class="layer">
                           <mui-input size="small" label="Workspace" value="Design studio"></mui-input>
-                        </div>
+                        </mui-card-body></mui-card>
                         <mui-alert variant="info">Your invitation is ready.</mui-alert>
                         <div class="row"><mui-button size="small" variant="primary">Invite</mui-button><mui-button size="small" variant="secondary">Preview</mui-button><mui-button size="small" variant="tertiary">Cancel</mui-button></div>
-                      </div>
+                      </mui-card-body></mui-card>
                       <div class="surface-stacks">${layers.map(surfaceStack).join("")}</div>
                     </section>`).join("")}
-                  </div>
-                  <div class="fields handoff">
-                    <div class="row spread">
-                      <div class="row summary" id="summary">
-                        <mui-progress-ring size="medium" id="coverage-ring" label="Token contrast checks"></mui-progress-ring>
-                        <div>
-                          <mui-h-stack aligny="center" space="var(--space-200)" wrap>
-                            <mui-heading level="3" size="5" id="score"></mui-heading>
-                            <mui-badge id="review-state" variant="warning" size="small" aria-live="polite" hidden></mui-badge>
-                          </mui-h-stack>
-                          <mui-body size="small" id="coverage"></mui-body>
-                        </div>
-                      </div>
-                      <mui-h-stack aligny="center" space="var(--space-100)" wrap>
-                        <mui-button id="review" size="small" variant="tertiary"><mui-icon-ai slot="before" size="x-small" aria-hidden="true"></mui-icon-ai>Copy review prompt</mui-button>
-                        <mui-button id="check" size="small" variant="tertiary" aria-expanded="false" aria-controls="report">View checks</mui-button>
-                      </mui-h-stack>
-                    </div>
-                    <div id="report" hidden>
-                      <mui-checkbox id="reviewed" size="small">I reviewed this theme on my site in light and dark modes</mui-checkbox>
-                      <div id="report-table"></div>
-                    </div>
-                    <div class="row spread actions">
-                      <div class="row">
-                        <mui-button size="small" variant="primary" id="apply">Preview across Muibook</mui-button>
-                        <mui-button size="small" id="download" variant="secondary">Download CSS</mui-button>
-                      </div>
-                      <mui-button size="small" id="copy" variant="secondary"><mui-icon-ai slot="before" size="x-small" aria-hidden="true"></mui-icon-ai>Copy for AI</mui-button>
-                    </div>
-                    <mui-body size="small">Your preview stays in this browser. Select the brand name in the navigation to edit it, or × to return to your previous brand.</mui-body>
-                    <span id="status" role="status"></span>
                   </div>
                 </div>
               </div>
@@ -206,6 +211,8 @@ class BrandBuilder extends HTMLElement {
         </div>
       </story-template>`;
     const get = id => root.getElementById(id);
+    // The dropdown moves its menu outside this shadow root while open.
+    const themeActions = ["apply", "more", "download", "copy", "review", "check", "reviewed"].map(get);
     const status = message => get("status").textContent = message;
     // Compare the rendered theme and contrast target, so undoing an edit
     // restores the matching review. Never infer a site review from a copy.
@@ -222,15 +229,15 @@ class BrandBuilder extends HTMLElement {
     const updateSummary = (checking = false) => {
       const contrast = get("contrast").value;
       get("apca-hint").hidden = contrast !== "APCA";
-      get("score").textContent = contrast === "APCA" ? "APCA token contrast (experimental)" : contrast + " token contrast";
+      get("score").textContent = contrast === "APCA" ? "APCA (experimental)" : contrast + " token contrast";
       const ring = get("coverage-ring");
       if (!result) {
         ring.setAttribute("progress", "0");
         ring.removeAttribute("color");
-        get("coverage").textContent = checking ? "Checking…" : "Checks unavailable. Fix the theme settings.";
+        get("coverage").textContent = checking ? "Checking…" : "Checks unavailable";
         get("report-table").textContent = "";
       }
-      for (const id of ["apply","download","copy","review","check","reviewed"]) get(id).toggleAttribute("disabled", !result);
+      for (const action of themeActions) action.toggleAttribute("disabled", !result);
       if (!checking) {
         currentTheme = result ? draft.contrast + "\n" + result.css : null;
         updateReview();
@@ -266,16 +273,15 @@ class BrandBuilder extends HTMLElement {
       get("remove").hidden = colours.length <= 1;
       while (pickers.childElementCount > colours.length) pickers.lastElementChild.remove();
       colours.forEach((colour, index) => {
-        let row = pickers.children[index];
-        if (!row) {
-          row = document.createElement("div");
-          row.className = "colour-row";
-          row.innerHTML = `<mui-input size="small" placeholder="#635BFF"></mui-input>
-            <mui-color-input size="small" hide-label hide-value></mui-color-input>`;
-          row.firstElementChild.oninput = event => {
-            values[index] = event.target.value.trim();
+        let field = pickers.children[index];
+        if (!field) {
+          field = document.createElement("mui-color-input");
+          field.setAttribute("variant", "field");
+          field.setAttribute("size", "small");
+          field.oninput = event => {
+            values[index] = event.detail.value;
           };
-          row.firstElementChild.addEventListener("paste", event => {
+          field.addEventListener("paste", event => {
             const list = event.clipboardData?.getData("text").trim().split(/[,\s]+/);
             if (list?.length > 1 && list.length <= 12 && list.every(c => /^#[a-f0-9]{6}$/i.test(c))) {
               event.preventDefault();
@@ -283,36 +289,31 @@ class BrandBuilder extends HTMLElement {
               draw();
             }
           });
-          row.lastElementChild.oninput = event => {
-            values[index] = event.detail.value;
-            row.firstElementChild.value = values[index];
-          };
         }
-        const field = row.firstElementChild;
-        const picker = row.lastElementChild;
         const label = ramp ? "Stop " + (index + 1) : (roles[index] ?? "Extra") + " colour";
-        if (field.getAttribute("label") !== label) {
-          field.setAttribute("label", label);
-          picker.setAttribute("label", "Pick " + label.toLowerCase());
-        }
+        if (field.getAttribute("label") !== label) field.setAttribute("label", label);
         if (field.value !== colour) field.value = colour;
-        if (/^#[a-f0-9]{6}$/i.test(colour) && picker.getAttribute("value") !== colour.toLowerCase()) picker.value = colour;
-        if (!row.parentNode) pickers.append(row);
+        if (!field.parentNode) pickers.append(field);
       });
     };
     const draw = supplied => {
       clearTimeout(this.timer);
       const params = Object.fromEntries(fields.map(id => [id, get(id).value]));
       params.colour = [...values];
-      if (params.expression === "surprise") params.variation = variation;
+      const surprise = params.expression === "surprise";
+      if (surprise) params.variation = variation;
       const hint = get("expression-hint");
+      get("expression-summary").hidden = false;
+      hint.hidden = surprise;
       hint.textContent = expressionHints[params.expression];
+      get("surface-colours").hidden = !surprise;
       syncPickers(params.colour, params.palette);
       try {
         result = supplied ?? generateTheme(params);
         draft = params;
-        if (params.expression === "surprise") {
-          hint.textContent = `Light ${result.modes.light.surface} · Dark ${result.modes.dark.surface}. ${expressionHints.surprise}`;
+        if (surprise) {
+          get("light-surface").textContent = result.modes.light.surface;
+          get("dark-surface").textContent = result.modes.dark.surface;
         }
         get("generated").textContent = themeCSS("preview", result.primitives, result.modes).replaceAll("html[", ".sample[");
         for (const sample of root.querySelectorAll(".sample")) {
@@ -332,13 +333,11 @@ class BrandBuilder extends HTMLElement {
         const progress = text ? Math.min(met / text.length, passed / total) : passed / total;
         ring.setAttribute("progress", total ? 100 * progress : 0);
         ring.setAttribute("color", total && progress === 1 ? "positive" : "attention");
-        const expression = expressionOptions.find(([key]) => key === params.expression)[1];
-        const surface = result.modes.light.surface;
-        const counts = text ? `${met}/${text.length} text targets met · WCAG AA ${passed}/${total}` : `${passed} of ${total} checks passed in light and dark`;
-        get("coverage").textContent = `${counts} · ${expression} · Light surface ${surface}`;
+        get("coverage").textContent = text ? `${met}/${text.length} · AA ${passed}/${total}` : `${passed}/${total}`;
         showReport();
       } catch (error) {
         result = null;
+        get("expression-summary").hidden = surprise;
         status(error.message + " Preview shows the last valid theme.");
       }
       updateSummary();
@@ -361,7 +360,7 @@ class BrandBuilder extends HTMLElement {
       if (values.length >= (get("palette").value === "ramp" ? 12 : roles.length)) return;
       values.push(values.at(-1));
       draw();
-      pickers.lastElementChild.firstElementChild.focus();
+      pickers.lastElementChild.focus();
     };
     get("remove").onclick = () => {
       if (values.length <= 1) return;
@@ -382,14 +381,13 @@ class BrandBuilder extends HTMLElement {
     get("check").onclick = () => {
       get("report").hidden = !get("report").hidden;
       get("check").setAttribute("aria-expanded", String(!get("report").hidden));
-      get("check").textContent = get("report").hidden ? "View checks" : "Hide checks";
       showReport();
     };
     get("apply").onclick = () => {
       if (!draw()) return;
       try {
         applyBrand(draft, result);
-        status("Previewing " + result.brand + " across Muibook");
+        status("Previewing " + result.brand);
       } catch { status("Could not start the preview. Check browser storage permissions."); }
     };
     get("review").onclick = async () => {
@@ -400,14 +398,14 @@ class BrandBuilder extends HTMLElement {
         await navigator.clipboard.writeText(prompt);
         copiedTheme = snapshot;
         updateReview();
-        if (result && currentTheme === snapshot) status("Prompt copied. After reviewing your site, confirm under View checks.");
+        if (result && currentTheme === snapshot) status("Review prompt copied.");
       } catch {
         status("Could not copy the review prompt. Check clipboard permissions and try again.");
       }
     };
     get("copy").onclick = async () => {
       if (!draw()) return;
-      try { await navigator.clipboard.writeText(themePrompt(draft, result)); status("Theme prompt copied. Paste it into your coding assistant."); }
+      try { await navigator.clipboard.writeText(themePrompt(draft, result)); status("Theme prompt copied."); }
       catch { status("Clipboard unavailable. Download the CSS instead."); }
     };
     get("download").onclick = () => {
@@ -416,13 +414,13 @@ class BrandBuilder extends HTMLElement {
       link.download = result.id + ".css";
       link.href = URL.createObjectURL(new Blob([result.css], { type: "text/css" }));
       link.click();
-      status(`Load the CSS after Muibook. Set data-brand="${result.id}" and data-theme="light" or "dark" on <html>.`);
+      status("CSS download started.");
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     };
   }
 
   onBrandChange = () => {
-    if (!savedBrand) this.shadowRoot.getElementById("status").textContent = "Theme preview ended. You can still edit this draft.";
+    if (!savedBrand) this.shadowRoot.getElementById("status").textContent = "";
   };
 
   connectedCallback() {

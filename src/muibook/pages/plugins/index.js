@@ -1,3 +1,4 @@
+import resourceStyles from "../../css/resource-page.css?raw";
 import RedactdCanvasImage from "../../images/pages/redactd.png";
 import DesignLoopImage from "../../images/redactd/design-loop.png";
 
@@ -55,6 +56,8 @@ class PluginsPage extends HTMLElement {
       :host {
         display: block;
       }
+
+      ${resourceStyles}
 
       .content-container {
         container-name: plugins-page;

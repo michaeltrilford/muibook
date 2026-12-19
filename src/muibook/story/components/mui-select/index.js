@@ -315,7 +315,7 @@ class storySelect extends HTMLElement {
               <option value="design">
                 <mui-h-stack space="var(--space-200)" aligny="center">
                   <mui-avatar label="Design" size="x-small" background="green">
-                    <mui-icon-rectangle-media-text size="x-small"></mui-icon-rectangle-media-text>
+                    <mui-icon-paintbrush size="x-small"></mui-icon-paintbrush>
                   </mui-avatar>
                   <mui-v-stack space="var(--space-000)">
                     <mui-body weight="bold" size="x-small">Design</mui-body>
@@ -345,7 +345,7 @@ class storySelect extends HTMLElement {
               <option value="design">
                 <mui-h-stack space="var(--space-200)" aligny="center">
                   <mui-avatar label="Design" size="small" background="green">
-                    <mui-icon-rectangle-media-text size="small"></mui-icon-rectangle-media-text>
+                    <mui-icon-paintbrush size="small"></mui-icon-paintbrush>
                   </mui-avatar>
                   <mui-v-stack space="var(--space-000)">
                     <mui-body weight="bold" size="small">Design</mui-body>
@@ -375,7 +375,7 @@ class storySelect extends HTMLElement {
               <option value="design">
                 <mui-h-stack space="var(--space-200)" aligny="center">
                   <mui-avatar label="Design" size="small" background="green">
-                    <mui-icon-rectangle-media-text size="small"></mui-icon-rectangle-media-text>
+                    <mui-icon-paintbrush size="small"></mui-icon-paintbrush>
                   </mui-avatar>
                   <mui-v-stack space="var(--space-000)">
                     <mui-body weight="bold" size="small">Design</mui-body>
@@ -405,7 +405,7 @@ class storySelect extends HTMLElement {
               <option value="design">
                 <mui-h-stack space="var(--space-200)" aligny="center">
                   <mui-avatar label="Design" size="medium" background="green">
-                    <mui-icon-rectangle-media-text size="medium"></mui-icon-rectangle-media-text>
+                    <mui-icon-paintbrush size="medium"></mui-icon-paintbrush>
                   </mui-avatar>
                   <mui-v-stack space="var(--space-000)">
                     <mui-body weight="bold">Design</mui-body>
@@ -433,7 +433,7 @@ class storySelect extends HTMLElement {
             &nbsp;&nbsp;&lt;option value="design"&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-h-stack space="var(--space-200)" aligny="center"&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-avatar label="Design" size="small"&gt;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-rectangle-media-text size="small"&gt;&lt;/mui-icon-rectangle-media-text&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-paintbrush size="small"&gt;&lt;/mui-icon-paintbrush&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-avatar&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-h-stack&gt;<br />

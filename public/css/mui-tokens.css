@@ -129,6 +129,9 @@ html[data-theme] {
 /* 2. LIGHT MODE                                                                                        */
 /* ==================================================================================================== */
 html[data-theme="light"] {
+  --surface-edge-light: rgb(255 255 255 / 48%);
+  --surface-lift-color: rgb(0 0 0 / 14%);
+  --surface-inset-color: rgb(0 0 0 / 12%);
   /* Categorical */
   --categorical-purple: var(--categorical-purple-200);
   --categorical-violet: var(--categorical-violet-200);
@@ -557,6 +560,9 @@ html[data-theme="light"] {
 /* 3. DARK MODE                                                                                         */
 /* ==================================================================================================== */
 html[data-theme="dark"] {
+  --surface-edge-light: rgb(255 255 255 / 9%);
+  --surface-lift-color: rgb(0 0 0 / 32%);
+  --surface-inset-color: rgb(0 0 0 / 42%);
   /* Categorical */
   --categorical-purple: var(--categorical-purple-800);
   --categorical-violet: var(--categorical-violet-800);
@@ -981,39 +987,155 @@ html[data-theme="dark"] {
   --work-log-shimmer-color-secondary: var(--grey-500);
 }
 
-/* Mui only. Mix from the existing ramp steps in OKLab to fine-tune contrast
-   on the page and default cards without changing the shared primitives. */
+/* Mui uses opaque OKLab mixes from the named seeds. Keep the shared
+   defaults above for brands that supply only a partial palette. */
 html:where(:not([data-brand]), [data-brand="mui"])[data-theme="light"] {
-  --action-attention-background: color-mix(in oklab, var(--red-500), var(--black) 6%);
-  --outline-color: color-mix(in oklab, var(--blue-500), var(--black) 17%);
-  --text-color-info: color-mix(in oklab, var(--blue-600), var(--black) 21%);
-  --text-color-positive: color-mix(in oklab, var(--green-600), var(--black) 18%);
-  --text-color-warning: color-mix(in oklab, var(--orange-600), var(--black) 23%);
+  /* Leave room above the page for four lifts, ending in white. */
+  --surface: color-mix(in oklab, var(--grey) 16%, var(--white));
+  --surface-elevated-50: color-mix(in oklab, var(--surface) 75%, var(--white));
+  --surface-elevated-100: color-mix(in oklab, var(--surface) 50%, var(--white));
+  --surface-elevated-200: color-mix(in oklab, var(--surface) 25%, var(--white));
+  --surface-elevated-300: var(--white);
+  --surface-recessed-50: color-mix(in oklab, var(--surface) 98%, var(--black));
+  --surface-recessed-100: color-mix(in oklab, var(--surface) 96%, var(--black));
+  --surface-recessed-200: color-mix(in oklab, var(--surface) 94%, var(--black));
+  --surface-recessed-300: color-mix(in oklab, var(--surface) 92%, var(--black));
 
-  --form-default-placeholder-color: color-mix(in oklab, var(--grey-500), var(--black) 11%);
-  --form-default-border-color: color-mix(in oklab, var(--grey-300), var(--black) 26%);
-  --form-default-border-color-hover: var(--grey-600);
-  --form-success-border-color: color-mix(in oklab, var(--green-600), var(--black) 3%);
-  --form-warning-border-color: color-mix(in oklab, var(--orange-600), var(--black) 9%);
-  --form-success-text-color: color-mix(in oklab, var(--green-700), var(--black) 9%);
-  --form-warning-text-color: color-mix(in oklab, var(--orange-700), var(--black) 16%);
-  --form-warning-text-color-hover: color-mix(in oklab, var(--orange-800), var(--black) 9%);
-  --chip-input-background: var(--grey-300);
+  /* Recessed 300 is the limiting background for dark ink. */
+  --heading-text-color: color-mix(in oklab, var(--grey) 40%, var(--black));
+  --text-color: color-mix(in oklab, var(--grey) 48%, var(--black));
+  --text-color-secondary: color-mix(in oklab, var(--grey) 72%, var(--black));
+  --text-color-info: color-mix(in oklab, var(--feedback-info-seed) 62%, var(--black));
+  --text-color-positive: color-mix(in oklab, var(--feedback-positive-seed) 62%, var(--black));
+  --text-color-warning: color-mix(in oklab, var(--feedback-warning-seed) 57%, var(--black));
+  --text-color-attention: color-mix(in oklab, var(--feedback-attention-seed) 74%, var(--black));
+
+  --feedback-neutral-border-opacity: 50%;
+  --feedback-positive-border-color: color-mix(in oklab, var(--feedback-positive-seed) 74%, var(--black));
+  --feedback-info-border-color: color-mix(in oklab, var(--feedback-info-seed) 72%, var(--black));
+  --feedback-warning-border-color: color-mix(in oklab, var(--feedback-warning-seed) 68%, var(--black));
+  --feedback-attention-border-color: color-mix(in oklab, var(--feedback-attention-seed) 88%, var(--black));
+
+  --border-color: color-mix(in oklab, var(--grey) 95%, var(--black));
+  --form-default-border-color: color-mix(in oklab, var(--grey) 86%, var(--black));
+  --chip-input-background: var(--surface-recessed-200);
+  --badge-background-amber: var(--categorical-amber-200);
+  --badge-background-yellow: var(--categorical-yellow-200);
 }
 
 html:where(:not([data-brand]), [data-brand="mui"])[data-theme="dark"] {
-  --text-color-attention: color-mix(in oklab, var(--red-400), var(--white) 31%);
-  --form-error-text-color: var(--text-color-attention);
-  --form-default-placeholder-color: color-mix(in oklab, var(--grey-500), var(--white) 27%);
-  --form-default-border-color: color-mix(in oklab, var(--grey-600), var(--white) 35%);
-  --form-default-border-color-hover: var(--grey-400);
-  --chip-input-background: var(--grey-600);
+  --surface: color-mix(in oklab, var(--grey) 40%, var(--black));
+  --surface-elevated-50: color-mix(in oklab, var(--surface) 96%, var(--white));
+  --surface-elevated-100: color-mix(in oklab, var(--surface) 92%, var(--white));
+  --surface-elevated-200: color-mix(in oklab, var(--surface) 88%, var(--white));
+  --surface-elevated-300: color-mix(in oklab, var(--surface) 84%, var(--white));
+  --surface-recessed-50: color-mix(in oklab, var(--surface) 88%, var(--black));
+  --surface-recessed-100: color-mix(in oklab, var(--surface) 76%, var(--black));
+  --surface-recessed-200: color-mix(in oklab, var(--surface) 64%, var(--black));
+  --surface-recessed-300: color-mix(in oklab, var(--surface) 52%, var(--black));
+
+  /* Elevated 300 is the limiting background for light ink. */
+  --heading-text-color: color-mix(in oklab, var(--grey) 8%, var(--white));
+  --text-color: color-mix(in oklab, var(--grey) 18%, var(--white));
+  --text-color-secondary: color-mix(in oklab, var(--grey) 48%, var(--white));
+  --text-color-info: color-mix(in oklab, var(--feedback-info-seed) 70%, var(--white));
+  --text-color-positive: color-mix(in oklab, var(--feedback-positive-seed) 65%, var(--white));
+  --text-color-warning: color-mix(in oklab, var(--feedback-warning-seed) 75%, var(--white));
+  --text-color-attention: color-mix(in oklab, var(--feedback-attention-seed) 48%, var(--white));
+
+  --feedback-neutral-border-opacity: 45%;
+  --feedback-positive-border-color: color-mix(in oklab, var(--feedback-positive-seed) 85%, var(--white));
+  --feedback-info-border-color: var(--feedback-info-seed);
+  --feedback-warning-border-color: var(--feedback-warning-seed);
+  --feedback-attention-border-color: color-mix(in oklab, var(--feedback-attention-seed) 72%, var(--white));
+
+  --action-primary-text-color: var(--surface);
+  --action-attention-text-color: var(--black);
+  --border-color: var(--grey);
+  --form-default-border-color: color-mix(in oklab, var(--grey) 78%, var(--white));
+  --chip-input-background: var(--surface-elevated-300);
+  --badge-text-color-overlay: var(--white);
+  --avatar-background-amber: color-mix(in oklab, var(--categorical-amber-800) 78%, var(--black));
+  --avatar-background-yellow: color-mix(in oklab, var(--categorical-yellow-800) 70%, var(--black));
+  --avatar-background-lime: color-mix(in oklab, var(--categorical-lime-800) 86%, var(--black));
+  --avatar-background-green: color-mix(in oklab, var(--categorical-green-800) 86%, var(--black));
+  --avatar-background-teal: color-mix(in oklab, var(--categorical-teal-800) 86%, var(--black));
+  --avatar-background-cyan: color-mix(in oklab, var(--categorical-cyan-800) 86%, var(--black));
 }
 
 html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
+  /* Keep default form controls and actions aligned at each size. */
+  --form-radius-x-small: var(--radius-150);
+  --form-radius-small: var(--radius-200);
+  --form-radius-medium: calc((var(--radius-200) + var(--radius-300)) / 2);
+  --action-radius-x-small: var(--form-radius-x-small);
+  --action-radius-small: var(--form-radius-small);
+  --action-radius-medium: var(--form-radius-medium);
+
+  --feedback-neutral-seed: var(--grey);
+  --feedback-positive-seed: var(--green);
+  --feedback-info-seed: var(--blue);
+  --feedback-warning-seed: var(--orange);
+  --feedback-attention-seed: var(--red);
+  --outline-color: var(--feedback-info-border-color);
+  --link-text-color-default: var(--text-color);
+  --link-text-color-default-hover: var(--heading-text-color);
+  --link-text-color-default-focus: var(--heading-text-color);
+
+  --input-background: var(--surface-elevated-100);
+  --form-default-text-color: var(--text-color);
+  --form-default-text-color-hover: var(--heading-text-color);
+  --form-default-placeholder-color: var(--text-color-secondary);
+  --form-default-placeholder-color-hover: var(--text-color-secondary);
+  --form-default-placeholder-color-focus: var(--text-color-secondary);
+  --form-default-border-color-hover: var(--text-color-secondary);
+  --form-success-border-color: var(--feedback-positive-border-color);
+  --form-warning-border-color: var(--feedback-warning-border-color);
+  --form-error-border-color: var(--feedback-attention-border-color);
+  --form-success-border-color-hover: var(--text-color-positive);
+  --form-warning-border-color-hover: var(--text-color-warning);
+  --form-error-border-color-hover: var(--text-color-attention);
+  --form-success-text-color: var(--text-color-positive);
+  --form-warning-text-color: var(--text-color-warning);
+  --form-error-text-color: var(--text-color-attention);
+  --form-success-text-color-hover: var(--form-success-text-color);
+  --form-warning-text-color-hover: var(--form-warning-text-color);
+  --form-error-text-color-hover: var(--form-error-text-color);
+
+  --action-primary-background: var(--text-color);
+  --action-primary-background-hover: var(--heading-text-color);
+  --action-attention-background: var(--feedback-attention-border-color);
+  --action-attention-background-hover: var(--text-color-attention);
+  --action-primary-background-focus: var(--action-primary-background-hover);
+  --action-primary-text-color-hover: var(--action-primary-text-color);
+  --action-primary-text-color-focus: var(--action-primary-text-color);
+  --action-attention-background-focus: var(--action-attention-background-hover);
+  --action-attention-text-color-hover: var(--action-attention-text-color);
+  --action-attention-text-color-focus: var(--action-attention-text-color);
+  --action-secondary-text-color: var(--text-color);
+  --action-secondary-text-color-hover: var(--heading-text-color);
+  --action-secondary-text-color-focus: var(--heading-text-color);
+  --action-tertiary-text-color: var(--text-color);
+  --action-tertiary-text-color-hover: var(--heading-text-color);
+  --action-tertiary-text-color-focus: var(--heading-text-color);
   --action-secondary-border-color: var(--form-default-border-color);
   --action-secondary-border-color-hover: var(--form-default-border-color-hover);
   --action-secondary-border-color-focus: var(--form-default-border-color-hover);
+
+  --tab-background: var(--surface-recessed-100);
+  --tab-background-surface: var(--tab-background);
+  --tab-background-active: var(--action-primary-background);
+  --tab-background-active-surface: var(--tab-background-active);
+  --tab-text-color: var(--text-color);
+  --tab-icon: var(--tab-text-color);
+  --tab-text-color-active: var(--action-primary-text-color);
+  --tab-icon-active: var(--tab-text-color-active);
+  --tab-dot-color-active: var(--action-primary-background);
+  --switch-track-background: var(--form-default-border-color);
+  --switch-track-background-checked: var(--feedback-positive-border-color);
+  --progress-track-background: var(--surface-recessed-300);
+  --progress-bar-background: var(--feedback-info-border-color);
+  --badge-text-color: var(--black);
 }
 
 /* ==================================================================================================== */
@@ -1252,6 +1374,16 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   --skeleton-animation-speed: 2000ms;
   --skeleton-gap: var(--space-200);
 
+  /* Feedback accents use the variant icon colour as their ink. */
+  --feedback-start-accent-width: 0px;
+  --feedback-neutral-pattern: repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 5px);
+  --feedback-positive-pattern: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 6px);
+  --feedback-info-pattern: radial-gradient(currentColor 1px, transparent 1.2px) 0 0 / 6px 6px;
+  --feedback-warning-pattern: repeating-linear-gradient(90deg, transparent 0 2px, currentColor 2px 4px);
+  --feedback-attention-pattern:
+    repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 5px);
+
   /* Feedback - Border (Alerts & Messages) */
   --feedback-neutral-border: var(--stroke-size-200) var(--stroke-solid) var(--feedback-neutral-border-color);
   --feedback-positive-border: var(--stroke-size-200) var(--stroke-solid) var(--feedback-positive-border-color);
@@ -1381,8 +1513,12 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   --switch-width: calc(var(--switch-height) * 1.6);
   --switch-height: calc(var(--switch-thumb-size) + (var(--switch-offset) * 2));
 
+  /* Surface depth */
+  --surface-elevated-shadow: inset 0 1px var(--surface-edge-light), 0 3px 6px var(--surface-lift-color);
+  --surface-recessed-shadow: inset 0 2px 5px var(--surface-inset-color), 0 1px var(--surface-edge-light);
+
   /* Card */
-  --card-radius: var(--radius-150);
+  --card-radius: var(--radius-300);
 
   /* Badge */
   --badge-radius: var(--radius-300);
@@ -1404,6 +1540,7 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   --heading-line-height-600: var(--line-height-100);
 
   /* Alert */
+  --alert-accent-width: 14px;
   --alert-radius: var(--radius-100);
   --alert-padding-large: var(--space-400);
   --alert-padding-medium: var(--space-300);
@@ -1412,6 +1549,7 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   --alert-gap-horizontal-desktop: var(--space-100);
 
   /* Messages */
+  --message-accent-width: 14px;
   --message-radius: var(--radius-150);
   --message-padding: var(--space-400);
   --message-gap-horizontal: var(--space-300);

@@ -389,7 +389,7 @@ class StoryMenu extends HTMLElement {
           <mui-search-input slot="top" label="Search actions" placeholder="Search actions..."></mui-search-input>
           <mui-body variant="secondary">Workspace</mui-body>
           <mui-button><mui-icon-home slot="before"></mui-icon-home>Overview</mui-button>
-          <mui-button><mui-icon-reload slot="before"></mui-icon-reload>Recent activity</mui-button>
+          <mui-button><mui-icon-clock slot="before"></mui-icon-clock>Recent activity</mui-button>
           <mui-button><mui-icon-copy slot="before"></mui-icon-copy>Duplicate workspace</mui-button>
           <mui-body variant="secondary">Preferences</mui-body>
           <mui-button><mui-icon-notification slot="before"></mui-icon-notification>Notifications</mui-button>
@@ -401,7 +401,7 @@ class StoryMenu extends HTMLElement {
           <mui-search-input slot="top" label="Search actions" placeholder="Search actions..."></mui-search-input>
           <mui-body variant="secondary">Workspace</mui-body>
           <mui-button><mui-icon-home slot="before"></mui-icon-home>Overview</mui-button>
-          <mui-button><mui-icon-reload slot="before"></mui-icon-reload>Recent activity</mui-button>
+          <mui-button><mui-icon-clock slot="before"></mui-icon-clock>Recent activity</mui-button>
           <mui-button><mui-icon-copy slot="before"></mui-icon-copy>Duplicate workspace</mui-button>
           <mui-body variant="secondary">Preferences</mui-body>
           <mui-button><mui-icon-notification slot="before"></mui-icon-notification>Notifications</mui-button>
@@ -413,7 +413,7 @@ class StoryMenu extends HTMLElement {
           <mui-search-input slot="top" label="Search actions" placeholder="Search actions..."></mui-search-input>
           <mui-body variant="secondary">Workspace</mui-body>
           <mui-button><mui-icon-home slot="before"></mui-icon-home>Overview</mui-button>
-          <mui-button><mui-icon-reload slot="before"></mui-icon-reload>Recent activity</mui-button>
+          <mui-button><mui-icon-clock slot="before"></mui-icon-clock>Recent activity</mui-button>
           <mui-button><mui-icon-copy slot="before"></mui-icon-copy>Duplicate workspace</mui-button>
           <mui-body variant="secondary">Preferences</mui-body>
           <mui-button><mui-icon-notification slot="before"></mui-icon-notification>Notifications</mui-button>
@@ -425,7 +425,7 @@ class StoryMenu extends HTMLElement {
           <mui-search-input slot="top" label="Search actions" placeholder="Search actions..."></mui-search-input>
           <mui-body variant="secondary">Workspace</mui-body>
           <mui-button><mui-icon-home slot="before"></mui-icon-home>Overview</mui-button>
-          <mui-button><mui-icon-reload slot="before"></mui-icon-reload>Recent activity</mui-button>
+          <mui-button><mui-icon-clock slot="before"></mui-icon-clock>Recent activity</mui-button>
           <mui-button><mui-icon-copy slot="before"></mui-icon-copy>Duplicate workspace</mui-button>
           <mui-body variant="secondary">Preferences</mui-body>
           <mui-button><mui-icon-notification slot="before"></mui-icon-notification>Notifications</mui-button>

@@ -4,7 +4,9 @@ import "../mui-slide-section";
 import "../mui-stack/vstack";
 import "../mui-stack/hstack";
 import "../mui-button";
-import "../mui-icons/warning";
+import "../mui-grid";
+import "../mui-icons/left-chevron";
+import "../mui-icons/right-chevron";
 import "../mui-select";
 
 class MuiSlideFrame extends HTMLElement {
@@ -31,32 +33,17 @@ class MuiSlideFrame extends HTMLElement {
   private headerDescriptionSlot: HTMLSlotElement | null = null;
   private footerSlot: HTMLSlotElement | null = null;
   private footerAfterSlot: HTMLSlotElement | null = null;
-  private footerDescriptionSlot: HTMLSlotElement | null = null;
   private notesSlot: HTMLSlotElement | null = null;
-  private stageEl: HTMLElement | null = null;
+  private surface: HTMLElement | null = null;
   private activeSectionEl: Element | null = null;
   private nativeFullscreenActive = false;
-  private onSlotChange = () => this.syncSections();
-  private onChromeSlotChange = () => this.syncChromeState();
-  private onKeyDown = (event: KeyboardEvent) => this.handleArrowNavigation(event);
+  private wasPresent = false;
   private onFullscreenChange = () => this.handleFullscreenChange();
-  private onFullscreenError = () => this.handleFullscreenError();
-  private onWindowResize = () => this.updateFullscreenSurfaceFit();
-  private onDocumentKeyDown = (event: KeyboardEvent) => {
-    const inNativeFullscreen = document.fullscreenElement === this;
-    if (event.key === "Escape" && this.hasAttribute("present") && !inNativeFullscreen) {
-      event.preventDefault();
-      this.resetPresentationState();
-      return;
-    }
-    if (!this.shouldHandleGlobalKeys(event)) return;
-    if (this.isEditableTarget(event.target)) return;
-    this.handleArrowNavigation(event);
-  };
 
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
+    this.addEventListener("keydown", (event) => this.handleArrowNavigation(event));
   }
 
   connectedCallback() {
@@ -64,80 +51,87 @@ class MuiSlideFrame extends HTMLElement {
     if (!this.hasAttribute("padding")) this.setAttribute("padding", "medium");
     if (!this.hasAttribute("active-section")) this.setAttribute("active-section", "0");
     if (!this.hasAttribute("variant")) this.setAttribute("variant", "default");
-    this.render();
+    if (!this.surface) this.render();
+    this.syncRatio();
     this.syncSections();
-    this.syncChromeState();
-    this.addEventListener("keydown", this.onKeyDown);
-    document.addEventListener("keydown", this.onDocumentKeyDown);
-    document.addEventListener("fullscreenchange", this.onFullscreenChange);
-    document.addEventListener("fullscreenerror", this.onFullscreenError);
-    window.addEventListener("resize", this.onWindowResize);
+    this.ownerDocument.addEventListener("fullscreenchange", this.onFullscreenChange);
   }
 
   disconnectedCallback() {
-    this.defaultSlot?.removeEventListener("slotchange", this.onSlotChange);
-    this.headerSlot?.removeEventListener("slotchange", this.onChromeSlotChange);
-    this.headerAfterSlot?.removeEventListener("slotchange", this.onChromeSlotChange);
-    this.headerDescriptionSlot?.removeEventListener("slotchange", this.onChromeSlotChange);
-    this.footerSlot?.removeEventListener("slotchange", this.onChromeSlotChange);
-    this.footerAfterSlot?.removeEventListener("slotchange", this.onChromeSlotChange);
-    this.footerDescriptionSlot?.removeEventListener("slotchange", this.onChromeSlotChange);
-    this.notesSlot?.removeEventListener("slotchange", this.onChromeSlotChange);
-    this.removeEventListener("keydown", this.onKeyDown);
-    document.removeEventListener("keydown", this.onDocumentKeyDown);
-    document.removeEventListener("fullscreenchange", this.onFullscreenChange);
-    document.removeEventListener("fullscreenerror", this.onFullscreenError);
-    window.removeEventListener("resize", this.onWindowResize);
+    this.ownerDocument.removeEventListener("fullscreenchange", this.onFullscreenChange);
+    if (this.nativeFullscreenActive) this.handleFullscreenChange();
   }
 
-  attributeChangedCallback(_name: string, oldValue: string | null, newValue: string | null) {
-    if (oldValue === newValue) return;
-    this.render();
-    this.syncSections();
+  attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
+    if (oldValue === newValue || !this.surface || !this.isConnected) return;
+    if (name === "active-section") return this.syncSections();
+    if (name === "ratio") return this.syncRatio();
+    if (name === "scroll" && newValue === null) this.surface.scrollTo(0, 0);
+    if (name === "fullscreen" && newValue === null && this.isNativeFullscreen()) {
+      void this.exitFullscreen();
+      return;
+    }
     this.syncChromeState();
+  }
+
+  private isNativeFullscreen() {
+    // The document sees the outer host when a frame lives in a shadow tree.
+    return (this.getRootNode() as Document | ShadowRoot).fullscreenElement === this;
+  }
+
+  private fullscreenError() {
+    this.dispatchEvent(new CustomEvent("fullscreen-error", { bubbles: true, composed: true }));
+    return false;
   }
 
   async enterFullscreen() {
-    if (document.fullscreenElement === this) return true;
-    const host = this as HTMLElement & { requestFullscreen?: () => Promise<void> };
-    if (typeof host.requestFullscreen !== "function") return true;
+    if (this.isNativeFullscreen()) return true;
+    if (typeof this.requestFullscreen !== "function") return this.fullscreenError();
     try {
-      await host.requestFullscreen();
-      return true;
+      await this.requestFullscreen();
     } catch {
-      this.dispatchEvent(new CustomEvent("fullscreen-error", { bubbles: true, composed: true }));
-      return true;
+      return this.fullscreenError();
     }
+    this.handleFullscreenChange();
+    return this.nativeFullscreenActive;
   }
 
   async exitFullscreen() {
-    if (document.fullscreenElement === this && typeof document.exitFullscreen === "function") {
-      try {
-        await document.exitFullscreen();
-      } catch {
-        this.dispatchEvent(new CustomEvent("fullscreen-error", { bubbles: true, composed: true }));
-      }
+    if (!this.isNativeFullscreen()) {
+      this.removeAttribute("fullscreen");
+      return true;
     }
-    return true;
+    try {
+      await this.ownerDocument.exitFullscreen();
+    } catch {
+      this.toggleAttribute("fullscreen", this.isNativeFullscreen());
+      return this.fullscreenError();
+    }
+    this.handleFullscreenChange();
+    return !this.nativeFullscreenActive;
   }
 
   async toggleFullscreen(force?: boolean) {
-    const shouldEnable = typeof force === "boolean" ? force : !this.hasAttribute("fullscreen");
+    const shouldEnable = force ?? !(this.hasAttribute("fullscreen") || this.isNativeFullscreen());
     return shouldEnable ? this.enterFullscreen() : this.exitFullscreen();
   }
 
-  private resetPresentationState() {
-    this.nativeFullscreenActive = false;
-    this.removeAttribute("present");
-    this.removeAttribute("fullscreen");
-    this.syncChromeState();
+  private handleFullscreenChange() {
+    const active = this.isNativeFullscreen();
+    if (active === this.nativeFullscreenActive) return;
+    this.nativeFullscreenActive = active;
+    if (active) this.wasPresent = this.hasAttribute("present");
+    this.toggleAttribute("present", active || this.wasPresent);
+    this.toggleAttribute("fullscreen", active);
+    if (active) this.surface?.focus({ preventScroll: true });
+    else this.shadowRoot?.querySelector<HTMLElement>("#slideFrameToggleFullscreenBtn")?.focus({ preventScroll: true });
+    this.dispatchEvent(new CustomEvent("fullscreen-change", { detail: { active }, bubbles: true, composed: true }));
   }
 
   private getSections() {
     const sections = this.defaultSlot?.assignedElements({ flatten: true }) || [];
-    const directSections = sections.filter((el) => !["header", "footer"].includes(el.getAttribute("slot") || ""));
-    const explicitSections = directSections.filter((el) => el.tagName.toLowerCase() === "mui-slide-section");
-    return explicitSections.length > 0 ? explicitSections : directSections;
+    const explicitSections = sections.filter((el) => el.localName === "mui-slide-section");
+    return explicitSections.length > 0 ? explicitSections : sections;
   }
 
   private getActiveSectionIndex() {
@@ -147,37 +141,20 @@ class MuiSlideFrame extends HTMLElement {
     return Math.max(0, Math.min(parsed, sections.length - 1));
   }
 
-  private setActiveSectionIndex(index: number) {
-    this.activeSectionEl = null;
+  private moveSection(delta: number) {
+    const total = this.getSections().length;
+    const index = this.getActiveSectionIndex() + delta;
+    if (index < 0 || index >= total) return;
     this.setAttribute("active-section", String(index));
+    this.dispatchEvent(new CustomEvent("section-change", { detail: { index, total }, bubbles: true, composed: true }));
   }
 
   nextSection() {
-    const sections = this.getSections();
-    if (sections.length === 0) return;
-    const next = Math.min(this.getActiveSectionIndex() + 1, sections.length - 1);
-    this.setActiveSectionIndex(next);
-    this.dispatchEvent(
-      new CustomEvent("section-change", {
-        detail: { index: next, total: sections.length },
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    this.moveSection(1);
   }
 
   prevSection() {
-    const sections = this.getSections();
-    if (sections.length === 0) return;
-    const next = Math.max(this.getActiveSectionIndex() - 1, 0);
-    this.setActiveSectionIndex(next);
-    this.dispatchEvent(
-      new CustomEvent("section-change", {
-        detail: { index: next, total: sections.length },
-        bubbles: true,
-        composed: true,
-      }),
-    );
+    this.moveSection(-1);
   }
 
   toggleNotes(force?: boolean) {
@@ -192,98 +169,59 @@ class MuiSlideFrame extends HTMLElement {
     );
   }
 
-  private resolveRatio() {
-    const ratio = (this.getAttribute("ratio") || "16:9").trim();
-    const ratioParts = ratio.split(":");
-    if (ratioParts.length === 2) {
-      const width = parseFloat(ratioParts[0]);
-      const height = parseFloat(ratioParts[1]);
-      if (width > 0 && height > 0) return `${width} / ${height}`;
-    }
-    return "16 / 9";
+  private syncRatio() {
+    const parts = (this.getAttribute("ratio") || "").split(":").map(Number);
+    const valid = parts.length === 2 && parts.every((part) => Number.isFinite(part) && part > 0);
+    const ratio = valid ? parts.join(":") : "16:9";
+    this.style.setProperty("--slide-frame-ratio", ratio.replace(":", " / "));
+    const presets = ["16:9", "4:3", "3:2", "1:1", "9:16", "297:210"];
+    if (!presets.includes(ratio)) presets.push(ratio);
+    const options = presets.map((value) => ({ label: value === "297:210" ? "A4 landscape" : value, value }));
+    const select = this.shadowRoot?.querySelector("#slideFrameRatioSelect");
+    select?.setAttribute("options", JSON.stringify(options));
+    select?.setAttribute("value", ratio);
   }
 
-  private resolveRatioParts() {
-    const ratio = (this.getAttribute("ratio") || "16:9").trim();
-    const ratioParts = ratio.split(":");
-    if (ratioParts.length === 2) {
-      const width = parseFloat(ratioParts[0]);
-      const height = parseFloat(ratioParts[1]);
-      if (width > 0 && height > 0) return { width, height };
-    }
-    return { width: 16, height: 9 };
-  }
-
-  private syncSections() {
-    if (!this.shadowRoot) return;
+  private syncSections(preserveSelection = false) {
     const sections = this.getSections();
-    let activeIndex = this.getActiveSectionIndex();
-    if (this.activeSectionEl && sections.includes(this.activeSectionEl)) {
-      activeIndex = sections.indexOf(this.activeSectionEl);
+    const previous = this.activeSectionEl;
+    const previousIndex = preserveSelection && previous ? sections.indexOf(previous) : -1;
+    const index = previousIndex >= 0 ? previousIndex : this.getActiveSectionIndex();
+    // Wait for slotted children before normalising an authored index.
+    if (sections.length && (this.getAttribute("active-section") ?? "0") !== String(index)) {
+      this.setAttribute("active-section", String(index));
+      return;
     }
-    activeIndex = Math.max(0, Math.min(activeIndex, Math.max(0, sections.length - 1)));
-    if ((this.getAttribute("active-section") || "0") !== String(activeIndex)) {
-      this.setAttribute("active-section", String(activeIndex));
-    }
-    const collapse = this.hasAttribute("present") || sections.length > 1;
-    sections.forEach((section, index) => {
-      section.setAttribute("data-slide-section", "");
-      if (index === activeIndex) {
-        section.removeAttribute("slide-hidden");
-        section.setAttribute("slide-active", "");
-      } else {
-        section.removeAttribute("slide-active");
-        if (collapse) section.setAttribute("slide-hidden", "");
-        else section.removeAttribute("slide-hidden");
-      }
+    sections.forEach((section, i) => {
+      section.toggleAttribute("data-slide-section", true);
+      section.toggleAttribute("slide-active", i === index);
+      section.toggleAttribute("slide-hidden", i !== index);
     });
-    this.activeSectionEl = sections[activeIndex] ?? null;
-    this.style.setProperty("--slide-frame-ratio", this.resolveRatio());
-    this.updateFullscreenSurfaceFit();
+    this.activeSectionEl = sections[index] ?? null;
+    if (previous !== this.activeSectionEl) this.surface?.scrollTo(0, 0);
+    this.syncChromeState();
   }
 
   private handleArrowNavigation(event: KeyboardEvent) {
-    const inNativeFullscreen = document.fullscreenElement === this;
-    if (event.key === "Escape" && this.hasAttribute("present") && !inNativeFullscreen) {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === "Escape" && !this.isNativeFullscreen()) {
+      if (!this.hasAttribute("present") && !this.hasAttribute("fullscreen")) return;
       event.preventDefault();
-      this.resetPresentationState();
+      this.removeAttribute("fullscreen");
+      this.removeAttribute("present");
       return;
     }
-    if (this.getSections().length < 2) return;
-    if (event.defaultPrevented) return;
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") {
-      event.preventDefault();
-      this.nextSection();
-      return;
-    }
-    if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
-      event.preventDefault();
-      this.prevSection();
-    }
-  }
-
-  private isEditableTarget(target: EventTarget | null) {
-    if (!(target instanceof HTMLElement)) return false;
-    if (target.closest("input, textarea, select")) return true;
-    if (target.isContentEditable) return true;
-    return false;
-  }
-
-  private shouldHandleGlobalKeys(event: KeyboardEvent) {
-    const target = event.target instanceof Node ? event.target : null;
-    if (target && this.contains(target)) return true;
-    if (this.matches(":hover")) return true;
-    const active = document.activeElement;
-    if (active && this.contains(active)) return true;
-    return false;
+    // Only the focused slide owns arrow keys. Slotted controls keep their own shortcuts.
+    const origin = event.composedPath()[0];
+    if (origin !== this.surface && origin !== this) return;
+    if (!event.key.startsWith("Arrow") || this.getSections().length < 2) return;
+    if (this.hasAttribute("scroll") && (event.key === "ArrowDown" || event.key === "ArrowUp")) return;
+    event.preventDefault();
+    this.moveSection(event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1);
   }
 
   private render() {
     if (!this.shadowRoot) return;
-    const title = (this.getAttribute("title") || "").trim();
-    const footerText = (this.getAttribute("footer-text") || "").trim();
-    const escapedTitle = this.escapeHtml(title);
-    const escapedFooterText = this.escapeHtml(footerText);
     this.shadowRoot.innerHTML = /*html*/ `
       <style>
         :host {
@@ -340,35 +278,47 @@ class MuiSlideFrame extends HTMLElement {
           box-shadow: none;
         }
         .frame {
-          display: grid;
+          display: flex;
+          flex-direction: column;
           width: 100%;
-          height: 100%;
           gap: 0;
           padding: var(--space-400);
           background: var(--surface);
           box-sizing: border-box;
         }
+        :host([present]) .frame,
         :host([fullscreen]) .frame {
-          width: 100%;
-          min-height: 100%;
-          grid-template-rows: auto minmax(0, 1fr) auto;
-          overflow-y: auto;
-          overflow-x: hidden;
+          height: 100%;
+        }
+        :host([fullscreen]) .frame {
+          overflow: hidden;
           padding: 0;
         }
         :host([has-chrome]) .frame {
           gap: var(--slide-frame-gap, var(--space-300));
         }
-        :host([has-chrome]:fullscreen) .frame {
-          padding: 0;
-          gap: var(--stroke-size-100);
+        .present-controls, .notes { flex: none; }
+        .viewport {
+          display: grid;
+          place-items: center;
+          grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+          container-type: size;
+          width: 100%;
+          min-height: 0;
+          aspect-ratio: var(--slide-frame-ratio);
         }
-        
+        :host([present]) .viewport,
+        :host([fullscreen]) .viewport {
+          flex: 1 1 auto;
+        }
         .stage {
           position: relative;
           width: 100%;
-          height: 100%;
+          width: min(100%, calc(100cqh * var(--slide-frame-ratio)));
+          min-width: 0;
+          min-height: 0;
           aspect-ratio: var(--slide-frame-ratio);
+          grid-template-columns: minmax(0, 1fr);
           border: var(--border-thin);
           border-color: var(--slide-frame-border-color);
           border-radius: var(--slide-frame-radius);
@@ -389,15 +339,6 @@ class MuiSlideFrame extends HTMLElement {
           grid-template-rows: minmax(0, 1fr);
         }
         :host([fullscreen]) .stage,
-        :host([present]) .stage {
-          justify-self: center;
-          align-self: center;
-          height: 100%;
-          max-height: 100%;
-          width: auto;
-          max-width: 100%;
-        }
-        :host([fullscreen]) .stage,
         :host(:fullscreen) .stage {
           border: none;
           border-radius: 0;
@@ -413,10 +354,6 @@ class MuiSlideFrame extends HTMLElement {
         }
         :host([scroll]) .surface {
           overflow: auto;
-        }
-        :host([fullscreen]) .surface,
-        :host([present]) .surface {
-          overflow: auto !important;
         }
         .header,
         .footer {
@@ -513,8 +450,8 @@ class MuiSlideFrame extends HTMLElement {
         .present-controls {
           display: grid;
         }
-        :host([fullscreen]) .present-controls,
-        :host(:fullscreen) .present-controls {
+        .present-controls[hidden],
+        :host([fullscreen]) #slideFrameToggleNotesBtn {
           display: none !important;
         }
         :host(:not([fullscreen])) #slideFrameExitPresentBtn {
@@ -536,74 +473,66 @@ class MuiSlideFrame extends HTMLElement {
             <mui-button id="slideFrameNextSectionBtn" variant="tertiary" size="x-small">Next<mui-icon-right-chevron slot="after"></mui-icon-right-chevron></mui-button>
           </mui-h-stack>
         </mui-grid>
-        <div class="stage">
-          <div class="header" id="headerRegion">
-            <mui-v-stack class="leading leading_top" space="var(--space-100)" alignx="stretch" aligny="center"> 
-              <mui-h-stack class="header-main" alignx="space-between" aligny="center" space="var(--space-300)">
-                <div class="header-leading">
-                  <mui-heading class="header-title" size="4" level="4" id="headerTitle"${escapedTitle ? "" : " hidden"}>${escapedTitle}</mui-heading>
-                  <slot name="header"></slot>
-                </div>
-                <mui-h-stack class="header-after" alignx="end" aligny="center" space="var(--space-200)">
-                  <slot name="header-after"></slot>
+        <div class="viewport">
+          <div class="stage">
+            <div class="header" id="headerRegion">
+              <mui-v-stack class="leading leading_top" space="var(--space-100)" alignx="stretch" aligny="center">
+                <mui-h-stack class="header-main" alignx="space-between" aligny="center" space="var(--space-300)">
+                  <div class="header-leading">
+                    <mui-heading class="header-title" size="4" level="4" id="headerTitle" hidden></mui-heading>
+                    <slot name="header"></slot>
+                  </div>
+                  <mui-h-stack class="header-after" alignx="end" aligny="center" space="var(--space-200)">
+                    <slot name="header-after"></slot>
+                  </mui-h-stack>
                 </mui-h-stack>
-              </mui-h-stack>
-              <mui-h-stack class="header-description" alignx="start" aligny="start" space="var(--space-200)">
-                <slot name="header-description"></slot>
-              </mui-h-stack>
-            </mui-v-stack>
-          </div>
-          <div class="surface" tabindex="0" role="region" aria-label="Slide frame">
-            <slot name="image"></slot>
-            <slot></slot>
-          </div>
-          <div class="footer" id="footerRegion">
-            <mui-v-stack class="leading leading_bottom" space="var(--space-400)">
-              <mui-h-stack class="footer-main" alignx="space-between" aligny="center" space="var(--space-300)">
-                <div class="footer-leading">
-                  <mui-body class="footer-copy" size="small" id="footerText"${escapedFooterText ? "" : " hidden"}>${escapedFooterText}</mui-body>
-                  <slot name="footer"></slot>
-                </div>
-                <mui-h-stack class="footer-after" alignx="end" aligny="center" space="var(--space-200)">
-                  <mui-select
-                    id="slideFrameRatioSelect"
-                    size="x-small"
-                    style="width: 7rem; margin-right: var(--space-025)"
-                    options='[{"label":"16:9","value":"16:9"},{"label":"4:3","value":"4:3"},{"label":"3:2","value":"3:2"},{"label":"1:1","value":"1:1"},{"label":"9:16","value":"9:16"}]'
-                    value="${this.getAttribute("ratio") || "16:9"}"
-                    aria-label="Slide ratio">
-                  </mui-select>
-                  <mui-button id="slideFrameExitPresentBtn" size="x-small" variant="tertiary" hidden style="margin-right: var(--space-025)">Exit Fullscreen</mui-button>
-                  <mui-body class="footer-counter" id="footerCounter" size="x-small" variant="secondary" hidden>Section 1/1</mui-body>
-                  <slot name="footer-after"></slot>
+                <mui-h-stack class="header-description" alignx="start" aligny="start" space="var(--space-200)">
+                  <slot name="header-description"></slot>
                 </mui-h-stack>
-              </mui-h-stack>
-            </mui-v-stack>
+              </mui-v-stack>
+            </div>
+            <div class="surface" tabindex="0" role="region" aria-label="Slide frame">
+              <slot name="image"></slot>
+              <slot></slot>
+            </div>
+            <div class="footer" id="footerRegion">
+              <mui-v-stack class="leading leading_bottom" space="var(--space-400)">
+                <mui-h-stack class="footer-main" alignx="space-between" aligny="center" space="var(--space-300)">
+                  <div class="footer-leading">
+                    <mui-body class="footer-copy" size="small" id="footerText" hidden></mui-body>
+                    <slot name="footer"></slot>
+                  </div>
+                  <mui-h-stack class="footer-after" alignx="end" aligny="center" space="var(--space-200)">
+                    <mui-select
+                      id="slideFrameRatioSelect"
+                      size="x-small"
+                      style="width: 11rem; margin-right: var(--space-025)"
+                      aria-label="Slide ratio">
+                    </mui-select>
+                    <mui-button id="slideFrameExitPresentBtn" size="x-small" variant="tertiary" hidden style="margin-right: var(--space-025)">Exit Fullscreen</mui-button>
+                    <mui-body class="footer-counter" id="footerCounter" size="x-small" variant="secondary" hidden>Section 1/1</mui-body>
+                    <slot name="footer-after"></slot>
+                  </mui-h-stack>
+                </mui-h-stack>
+              </mui-v-stack>
+            </div>
           </div>
         </div>
         <div class="notes"><mui-body variant="secondary" size="x-small">Notes...</mui-body><slot name="notes"></slot></div>
       </div>
     `;
     this.defaultSlot = this.shadowRoot.querySelector("slot:not([name])");
-    this.defaultSlot?.addEventListener("slotchange", this.onSlotChange);
     this.headerSlot = this.shadowRoot.querySelector('slot[name="header"]');
     this.headerAfterSlot = this.shadowRoot.querySelector('slot[name="header-after"]');
     this.headerDescriptionSlot = this.shadowRoot.querySelector('slot[name="header-description"]');
     this.footerSlot = this.shadowRoot.querySelector('slot[name="footer"]');
     this.footerAfterSlot = this.shadowRoot.querySelector('slot[name="footer-after"]');
     this.notesSlot = this.shadowRoot.querySelector('slot[name="notes"]');
-    this.stageEl = this.shadowRoot.querySelector(".stage");
-    this.headerSlot?.addEventListener("slotchange", this.onChromeSlotChange);
-    this.headerAfterSlot?.addEventListener("slotchange", this.onChromeSlotChange);
-    this.headerDescriptionSlot?.addEventListener("slotchange", this.onChromeSlotChange);
-    this.footerSlot?.addEventListener("slotchange", this.onChromeSlotChange);
-    this.footerAfterSlot?.addEventListener("slotchange", this.onChromeSlotChange);
-    this.footerDescriptionSlot?.addEventListener("slotchange", this.onChromeSlotChange);
-    this.notesSlot?.addEventListener("slotchange", this.onChromeSlotChange);
-    this.style.setProperty("--slide-frame-ratio", this.resolveRatio());
-    this.shadowRoot.querySelector("#notesActionBtn")?.addEventListener("click", () => {
-      this.toggleNotes();
+    this.shadowRoot.addEventListener("slotchange", (event) => {
+      if (event.target === this.defaultSlot) this.syncSections(true);
+      else this.syncChromeState();
     });
+    this.surface = this.shadowRoot.querySelector(".surface");
     this.shadowRoot.querySelector("#slideFramePrevSectionBtn")?.addEventListener("click", () => {
       this.prevSection();
     });
@@ -611,36 +540,17 @@ class MuiSlideFrame extends HTMLElement {
       this.nextSection();
     });
     this.shadowRoot.querySelector("#slideFrameToggleFullscreenBtn")?.addEventListener("click", () => {
-      const isActive = this.hasAttribute("fullscreen") || document.fullscreenElement === this;
-      if (isActive) {
-        this.resetPresentationState();
-        void this.exitFullscreen();
-        return;
-      }
-      this.setAttribute("present", "");
-      this.setAttribute("fullscreen", "");
-      this.syncChromeState();
-      void this.enterFullscreen().then((ok) => {
-        if (!ok) return;
-        this.syncChromeState();
-      });
+      void this.toggleFullscreen();
     });
     this.shadowRoot.querySelector("#slideFrameExitPresentBtn")?.addEventListener("click", () => {
-      this.resetPresentationState();
       void this.exitFullscreen();
     });
     this.shadowRoot.querySelector("#slideFrameToggleNotesBtn")?.addEventListener("click", () => {
       this.toggleNotes();
     });
     this.shadowRoot.querySelector("#slideFrameRatioSelect")?.addEventListener("change", (event) => {
-      const target = event.currentTarget as HTMLElement & {
-        value?: string;
-        getAttribute?: (name: string) => string | null;
-      };
-      const selected = target?.value || target?.getAttribute?.("value") || "16:9";
-      this.setAttribute("ratio", selected);
+      this.setAttribute("ratio", (event as CustomEvent<{ value: string }>).detail.value);
     });
-    requestAnimationFrame(() => this.updateFullscreenSurfaceFit());
   }
 
   private syncChromeState() {
@@ -649,28 +559,31 @@ class MuiSlideFrame extends HTMLElement {
       (slot?.assignedNodes({ flatten: true }) || []).some(
         (node) => node.nodeType === Node.ELEMENT_NODE || (node.textContent || "").trim().length > 0,
       );
-    const hasHeaderTitle = Boolean((this.getAttribute("title") || "").trim());
-    const hasFooterText = Boolean((this.getAttribute("footer-text") || "").trim());
+    const title = this.shadowRoot.querySelector<HTMLElement>("#headerTitle")!;
+    const footerText = this.shadowRoot.querySelector<HTMLElement>("#footerText")!;
+    title.textContent = (this.getAttribute("title") || "").trim();
+    footerText.textContent = (this.getAttribute("footer-text") || "").trim();
+    title.hidden = !title.textContent;
+    footerText.hidden = !footerText.textContent;
     const forceHideHeader = this.hasAttribute("hide-header");
     const forceHideFooter = this.hasAttribute("hide-footer");
     const showCounter = !forceHideFooter && this.getSections().length > 0;
     const hasHeader =
       !forceHideHeader &&
-      (hasHeaderTitle ||
+      (!title.hidden ||
         hasNodes(this.headerSlot) ||
         hasNodes(this.headerAfterSlot) ||
         hasNodes(this.headerDescriptionSlot));
     const hasFooter =
       !forceHideFooter &&
-      (hasFooterText ||
+      (!footerText.hidden ||
         hasNodes(this.footerSlot) ||
         hasNodes(this.footerAfterSlot) ||
-        hasNodes(this.footerDescriptionSlot) ||
         showCounter ||
         this.hasAttribute("present") ||
         this.hasAttribute("fullscreen"));
     const hasNotes = hasNodes(this.notesSlot);
-    const isFullscreen = this.hasAttribute("fullscreen") || document.fullscreenElement === this;
+    const isFullscreen = this.hasAttribute("fullscreen");
     const notesVisible = this.hasAttribute("notes-open") && !isFullscreen;
     const headerRegion = this.shadowRoot.querySelector<HTMLElement>("#headerRegion");
     const footerRegion = this.shadowRoot.querySelector<HTMLElement>("#footerRegion");
@@ -681,7 +594,7 @@ class MuiSlideFrame extends HTMLElement {
     const total = Math.max(this.getSections().length, 1);
     const index = this.getActiveSectionIndex() + 1;
     if (controls) {
-      controls.hidden = isFullscreen;
+      controls.hidden = isFullscreen && !forceHideFooter;
     }
     if (counter) {
       counter.hidden = !showCounter;
@@ -704,95 +617,6 @@ class MuiSlideFrame extends HTMLElement {
     this.toggleAttribute("has-notes", hasNotes);
     this.toggleAttribute("notes-visible", notesVisible);
     this.toggleAttribute("has-chrome", hasHeader || hasFooter || notesVisible);
-    this.updateFullscreenSurfaceFit();
-  }
-
-  private handleFullscreenChange() {
-    const active = document.fullscreenElement === this;
-    const hadFullscreenState = this.hasAttribute("fullscreen");
-    if (active) {
-      this.nativeFullscreenActive = true;
-      this.toggleAttribute("fullscreen", true);
-      this.toggleAttribute("present", true);
-    } else if (this.nativeFullscreenActive || hadFullscreenState) {
-      this.resetPresentationState();
-    } else {
-      return;
-    }
-    this.syncChromeState();
-    this.updateFullscreenSurfaceFit();
-    this.dispatchEvent(
-      new CustomEvent("fullscreen-change", {
-        detail: { active },
-        bubbles: true,
-        composed: true,
-      }),
-    );
-  }
-
-  private handleFullscreenError() {
-    this.nativeFullscreenActive = false;
-    if (this.hasAttribute("fullscreen")) {
-      this.resetPresentationState();
-      this.dispatchEvent(new CustomEvent("fullscreen-error", { bubbles: true, composed: true }));
-      return;
-    }
-    this.syncChromeState();
-    this.dispatchEvent(new CustomEvent("fullscreen-error", { bubbles: true, composed: true }));
-  }
-
-  private updateFullscreenSurfaceFit() {
-    if (!this.shadowRoot || !this.stageEl) return;
-    const shouldFit = this.hasAttribute("fullscreen") || this.hasAttribute("present");
-    if (!shouldFit) {
-      this.stageEl.style.width = "";
-      this.stageEl.style.height = "";
-      return;
-    }
-    const frame = this.shadowRoot.querySelector<HTMLElement>(".frame");
-    const controls = this.shadowRoot.querySelector<HTMLElement>(".present-controls");
-    const notes = this.shadowRoot.querySelector<HTMLElement>(".notes");
-    if (!frame) return;
-    const frameRect = frame.getBoundingClientRect();
-    const frameStyle = getComputedStyle(frame);
-    const padTop = parseFloat(frameStyle.paddingTop || "0") || 0;
-    const padBottom = parseFloat(frameStyle.paddingBottom || "0") || 0;
-    const padLeft = parseFloat(frameStyle.paddingLeft || "0") || 0;
-    const padRight = parseFloat(frameStyle.paddingRight || "0") || 0;
-    const rowGap = parseFloat(frameStyle.rowGap || frameStyle.gap || "0") || 0;
-    const controlsH =
-      controls && getComputedStyle(controls).display !== "none" ? controls.getBoundingClientRect().height : 0;
-    const notesH = notes && getComputedStyle(notes).display !== "none" ? notes.getBoundingClientRect().height : 0;
-    const visibleRows = [controlsH > 0, true, notesH > 0].filter(Boolean).length;
-    const gaps = Math.max(0, visibleRows - 1);
-    const availableW = Math.max(0, frameRect.width - padLeft - padRight);
-    const availableH = Math.max(0, frameRect.height - padTop - padBottom - controlsH - notesH - rowGap * gaps);
-    const ratio = this.resolveRatioParts();
-    const fitByHeight = this.hasAttribute("fullscreen") || document.fullscreenElement === this;
-    let width: number;
-    let height: number;
-    if (fitByHeight) {
-      height = availableH;
-      width = height * (ratio.width / ratio.height);
-    } else {
-      width = availableW;
-      height = width * (ratio.height / ratio.width);
-      if (height > availableH) {
-        height = availableH;
-        width = height * (ratio.width / ratio.height);
-      }
-    }
-    this.stageEl.style.width = `${Math.max(0, Math.floor(width))}px`;
-    this.stageEl.style.height = `${Math.max(0, Math.floor(height))}px`;
-  }
-
-  private escapeHtml(value: string) {
-    return value
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
   }
 }
 

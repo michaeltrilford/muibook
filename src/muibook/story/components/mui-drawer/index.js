@@ -419,7 +419,7 @@ class storyDrawer extends HTMLElement {
         </mui-v-stack>
         <mui-rule weight="var(--stroke-size-100)" width="100%" direction="horizontal"></mui-rule>
         <mui-v-stack alignx="stretch" aligny="start" space="var(--space-000)" class="video-menu-group">
-          <mui-button variant="tertiary" size="small" class="video-menu-group-heading" aria-label="Subscriptions">
+          <mui-button variant="tertiary" size="small" class="video-menu-group-heading" aria-label="You">
             You
             <mui-icon-right-chevron slot="after"></mui-icon-right-chevron>
           </mui-button>
@@ -432,7 +432,7 @@ class storyDrawer extends HTMLElement {
             Your videos
           </mui-button>
           <mui-button variant="tertiary" class="video-menu-item" aria-label="Downloads">
-            <mui-icon-down-arrow-circle slot="before"></mui-icon-down-arrow-circle>
+            <mui-icon-arrow-down-to-line slot="before"></mui-icon-arrow-down-to-line>
             Downloads
           </mui-button>
           <mui-button variant="tertiary" size="small" class="video-menu-more" aria-label="Show more">
@@ -447,11 +447,11 @@ class storyDrawer extends HTMLElement {
             <mui-icon-right-chevron slot="after"></mui-icon-right-chevron>
           </mui-button>
           <mui-button variant="tertiary" class="video-menu-item" aria-label="Music">
-            <mui-icon-music-microphone slot="before"></mui-icon-music-microphone>
+            <mui-icon-music-quarter-note slot="before"></mui-icon-music-quarter-note>
             Music
           </mui-button>
           <mui-button variant="tertiary" class="video-menu-item" aria-label="Movies & TV">
-            <mui-icon-play-rectangle slot="before"></mui-icon-play-rectangle>
+            <mui-icon-movie-clapper slot="before"></mui-icon-movie-clapper>
             Movies & TV
           </mui-button>
           <mui-button variant="tertiary" class="video-menu-item" aria-label="Gaming">
@@ -515,7 +515,7 @@ class storyDrawer extends HTMLElement {
         </mui-v-stack>
         <mui-rule weight="var(--stroke-size-100)" width="100%" direction="horizontal"></mui-rule>
         <mui-v-stack alignx="stretch" aligny="start" space="var(--space-000)" class="video-menu-group">
-          <mui-button variant="tertiary" size="small" class="video-menu-group-heading" aria-label="Subscriptions">
+          <mui-button variant="tertiary" size="small" class="video-menu-group-heading" aria-label="You">
             You
             <mui-icon-right-chevron slot="after"></mui-icon-right-chevron>
           </mui-button>
@@ -528,7 +528,7 @@ class storyDrawer extends HTMLElement {
             Your videos
           </mui-button>
           <mui-button variant="tertiary" class="video-menu-item" aria-label="Downloads">
-            <mui-icon-down-arrow-circle slot="before"></mui-icon-down-arrow-circle>
+            <mui-icon-arrow-down-to-line slot="before"></mui-icon-arrow-down-to-line>
             Downloads
           </mui-button>
           <mui-button variant="tertiary" size="small" class="video-menu-more" aria-label="Show more">
@@ -543,11 +543,11 @@ class storyDrawer extends HTMLElement {
             <mui-icon-right-chevron slot="after"></mui-icon-right-chevron>
           </mui-button>
           <mui-button variant="tertiary" class="video-menu-item" aria-label="Music">
-            <mui-icon-music-microphone slot="before"></mui-icon-music-microphone>
+            <mui-icon-music-quarter-note slot="before"></mui-icon-music-quarter-note>
             Music
           </mui-button>
           <mui-button variant="tertiary" class="video-menu-item" aria-label="Movies & TV">
-            <mui-icon-play-rectangle slot="before"></mui-icon-play-rectangle>
+            <mui-icon-movie-clapper slot="before"></mui-icon-movie-clapper>
             Movies & TV
           </mui-button>
           <mui-button variant="tertiary" class="video-menu-item" aria-label="Gaming">
@@ -590,11 +590,11 @@ class storyDrawer extends HTMLElement {
           <mui-v-stack alignx="stretch" space="var(--space-100)">
             <mui-body size="small" weight="bold" style="margin-bottom: var(--space-100)">Sections</mui-body>
             <mui-button size="small" class="menu-item" variant="tertiary">
-              <mui-icon-rectangle-media-text slot="before"></mui-icon-rectangle-media-text>
+              <mui-icon-photo slot="before"></mui-icon-photo>
               Hero
             </mui-button>
             <mui-button size="small" class="menu-item" variant="tertiary">
-              <mui-icon-rectangle-media-text slot="before"></mui-icon-rectangle-media-text>
+              <mui-icon-square-grid-2x2 slot="before"></mui-icon-square-grid-2x2>
               Feature Grid
             </mui-button>
             <mui-button size="small" class="menu-item" variant="tertiary">

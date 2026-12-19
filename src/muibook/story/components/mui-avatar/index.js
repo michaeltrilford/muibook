@@ -217,8 +217,8 @@ class storyAvatar extends HTMLElement {
           <mui-v-stack>
             <mui-h-stack wrap space="var(--space-100)">
               <mui-chip>
-                <mui-avatar slot="before" size="xx-small" label="Espresso & Muffin Bar" background="neutral">
-                  <mui-icon-left-sidebar></mui-icon-left-sidebar>
+                <mui-avatar slot="before" size="xx-small" label="Videos" background="neutral">
+                  <mui-icon-play-rectangle></mui-icon-play-rectangle>
                 </mui-avatar>
                 Videos
               </mui-chip>
@@ -231,8 +231,8 @@ class storyAvatar extends HTMLElement {
                 Videos
               </mui-chip>
               <mui-chip>
-                <mui-avatar slot="after" label="Espresso & Muffin Bar" background="neutral">
-                  <mui-icon-left-sidebar></mui-icon-left-sidebar>
+                <mui-avatar slot="after" label="Videos" background="neutral">
+                  <mui-icon-play-rectangle></mui-icon-play-rectangle>
                 </mui-avatar>
                 Videos
               </mui-chip>
@@ -248,8 +248,8 @@ class storyAvatar extends HTMLElement {
 
             <mui-h-stack wrap space="var(--space-100)">
               <mui-chip dismiss>
-                <mui-avatar slot="before" size="xx-small" label="Espresso & Muffin Bar" background="neutral">
-                  <mui-icon-left-sidebar></mui-icon-left-sidebar>
+                <mui-avatar slot="before" size="xx-small" label="Videos" background="neutral">
+                  <mui-icon-play-rectangle></mui-icon-play-rectangle>
                 </mui-avatar>
                 Videos
               </mui-chip>
@@ -342,100 +342,100 @@ class storyAvatar extends HTMLElement {
         <mui-v-stack slot="body" class="canvas">
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-button variant="primary" size="x-small" class="group-item" aria-label="Library">
+            <mui-button variant="primary" size="x-small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="secondary" size="x-small" class="group-item" aria-label="History">
+            <mui-button variant="secondary" size="x-small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="tertiary" size="x-small" class="group-item" aria-label="Library">
+            <mui-button variant="tertiary" size="x-small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button disabled variant="tertiary" size="x-small" class="group-item" aria-label="History">
+            <mui-button disabled variant="tertiary" size="x-small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="tertiary" size="x-small" class="group-item" aria-label="History">
+            <mui-button variant="tertiary" size="x-small" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-button>
           </mui-v-stack>
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-button variant="primary" size="small" class="group-item" aria-label="Library">
+            <mui-button variant="primary" size="small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="secondary" size="small" class="group-item" aria-label="History">
+            <mui-button variant="secondary" size="small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="tertiary" size="small" class="group-item" aria-label="Library">
+            <mui-button variant="tertiary" size="small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button disabled variant="tertiary" size="small" class="group-item" aria-label="History">
+            <mui-button disabled variant="tertiary" size="small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="tertiary" size="small" class="group-item" aria-label="History">
+            <mui-button variant="tertiary" size="small" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-button>
           </mui-v-stack>
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-button variant="primary" size="medium" class="group-item" aria-label="Library">
+            <mui-button variant="primary" size="medium" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="secondary" size="medium" class="group-item" aria-label="History">
+            <mui-button variant="secondary" size="medium" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="tertiary" size="medium" class="group-item" aria-label="Library">
+            <mui-button variant="tertiary" size="medium" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button disabled variant="tertiary" size="medium" class="group-item" aria-label="History">
+            <mui-button disabled variant="tertiary" size="medium" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="tertiary" size="medium" class="group-item" aria-label="History">
+            <mui-button variant="tertiary" size="medium" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-button>
           </mui-v-stack>
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-button variant="primary" size="large" class="group-item" aria-label="Library">
+            <mui-button variant="primary" size="large" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="secondary" size="large" class="group-item" aria-label="History">
+            <mui-button variant="secondary" size="large" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="tertiary" size="large" class="group-item" aria-label="Library">
+            <mui-button variant="tertiary" size="large" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button disabled variant="tertiary" size="large" class="group-item" aria-label="History">
+            <mui-button disabled variant="tertiary" size="large" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-button>
-            <mui-button variant="tertiary" size="large" class="group-item" aria-label="History">
+            <mui-button variant="tertiary" size="large" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-button>
@@ -568,216 +568,216 @@ class storyAvatar extends HTMLElement {
         <mui-v-stack slot="body" class="canvas">
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-link size="x-small" class="group-item" aria-label="Library">
+            <mui-link size="x-small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford (Not recommended)
             </mui-link>
-            <mui-link size="x-small" class="group-item" aria-label="History">
+            <mui-link size="x-small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link size="x-small" class="group-item" aria-label="Library">
+            <mui-link size="x-small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link size="x-small" class="group-item" aria-label="History">
+            <mui-link size="x-small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link disabled size="x-small" class="group-item" aria-label="History">
+            <mui-link disabled size="x-small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford (Not recommended)
             </mui-link>
-            <mui-link size="x-small" class="group-item" aria-label="History">
+            <mui-link size="x-small" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-link>
           </mui-v-stack>
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-link size="small" class="group-item" aria-label="Library">
+            <mui-link size="small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford (Not recommended)
             </mui-link>
-            <mui-link size="small" class="group-item" aria-label="History">
+            <mui-link size="small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link size="small" class="group-item" aria-label="Library">
+            <mui-link size="small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link size="small" class="group-item" aria-label="History">
+            <mui-link size="small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link disabled size="small" class="group-item" aria-label="History">
+            <mui-link disabled size="small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford (Not recommended)
             </mui-link>
-            <mui-link size="small" class="group-item" aria-label="History">
+            <mui-link size="small" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-link>
           </mui-v-stack>
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-link size="medium" class="group-item" aria-label="Library">
+            <mui-link size="medium" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford (Not recommended)
             </mui-link>
-            <mui-link size="medium" class="group-item" aria-label="History">
+            <mui-link size="medium" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link size="medium" class="group-item" aria-label="Library">
+            <mui-link size="medium" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link size="medium" class="group-item" aria-label="History">
+            <mui-link size="medium" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link disabled size="medium" class="group-item" aria-label="History">
+            <mui-link disabled size="medium" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford (Not recommended)
             </mui-link>
-            <mui-link size="medium" class="group-item" aria-label="History">
+            <mui-link size="medium" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-link>
           </mui-v-stack>
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-link size="large" class="group-item" aria-label="Library">
+            <mui-link size="large" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford (Not recommended)
             </mui-link>
-            <mui-link size="large" class="group-item" aria-label="History">
+            <mui-link size="large" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link size="large" class="group-item" aria-label="Library">
+            <mui-link size="large" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link size="large" class="group-item" aria-label="History">
+            <mui-link size="large" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link disabled size="large" class="group-item" aria-label="History">
+            <mui-link disabled size="large" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford (Not recommended)
             </mui-link>
-            <mui-link size="large" class="group-item" aria-label="History">
+            <mui-link size="large" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-link>
           </mui-v-stack>
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-link variant="primary" size="x-small" class="group-item" aria-label="Library">
+            <mui-link variant="primary" size="x-small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="secondary" size="x-small" class="group-item" aria-label="History">
+            <mui-link variant="secondary" size="x-small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="tertiary" size="x-small" class="group-item" aria-label="Library">
+            <mui-link variant="tertiary" size="x-small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link disabled variant="tertiary" size="x-small" class="group-item" aria-label="History">
+            <mui-link disabled variant="tertiary" size="x-small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="tertiary" size="x-small" class="group-item" aria-label="History">
+            <mui-link variant="tertiary" size="x-small" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-link>
           </mui-v-stack>
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-link variant="primary" size="small" class="group-item" aria-label="Library">
+            <mui-link variant="primary" size="small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="secondary" size="small" class="group-item" aria-label="History">
+            <mui-link variant="secondary" size="small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="tertiary" size="small" class="group-item" aria-label="Library">
+            <mui-link variant="tertiary" size="small" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link disabled variant="tertiary" size="small" class="group-item" aria-label="History">
+            <mui-link disabled variant="tertiary" size="small" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="tertiary" size="small" class="group-item" aria-label="History">
+            <mui-link variant="tertiary" size="small" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-link>
           </mui-v-stack>
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-link variant="primary" size="medium" class="group-item" aria-label="Library">
+            <mui-link variant="primary" size="medium" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="secondary" size="medium" class="group-item" aria-label="History">
+            <mui-link variant="secondary" size="medium" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="tertiary" size="medium" class="group-item" aria-label="Library">
+            <mui-link variant="tertiary" size="medium" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link disabled variant="tertiary" size="medium" class="group-item" aria-label="History">
+            <mui-link disabled variant="tertiary" size="medium" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="tertiary" size="medium" class="group-item" aria-label="History">
+            <mui-link variant="tertiary" size="medium" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-link>
           </mui-v-stack>
 
           <mui-v-stack alignx="start" aligny="start" space="var(--space-100)" class="group">
-            <mui-link variant="primary" size="large" class="group-item" aria-label="Library">
+            <mui-link variant="primary" size="large" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="secondary" size="large" class="group-item" aria-label="History">
+            <mui-link variant="secondary" size="large" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="tertiary" size="large" class="group-item" aria-label="Library">
+            <mui-link variant="tertiary" size="large" class="group-item">
               <mui-avatar slot="before" image="${MikeAvatar}" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link disabled variant="tertiary" size="large" class="group-item" aria-label="History">
+            <mui-link disabled variant="tertiary" size="large" class="group-item">
               <mui-avatar slot="before" label="Mike Trilford"></mui-avatar>
               Mike Trilford
             </mui-link>
-            <mui-link variant="tertiary" size="large" class="group-item" aria-label="History">
+            <mui-link variant="tertiary" size="large" class="group-item">
               <mui-avatar slot="before" label="Hot Grill">
-                <mui-icon-calendar></mui-icon-calendar>
+                <mui-icon-sun></mui-icon-sun>
               </mui-avatar>
               Hot Grill
             </mui-link>
@@ -802,7 +802,7 @@ class storyAvatar extends HTMLElement {
 
             <mui-slat variant="action">
               <mui-avatar slot="accessory" size="medium" label="Espresso & Muffin Bar" background="neutral">
-                <mui-icon-left-sidebar></mui-icon-left-sidebar>
+                <mui-icon-credit-card></mui-icon-credit-card>
               </mui-avatar>
               <mui-v-stack slot="start" space="0">
                 <mui-body size="medium" weight="bold">Espresso & Muffin Bar</mui-body>
@@ -830,7 +830,7 @@ class storyAvatar extends HTMLElement {
                   </mui-slat>
                   <mui-slat variant="action">
                     <mui-avatar slot="accessory" size="medium" label="Espresso & Muffin Bar" background="neutral">
-                      <mui-icon-left-sidebar></mui-icon-left-sidebar>
+                      <mui-icon-credit-card></mui-icon-credit-card>
                     </mui-avatar>
                     <mui-v-stack  slot="start" space="0">
                       <mui-body size="medium" weight="bold">Espresso & Muffin Bar</mui-body>
@@ -885,7 +885,7 @@ class storyAvatar extends HTMLElement {
         <story-code-block slot="footer" scrollable>
           &lt;mui-slat variant=&quot;action&quot;&gt;<br />
           &nbsp;&nbsp;&lt;mui-avatar slot=&quot;accessory&quot; size=&quot;medium&quot; label=&quot;Espresso &amp; Muffin Bar&quot;&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-left-sidebar&gt;&lt;/mui-icon-left-sidebar&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-credit-card&gt;&lt;/mui-icon-credit-card&gt;<br />
           &nbsp;&nbsp;&lt;/mui-avatar&gt;<br />
           &nbsp;&nbsp;&lt;mui-v-stack slot=&quot;start&quot; space=&quot;0&quot;&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-body weight=&quot;bold&quot;&gt;Espresso &amp; Muffin Bar&lt;/mui-body&gt;<br />

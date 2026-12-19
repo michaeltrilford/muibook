@@ -736,79 +736,55 @@ class storyButton extends HTMLElement {
         <mui-h-stack slot="body" space="var(--space-100)">
           <mui-button-group>
             <mui-button variant="primary">Share</mui-button>
-            <mui-button variant="primary"><mui-icon-menu></mui-icon-menu></mui-button>
+            <mui-button variant="primary" aria-label="Share"><mui-icon-share></mui-icon-share></mui-button>
           </mui-button-group>
           <mui-badge style="align-self: center; margin: 0 var(--space-400);">VS</mui-badge>
-          <mui-button variant="primary" >
-            <mui-icon-menu size="medium"></mui-icon-menu>
-          </mui-button>
+          <mui-button variant="primary" aria-label="Share"><mui-icon-share size="medium"></mui-icon-share></mui-button>
         </mui-h-stack>
         <story-code-block slot="footer" scrollable>
-          &lt;mui-button variant="primary"&gt;
-          <br />
-          &nbsp;&nbsp;&lt;mui-icon-add&gt;&lt;/mui-icon-add&gt;
-          <br />
-          &lt;/mui-button&gt;
+          &lt;mui-button variant="primary" aria-label="Share"&gt;&lt;mui-icon-share size="medium"&gt;&lt;/mui-icon-share&gt;&lt;/mui-button&gt;
         </story-code-block>
       </story-card>
 
       <story-card id="secondary-icon-only" title="${storyMeta["secondary-icon-only"].title}" description="${storyMeta["secondary-icon-only"].description}" usage="${storyMeta["secondary-icon-only"].usage}">
         <mui-h-stack slot="body" space="var(--space-100)">
           <mui-button-group>
-            <mui-button variant="secondary">Share</mui-button>
-            <mui-button variant="secondary"><mui-icon-menu></mui-icon-menu></mui-button>
+            <mui-button variant="secondary">Copy</mui-button>
+            <mui-button variant="secondary" aria-label="Copy"><mui-icon-copy></mui-icon-copy></mui-button>
           </mui-button-group>
           <mui-badge style="align-self: center; margin: 0 var(--space-400);">VS</mui-badge>
-          <mui-button variant="secondary" >
-            <mui-icon-menu size="medium"></mui-icon-menu>
-          </mui-button>
+          <mui-button variant="secondary" aria-label="Copy"><mui-icon-copy size="medium"></mui-icon-copy></mui-button>
         </mui-h-stack>
         <story-code-block slot="footer" scrollable>
-          &lt;mui-button variant="secondary"&gt;
-          <br />
-          &nbsp;&nbsp;&lt;mui-icon-add&gt;&lt;/mui-icon-add&gt;
-          <br />
-          &lt;/mui-button&gt;
+          &lt;mui-button variant="secondary" aria-label="Copy"&gt;&lt;mui-icon-copy size="medium"&gt;&lt;/mui-icon-copy&gt;&lt;/mui-button&gt;
         </story-code-block>
       </story-card>
 
       <story-card id="tertiary-icon-only" title="${storyMeta["tertiary-icon-only"].title}" description="${storyMeta["tertiary-icon-only"].description}" usage="${storyMeta["tertiary-icon-only"].usage}">
         <mui-h-stack slot="body" space="var(--space-100)">
           <mui-button-group>
-            <mui-button variant="tertiary">Share</mui-button>
-            <mui-button variant="tertiary"><mui-icon-menu></mui-icon-menu></mui-button>
+            <mui-button variant="tertiary">Bookmark</mui-button>
+            <mui-button variant="tertiary" aria-label="Bookmark"><mui-icon-bookmark></mui-icon-bookmark></mui-button>
           </mui-button-group>
           <mui-badge style="align-self: center; margin: 0 var(--space-400);">VS</mui-badge>
-          <mui-button variant="tertiary" >
-            <mui-icon-menu size="medium"></mui-icon-menu>
-          </mui-button>
+          <mui-button variant="tertiary" aria-label="Bookmark"><mui-icon-bookmark size="medium"></mui-icon-bookmark></mui-button>
         </mui-h-stack>
         <story-code-block slot="footer" scrollable>
-          &lt;mui-button variant="tertiary"&gt;
-          <br />
-          &nbsp;&nbsp;&lt;mui-icon-add&gt;&lt;/mui-icon-add&gt;
-          <br />
-          &lt;/mui-button&gt;
+          &lt;mui-button variant="tertiary" aria-label="Bookmark"&gt;&lt;mui-icon-bookmark size="medium"&gt;&lt;/mui-icon-bookmark&gt;&lt;/mui-button&gt;
         </story-code-block>
       </story-card>
 
       <story-card id="attention-icon-only" title="${storyMeta["attention-icon-only"].title}" description="${storyMeta["attention-icon-only"].description}" usage="${storyMeta["attention-icon-only"].usage}">
         <mui-h-stack slot="body" space="var(--space-100)">
           <mui-button-group>
-            <mui-button variant="attention">Share</mui-button>
-            <mui-button variant="attention"><mui-icon-menu></mui-icon-menu></mui-button>
+            <mui-button variant="attention">Delete</mui-button>
+            <mui-button variant="attention" aria-label="Delete"><mui-icon-trash></mui-icon-trash></mui-button>
           </mui-button-group>
           <mui-badge style="align-self: center; margin: 0 var(--space-400);">VS</mui-badge>
-          <mui-button variant="attention" >
-            <mui-icon-warning size="medium"></mui-icon-warning>
-          </mui-button>
+          <mui-button variant="attention" aria-label="Delete"><mui-icon-trash size="medium"></mui-icon-trash></mui-button>
         </mui-h-stack>
         <story-code-block slot="footer" scrollable>
-          &lt;mui-button variant="attention"&gt;
-          <br />
-          &nbsp;&nbsp;&lt;mui-icon-add&gt;&lt;/mui-icon-add&gt;
-          <br />
-          &lt;/mui-button&gt;
+          &lt;mui-button variant="attention" aria-label="Delete"&gt;&lt;mui-icon-trash size="medium"&gt;&lt;/mui-icon-trash&gt;&lt;/mui-button&gt;
         </story-code-block>
       </story-card>
 
@@ -937,10 +913,10 @@ class storyButton extends HTMLElement {
               <mui-icon-pin-slash slot="end"></mui-icon-pin-slash>
             </mui-icon-toggle>
           </mui-button>
-          <mui-button variant="primary">
+          <mui-button variant="primary" aria-label="Grid or list view">
             <mui-icon-toggle size="medium">
               <mui-icon-grid slot="start"></mui-icon-grid>
-              <mui-icon-list-and-film slot="end"></mui-icon-list-and-film>
+              <mui-icon-list slot="end"></mui-icon-list>
             </mui-icon-toggle>
           </mui-button>
           <mui-button variant="primary">
@@ -967,16 +943,16 @@ class storyButton extends HTMLElement {
               <mui-icon-close slot="end"></mui-icon-close>
             </mui-icon-toggle>
           </mui-button>
-          <mui-button variant="primary">
+          <mui-button variant="primary" aria-label="Notifications">
             <mui-icon-toggle size="medium">
               <mui-icon-notification slot="start"></mui-icon-notification>
-              <mui-icon-close slot="end"></mui-icon-close>
+              <mui-icon-notification-off slot="end"></mui-icon-notification-off>
             </mui-icon-toggle>
           </mui-button>
-          <mui-button variant="primary">
+          <mui-button variant="primary" aria-label="Sort direction">
             <mui-icon-toggle size="medium">
               <mui-icon-up-arrow slot="start"></mui-icon-up-arrow>
-              <mui-icon-down-arrow-circle slot="end"></mui-icon-down-arrow-circle>
+              <mui-icon-down-arrow slot="end"></mui-icon-down-arrow>
             </mui-icon-toggle>
           </mui-button>
         </mui-h-stack>
@@ -1065,10 +1041,10 @@ class storyButton extends HTMLElement {
               <mui-icon-pin-slash slot="end"></mui-icon-pin-slash>
             </mui-icon-toggle>
           </mui-button>
-          <mui-button variant="primary">
+          <mui-button variant="primary" aria-label="Grid or list view">
             <mui-icon-toggle morph size="medium">
               <mui-icon-grid slot="start"></mui-icon-grid>
-              <mui-icon-list-and-film slot="end"></mui-icon-list-and-film>
+              <mui-icon-list slot="end"></mui-icon-list>
             </mui-icon-toggle>
           </mui-button>
           <mui-button variant="primary">
@@ -1095,16 +1071,16 @@ class storyButton extends HTMLElement {
               <mui-icon-close slot="end"></mui-icon-close>
             </mui-icon-toggle>
           </mui-button>
-          <mui-button variant="primary">
+          <mui-button variant="primary" aria-label="Notifications">
             <mui-icon-toggle morph size="medium">
               <mui-icon-notification slot="start"></mui-icon-notification>
-              <mui-icon-close slot="end"></mui-icon-close>
+              <mui-icon-notification-off slot="end"></mui-icon-notification-off>
             </mui-icon-toggle>
           </mui-button>
-          <mui-button variant="primary">
+          <mui-button variant="primary" aria-label="Sort direction">
             <mui-icon-toggle morph size="medium">
               <mui-icon-up-arrow slot="start"></mui-icon-up-arrow>
-              <mui-icon-down-arrow-circle slot="end"></mui-icon-down-arrow-circle>
+              <mui-icon-down-arrow slot="end"></mui-icon-down-arrow>
             </mui-icon-toggle>
           </mui-button>
         </mui-h-stack>
@@ -1193,10 +1169,10 @@ class storyButton extends HTMLElement {
               <mui-icon-pin-slash slot="end"></mui-icon-pin-slash>
             </mui-icon-toggle>
           </mui-button>
-          <mui-button variant="primary">
+          <mui-button variant="primary" aria-label="Grid or list view">
             <mui-icon-toggle rotate size="medium">
               <mui-icon-grid slot="start"></mui-icon-grid>
-              <mui-icon-list-and-film slot="end"></mui-icon-list-and-film>
+              <mui-icon-list slot="end"></mui-icon-list>
             </mui-icon-toggle>
           </mui-button>
           <mui-button variant="primary">
@@ -1223,16 +1199,16 @@ class storyButton extends HTMLElement {
               <mui-icon-close slot="end"></mui-icon-close>
             </mui-icon-toggle>
           </mui-button>
-          <mui-button variant="primary">
+          <mui-button variant="primary" aria-label="Notifications">
             <mui-icon-toggle rotate size="medium">
               <mui-icon-notification slot="start"></mui-icon-notification>
-              <mui-icon-close slot="end"></mui-icon-close>
+              <mui-icon-notification-off slot="end"></mui-icon-notification-off>
             </mui-icon-toggle>
           </mui-button>
-          <mui-button variant="primary">
+          <mui-button variant="primary" aria-label="Sort direction">
             <mui-icon-toggle rotate size="medium">
               <mui-icon-up-arrow slot="start"></mui-icon-up-arrow>
-              <mui-icon-down-arrow-circle slot="end"></mui-icon-down-arrow-circle>
+              <mui-icon-down-arrow slot="end"></mui-icon-down-arrow>
             </mui-icon-toggle>
           </mui-button>
         </mui-h-stack>

@@ -38,7 +38,7 @@ class storyDropdown extends HTMLElement {
       const menuIds = intrinsicSizes.map((size) => `${id}-${size}`);
       const items = icons
         ? `
-                <mui-button><mui-icon-rectangle-media-text slot="before"></mui-icon-rectangle-media-text>Create Roadmap</mui-button>
+                <mui-button><mui-icon-compose slot="before"></mui-icon-compose>Create Roadmap</mui-button>
                 <mui-button><mui-icon-rectangle slot="before"></mui-icon-rectangle>Product Canvas</mui-button>`
         : `
                 <mui-button>A longer action label that determines the intrinsic measure</mui-button>
@@ -205,7 +205,7 @@ class storyDropdown extends HTMLElement {
           &nbsp;&nbsp;&lt;mui-dropdown&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button slot=&quot;action&quot; variant=&quot;secondary&quot;&gt;Open Menu&lt;mui-icon-down-chevron slot=&quot;after&quot;&gt;&lt;/mui-icon-down-chevron&gt;&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-menu inset&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;&lt;mui-icon-rectangle-media-text slot=&quot;before&quot;&gt;&lt;/mui-icon-rectangle-media-text&gt;Create Roadmap&lt;/mui-button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;&lt;mui-icon-compose slot=&quot;before&quot;&gt;&lt;/mui-icon-compose&gt;Create Roadmap&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;&lt;mui-icon-rectangle slot=&quot;before&quot;&gt;&lt;/mui-icon-rectangle&gt;Product Canvas&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-menu&gt;<br />
           &nbsp;&nbsp;&lt;/mui-dropdown&gt;<br />
@@ -267,22 +267,22 @@ class storyDropdown extends HTMLElement {
         <mui-dropdown slot="body" size="small">
           <mui-button slot="action" size="small" icon-only aria-label="File actions"><mui-icon-ellipsis size="small"></mui-icon-ellipsis></mui-button>
           <mui-menu width="min(100%, 18rem)">
-            <mui-button>Open</mui-button>
-            <mui-button>Move</mui-button>
+            <mui-button><mui-icon-document slot="before" size="x-small" aria-hidden="true"></mui-icon-document>Open</mui-button>
+            <mui-button><mui-icon-folder slot="before" size="x-small" aria-hidden="true"></mui-icon-folder>Move</mui-button>
             <mui-rule></mui-rule>
-            <mui-button>Delete</mui-button>
+            <mui-button><mui-icon-trash slot="before" size="x-small" aria-hidden="true"></mui-icon-trash>Delete</mui-button>
           </mui-menu>
         </mui-dropdown>
         <story-code-block slot="footer" scrollable>
           &lt;mui-dropdown size=&quot;small&quot;&gt;<br>
-          &nbsp;&nbsp;&lt;mui-button slot=&#8220;action&#8221; size="small" icon-only aria-label=&quot;File actions&quot;&gt;<br>
+          &nbsp;&nbsp;&lt;mui-button slot="action" size="small" icon-only aria-label="File actions"&gt;<br>
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-ellipsis&gt;&lt;/mui-icon-ellipsis&gt;<br>
           &nbsp;&nbsp;&lt;/mui-button&gt;<br><br />
           &nbsp;&nbsp;&lt;mui-menu width=&quot;min(100%, 18rem)&quot;&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;Open&lt;/mui-button&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;Move&lt;/mui-button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;&lt;mui-icon-document slot="before" size="x-small" aria-hidden="true"&gt;&lt;/mui-icon-document&gt;Open&lt;/mui-button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;&lt;mui-icon-folder slot="before" size="x-small" aria-hidden="true"&gt;&lt;/mui-icon-folder&gt;Move&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-rule&gt;&lt;/mui-rule&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;Delete&lt;/mui-button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;&lt;mui-icon-trash slot="before" size="x-small" aria-hidden="true"&gt;&lt;/mui-icon-trash&gt;Delete&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&lt;/mui-menu&gt;<br />
           &lt;/mui-dropdown&gt;
         </story-code-block>
@@ -399,24 +399,24 @@ class storyDropdown extends HTMLElement {
             </mui-button>
             <mui-menu inset>
               <mui-body variant="secondary">Workspace details</mui-body>
-              <mui-button>View overview</mui-button>
-              <mui-button>Recent activity</mui-button>
-              <mui-button>Team members</mui-button>
+              <mui-button><mui-icon-home slot="before" size="x-small" aria-hidden="true"></mui-icon-home>View overview</mui-button>
+              <mui-button><mui-icon-clock slot="before" size="x-small" aria-hidden="true"></mui-icon-clock>Recent activity</mui-button>
+              <mui-button><mui-icon-people slot="before" size="x-small" aria-hidden="true"></mui-icon-people>Team members</mui-button>
               <mui-rule></mui-rule>
-              <mui-link variant="tertiary" href="#">Workspace settings</mui-link>
+              <mui-link variant="tertiary" href="#"><mui-icon-gear slot="before" size="x-small" aria-hidden="true"></mui-icon-gear>Workspace settings</mui-link>
             </mui-menu>
           </mui-dropdown>
         </mui-v-stack>
         <story-code-block slot="footer" scrollable>
           &lt;mui-dropdown size=&quot;medium&quot; position="center" class="info"&gt;<br>
-          &nbsp;&nbsp;&lt;mui-button slot=&#8220;action&#8221;&gt;Workspace&lt;/mui-button&gt;<br><br />
+          &nbsp;&nbsp;&lt;mui-button slot="action" variant="secondary"&gt;Workspace&lt;mui-icon-info slot="after" size="small"&gt;&lt;/mui-icon-info&gt;&lt;/mui-button&gt;<br><br />
           &nbsp;&nbsp;&lt;mui-menu inset&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-body variant=&quot;secondary&quot;&gt;Workspace details&lt;/mui-body&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;View overview&lt;/mui-button&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;Recent activity&lt;/mui-button&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;Team members&lt;/mui-button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;&lt;mui-icon-home slot="before" size="x-small" aria-hidden="true"&gt;&lt;/mui-icon-home&gt;View overview&lt;/mui-button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;&lt;mui-icon-clock slot="before" size="x-small" aria-hidden="true"&gt;&lt;/mui-icon-clock&gt;Recent activity&lt;/mui-button&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&gt;&lt;mui-icon-people slot="before" size="x-small" aria-hidden="true"&gt;&lt;/mui-icon-people&gt;Team members&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-rule&gt;&lt;/mui-rule&gt;<br />
-          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-link variant=&quot;tertiary&quot; href=&quot;#&quot;&gt;Workspace settings&lt;/mui-link&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-link variant=&quot;tertiary&quot; href=&quot;#&quot;&gt;&lt;mui-icon-gear slot="before" size="x-small" aria-hidden="true"&gt;&lt;/mui-icon-gear&gt;Workspace settings&lt;/mui-link&gt;<br />
           &nbsp;&nbsp;&lt;/mui-menu&gt;<br />
           &lt;/mui-dropdown&gt;
         </story-code-block>

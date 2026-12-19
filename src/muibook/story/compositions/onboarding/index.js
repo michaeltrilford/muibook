@@ -71,7 +71,7 @@ class Onboarding extends HTMLElement {
                       <mui-checkbox id="agreeTerms">I agree to the <mui-link href="/terms" size="small">terms and conditions</mui-link></mui-checkbox>
                     </mui-field>
                     <mui-button-group align="right">
-                      <mui-button id="signUpButton" variant="primary">Sign up</mui-button>
+                      <mui-button id="signUpButton" variant="primary"><mui-icon-person-add slot="before" size="x-small" aria-hidden="true"></mui-icon-person-add>Sign up</mui-button>
                     </mui-button-group>
                   </mui-v-stack>
                 </form>
@@ -145,7 +145,7 @@ class Onboarding extends HTMLElement {
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-checkbox&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-field&gt;<br /><br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button-group&nbsp;align=&quot;right&quot;&gt;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&nbsp;id="signUpButton"&nbsp;variant="primary"&gt;Sign&nbsp;up&lt;/mui-button&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button&nbsp;id="signUpButton"&nbsp;variant="primary"&gt;&lt;mui-icon-person-add slot="before" size="x-small" aria-hidden="true"&gt;&lt;/mui-icon-person-add&gt;Sign up&lt;/mui-button&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-button-group&gt;<br /><br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-v-stack&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/form&gt;<br />

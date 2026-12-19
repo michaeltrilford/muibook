@@ -1,4 +1,4 @@
-import { getComponentDocs } from "../../../utils/story-data";
+import { getComponentDocs, getIconTags } from "../../../utils/story-data";
 
 const circularButtonSizes = ["xx-small", "x-small", "small", "medium", "large"];
 const circularButtonIcons = [
@@ -6,6 +6,11 @@ const circularButtonIcons = [
   "right-chevron",
   "up-chevron",
   "down-chevron",
+  "share",
+  "lock",
+  "person",
+  "pencil",
+  "trash",
   "accessibility",
   "add",
   "ai",
@@ -80,6 +85,7 @@ class storyIcon extends HTMLElement {
       this.shadowRoot.innerHTML = `<story-metadata-empty component="Icons"></story-metadata-empty>`;
       return;
     }
+    const iconTags = await getIconTags();
     const storyMeta = Object.fromEntries(storyItems.map((story) => [story.key, { ...story, usage: story.list.join("|||") }]));
     const circularButtonGroups = circularButtonSizes.map((size) => /*html*/ `
       <mui-v-stack space="var(--space-300)" width="auto" height="auto">
@@ -565,330 +571,12 @@ class storyIcon extends HTMLElement {
 
         <mui-grid space="var(--space-400)" slot="body" col="repeat(auto-fit, minmax(28rem, 1fr))">
 
-          <story-icon-grid center>
-            <mui-icon-accessibility slot="body"></mui-icon-accessibility>
-            <mui-code slot="footer" scrollable>mui-icon-accessibility</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-add slot="body"></mui-icon-add>
-            <mui-code slot="footer" scrollable>mui-icon-add</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-close slot="body"></mui-icon-close>
-            <mui-code slot="footer" scrollable>mui-icon-close</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-calendar slot="body"></mui-icon-calendar>
-            <mui-code slot="footer" scrollable>mui-icon-calendar</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-up-arrow slot="body"></mui-icon-up-arrow>
-            <mui-code slot="footer" scrollable>mui-icon-up-arrow</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-up-chevron slot="body"></mui-icon-up-chevron>
-            <mui-code slot="footer" scrollable>mui-icon-up-chevron</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-down-chevron slot="body"></mui-icon-down-chevron>
-            <mui-code slot="footer" scrollable>mui-icon-down-chevron</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-left-sidebar slot="body"></mui-icon-left-sidebar>
-            <mui-code slot="footer" scrollable>mui-icon-left-sidebar</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-left-chevron slot="body"></mui-icon-left-chevron>
-            <mui-code slot="footer" scrollable>mui-icon-left-chevron</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-right-chevron slot="body"></mui-icon-right-chevron>
-            <mui-code slot="footer" scrollable>mui-icon-right-chevron</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-ellipsis slot="body"></mui-icon-ellipsis>
-            <mui-code slot="footer" scrollable>mui-icon-ellipsis</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-grid slot="body"></mui-icon-grid>
-            <mui-code slot="footer" scrollable>mui-icon-grid</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-left-arrow slot="body"></mui-icon-left-arrow>
-            <mui-code slot="footer" scrollable>mui-icon-left-arrow</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-menu slot="body"></mui-icon-menu>
-            <mui-code slot="footer" scrollable>mui-icon-menu</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-message slot="body"></mui-icon-message>
-            <mui-code slot="footer" scrollable>mui-icon-message</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-moon slot="body"></mui-icon-moon>
-            <mui-code slot="footer" scrollable>mui-icon-moon</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-sun slot="body"></mui-icon-sun>
-            <mui-code slot="footer" scrollable>mui-icon-sun</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-subtract slot="body"></mui-icon-subtract>
-            <mui-code slot="footer" scrollable>mui-icon-subtract</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-check slot="body"></mui-icon-check>
-            <mui-code slot="footer" scrollable>mui-icon-check</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-info slot="body"></mui-icon-info>
-            <mui-code slot="footer" scrollable>mui-icon-info</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-notification slot="body"></mui-icon-notification>
-            <mui-code slot="footer" scrollable>mui-icon-notification</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-warning slot="body"></mui-icon-warning>
-            <mui-code slot="footer" scrollable>mui-icon-warning</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-attention slot="body"></mui-icon-attention>
-            <mui-code slot="footer" scrollable>mui-icon-attention</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-exclamationmark slot="body"></mui-icon-exclamationmark>
-            <mui-code slot="footer" scrollable>mui-icon-exclamationmark</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-globe slot="body"></mui-icon-globe>
-            <mui-code slot="footer" scrollable>mui-icon-globe</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-stop slot="body"></mui-icon-stop>
-            <mui-code slot="footer" scrollable>mui-icon-stop</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-spinner slot="body"></mui-icon-spinner>
-            <mui-code slot="footer" scrollable>mui-icon-spinner</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-down-arrow-circle slot="body"></mui-icon-down-arrow-circle>
-            <mui-code slot="footer" scrollable>mui-icon-down-arrow-circle</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-menu slot="body"></mui-icon-menu>
-            <mui-code slot="footer" scrollable>mui-icon-menu</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-gear slot="body"></mui-icon-gear>
-            <mui-code slot="footer" scrollable>mui-icon-gear</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-translate slot="body"></mui-icon-translate>
-            <mui-code slot="footer" scrollable>mui-icon-translate</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-translate flip slot="body"></mui-icon-translate>
-            <mui-code slot="footer" scrollable>mui-icon-translate flip</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-home slot="body"></mui-icon-home>
-            <mui-code slot="footer" scrollable>mui-icon-home</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-play-stack slot="body"></mui-icon-play-stack>
-            <mui-code slot="footer" scrollable>mui-icon-play-stack</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-game-controller slot="body"></mui-icon-game-controller>
-            <mui-code slot="footer" scrollable>mui-icon-game-controller</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-movie-clapper slot="body"></mui-icon-movie-clapper>
-            <mui-code slot="footer" scrollable>mui-icon-movie-clapper</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-music-microphone slot="body"></mui-icon-music-microphone>
-            <mui-code slot="footer" scrollable>mui-icon-music-microphone</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-music-quarter-note slot="body"></mui-icon-music-quarter-note>
-            <mui-code slot="footer" scrollable>mui-icon-music-quarter-note</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-play-rectangle slot="body"></mui-icon-play-rectangle>
-            <mui-code slot="footer" scrollable>mui-icon-play-rectangle</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-list-and-film slot="body"></mui-icon-list-and-film>
-            <mui-code slot="footer" scrollable>mui-icon-list-and-film</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-search slot="body"></mui-icon-search>
-            <mui-code slot="footer" scrollable>mui-icon-search</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-checkmark slot="body"></mui-icon-checkmark>
-            <mui-code slot="footer" scrollable>mui-icon-checkmark</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-ai slot="body"></mui-icon-ai>
-            <mui-code slot="footer" scrollable>mui-icon-ai</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-rectangle slot="body"></mui-icon-rectangle>
-            <mui-code slot="footer" scrollable>mui-icon-rectangle</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-rectangle-media-text slot="body"></mui-icon-rectangle-media-text>
-            <mui-code slot="footer" scrollable>mui-icon-rectangle-media-text</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-rectangle-dashed slot="body"></mui-icon-rectangle-dashed>
-            <mui-code slot="footer" scrollable>mui-icon-rectangle-dashed</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-rectangle-left-drawer slot="body"></mui-icon-rectangle-left-drawer>
-            <mui-code slot="footer" scrollable>mui-icon-rectangle-left-drawer</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-rectangle-right-drawer slot="body"></mui-icon-rectangle-right-drawer>
-            <mui-code slot="footer" scrollable>mui-icon-rectangle-right-drawer</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-panel slot="body"></mui-icon-panel>
-            <mui-code slot="footer" scrollable>mui-icon-panel</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-fullscreen slot="body"></mui-icon-fullscreen>
-            <mui-code slot="footer" scrollable>mui-icon-fullscreen</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-pause slot="body"></mui-icon-pause>
-            <mui-code slot="footer" scrollable>mui-icon-pause</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-picture-in-picture slot="body"></mui-icon-picture-in-picture>
-            <mui-code slot="footer" scrollable>mui-icon-picture-in-picture</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-play-fill slot="body"></mui-icon-play-fill>
-            <mui-code slot="footer" scrollable>mui-icon-play-fill</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-reload slot="body"></mui-icon-reload>
-            <mui-code slot="footer" scrollable>mui-icon-reload</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-speaker-mute slot="body"></mui-icon-speaker-mute>
-            <mui-code slot="footer" scrollable>mui-icon-speaker-mute</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-speaker-one-wave slot="body"></mui-icon-speaker-one-wave>
-            <mui-code slot="footer" scrollable>mui-icon-speaker-one-wave</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-speaker-two-wave slot="body"></mui-icon-speaker-two-wave>
-            <mui-code slot="footer" scrollable>mui-icon-speaker-two-wave</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-stop-fill slot="body"></mui-icon-stop-fill>
-            <mui-code slot="footer" scrollable>mui-icon-stop-fill</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-vertical-ellipsis slot="body"></mui-icon-vertical-ellipsis>
-            <mui-code slot="footer" scrollable>mui-icon-vertical-ellipsis</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-pin slot="body"></mui-icon-pin>
-            <mui-code slot="footer" scrollable>mui-icon-pin</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-pin-slash slot="body"></mui-icon-pin-slash>
-            <mui-code slot="footer" scrollable>mui-icon-pin-slash</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-text-below-folder slot="body"></mui-icon-text-below-folder>
-            <mui-code slot="footer" scrollable>mui-icon-text-below-folder</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-timer slot="body"></mui-icon-timer>
-            <mui-code slot="footer" scrollable>mui-icon-timer</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-copy slot="body"></mui-icon-copy>
-            <mui-code slot="footer" scrollable>mui-icon-copy</mui-code>
-          </story-icon-grid>
-
-          <story-icon-grid center>
-            <mui-icon-drag slot="body"></mui-icon-drag>
-            <mui-code slot="footer" scrollable>mui-icon-drag</mui-code>
-          </story-icon-grid>
+          ${iconTags.map((tag) => /*html*/ `
+            <story-icon-grid center>
+              <${tag} slot="body"></${tag}>
+              <mui-code slot="footer" scrollable>${tag}</mui-code>
+            </story-icon-grid>
+          `).join("")}
         </mui-grid>
 
       </story-card>
