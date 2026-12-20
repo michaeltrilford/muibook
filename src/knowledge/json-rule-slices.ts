@@ -39,7 +39,7 @@ LAYOUT:
 - Grid: slot, col, space, padding, alignX, alignY, height, width, fill, viewport, style
 - Container: size (small|medium|large), center, style
 - Responsive: variant (container|viewport), observe, breakpoint, breakpoint-low, breakpoint-high; slots show-below/show-middle/show-above
-- Rule: length, weight (thin|thick|CSS size), direction (horizontal|vertical)
+- Rule: length, weight (thin|thick|CSS size), direction (horizontal|vertical), pattern (solid|dashed|dotted)
 
 SURFACES:
 - Card: surface (default|elevated|recessed), surface-level (50|100|200|300), concentric, borderless, size (none|small|medium|large), usage (grid|h-stack), style

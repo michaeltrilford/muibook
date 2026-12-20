@@ -3,9 +3,9 @@ import { defineConfig } from "vite";
 import path from "path";
 import { exports as packageExports } from "./package.json";
 
-const iconEntries = Object.fromEntries(
+const assetEntries = Object.fromEntries(
   Object.keys(packageExports)
-    .filter((key) => key.startsWith("./mui-icons/"))
+    .filter((key) => key.startsWith("./mui-icons/") || key.startsWith("./mui-illustrations/"))
     .map((key) => {
       const entry = `components/${key.slice(2)}`;
       return [entry, path.resolve(__dirname, `src/${entry}.ts`)];
@@ -98,8 +98,7 @@ export default defineConfig({
         // ICONS
         "components/mui-icons": path.resolve(__dirname, "src/components/mui-icons"),
         "components/mui-illustrations": path.resolve(__dirname, "src/components/mui-illustrations"),
-        "components/mui-illustrations/trash": path.resolve(__dirname, "src/components/mui-illustrations/trash.ts"),
-        ...iconEntries,
+        ...assetEntries,
         // AVATAR
         "components/mui-avatar": path.resolve(__dirname, "src/components/mui-avatar"),
         "components/mui-avatar-group": path.resolve(__dirname, "src/components/mui-avatar-group"),

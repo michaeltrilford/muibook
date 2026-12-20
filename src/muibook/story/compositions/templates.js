@@ -36,9 +36,9 @@ export const templates = [
   {
     slug: "travel",
     title: "Travel",
-    description: "Choose a flight, explore the itinerary and open a sample boarding pass.",
+    description: "Choose a flight, explore the itinerary or try the Pacific Air boarding pass.",
     figma: `${figmaFile}?node-id=4290-323`,
-    views: ["Flight search", "Itinerary", "Boarding pass"],
+    views: ["Flight search", "Itinerary", "Boarding pass", "Pacific Air"],
     load: () => import("./travel.js"),
   },
   {

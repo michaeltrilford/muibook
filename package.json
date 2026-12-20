@@ -1,6 +1,6 @@
 {
   "name": "@muibook/components",
-  "version": "28.0.0",
+  "version": "28.1.0",
   "type": "module",
   "description": "A library of MUI-based design system components.",
   "author": "Michael Trilford",
@@ -243,6 +243,386 @@
     "./mui-illustrations/trash": {
       "import": "./dist/esm/components/mui-illustrations/trash/index.js",
       "types": "./dist/types/components/mui-illustrations/trash.d.ts"
+    },
+    "./mui-illustrations/empty-inbox": {
+      "import": "./dist/esm/components/mui-illustrations/empty-inbox/index.js",
+      "types": "./dist/types/components/mui-illustrations/empty-inbox.d.ts"
+    },
+    "./mui-illustrations/no-results": {
+      "import": "./dist/esm/components/mui-illustrations/no-results/index.js",
+      "types": "./dist/types/components/mui-illustrations/no-results.d.ts"
+    },
+    "./mui-illustrations/empty-folder": {
+      "import": "./dist/esm/components/mui-illustrations/empty-folder/index.js",
+      "types": "./dist/types/components/mui-illustrations/empty-folder.d.ts"
+    },
+    "./mui-illustrations/no-notifications": {
+      "import": "./dist/esm/components/mui-illustrations/no-notifications/index.js",
+      "types": "./dist/types/components/mui-illustrations/no-notifications.d.ts"
+    },
+    "./mui-illustrations/offline": {
+      "import": "./dist/esm/components/mui-illustrations/offline/index.js",
+      "types": "./dist/types/components/mui-illustrations/offline.d.ts"
+    },
+    "./mui-illustrations/no-favourites": {
+      "import": "./dist/esm/components/mui-illustrations/no-favourites/index.js",
+      "types": "./dist/types/components/mui-illustrations/no-favourites.d.ts"
+    },
+    "./mui-illustrations/empty-document": {
+      "import": "./dist/esm/components/mui-illustrations/empty-document/index.js",
+      "types": "./dist/types/components/mui-illustrations/empty-document.d.ts"
+    },
+    "./mui-illustrations/mail": {
+      "import": "./dist/esm/components/mui-illustrations/mail/index.js",
+      "types": "./dist/types/components/mui-illustrations/mail.d.ts"
+    },
+    "./mui-illustrations/sent": {
+      "import": "./dist/esm/components/mui-illustrations/sent/index.js",
+      "types": "./dist/types/components/mui-illustrations/sent.d.ts"
+    },
+    "./mui-illustrations/chat": {
+      "import": "./dist/esm/components/mui-illustrations/chat/index.js",
+      "types": "./dist/types/components/mui-illustrations/chat.d.ts"
+    },
+    "./mui-illustrations/saved": {
+      "import": "./dist/esm/components/mui-illustrations/saved/index.js",
+      "types": "./dist/types/components/mui-illustrations/saved.d.ts"
+    },
+    "./mui-illustrations/photo": {
+      "import": "./dist/esm/components/mui-illustrations/photo/index.js",
+      "types": "./dist/types/components/mui-illustrations/photo.d.ts"
+    },
+    "./mui-illustrations/camera": {
+      "import": "./dist/esm/components/mui-illustrations/camera/index.js",
+      "types": "./dist/types/components/mui-illustrations/camera.d.ts"
+    },
+    "./mui-illustrations/team": {
+      "import": "./dist/esm/components/mui-illustrations/team/index.js",
+      "types": "./dist/types/components/mui-illustrations/team.d.ts"
+    },
+    "./mui-illustrations/profile": {
+      "import": "./dist/esm/components/mui-illustrations/profile/index.js",
+      "types": "./dist/types/components/mui-illustrations/profile.d.ts"
+    },
+    "./mui-illustrations/locked": {
+      "import": "./dist/esm/components/mui-illustrations/locked/index.js",
+      "types": "./dist/types/components/mui-illustrations/locked.d.ts"
+    },
+    "./mui-illustrations/key": {
+      "import": "./dist/esm/components/mui-illustrations/key/index.js",
+      "types": "./dist/types/components/mui-illustrations/key.d.ts"
+    },
+    "./mui-illustrations/shopping-bag": {
+      "import": "./dist/esm/components/mui-illustrations/shopping-bag/index.js",
+      "types": "./dist/types/components/mui-illustrations/shopping-bag.d.ts"
+    },
+    "./mui-illustrations/cart": {
+      "import": "./dist/esm/components/mui-illustrations/cart/index.js",
+      "types": "./dist/types/components/mui-illustrations/cart.d.ts"
+    },
+    "./mui-illustrations/gift": {
+      "import": "./dist/esm/components/mui-illustrations/gift/index.js",
+      "types": "./dist/types/components/mui-illustrations/gift.d.ts"
+    },
+    "./mui-illustrations/pending": {
+      "import": "./dist/esm/components/mui-illustrations/pending/index.js",
+      "types": "./dist/types/components/mui-illustrations/pending.d.ts"
+    },
+    "./mui-illustrations/warning": {
+      "import": "./dist/esm/components/mui-illustrations/warning/index.js",
+      "types": "./dist/types/components/mui-illustrations/warning.d.ts"
+    },
+    "./mui-illustrations/success": {
+      "import": "./dist/esm/components/mui-illustrations/success/index.js",
+      "types": "./dist/types/components/mui-illustrations/success.d.ts"
+    },
+    "./mui-illustrations/home": {
+      "import": "./dist/esm/components/mui-illustrations/home/index.js",
+      "types": "./dist/types/components/mui-illustrations/home.d.ts"
+    },
+    "./mui-illustrations/map": {
+      "import": "./dist/esm/components/mui-illustrations/map/index.js",
+      "types": "./dist/types/components/mui-illustrations/map.d.ts"
+    },
+    "./mui-illustrations/location": {
+      "import": "./dist/esm/components/mui-illustrations/location/index.js",
+      "types": "./dist/types/components/mui-illustrations/location.d.ts"
+    },
+    "./mui-illustrations/globe": {
+      "import": "./dist/esm/components/mui-illustrations/globe/index.js",
+      "types": "./dist/types/components/mui-illustrations/globe.d.ts"
+    },
+    "./mui-illustrations/calendar": {
+      "import": "./dist/esm/components/mui-illustrations/calendar/index.js",
+      "types": "./dist/types/components/mui-illustrations/calendar.d.ts"
+    },
+    "./mui-illustrations/timer": {
+      "import": "./dist/esm/components/mui-illustrations/timer/index.js",
+      "types": "./dist/types/components/mui-illustrations/timer.d.ts"
+    },
+    "./mui-illustrations/flag": {
+      "import": "./dist/esm/components/mui-illustrations/flag/index.js",
+      "types": "./dist/types/components/mui-illustrations/flag.d.ts"
+    },
+    "./mui-illustrations/tasks": {
+      "import": "./dist/esm/components/mui-illustrations/tasks/index.js",
+      "types": "./dist/types/components/mui-illustrations/tasks.d.ts"
+    },
+    "./mui-illustrations/archive": {
+      "import": "./dist/esm/components/mui-illustrations/archive/index.js",
+      "types": "./dist/types/components/mui-illustrations/archive.d.ts"
+    },
+    "./mui-illustrations/cloud": {
+      "import": "./dist/esm/components/mui-illustrations/cloud/index.js",
+      "types": "./dist/types/components/mui-illustrations/cloud.d.ts"
+    },
+    "./mui-illustrations/download": {
+      "import": "./dist/esm/components/mui-illustrations/download/index.js",
+      "types": "./dist/types/components/mui-illustrations/download.d.ts"
+    },
+    "./mui-illustrations/upload": {
+      "import": "./dist/esm/components/mui-illustrations/upload/index.js",
+      "types": "./dist/types/components/mui-illustrations/upload.d.ts"
+    },
+    "./mui-illustrations/headphones": {
+      "import": "./dist/esm/components/mui-illustrations/headphones/index.js",
+      "types": "./dist/types/components/mui-illustrations/headphones.d.ts"
+    },
+    "./mui-illustrations/movie": {
+      "import": "./dist/esm/components/mui-illustrations/movie/index.js",
+      "types": "./dist/types/components/mui-illustrations/movie.d.ts"
+    },
+    "./mui-illustrations/microphone": {
+      "import": "./dist/esm/components/mui-illustrations/microphone/index.js",
+      "types": "./dist/types/components/mui-illustrations/microphone.d.ts"
+    },
+    "./mui-illustrations/games": {
+      "import": "./dist/esm/components/mui-illustrations/games/index.js",
+      "types": "./dist/types/components/mui-illustrations/games.d.ts"
+    },
+    "./mui-illustrations/payment-card": {
+      "import": "./dist/esm/components/mui-illustrations/payment-card/index.js",
+      "types": "./dist/types/components/mui-illustrations/payment-card.d.ts"
+    },
+    "./mui-illustrations/price-tag": {
+      "import": "./dist/esm/components/mui-illustrations/price-tag/index.js",
+      "types": "./dist/types/components/mui-illustrations/price-tag.d.ts"
+    },
+    "./mui-illustrations/barcode": {
+      "import": "./dist/esm/components/mui-illustrations/barcode/index.js",
+      "types": "./dist/types/components/mui-illustrations/barcode.d.ts"
+    },
+    "./mui-illustrations/qr-code": {
+      "import": "./dist/esm/components/mui-illustrations/qr-code/index.js",
+      "types": "./dist/types/components/mui-illustrations/qr-code.d.ts"
+    },
+    "./mui-illustrations/chart": {
+      "import": "./dist/esm/components/mui-illustrations/chart/index.js",
+      "types": "./dist/types/components/mui-illustrations/chart.d.ts"
+    },
+    "./mui-illustrations/trend": {
+      "import": "./dist/esm/components/mui-illustrations/trend/index.js",
+      "types": "./dist/types/components/mui-illustrations/trend.d.ts"
+    },
+    "./mui-illustrations/star": {
+      "import": "./dist/esm/components/mui-illustrations/star/index.js",
+      "types": "./dist/types/components/mui-illustrations/star.d.ts"
+    },
+    "./mui-illustrations/bolt": {
+      "import": "./dist/esm/components/mui-illustrations/bolt/index.js",
+      "types": "./dist/types/components/mui-illustrations/bolt.d.ts"
+    },
+    "./mui-illustrations/no-data": {
+      "import": "./dist/esm/components/mui-illustrations/no-data/index.js",
+      "types": "./dist/types/components/mui-illustrations/no-data.d.ts"
+    },
+    "./mui-illustrations/no-activity": {
+      "import": "./dist/esm/components/mui-illustrations/no-activity/index.js",
+      "types": "./dist/types/components/mui-illustrations/no-activity.d.ts"
+    },
+    "./mui-illustrations/no-connections": {
+      "import": "./dist/esm/components/mui-illustrations/no-connections/index.js",
+      "types": "./dist/types/components/mui-illustrations/no-connections.d.ts"
+    },
+    "./mui-illustrations/empty-box": {
+      "import": "./dist/esm/components/mui-illustrations/empty-box/index.js",
+      "types": "./dist/types/components/mui-illustrations/empty-box.d.ts"
+    },
+    "./mui-illustrations/error": {
+      "import": "./dist/esm/components/mui-illustrations/error/index.js",
+      "types": "./dist/types/components/mui-illustrations/error.d.ts"
+    },
+    "./mui-illustrations/page-not-found": {
+      "import": "./dist/esm/components/mui-illustrations/page-not-found/index.js",
+      "types": "./dist/types/components/mui-illustrations/page-not-found.d.ts"
+    },
+    "./mui-illustrations/connection-lost": {
+      "import": "./dist/esm/components/mui-illustrations/connection-lost/index.js",
+      "types": "./dist/types/components/mui-illustrations/connection-lost.d.ts"
+    },
+    "./mui-illustrations/broken-link": {
+      "import": "./dist/esm/components/mui-illustrations/broken-link/index.js",
+      "types": "./dist/types/components/mui-illustrations/broken-link.d.ts"
+    },
+    "./mui-illustrations/verified": {
+      "import": "./dist/esm/components/mui-illustrations/verified/index.js",
+      "types": "./dist/types/components/mui-illustrations/verified.d.ts"
+    },
+    "./mui-illustrations/access-denied": {
+      "import": "./dist/esm/components/mui-illustrations/access-denied/index.js",
+      "types": "./dist/types/components/mui-illustrations/access-denied.d.ts"
+    },
+    "./mui-illustrations/privacy": {
+      "import": "./dist/esm/components/mui-illustrations/privacy/index.js",
+      "types": "./dist/types/components/mui-illustrations/privacy.d.ts"
+    },
+    "./mui-illustrations/fingerprint": {
+      "import": "./dist/esm/components/mui-illustrations/fingerprint/index.js",
+      "types": "./dist/types/components/mui-illustrations/fingerprint.d.ts"
+    },
+    "./mui-illustrations/notes": {
+      "import": "./dist/esm/components/mui-illustrations/notes/index.js",
+      "types": "./dist/types/components/mui-illustrations/notes.d.ts"
+    },
+    "./mui-illustrations/projects": {
+      "import": "./dist/esm/components/mui-illustrations/projects/index.js",
+      "types": "./dist/types/components/mui-illustrations/projects.d.ts"
+    },
+    "./mui-illustrations/reminder": {
+      "import": "./dist/esm/components/mui-illustrations/reminder/index.js",
+      "types": "./dist/types/components/mui-illustrations/reminder.d.ts"
+    },
+    "./mui-illustrations/clipboard": {
+      "import": "./dist/esm/components/mui-illustrations/clipboard/index.js",
+      "types": "./dist/types/components/mui-illustrations/clipboard.d.ts"
+    },
+    "./mui-illustrations/generate": {
+      "import": "./dist/esm/components/mui-illustrations/generate/index.js",
+      "types": "./dist/types/components/mui-illustrations/generate.d.ts"
+    },
+    "./mui-illustrations/thinking": {
+      "import": "./dist/esm/components/mui-illustrations/thinking/index.js",
+      "types": "./dist/types/components/mui-illustrations/thinking.d.ts"
+    },
+    "./mui-illustrations/magic": {
+      "import": "./dist/esm/components/mui-illustrations/magic/index.js",
+      "types": "./dist/types/components/mui-illustrations/magic.d.ts"
+    },
+    "./mui-illustrations/assistant": {
+      "import": "./dist/esm/components/mui-illustrations/assistant/index.js",
+      "types": "./dist/types/components/mui-illustrations/assistant.d.ts"
+    },
+    "./mui-illustrations/wallet": {
+      "import": "./dist/esm/components/mui-illustrations/wallet/index.js",
+      "types": "./dist/types/components/mui-illustrations/wallet.d.ts"
+    },
+    "./mui-illustrations/savings": {
+      "import": "./dist/esm/components/mui-illustrations/savings/index.js",
+      "types": "./dist/types/components/mui-illustrations/savings.d.ts"
+    },
+    "./mui-illustrations/transactions": {
+      "import": "./dist/esm/components/mui-illustrations/transactions/index.js",
+      "types": "./dist/types/components/mui-illustrations/transactions.d.ts"
+    },
+    "./mui-illustrations/receipt": {
+      "import": "./dist/esm/components/mui-illustrations/receipt/index.js",
+      "types": "./dist/types/components/mui-illustrations/receipt.d.ts"
+    },
+    "./mui-illustrations/boarding-pass": {
+      "import": "./dist/esm/components/mui-illustrations/boarding-pass/index.js",
+      "types": "./dist/types/components/mui-illustrations/boarding-pass.d.ts"
+    },
+    "./mui-illustrations/luggage": {
+      "import": "./dist/esm/components/mui-illustrations/luggage/index.js",
+      "types": "./dist/types/components/mui-illustrations/luggage.d.ts"
+    },
+    "./mui-illustrations/passport": {
+      "import": "./dist/esm/components/mui-illustrations/passport/index.js",
+      "types": "./dist/types/components/mui-illustrations/passport.d.ts"
+    },
+    "./mui-illustrations/flight": {
+      "import": "./dist/esm/components/mui-illustrations/flight/index.js",
+      "types": "./dist/types/components/mui-illustrations/flight.d.ts"
+    },
+    "./mui-illustrations/trophy": {
+      "import": "./dist/esm/components/mui-illustrations/trophy/index.js",
+      "types": "./dist/types/components/mui-illustrations/trophy.d.ts"
+    },
+    "./mui-illustrations/confetti": {
+      "import": "./dist/esm/components/mui-illustrations/confetti/index.js",
+      "types": "./dist/types/components/mui-illustrations/confetti.d.ts"
+    },
+    "./mui-illustrations/medal": {
+      "import": "./dist/esm/components/mui-illustrations/medal/index.js",
+      "types": "./dist/types/components/mui-illustrations/medal.d.ts"
+    },
+    "./mui-illustrations/crown": {
+      "import": "./dist/esm/components/mui-illustrations/crown/index.js",
+      "types": "./dist/types/components/mui-illustrations/crown.d.ts"
+    },
+    "./mui-illustrations/book": {
+      "import": "./dist/esm/components/mui-illustrations/book/index.js",
+      "types": "./dist/types/components/mui-illustrations/book.d.ts"
+    },
+    "./mui-illustrations/graduation": {
+      "import": "./dist/esm/components/mui-illustrations/graduation/index.js",
+      "types": "./dist/types/components/mui-illustrations/graduation.d.ts"
+    },
+    "./mui-illustrations/idea": {
+      "import": "./dist/esm/components/mui-illustrations/idea/index.js",
+      "types": "./dist/types/components/mui-illustrations/idea.d.ts"
+    },
+    "./mui-illustrations/pencil": {
+      "import": "./dist/esm/components/mui-illustrations/pencil/index.js",
+      "types": "./dist/types/components/mui-illustrations/pencil.d.ts"
+    },
+    "./mui-illustrations/sun": {
+      "import": "./dist/esm/components/mui-illustrations/sun/index.js",
+      "types": "./dist/types/components/mui-illustrations/sun.d.ts"
+    },
+    "./mui-illustrations/moon": {
+      "import": "./dist/esm/components/mui-illustrations/moon/index.js",
+      "types": "./dist/types/components/mui-illustrations/moon.d.ts"
+    },
+    "./mui-illustrations/rain": {
+      "import": "./dist/esm/components/mui-illustrations/rain/index.js",
+      "types": "./dist/types/components/mui-illustrations/rain.d.ts"
+    },
+    "./mui-illustrations/leaf": {
+      "import": "./dist/esm/components/mui-illustrations/leaf/index.js",
+      "types": "./dist/types/components/mui-illustrations/leaf.d.ts"
+    },
+    "./mui-illustrations/support": {
+      "import": "./dist/esm/components/mui-illustrations/support/index.js",
+      "types": "./dist/types/components/mui-illustrations/support.d.ts"
+    },
+    "./mui-illustrations/feedback": {
+      "import": "./dist/esm/components/mui-illustrations/feedback/index.js",
+      "types": "./dist/types/components/mui-illustrations/feedback.d.ts"
+    },
+    "./mui-illustrations/help": {
+      "import": "./dist/esm/components/mui-illustrations/help/index.js",
+      "types": "./dist/types/components/mui-illustrations/help.d.ts"
+    },
+    "./mui-illustrations/announcement": {
+      "import": "./dist/esm/components/mui-illustrations/announcement/index.js",
+      "types": "./dist/types/components/mui-illustrations/announcement.d.ts"
+    },
+    "./mui-illustrations/parcel": {
+      "import": "./dist/esm/components/mui-illustrations/parcel/index.js",
+      "types": "./dist/types/components/mui-illustrations/parcel.d.ts"
+    },
+    "./mui-illustrations/delivery": {
+      "import": "./dist/esm/components/mui-illustrations/delivery/index.js",
+      "types": "./dist/types/components/mui-illustrations/delivery.d.ts"
+    },
+    "./mui-illustrations/store": {
+      "import": "./dist/esm/components/mui-illustrations/store/index.js",
+      "types": "./dist/types/components/mui-illustrations/store.d.ts"
+    },
+    "./mui-illustrations/returns": {
+      "import": "./dist/esm/components/mui-illustrations/returns/index.js",
+      "types": "./dist/types/components/mui-illustrations/returns.d.ts"
     },
     "./mui-icons/accessibility": {
       "types": "./dist/types/components/mui-icons/accessibility.d.ts",

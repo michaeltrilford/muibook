@@ -802,6 +802,7 @@ class MuiButton extends HTMLElement {
     :host([size="xx-small"][has-after]) button,
     :host([size="xx-small"][has-before]) button,
     :host([size="xx-small"][has-after][has-before]) button { 
+      --mui-button-slot-padding: var(--action-before-slot-padding-x-small);
       gap: var(--button-gap, var(--space-050));
     }
     
@@ -821,6 +822,7 @@ class MuiButton extends HTMLElement {
     :host([size="x-small"][has-after]) button,
     :host([size="x-small"][has-before]) button,
     :host([size="x-small"][has-after][has-before]) button { 
+      --mui-button-slot-padding: var(--action-before-slot-padding-x-small);
       gap: var(--button-gap, var(--space-050));
     }
     
@@ -840,6 +842,7 @@ class MuiButton extends HTMLElement {
     :host([size="small"][has-after]) button,
     :host([size="small"][has-before]) button,
     :host([size="small"][has-after][has-before]) button { 
+      --mui-button-slot-padding: var(--action-before-slot-padding-small);
       gap: var(--button-gap, var(--space-100));
     }
     
@@ -859,6 +862,7 @@ class MuiButton extends HTMLElement {
     :host([size="large"][has-after]) button,
     :host([size="large"][has-before]) button,
     :host([size="large"][has-after][has-before]) button { 
+      --mui-button-slot-padding: var(--action-before-slot-padding-large);
       gap: var(--button-gap, var(--space-200));
     }
     
@@ -873,6 +877,21 @@ class MuiButton extends HTMLElement {
 
     :host([size="large"][has-before]) button {
       padding-left: var(--action-before-slot-padding-large);
+    }
+
+    /* Equal side tracks centre the label. The empty track can shrink on narrow buttons. */
+    :host([width="100%"]:not([align="start"], [menu-slot], [usage])) button.single-icon {
+      grid-template-columns: 1fr auto 1fr;
+      padding-inline: var(--mui-button-slot-padding, var(--action-before-slot-padding));
+    }
+
+    :host([width="100%"]:not([align="start"], [menu-slot], [usage])) button.single-icon > slot[name="before"],
+    :host([width="100%"]:not([align="start"], [menu-slot], [usage])) button.single-icon > slot[name="after"] {
+      display: flex;
+    }
+
+    :host([width="100%"]) button.single-icon > slot[name="after"] {
+      justify-content: flex-end;
     }
 
     :host([menu-slot][size="x-small"]:is([has-before], [has-after])) button {
@@ -1373,6 +1392,14 @@ class MuiButton extends HTMLElement {
     } else {
       this.removeAttribute("icon-only");
     }
+
+    const side = hasBefore !== hasAfter ? (hasBefore ? slotBefore : slotAfter) : null;
+    const icons = side?.assignedElements({ flatten: true }) ?? [];
+    shadow.querySelector("button")?.classList.toggle(
+      "single-icon",
+      !iconOnly && !avatarOnly && !hasAvatarChip && !hasVideo && icons.length === 1 &&
+        icons[0].matches(".mui-icon, svg, mui-file-icon"),
+    );
 
     const allSlots = [slotBefore, slotDefault, slotAfter, slotBadge];
     allSlots.forEach((slot) => {

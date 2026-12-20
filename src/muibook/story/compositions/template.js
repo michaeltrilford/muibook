@@ -48,7 +48,7 @@ export function registerTemplate({ slug, title, description, figma, views }, set
           draw(width, heading, subtitle, contents, script = "") {
             const compact = width <= 390;
             canvas.setAttribute("width", String(width));
-            const markup = /*html*/ `<mui-v-stack space="var(--space-${compact ? 400 : 500})">
+            const markup = heading === null ? contents : /*html*/ `<mui-v-stack space="var(--space-${compact ? 400 : 500})">
             <mui-v-stack space="var(--space-200)">
               <mui-heading level="2" size="${compact && width !== 350 ? 3 : 2}" wrap="balance">${heading}</mui-heading>
               <mui-body variant="secondary">${subtitle}</mui-body>

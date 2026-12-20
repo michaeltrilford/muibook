@@ -43,7 +43,9 @@ export default function travel({ canvas, draw, show }) {
         timeZone: "UTC",
       });
     };
-    if (view === "Flight search") {
+    if (view === "Pacific Air") {
+      draw(692, null, null, pacificAir());
+    } else if (view === "Flight search") {
       draw(
         884,
         "Find a flight",
@@ -147,4 +149,42 @@ export default function travel({ canvas, draw, show }) {
       canvas.querySelector("mui-button").onclick = () => show("Itinerary");
     }
   };
+}
+
+// Standalone sample, independent of the selected itinerary and fare.
+// https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=4367-298
+function pacificAir() {
+  const theme = [
+    "--surface-elevated-100:#f6f5ef",
+    "--card-radius:var(--radius-000)",
+    "--heading-text-color:#151725",
+    "--text-color:#151725",
+    "--text-color-info:#3553dc",
+    "--border-color:#8c95b5",
+    "--heading-font-size-100:min(11vw, var(--font-size-800))",
+    "--heading-line-height-100:1.1",
+    "--heading-font-size-400:min(4.5vw, var(--font-size-400))",
+    "--text-font-size-l:min(7vw, var(--font-size-600))",
+    "--text-line-height-l:1",
+  ].join(";");
+  const label = (text) => `<mui-body size="x-small" weight="bold">${text}</mui-body>`;
+  const heading = (text, size) => `<mui-heading level="2" size="${size}">${text}</mui-heading>`;
+  const field = (key, value) =>
+    `<mui-v-stack width="auto" height="auto" space="var(--space-100)">${label(key)}${heading(value, 4)}</mui-v-stack>`;
+  const row = (content) =>
+    `<mui-h-stack alignx="space-between" aligny="center" space="var(--space-200)" width="100%" height="auto" wrap>${content}</mui-h-stack>`;
+  return /*html*/ `
+    <mui-card borderless size="medium" style="${theme}">
+      <mui-card-body>
+        <mui-v-stack alignx="stretch" space="var(--space-400)" width="auto" height="auto">
+          ${row(heading("Pacific Air", 3) + label("BOARDING PASS / 041"))}
+          <mui-image aspect-ratio="2 / 1" fit="cover">
+            <img slot="image" src="/images/pacific-air.webp" alt="A ground crew member watching a plane on the tarmac" />
+          </mui-image>
+          ${row(heading("MEL", 1) + '<mui-body size="large" variant="info">✈︎</mui-body>' + heading("HND", 1))}
+          <mui-rule direction="horizontal" weight="thick" pattern="dashed"></mui-rule>
+          ${row(field("FLIGHT", "PA 041") + field("GATE", "B12") + field("BOARDING", "18:45") + field("SEAT", "03A"))}
+        </mui-v-stack>
+      </mui-card-body>
+    </mui-card>`;
 }

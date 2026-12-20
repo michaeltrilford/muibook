@@ -1,8 +1,29 @@
 ## Header [Start]
 
-## v28.0.0
+## v28.1.0
 
 _Status: Upcoming_
+
+## Header [End]
+
+### Added
+
+- [Rule](https://muibook.com/rule) supports `pattern="dashed"` and `pattern="dotted"` in both directions. The default remains solid.
+- Expanded [Illustrations](https://muibook.com/illustrations) to 96 designs across 24 groups. Filter the gallery by group to compare related illustrations. Each supports five sizes, default and inverted colours, and optional particle motion.
+
+### Fixed & Improved
+
+- Buttons with `width="100%"` now keep the label centred when a single icon sits on either side. Content-sized buttons and `align="start"` keep their existing alignment.
+
+---
+
+## Header [Start]
+
+## v28.0.0
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.0.0)
 
 ## Header [End]
 

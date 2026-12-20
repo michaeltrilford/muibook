@@ -18,6 +18,7 @@ export const muiDocs: MuiDocs = {
       list: [
         "Use horizontal rules to separate sections or create visual breaks in flows.",
         "Use vertical rules to divide elements within a row or dense layout.",
+        "Use pattern='dashed' for perforations on tickets or receipts and pattern='dotted' for a lighter divider.",
         "Use weight='thin' or weight='thick' for common divider thicknesses.",
         "Use custom CSS values for weight when a composition needs a specific thickness.",
         "Align with spacing and layout conventions to maintain visual rhythm.",
@@ -38,9 +39,21 @@ export const muiDocs: MuiDocs = {
     variants: {
       items: [
         {
-          key: "",
-          title: "",
-          description: "",
+          key: "solid",
+          title: "Solid",
+          description: "A continuous line for standard section breaks.",
+          image: "",
+        },
+        {
+          key: "dashed",
+          title: "Dashed",
+          description: "Short strokes for perforations or detachable sections.",
+          image: "",
+        },
+        {
+          key: "dotted",
+          title: "Dotted",
+          description: "Round dots for subtle separation between related items.",
           image: "",
         },
       ],
@@ -62,6 +75,16 @@ export const muiDocs: MuiDocs = {
           "description": "Separates horizontally arranged regions.",
           "list": [
             "Use Rule to separate related regions without creating unnecessary visual hierarchy."
+          ]
+        },
+        {
+          "key": "patterns",
+          "title": "Patterns",
+          "description": "Compare solid, dashed and dotted rules in both directions.",
+          "list": [
+            "Omit pattern for a solid line.",
+            "Use a dashed rule to suggest a perforation on a boarding pass or receipt.",
+            "Increase the weight to make individual dots more visible."
           ]
         },
         {

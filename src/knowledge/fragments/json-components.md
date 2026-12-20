@@ -6,7 +6,7 @@ LAYOUT:
 - Grid: slot, col, space, padding, alignX, alignY, height, width, fill, viewport, style
 - Container: size (small|medium|large), center, style
 - Responsive: variant (container|viewport), observe, breakpoint, breakpoint-low, breakpoint-high; slots show-below/show-middle/show-above
-- Rule: length, weight (thin|thick|CSS size), direction (horizontal|vertical)
+- Rule: length, weight (thin|thick|CSS size), direction (horizontal|vertical), pattern (solid|dashed|dotted)
 
 SURFACES:
 - Card: surface (default|elevated|recessed), surface-level (50|100|200|300), concentric, borderless, size (none|small|medium|large), usage (grid|h-stack), style. Only elevated and recessed use surface-level (default 100). Use CardBody for card content. Set concentric once on the outer Card of a single Card > CardBody > Card chain to align nested corners from the inside out. At 768px and above, large enclosing cards in this chain use 60px on all sides. Ordinary large cards retain 36px vertical and 60px horizontal padding. Size propagates internal padding density to direct CardHeader, CardBody, and CardFooter sections; it does not control width. Use usage=grid on repeated Cards in Grid, or usage=h-stack in an HStack with aligny=stretch, when their headers and footers should align; direct children retain document order, CardBody receives the flexible row, and composed elements such as Rule remain auto-sized. Width is owned by Grid, HStack, Container, the parent layout, or an explicit constrained style.

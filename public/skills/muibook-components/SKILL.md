@@ -9,7 +9,7 @@ description: Lightweight, generated knowledge of current Muibook Web Components,
 
 # Muibook Components
  
-Use this single-file snapshot of Muibook 28.0.0 when the full knowledge MCP is unavailable or unnecessary.
+Use this single-file snapshot of Muibook 28.1.0 when the full knowledge MCP is unavailable or unnecessary.
  
 This skill provides component knowledge. When paired with `redactd-canvas-muibook`, that skill
 owns the Redactd tree contract, validation, browser transport, and paste workflow.
@@ -1515,7 +1515,102 @@ Partners:
 - `mui-icon-warning` — MuiIconWarning Attributes: size, color. Slots: none.
 - `mui-icon-warning-outline` — MuiIconWarningOutline Attributes: size, color. Slots: none.
 - `mui-icon-wifi` — MuiIconWifi Attributes: size, color. Slots: none.
-- `mui-illustration-trash` — Representative API for Muibook illustration elements. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-access-denied` — Decorative access denied illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-announcement` — Decorative announcement illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-archive` — Decorative archive illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-assistant` — Decorative assistant illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-barcode` — Decorative barcode illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-boarding-pass` — Decorative boarding pass illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-bolt` — Decorative bolt illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-book` — Decorative book illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-broken-link` — Decorative broken link illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-calendar` — Decorative calendar illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-camera` — Decorative camera illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-cart` — Decorative cart illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-chart` — Decorative chart illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-chat` — Decorative chat illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-clipboard` — Decorative clipboard illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-cloud` — Decorative cloud illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-confetti` — Decorative confetti illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-connection-lost` — Decorative connection lost illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-crown` — Decorative crown illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-delivery` — Decorative delivery illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-download` — Decorative download illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-empty-box` — Decorative empty box illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-empty-document` — Decorative empty document illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-empty-folder` — Decorative empty folder illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-empty-inbox` — Decorative empty inbox illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-error` — Decorative error illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-feedback` — Decorative feedback illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-fingerprint` — Decorative fingerprint illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-flag` — Decorative flag illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-flight` — Decorative flight illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-games` — Decorative games illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-generate` — Decorative generate illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-gift` — Decorative gift illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-globe` — Decorative globe illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-graduation` — Decorative graduation illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-headphones` — Decorative headphones illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-help` — Decorative help illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-home` — Decorative home illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-idea` — Decorative idea illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-key` — Decorative key illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-leaf` — Decorative leaf illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-location` — Decorative location illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-locked` — Decorative locked illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-luggage` — Decorative luggage illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-magic` — Decorative magic illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-mail` — Decorative mail illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-map` — Decorative map illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-medal` — Decorative medal illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-microphone` — Decorative microphone illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-moon` — Decorative moon illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-movie` — Decorative movie illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-no-activity` — Decorative no activity illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-no-connections` — Decorative no connections illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-no-data` — Decorative no data illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-no-favourites` — Decorative no favourites illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-no-notifications` — Decorative no notifications illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-no-results` — Decorative no results illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-notes` — Decorative notes illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-offline` — Decorative offline illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-page-not-found` — Decorative page not found illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-parcel` — Decorative parcel illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-passport` — Decorative passport illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-payment-card` — Decorative payment card illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-pencil` — Decorative pencil illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-pending` — Decorative pending illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-photo` — Decorative photo illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-price-tag` — Decorative price tag illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-privacy` — Decorative privacy illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-profile` — Decorative profile illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-projects` — Decorative projects illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-qr-code` — Decorative qr code illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-rain` — Decorative rain illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-receipt` — Decorative receipt illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-reminder` — Decorative reminder illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-returns` — Decorative returns illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-saved` — Decorative saved illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-savings` — Decorative savings illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-sent` — Decorative sent illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-shopping-bag` — Decorative shopping bag illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-star` — Decorative star illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-store` — Decorative store illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-success` — Decorative success illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-sun` — Decorative sun illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-support` — Decorative support illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-tasks` — Decorative tasks illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-team` — Decorative team illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-thinking` — Decorative thinking illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-timer` — Decorative timer illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-transactions` — Decorative transactions illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-trash` — Decorative trash illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-trend` — Decorative trend illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-trophy` — Decorative trophy illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-upload` — Decorative upload illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-verified` — Decorative verified illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-wallet` — Decorative wallet illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
+- `mui-illustration-warning` — Decorative warning illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
 - `mui-image` — Frames a slotted image with optional cropping, focal positioning and caption content. Attributes: height, fit, crop, position, zoom, focal-x, focal-y, radius, aspect-ratio. Slots: image, caption.
 - `mui-input` — Captures a single text-like form value with label, validation state and composable affordance slots. Attributes: type, name, value, placeholder, id, label, description, disabled, required, readonly, read-only, autocomplete, autocorrect, autocapitalize, spellcheck, hide-label, variant, optional, max-length, size, align, input-mode, pattern, step, slot-layout, autofocus, menu-slot, padding-block, padding-inline, surface. Slots: description, before, after, inside-before, inside-start, inside-after, inside-end, hint.
 - `mui-link` — Provides anchor navigation as an inline link or action-styled link with optional supporting content. Attributes: target, href, variant, disabled, weight, stroke, stroke-ring-size, focus-ring, size, download, usage, width, align. Slots: default, before, after.
@@ -1539,7 +1634,7 @@ Partners:
 - `mui-result-bar` — Composes a compact card/slat result row for agent outputs, file edits, generated artefacts, review actions, and similar prompt response sections. Attributes: label, open, rule, variant, col. Slots: accessory, icon, start, after-label, actions, content.
 - `mui-row` — Arranges table cells in a configurable column grid. Attributes: columns, size, aligny, space, row-id. Slots: default.
 - `mui-row-group` — Groups related table rows and optionally presents them as a heading region. Attributes: heading. Slots: default.
-- `mui-rule` — Displays a horizontal or vertical divider with configurable length and weight. Attributes: length, weight, direction. Slots: none.
+- `mui-rule` — Displays a horizontal or vertical divider with configurable pattern, length and weight. Attributes: length, weight, direction, pattern. Slots: none.
 - `mui-search-input` — Composes mui-input, mui-button and icons into a search affordance that can vertically reveal over adjacent slotted controls. Attributes: id, label, description, placeholder, value, name, size, disabled, open, autofocus, cancel-label, menu-slot, padding-block, padding-inline, surface. Slots: description, action, after.
 - `mui-select` — Captures one selection from a supplied option list with label and validation styling. Attributes: name, value, id, label, description, options, disabled, required, hide-label, variant, optional, size, appearance, selected-content, col, space, max-height, padding-block, padding-inline, surface. Slots: description.
 - `mui-skeleton` — Renders placeholder shapes and lines for loading states, with optional before and after slot composition. Attributes: shape, size, width, height, radius, animation, lines, gap, loading, line-widths, max-width, duration. Slots: default, before, after.

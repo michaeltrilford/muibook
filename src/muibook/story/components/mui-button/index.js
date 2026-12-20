@@ -1353,6 +1353,10 @@ class storyButton extends HTMLElement {
       <story-card id="width" title="${storyMeta["width"].title}" description="${storyMeta["width"].description}" usage="${storyMeta["width"].usage}">
         <mui-v-stack slot="body" space="var(--space-200)" alignx="stretch">
           <mui-button variant="primary" width="100%">Continue to Checkout</mui-button>
+          <mui-button variant="secondary" width="100%">
+            <mui-icon-add slot="before"></mui-icon-add>
+            Upload images
+          </mui-button>
           <mui-h-stack space="var(--space-200)">
             <mui-button variant="secondary" width="200px">Save Draft</mui-button>
             <mui-button variant="tertiary" width="16rem">Cancel Request</mui-button>
@@ -1361,6 +1365,10 @@ class storyButton extends HTMLElement {
         <story-code-block slot="footer" scrollable>
           &lt;!-- Full-width action button --&gt;<br />
           &lt;mui-button variant="primary" width="100%"&gt;Continue to Checkout&lt;/mui-button&gt;<br /><br />
+          &lt;mui-button variant="secondary" width="100%"&gt;<br />
+          &nbsp;&nbsp;&lt;mui-icon-add slot="before"&gt;&lt;/mui-icon-add&gt;<br />
+          &nbsp;&nbsp;Upload images<br />
+          &lt;/mui-button&gt;<br /><br />
           &lt;!-- Fixed pixel/rem metric buttons --&gt;<br />
           &lt;mui-button variant="secondary" width="200px"&gt;Save Draft&lt;/mui-button&gt;<br />
           &lt;mui-button variant="tertiary" width="16rem"&gt;Cancel Request&lt;/mui-button&gt;

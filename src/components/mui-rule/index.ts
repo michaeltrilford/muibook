@@ -1,6 +1,6 @@
 class MuiRule extends HTMLElement {
   static get observedAttributes() {
-    return ["length", "weight", "direction"];
+    return ["length", "weight", "direction", "pattern"];
   }
 
   constructor() {
@@ -50,6 +50,8 @@ class MuiRule extends HTMLElement {
   updateStyles() {
     const length = this.getAttribute("length") || "100%";
     const weight = this.getRuleWeight();
+    const vertical = this.getAttribute("direction") === "vertical";
+    const repeatSize = `calc(3 * ${weight})`;
 
     const styles = /*css*/ `
       :host {
@@ -69,6 +71,17 @@ class MuiRule extends HTMLElement {
       :host([direction="vertical"]) {
         height: ${length};
         width: ${weight};
+      }
+      :host([pattern="dashed"]) {
+        mask-image: linear-gradient(to ${vertical ? "bottom" : "right"}, black 66.667%, transparent 66.667%);
+      }
+      :host([pattern="dotted"]) {
+        mask-image: radial-gradient(circle closest-side, black 90%, transparent 100%);
+      }
+      :host([pattern="dashed"]),
+      :host([pattern="dotted"]) {
+        mask-size: ${vertical ? `100% ${repeatSize}` : `${repeatSize} 100%`};
+        mask-repeat: round;
       }
     `;
 

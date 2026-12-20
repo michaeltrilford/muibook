@@ -1,4 +1,139 @@
 export const compositions = {
+      pacificAir: {
+        type: "Card", id: "pacific_air_24",
+        props: {"size": "medium", "borderless": true, "style": "--surface-elevated-100:#f6f5ef;--card-radius:var(--radius-000);--heading-text-color:#151725;--text-color:#151725;--text-color-info:#3553dc;--border-color:#8c95b5;--heading-font-size-100:min(11vw, var(--font-size-800));--heading-line-height-100:1.1;--heading-font-size-400:min(4.5vw, var(--font-size-400));--text-font-size-l:min(7vw, var(--font-size-600));--text-line-height-l:1"},
+        children: [
+          {
+            type: "CardBody", id: "pacific_air_23",
+            props: {},
+            children: [
+              {
+                type: "VStack", id: "pacific_air_22",
+                props: {"alignX": "stretch", "space": "var(--space-400)", "width": "auto", "height": "auto"},
+                children: [
+                  {
+                    type: "HStack", id: "pacific_air_3",
+                    props: {"alignX": "space-between", "alignY": "center", "width": "100%", "space": "var(--space-200)", "height": "auto", "wrap": true},
+                    children: [
+                      {
+                        type: "Heading", id: "pacific_air_1",
+                        props: {"text": "Pacific Air", "level": "2", "size": "3"},
+                        children: [],
+                      },
+                      {
+                        type: "Body", id: "pacific_air_2",
+                        props: {"text": "BOARDING PASS / 041", "size": "x-small", "weight": "bold"},
+                        children: [],
+                      },
+                    ],
+                  },
+                  {
+                    type: "Image", id: "pacific_air_4",
+                    props: {"src": "/images/pacific-air.webp", "alt": "A ground crew member watching a plane on the tarmac", "fit": "cover", "aspect-ratio": "2 / 1"},
+                    children: [],
+                  },
+                  {
+                    type: "HStack", id: "pacific_air_8",
+                    props: {"alignX": "space-between", "alignY": "center", "width": "100%", "space": "var(--space-200)", "height": "auto", "wrap": true},
+                    children: [
+                      {
+                        type: "Heading", id: "pacific_air_5",
+                        props: {"text": "MEL", "level": "2", "size": "1"},
+                        children: [],
+                      },
+                      {
+                        type: "Body", id: "pacific_air_6",
+                        props: {"text": "✈︎", "size": "large", "variant": "info"},
+                        children: [],
+                      },
+                      {
+                        type: "Heading", id: "pacific_air_7",
+                        props: {"text": "HND", "level": "2", "size": "1"},
+                        children: [],
+                      },
+                    ],
+                  },
+                  {
+                    type: "Rule", id: "pacific_air_25",
+                    props: {"direction": "horizontal", "weight": "thick", "pattern": "dashed"},
+                    children: [],
+                  },
+                  {
+                    type: "HStack", id: "pacific_air_21",
+                    props: {"alignX": "space-between", "alignY": "center", "width": "100%", "space": "var(--space-200)", "height": "auto", "wrap": true},
+                    children: [
+                      {
+                        type: "VStack", id: "pacific_air_11",
+                        props: {"space": "var(--space-100)", "width": "auto", "height": "auto"},
+                        children: [
+                          {
+                            type: "Body", id: "pacific_air_9",
+                            props: {"text": "FLIGHT", "size": "x-small", "weight": "bold"},
+                            children: [],
+                          },
+                          {
+                            type: "Heading", id: "pacific_air_10",
+                            props: {"text": "PA 041", "level": "2", "size": "4"},
+                            children: [],
+                          },
+                        ],
+                      },
+                      {
+                        type: "VStack", id: "pacific_air_14",
+                        props: {"space": "var(--space-100)", "width": "auto", "height": "auto"},
+                        children: [
+                          {
+                            type: "Body", id: "pacific_air_12",
+                            props: {"text": "GATE", "size": "x-small", "weight": "bold"},
+                            children: [],
+                          },
+                          {
+                            type: "Heading", id: "pacific_air_13",
+                            props: {"text": "B12", "level": "2", "size": "4"},
+                            children: [],
+                          },
+                        ],
+                      },
+                      {
+                        type: "VStack", id: "pacific_air_17",
+                        props: {"space": "var(--space-100)", "width": "auto", "height": "auto"},
+                        children: [
+                          {
+                            type: "Body", id: "pacific_air_15",
+                            props: {"text": "BOARDING", "size": "x-small", "weight": "bold"},
+                            children: [],
+                          },
+                          {
+                            type: "Heading", id: "pacific_air_16",
+                            props: {"text": "18:45", "level": "2", "size": "4"},
+                            children: [],
+                          },
+                        ],
+                      },
+                      {
+                        type: "VStack", id: "pacific_air_20",
+                        props: {"space": "var(--space-100)", "width": "auto", "height": "auto"},
+                        children: [
+                          {
+                            type: "Body", id: "pacific_air_18",
+                            props: {"text": "SEAT", "size": "x-small", "weight": "bold"},
+                            children: [],
+                          },
+                          {
+                            type: "Heading", id: "pacific_air_19",
+                            props: {"text": "03A", "level": "2", "size": "4"},
+                            children: [],
+                          },
+                        ],
+                      },
+                    ],
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+      },
       signupFlow: {
         type: "Container",
         id: "signup_container",
@@ -1907,6 +2042,7 @@ export const compositionStories = {
 } as const;
 
 export const compositionConfig = {
+  pacificAir: { includeInAgent: false, detail: "full" },
   signupFlow: { includeInAgent: true, detail: "compact" },
   rewardsCard: { includeInAgent: true, detail: "compact" },
   contactForm: { includeInAgent: true, detail: "compact" },

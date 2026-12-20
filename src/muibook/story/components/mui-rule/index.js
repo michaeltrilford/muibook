@@ -22,8 +22,15 @@ class storyRule extends HTMLElement {
       },
     ]);
 
+    const patterns = ["solid", "dashed", "dotted"];
     const styles = /*css*/ `
       :host { display: block; }
+      .patterns {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: var(--space-500);
+      }
     `;
 
     const stories = /*html*/ `
@@ -56,6 +63,22 @@ class storyRule extends HTMLElement {
           &nbsp;&nbsp;length="100px"&gt;
           <br />
           &lt;/mui-rule&gt;
+        </story-code-block>
+      </story-card>
+
+      <story-card id="patterns" title="${storyMeta.patterns.title}" description="${storyMeta.patterns.description}" usage="${storyMeta.patterns.usage}">
+        <div slot="body" class="patterns">
+          ${patterns.map((pattern) => `
+            <mui-body size="small">${pattern[0].toUpperCase() + pattern.slice(1)}</mui-body>
+            <mui-rule pattern="${pattern}" weight="thick"></mui-rule>
+            <mui-rule pattern="${pattern}" weight="thick" direction="vertical" length="48px"></mui-rule>
+          `).join("")}
+        </div>
+        <story-code-block slot="footer" scrollable>
+          ${patterns.map((pattern) => `
+            &lt;mui-rule pattern="${pattern}" weight="thick"&gt;&lt;/mui-rule&gt;<br />
+            &lt;mui-rule pattern="${pattern}" weight="thick" direction="vertical" length="48px"&gt;&lt;/mui-rule&gt;
+          `).join("<br /><br />")}
         </story-code-block>
       </story-card>
 
