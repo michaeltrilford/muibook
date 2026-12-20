@@ -1,4 +1,6 @@
-class MuiHeading extends HTMLElement {
+import { MuiTypography, typographyStyles } from "../../utils/typography";
+
+class MuiHeading extends MuiTypography {
   static get observedAttributes() {
     return ["size", "level", "truncate", "clamp"];
   }
@@ -51,6 +53,8 @@ class MuiHeading extends HTMLElement {
           min-width: 0;
           width: 100%;
         }
+
+        ${typographyStyles}
 
         .content {
           max-width: 100%;

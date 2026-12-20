@@ -15,13 +15,16 @@ export const muiDocs: MuiDocs = {
     website: ["https://muibook.com/header-bar"],
     usage: {
       list: [
+        "Use surface='elevated' for a permanent shadow or elevate-on-scroll to raise the bar as content moves underneath. Keep the bar sticky or fixed in your layout.",
+        "Choose surface-level 50 for a subtle shift, 100 for standard depth, 200 for stronger separation or 300 for the strongest fill.",
+        "The nearest vertical scroll container or page drives elevation. Set the scrollTarget property to track a separate panel. Assign null to restore automatic detection.",
         "Use HeaderBar as the top header region in application shells, workspace layouts, and product headers.",
         "Use slot='left' for drawer-aligned header branding, product logos, and menu toggle actions.",
         "Use slot='right' for panel-aligned profile menus, workspace statuses, and custom right-aligned action groups.",
         "Use left-width and right-width to align header columns with adjacent mui-drawer panel widths.",
         "Use size='x-small | small | medium | large' to control header height according to design system tokens.",
         "Use stretch-actions='false' when the Header Bar contains ordinary labeled Buttons that should keep their authored size, padding, radius, and normal action footprint.",
-        "Use surface='default | transparent' to switch between elevated surface background (var(--surface-elevated-100)) and transparent.",
+        "The default background uses Elevated 100. Set surface='transparent' for a clear background at the top.",
         "Use bottom-border='false' when header borders are handled by parent layout shells or transparent Hero backgrounds.",
         "Use resize-rail when header side columns need direct width controls, and listen for mui-header-bar-resize to synchronize an aligned Drawer or panel.",
         "Use mui-header-bar-resize-start and mui-header-bar-resize-end to suspend and restore transitions in synchronized layouts while dragging.",
@@ -52,6 +55,12 @@ export const muiDocs: MuiDocs = {
     },
     stories: {
       items: [
+        {
+          key: "appearance",
+          title: "Elevation on scroll",
+          description: "Scroll the project list to raise its sticky header. Scroll back to the top to restore the original surface.",
+          list: ["Use surface='elevated' for a permanent shadow or elevate-on-scroll to raise the bar as content moves underneath. Keep the bar sticky or fixed in your layout."],
+        },
         {
           key: "two-column-shell",
           title: "2-Column Shell Header",

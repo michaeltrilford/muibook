@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-19T01:08:57.692Z",
+  "generatedAt": "2026-12-20T01:02:52.191Z",
   "components": {
     "mui-avatar": {
       "version": 1,
@@ -15,6 +15,16 @@
         }
       ]
     },
+    "mui-avatar-group": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "card-slot",
+          "description": "Applied to an Avatar Group used in Card Body, allowing the avatar ring color to match the card surface."
+        }
+      ]
+    },
     "mui-avatar-chip": {
       "version": 1,
       "destinationOnly": true,
@@ -25,16 +35,6 @@
             "media-player"
           ],
           "description": "Set to `media-player` when Avatar Chip is slotted into Media Player metadata, allowing avatar scale to match that surface."
-        }
-      ]
-    },
-    "mui-avatar-group": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "card-slot",
-          "description": "Applied to an Avatar Group used in Card Body, allowing the avatar ring color to match the card surface."
         }
       ]
     },
@@ -248,24 +248,6 @@
         }
       ]
     },
-    "mui-file-diff": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "card-slot",
-          "description": "Applied to a File Diff used in Card Body, allowing the inner Slat to use edge-to-edge layout with content inset matched to the current Card size."
-        },
-        {
-          "name": "result-slot",
-          "description": "Applied to a File Diff used in Result Bar, allowing the inner Slat to match result-surface inset and radius."
-        },
-        {
-          "name": "result-slot-last",
-          "description": "Applied to the last File Diff in Result Bar, allowing the inner Slat bottom radius to match the result surface."
-        }
-      ]
-    },
     "mui-dropdown": {
       "version": 1,
       "destinationOnly": true,
@@ -286,6 +268,24 @@
         {
           "name": "has-message",
           "description": "Set when supporting message content exists, allowing the field layout to reserve space and connect the message treatment."
+        }
+      ]
+    },
+    "mui-file-diff": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "card-slot",
+          "description": "Applied to a File Diff used in Card Body, allowing the inner Slat to use edge-to-edge layout with content inset matched to the current Card size."
+        },
+        {
+          "name": "result-slot",
+          "description": "Applied to a File Diff used in Result Bar, allowing the inner Slat to match result-surface inset and radius."
+        },
+        {
+          "name": "result-slot-last",
+          "description": "Applied to the last File Diff in Result Bar, allowing the inner Slat bottom radius to match the result surface."
         }
       ]
     },
@@ -324,16 +324,6 @@
         {
           "name": "has-right",
           "description": "Set when right slot content exists, allowing the component to render and size the right header column and its optional resize rail."
-        }
-      ]
-    },
-    "mui-input": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },
@@ -403,6 +393,16 @@
             "input"
           ],
           "description": "Set to `input` when slotted before or after Input, allowing field-compatible sizing and chrome."
+        }
+      ]
+    },
+    "mui-input": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },
@@ -659,16 +659,6 @@
         }
       ]
     },
-    "mui-cell": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "card-slot",
-          "description": "Applied to a Table Cell used in Card Body, allowing the first and last cells to use the content inset matched to the current Card size."
-        }
-      ]
-    },
     "mui-row": {
       "version": 1,
       "destinationOnly": true,
@@ -680,6 +670,16 @@
         {
           "name": "card-slot",
           "description": "Applied to a Table Row used in Card Body, allowing the row to use horizontal padding matched to the current Card size."
+        }
+      ]
+    },
+    "mui-cell": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "card-slot",
+          "description": "Applied to a Table Cell used in Card Body, allowing the first and last cells to use the content inset matched to the current Card size."
         }
       ]
     },

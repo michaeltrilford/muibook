@@ -17,6 +17,8 @@ export const muiDocs: MuiDocs = {
     guides: ["https://guides.muibook.com/field"],
     usage: {
       list: [
+        "Use an elevated section for a standalone group or recessed 50 for related fields inside a card.",
+        "Choose surface-level 50 for a subtle shift, 100 for standard depth, 200 for stronger separation or 300 for the strongest fill.",
         "Use to group related inputs into meaningful chunks in long forms.",
         "Use Form Section when semantics matter (fieldset + grouped form controls). Use Card for generic content grouping that is not a form.",
         "Use Form Group inside Form Section for second-level grouping and horizontal splits.",
@@ -37,6 +39,12 @@ export const muiDocs: MuiDocs = {
     variants: { items: [{ key: "", title: "", description: "", image: "" }] },
     stories: {
       items: [
+        {
+          key: "appearance",
+          title: "Section surfaces",
+          description: "Compare a bordered fieldset with elevated and recessed groups.",
+          list: ["Use an elevated section for a standalone group or recessed 50 for related fields inside a card."],
+        },
         {
           "key": "account-setup-section",
           "title": "Account Setup Section",

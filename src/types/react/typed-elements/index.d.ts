@@ -92,6 +92,9 @@ declare global {
 
       // CONTENT
       "mui-body": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        trim?: "start" | "end" | "both";
+        wrap?: "balance" | "pretty";
+        tabular?: boolean;
         size?: "x-small" | "small" | "medium" | "large";
         weight?: "regular" | "medium" | "bold";
         variant?: "default" | "optional" | "success" | "warning" | "error" | string;
@@ -110,6 +113,9 @@ declare global {
       };
 
       "mui-heading": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        trim?: "start" | "end" | "both";
+        wrap?: "balance" | "pretty";
+        tabular?: boolean;
         size?: string;
         level?: string;
         style?: React.CSSProperties & { [key: `--${string}`]: string | undefined };

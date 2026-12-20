@@ -1,8 +1,33 @@
 ## Header [Start]
 
-## v27.4.0
+## v27.5.0
 
 _Status: Upcoming_
+
+## Header [End]
+
+### Added
+
+- [Prompt](https://muibook.com/prompt) supports `actions-layout="inline"` for persistent controls and an optional top-right `dismiss` slot. The default sliders button toggles tools. Escape collapses open tools before dismissing a dialog.
+- [Heading](https://muibook.com/heading) and [Body](https://muibook.com/body) support optional `trim` for vertical spacing, `wrap` for balanced or pretty line breaks and `tabular` for equal-width digits. Change or remove them live. Existing layouts keep their defaults.
+- [Form Section](https://muibook.com/form-section) supports elevated and recessed surfaces. [Dialog](https://muibook.com/dialog), [Drawer](https://muibook.com/drawer) and [Header Bar](https://muibook.com/header-bar) support elevation. Choose a fill level of 50, 100, 200 or 300.
+- Header Bar can raise its surface on scroll with `elevate-on-scroll`. It follows the nearest scrolling container or page. Set `scrollTarget` to follow a separate panel.
+- [Alert](https://muibook.com/alert) and [Message](https://muibook.com/message) accept `surface="elevated"` and keep their feedback colours.
+
+### Fixed & Improved
+
+- Escape closes a [Dropdown](https://muibook.com/dropdown) even while it is opening. [Button](https://muibook.com/button) keeps its accessible label, expanded state and keyboard shortcuts in sync when attributes change or are removed.
+- The default Mui theme uses 16 px corners for dialogs, form sections and stacked mobile drawers, and 12 px for alerts and messages.
+
+---
+
+## Header [Start]
+
+## v27.4.0
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/27.4.0)
 
 ## Header [End]
 

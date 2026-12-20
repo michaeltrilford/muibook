@@ -30,6 +30,8 @@ export const compositions = {
                         id: "signup_title",
                         props: {
                           text: "Create your account",
+                          trim: "start",
+                          wrap: "balance",
                           size: "2",
                           level: "1",
                         },
@@ -40,6 +42,7 @@ export const compositions = {
                         id: "signup_intro",
                         props: {
                           text: "Start with your work email and a secure password.",
+                          wrap: "pretty",
                           size: "small",
                           variant: "secondary",
                         },
@@ -567,7 +570,7 @@ export const compositions = {
                                 slot: "end", props: { space: "var(--space-000)", alignX: "end" },
                                 children: [
                                   { type: "Body", id: "palace_status", props: { text: "Pending", size: "small" }, children: [] },
-                                  { type: "Body", id: "palace_value", props: { text: "-$8.12", size: "small" }, children: [] },
+                                  { type: "Body", id: "palace_value", props: { tabular: true, text: "-$8.12", size: "small" }, children: [] },
                                 ],
                               },
                             ],
@@ -598,7 +601,7 @@ export const compositions = {
                                 slot: "end", props: { space: "var(--space-000)", alignX: "end" },
                                 children: [
                                   { type: "Body", id: "app_store_status", props: { text: "Pending", size: "small" }, children: [] },
-                                  { type: "Body", id: "app_store_value", props: { text: "-$4.99", size: "small" }, children: [] },
+                                  { type: "Body", id: "app_store_value", props: { tabular: true, text: "-$4.99", size: "small" }, children: [] },
                                 ],
                               },
                             ],
@@ -638,7 +641,7 @@ export const compositions = {
                                 slot: "end", props: { space: "var(--space-000)", alignX: "end" },
                                 children: [
                                   { type: "Body", id: "record_status", props: { text: "Pending", size: "small" }, children: [] },
-                                  { type: "Body", id: "record_value", props: { text: "-$26.89", size: "medium" }, children: [] },
+                                  { type: "Body", id: "record_value", props: { tabular: true, text: "-$26.89", size: "medium" }, children: [] },
                                 ],
                               },
                             ],
@@ -1509,7 +1512,7 @@ export const compositions = {
                         props: { space: "var(--space-200)", alignX: "stretch" },
                         children: [
                           { type: "Body", id: "metric_revenue_label", props: { text: "Monthly revenue", size: "small", variant: "secondary" }, children: [] },
-                          { type: "Heading", id: "metric_revenue_value", props: { text: "$128.4K", size: "3", level: "2" }, children: [] },
+                          { type: "Heading", id: "metric_revenue_value", props: { tabular: true, text: "$128.4K", size: "3", level: "none" }, children: [] },
                           { type: "Badge", id: "metric_revenue_delta", props: { text: "+12.8%", size: "small", variant: "positive" }, children: [] },
                         ],
                       },
@@ -1533,7 +1536,7 @@ export const compositions = {
                         props: { space: "var(--space-200)", alignX: "stretch" },
                         children: [
                           { type: "Body", id: "metric_accounts_label", props: { text: "Active accounts", size: "small", variant: "secondary" }, children: [] },
-                          { type: "Heading", id: "metric_accounts_value", props: { text: "24,892", size: "3", level: "2" }, children: [] },
+                          { type: "Heading", id: "metric_accounts_value", props: { tabular: true, text: "24,892", size: "3", level: "none" }, children: [] },
                           { type: "Badge", id: "metric_accounts_delta", props: { text: "+4.2%", size: "small", variant: "positive" }, children: [] },
                         ],
                       },
@@ -1557,7 +1560,7 @@ export const compositions = {
                         props: { space: "var(--space-200)", alignX: "stretch" },
                         children: [
                           { type: "Body", id: "metric_conversion_label", props: { text: "Trial conversion", size: "small", variant: "secondary" }, children: [] },
-                          { type: "Heading", id: "metric_conversion_value", props: { text: "8.6%", size: "3", level: "2" }, children: [] },
+                          { type: "Heading", id: "metric_conversion_value", props: { tabular: true, text: "8.6%", size: "3", level: "none" }, children: [] },
                           { type: "Badge", id: "metric_conversion_delta", props: { text: "-1.1%", size: "small", variant: "warning" }, children: [] },
                         ],
                       },
@@ -1581,7 +1584,7 @@ export const compositions = {
                         props: { space: "var(--space-200)", alignX: "stretch" },
                         children: [
                           { type: "Body", id: "metric_uptime_label", props: { text: "Platform uptime", size: "small", variant: "secondary" }, children: [] },
-                          { type: "Heading", id: "metric_uptime_value", props: { text: "99.98%", size: "3", level: "2" }, children: [] },
+                          { type: "Heading", id: "metric_uptime_value", props: { tabular: true, text: "99.98%", size: "3", level: "none" }, children: [] },
                           { type: "Badge", id: "metric_uptime_delta", props: { text: "Stable", size: "small", variant: "neutral" }, children: [] },
                         ],
                       },

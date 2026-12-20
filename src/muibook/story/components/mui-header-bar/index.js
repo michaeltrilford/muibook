@@ -1,3 +1,4 @@
+import { connectSurfaceExample, surfaceExample } from "../surface-examples.js";
 import { getComponentDocs } from "../../../utils/story-data";
 
 class storyHeaderBar extends HTMLElement {
@@ -56,6 +57,8 @@ class storyHeaderBar extends HTMLElement {
         <story-quicklinks slot="message" heading="Quicklinks" links="${storyItems.map((story) => `${story.key}::${story.title}`).join("|||")}"></story-quicklinks>
 
         <story-api-types tag="mui-header-bar" title="Header Bar"></story-api-types>
+
+        ${surfaceExample("header-bar", storyMeta.appearance)}
 
         <!-- Story 1: 2-Column Shell Header -->
         <story-card
@@ -911,6 +914,7 @@ class storyHeaderBar extends HTMLElement {
         </story-card>
       </story-template>
     `;
+    connectSurfaceExample(this.shadowRoot, "header-bar");
 
     const pushDrawer = this.shadowRoot.querySelector("#push-drawer");
     const pushDrawerToggleActions = this.shadowRoot.querySelectorAll("[data-push-drawer-toggle]");

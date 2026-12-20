@@ -104,7 +104,7 @@ class CompDashboard extends HTMLElement {
               <mui-h-stack class="page-header" space="var(--space-400)" alignx="space-between" aligny="center">
                 <mui-v-stack space="var(--space-000)" alignx="stretch">
                   <mui-heading size="2" level="1">Revenue operations</mui-heading>
-                  <mui-body size="small" variant="secondary">Track recurring revenue, activation health, and actions requiring review.</mui-body>
+                  <mui-body size="small" variant="secondary" wrap="pretty">Track recurring revenue, activation health, and actions requiring review.</mui-body>
                 </mui-v-stack>
                 <mui-button-group align="right">
                   <mui-button size="small" variant="secondary"><mui-icon-download slot="before" size="x-small" aria-hidden="true"></mui-icon-download>Export report</mui-button>
@@ -120,7 +120,7 @@ class CompDashboard extends HTMLElement {
                       <mui-v-stack slot="header" space="var(--space-000)" style="padding: var(--space-400);">
                         <mui-body size="small">Monthly revenue</mui-body>
                         <mui-h-stack space="var(--space-200)" aligny="center">
-                          <mui-heading class="metric-value" size="3" level="none">$128.4K</mui-heading>
+                          <mui-heading class="metric-value" size="3" level="none" tabular>$128.4K</mui-heading>
                           <mui-badge size="small" variant="positive">+12.8%</mui-badge>
                         </mui-h-stack>
                       </mui-v-stack>
@@ -133,7 +133,7 @@ class CompDashboard extends HTMLElement {
                       <mui-v-stack slot="header" space="var(--space-000)" style="padding: var(--space-400);">
                         <mui-body size="small">Active accounts</mui-body>
                         <mui-h-stack space="var(--space-200)" aligny="center">
-                          <mui-heading class="metric-value" size="3" level="none">24,892</mui-heading>
+                          <mui-heading class="metric-value" size="3" level="none" tabular>24,892</mui-heading>
                           <mui-badge size="small" variant="positive">+4.2%</mui-badge>
                         </mui-h-stack>
                       </mui-v-stack>
@@ -146,7 +146,7 @@ class CompDashboard extends HTMLElement {
                       <mui-v-stack slot="header" space="var(--space-000)" style="padding: var(--space-400);">
                         <mui-body size="small">Trial conversion</mui-body>
                         <mui-h-stack space="var(--space-200)" aligny="center">
-                          <mui-heading class="metric-value" size="3" level="none">8.6%</mui-heading>
+                          <mui-heading class="metric-value" size="3" level="none" tabular>8.6%</mui-heading>
                           <mui-badge size="small" variant="warning">-1.1%</mui-badge>
                         </mui-h-stack>
                       </mui-v-stack>
@@ -159,7 +159,7 @@ class CompDashboard extends HTMLElement {
                       <mui-v-stack slot="header" space="var(--space-000)" style="padding: var(--space-400);">
                         <mui-body size="small">Platform uptime</mui-body>
                         <mui-h-stack space="var(--space-200)" aligny="center">
-                          <mui-heading class="metric-value" size="3" level="none">99.98%</mui-heading>
+                          <mui-heading class="metric-value" size="3" level="none" tabular>99.98%</mui-heading>
                           <mui-badge size="small" variant="neutral">Stable</mui-badge>
                         </mui-h-stack>
                       </mui-v-stack>

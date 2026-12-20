@@ -3,10 +3,14 @@ export const muiApi = {
     description:
       "Displays supplementary content as an overlay, push layout, persistent adjacent panel, or workspace shell.",
     members: [
+      { kind: "field", name: "surface", type: { text: "string" }, description: "Reflects surface. Assign null to restore the default." },
+      { kind: "field", name: "surfaceLevel", type: { text: "string | number" }, description: "Reflects surface-level. Assign null to restore level 100." },
       { kind: "method", name: "open", description: "Opens the drawer and dispatches `mui-drawer-open`." },
       { kind: "method", name: "close", description: "Closes the drawer and dispatches `mui-drawer-close`." },
     ],
     attributes: [
+      { name: "surface", type: { text: '"default" | "elevated"' }, default: "default", description: "Elevation applies to the panel and its actions. The page and resize rails keep their own styling." },
+      { name: "surface-level", type: { text: '"50" | "100" | "200" | "300"' }, default: "100", description: "Selects the fill for the elevated surface. Shadow strength stays the same." },
       { name: "open", type: { text: "boolean" }, default: "false", description: "Controls drawer visibility." },
       {
         name: "width",

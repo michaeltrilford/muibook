@@ -1067,7 +1067,7 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   /* Keep default form controls and actions aligned at each size. */
   --form-radius-x-small: var(--radius-150);
   --form-radius-small: var(--radius-200);
-  --form-radius-medium: calc((var(--radius-200) + var(--radius-300)) / 2);
+  --form-radius-medium: var(--_mui-medium-radius);
   --action-radius-x-small: var(--form-radius-x-small);
   --action-radius-small: var(--form-radius-small);
   --action-radius-medium: var(--form-radius-medium);
@@ -1660,4 +1660,13 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   --avatar-small: calc(var(--space-600) + var(--space-025)); /* 38px */
   --avatar-medium: var(--space-700); /* 48px */
   --avatar-large: calc(var(--space-700) + var(--space-200)); /* 56px */
+}
+
+/* Default Mui corners. Other brands keep their own component mappings. */
+:where(html:not([data-brand]), html[data-brand="mui"]) {
+  --_mui-medium-radius: calc((var(--radius-200) + var(--radius-300)) / 2);
+  --_mui-panel-radius: var(--radius-300);
+  --alert-radius: var(--_mui-medium-radius);
+  --message-radius: var(--_mui-medium-radius);
+  --dialog-radius: var(--_mui-panel-radius);
 }

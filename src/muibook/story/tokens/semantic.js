@@ -114,7 +114,7 @@ class tokensSemantic extends HTMLElement {
           links="surface::Surface|||text::Text|||font-weight::Font Weight|||border::Border|||shadow::Shadow|||outline::Outline|||backdrop::Backdrop|||categorical::Categorical|||dynamic-colours::Dynamic colours|||feedback::Feedback|||form::Form|||action::Action"
         ></story-quicklinks>
 
-          <spec-card id="surface" title="Surface" description="Surface tokens define the background layers of the interface. The base surface represents the app or page level, with elevated surfaces moving forward and recessed surfaces moving backwards. Use surface tokens primarily for components that sit flush with the background, such as cards or slats, rather than on every element. This ensures typography is easily adjusted and allows users to craft color contrast through themes and brand ranges. Light and dark modes aren’t simple color inversions; they’re carefully designed to preserve consistent elevation and stacking across all surfaces.">
+          <spec-card id="surface" title="Surface" description="Start with the page or canvas. Choose 50 for subtle separation, 100 for a standard panel or inset, 200 for stronger separation and 300 for the strongest. Each level changes the fill. The surface treatment adds the shadow.">
 
             <story-token-slat slot="body" token="--surface-recessed-300" variant="color">
             </story-token-slat>
@@ -146,7 +146,7 @@ class tokensSemantic extends HTMLElement {
 
           </spec-card>
 
-          <story-card title="Surface: Elevated" description="The Surface tokens are tailored to have a great tone for both light and dark settings">
+          <story-card title="Surface: Elevated" description="A standard card uses Elevated 100. Choose 50 for a subtler lift.">
             <div slot="body">
               <div class="surface">
                 <div class="surface-elevated-50">
@@ -209,7 +209,7 @@ class tokensSemantic extends HTMLElement {
             </mui-code>
           </story-card>
 
-          <story-card title="Surface: Recessed" description="The Surface tokens are tailored to have a great tone for both light and dark settings">
+          <story-card title="Surface: Recessed" description="Try Recessed 50 inside an Elevated 100 card for a subtle inset.">
             <div slot="body">
               <div class="surface">
                 <div class="surface-recessed-50">

@@ -1,4 +1,5 @@
 /* Mui Card */
+import { surfaceLevels } from "../../../utils/surface-levels";
 import { applySurfaceUsage } from "../../../utils/surface-usage";
 import { connectConcentric } from "./concentric";
 
@@ -49,31 +50,15 @@ class MuiCard extends HTMLElement {
       :host([borderless]) {
         border: none;
       }
+      ${surfaceLevels("elevated")}
+      ${surfaceLevels("recessed")}
       :host([surface="elevated"]) {
-        background: var(--surface-elevated-100);
+        background: var(--_mui-elevated-fill);
         box-shadow: var(--surface-elevated-shadow);
       }
-      :host([surface="elevated"][surface-level="50"]) {
-        background: var(--surface-elevated-50);
-      }
-      :host([surface="elevated"][surface-level="200"]) {
-        background: var(--surface-elevated-200);
-      }
-      :host([surface="elevated"][surface-level="300"]) {
-        background: var(--surface-elevated-300);
-      }
       :host([surface="recessed"]) {
-        background: var(--surface-recessed-100);
+        background: var(--_mui-recessed-fill);
         box-shadow: var(--surface-recessed-shadow);
-      }
-      :host([surface="recessed"][surface-level="50"]) {
-        background: var(--surface-recessed-50);
-      }
-      :host([surface="recessed"][surface-level="200"]) {
-        background: var(--surface-recessed-200);
-      }
-      :host([surface="recessed"][surface-level="300"]) {
-        background: var(--surface-recessed-300);
       }
       :host([size="none"]) {
         overflow: hidden;

@@ -6,6 +6,9 @@ type Weight = "regular" | "medium" | "bold";
 type Variant = "default" | "muted" | "success" | "warning" | "error" | string;
 
 interface MuiBodyProps extends React.HTMLAttributes<HTMLElement> {
+  trim?: "start" | "end" | "both";
+  wrap?: "balance" | "pretty";
+  tabular?: boolean;
   size?: Size;
   weight?: Weight;
   variant?: Variant;

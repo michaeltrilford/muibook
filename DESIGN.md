@@ -188,20 +188,30 @@ Body colour variants change meaning, not size or weight.
 
 ### Surface
 
-Card defaults to a bordered surface. Use `surface="elevated"` for a highlighted edge and drop shadow or `surface="recessed"` for an inset shadow and lower highlight. Each nested card sets its own `surface-level` (50, 100, 200 or 300, default 100). The level changes the fill. The theme controls the shadows with `--surface-elevated-shadow` and `--surface-recessed-shadow`.
+Start with `--surface` for the page or canvas. The default Mui theme offers four levels above it and four below it. Choose the fill by the separation you want from the base. Each nested surface chooses its own level.
 
-| Semantic token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `--surface` | `--grey-200` | `--grey-1100` | Base page |
-| `--surface-elevated-50` | Surface/elevated 100 mix | Surface/elevated 100 mix | Subtle elevation |
-| `--surface-elevated-100` | `--white` | `--grey-800` | Highest elevation |
-| `--surface-elevated-200` | `--grey-50` | `--grey-900` | Secondary elevation |
-| `--surface-elevated-300` | `--grey-200` | `--grey-1000` | Low-contrast elevation |
-| `--surface-recessed-50` | Surface/recessed 100 mix | Surface/recessed 100 mix | Subtle recess |
-| `--surface-recessed-100` | `--grey-300` | `--grey-1200` | Subtle recess |
-| `--surface-recessed-200` | `--grey-400` | `--grey-1300` | Deeper recess |
-| `--surface-recessed-300` | `--grey-500` | `--grey-1400` | Deepest recess |
-| `--backdrop-overlay` | `--black-opacity-70` | `--black-opacity-70` | Modal and drawer scrim |
+| Semantic token | Use |
+| --- | --- |
+| `--surface-elevated-300` | Strongest elevation |
+| `--surface-elevated-200` | Prominent raised surfaces |
+| `--surface-elevated-100` | Standard cards and panels |
+| `--surface-elevated-50` | Subtle elevation |
+| `--surface` | Base page or canvas |
+| `--surface-recessed-50` | Subtle inset |
+| `--surface-recessed-100` | Standard recessed surface |
+| `--surface-recessed-200` | Deeper inset |
+| `--surface-recessed-300` | Deepest inset |
+
+A default Card uses the Elevated 100 fill with a border. Set `surface="elevated"` for a highlighted edge and drop shadow or `surface="recessed"` for an inset shadow and lower highlight. The optional `surface-level` changes the fill and defaults to 100. The theme sets the shadows with `--surface-elevated-shadow` and `--surface-recessed-shadow`. For a quiet inset inside an Elevated 100 card, try Recessed 50.
+
+| Component | Surface options |
+| --- | --- |
+| Card, Form Section | Default, elevated or recessed. Levels apply to elevated and recessed fills. |
+| Dialog, Drawer | Default or elevated. The level applies to the raised panel. The scrim uses `--backdrop-overlay`. |
+| Header Bar | Default, transparent or elevated. Use `elevate-on-scroll` to apply elevation only after scrolling. A permanent elevated surface takes precedence. |
+| Alert, Message | Default or elevated. Elevation adds the shadow while retaining the feedback colours. These take no level. |
+
+A scrolling Header Bar follows its nearest vertical scroll container or the page. Position it with sticky or fixed CSS if needed. For a separate scrolling panel, set the header's `scrollTarget` property to that element. Assign `null` to restore automatic detection.
 
 ### Border, Focus, And Shadow
 
@@ -271,6 +281,24 @@ Components consume semantic systems or apply component-specific mappings:
 | H6 | `--heading-font-size-600` → 16px / 1.5 | Compact heading |
 
 Headings use weight 700. Preserve semantic H1–H6 order even when a different visual size is applied.
+
+#### Optical spacing, wrapping and figures
+
+Heading and Body keep their current line height by default. Use these options independently.
+
+| Intent | Use | Leave off |
+| --- | --- | --- |
+| Align a title with the top inset of a card | `trim="start"` aligns to cap height. Use `end` for a final baseline or `both` for an isolated metric. | Paragraphs, icon rows and tight containers where accents or descenders could collide. Check translated text. |
+| Even out a short headline or caption | `wrap="balance"` | Long paragraphs, single lines and deliberately fixed breaks. |
+| Avoid a very short last line | `wrap="pretty"` on prose or a summary | Copy that needs predictable breaks across browsers. |
+| Keep changing figures steady | `tabular` for timers, counters and columns of amounts | Numbers within prose. Only digits align, so align decimals separately. |
+
+Trim changes the outside edges only. Keep the card padding and internal line spacing. `truncate` forces one line and wins over `clamp` and wrapping. Both overflow limits suspend trimming to protect glyphs. Avoid truncating essential content. Unsupported CSS or missing font features leave the browser or font default in place.
+
+```html
+<mui-heading size="3" level="2" trim="start">Summit track</mui-heading>
+<mui-body wrap="pretty">Follow the ridge to the lookout above Lake Wānaka.</mui-body>
+```
 
 ### Identity, Metadata, And Feedback
 

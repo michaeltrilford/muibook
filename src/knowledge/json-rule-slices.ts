@@ -46,16 +46,16 @@ SURFACES:
 - CardHeader: size (none|small|medium|large)
 - CardBody: size (none|small|medium|large), style
 - CardFooter: size (none|small|medium|large)
-- Dialog: open, width, max-height, hide-header, style
-- Drawer: open, variant (overlay|push|persistent|workspace), side (left|right), width, height, z-index, panel-padding (default|none), hide-header, breakpoint, style
+- Dialog: surface (default|elevated), surface-level (50|100|200|300, default 100 for elevated), open, width, max-height, hide-header, style
+- Drawer: surface (default|elevated), surface-level (50|100|200|300, default 100 for elevated), open, variant (overlay|push|persistent|workspace), side (left|right), width, height, z-index, panel-padding (default|none), hide-header, breakpoint, style
 - Drawer workspace: variant=workspace, left-open, right-open, left-width, right-width, resize-rail, resize-min-drawer-width, resize-min-left-width, resize-min-right-width, resize-min-page-width, resize-close-threshold, height; slots left/page/right
-- HeaderBar: size (x-small|small|medium|large), stretch-actions, left-width, right-width, bottom-border, surface (default|transparent), resize-rail, resize-min-column-width, resize-min-main-width, style; slots left/default/right
+- HeaderBar: size (x-small|small|medium|large), stretch-actions, left-width, right-width, bottom-border, surface (default|transparent|elevated), surface-level (50|100|200|300), elevate-on-scroll, resize-rail, resize-min-column-width, resize-min-main-width, style; slots left/default/right
 - Slat: variant (row|header|action), size (x-small|small|medium|large), col, space; child slots accessory/start/end
 - SlatGroup: usage
 
 CONTENT:
-- Heading: text, size (1|2|3|4|5|6), level (1|2|3|4|5|6|none), truncate, clamp
-- Body: text, size (xx-small|x-small|small|medium|large), weight (regular|bold), variant (default|secondary|info|positive|warning|attention), truncate, clamp, style; use _Icon icon=mui-icon-info slot=before for lightweight inline guidance
+- Heading: text, size (1|2|3|4|5|6), level (1|2|3|4|5|6|none), trim (start|end|both), wrap (balance|pretty), tabular, truncate, clamp
+- Body: text, size (xx-small|x-small|small|medium|large), weight (regular|medium|bold), variant (default|secondary|info|positive|warning|attention), trim (start|end|both), wrap (balance|pretty), tabular, truncate, clamp, style
 - Span: text, style; supports inline children such as Link
 - Code: size, scrollable
 - Quote: default text
@@ -84,15 +84,22 @@ ACTIONS:
 Use only these CSS variables. Always wrap as \`var(--name)\`.
 - Spacing: \`--space-000\`, \`025\`, \`050\`, \`100\`, \`200\`, \`300\`, \`400\`, \`500\`, \`600\`, \`700\`, \`800\`. Use 100-300 for tight/form, 400-800 for layout.
 - Radius: \`--radius-100\`, \`150\`, \`200\`, \`300\`
-- Surface: \`--surface\`, \`--surface-elevated-100\`, \`--surface-elevated-200\`, \`--surface-elevated-300\`, \`--surface-recessed-100\`, \`--surface-recessed-200\`, \`--surface-recessed-300\`
+- Use \`--surface\` for the page or canvas. Each level describes separation from that base. Choose 50 for a subtle change, 100 for a standard panel or inset, 200 for stronger separation and 300 for the strongest. Nested components choose levels independently.
+- Raised fills use \`--surface-elevated-50\`, \`--surface-elevated-100\`, \`--surface-elevated-200\`, \`--surface-elevated-300\`.
+- Inset fills use \`--surface-recessed-50\`, \`--surface-recessed-100\`, \`--surface-recessed-200\`, \`--surface-recessed-300\`.
+- A bordered Card already uses Elevated 100. For depth, use the component's surface attribute. The theme supplies \`--surface-elevated-shadow\` or \`--surface-recessed-shadow\`. Try Recessed 50 inside Elevated 100.
 - Text: \`--text-color\`, \`--heading-text-color\`, \`--text-color-secondary\`, \`--text-color-info\`, \`--text-color-positive\`, \`--text-color-warning\`, \`--text-color-attention\`
 - Border: \`--border-color\`
 - Foundations if needed: \`--grey-50\` to \`--grey-1400\`; \`--red\`|\`--orange\`|\`--green\`|\`--blue-100\` to \`1000\`
-Do not invent \`--color-*\` aliases. Do not use raw \`#hex\` or color names.`;
+Do not invent \`--color-*\` aliases. Do not use raw \`#hex\` or color names.
+
+## Typography
+
+Heading and Body keep normal spacing by default. Use \`trim="start"\` for the first title in a card, \`end\` for a final baseline and \`both\` for an isolated metric. Keep paragraphs and icon rows untrimmed. Check accents and descenders. Use \`wrap="balance"\` for short headlines, \`wrap="pretty"\` for prose and \`tabular\` for aligned or changing digits when the font supports it. Keep ordinary numbers in prose proportional where available. Truncate wins over clamp and wrapping. Either overflow limit suspends trim.`;
 
 export const promptPacks = {
   forms: `FORMS AND INPUTS:
-- FormSection: heading, hide-label, style
+- FormSection: heading, heading-level, disabled, borderless, surface (default|elevated|recessed), surface-level (50|100|200|300), style
 - FormSectionFooter: slot, style
 - FormGroup: heading, variant (vertical|horizontal), hide-label, style
 - Field: label, description, variant (default|success|warning|error), message, hide-label, size (x-small|small|medium|large), optional, style
@@ -124,8 +131,8 @@ export const promptPacks = {
 - CarouselController: slot default, style
 - CarouselPanel: item, style`,
   feedback: `FEEDBACK:
-- Message: heading, start-accent (none|solid|pattern), variant (neutral|positive|info|warning|attention), icon, size (small|medium|large); slot default
-- Alert: variant (positive|info|warning|attention, aliases success|error), label, hide-label, size (small|medium|large), layout (inline|stacked), start-accent (none|solid|pattern)
+- Message: surface (default|elevated, shadow only, no surface-level), heading, start-accent (none|solid|pattern), variant (neutral|positive|info|warning|attention), icon, size (small|medium|large); slot default
+- Alert: surface (default|elevated, shadow only, no surface-level), variant (positive|info|warning|attention, aliases success|error), label, hide-label, size (small|medium|large), layout (inline|stacked), start-accent (none|solid|pattern)
 - Loader: loading, animation (pulsate|fade-in|translate), direction (up|right|down|left), duration; slot default
 - Spinner: size (xx-small|x-small|small|medium|large|x-large|xx-large), color, duration, label, style
 - Progress: progress, state`,
@@ -167,7 +174,7 @@ Partners:
 
 - SmartCard number: last four digits only (e.g. 1234).`,
   prompt: `PROMPT COMPONENTS:
-- Prompt: placeholder, value, rows, enter-submit, fan-open, disabled, loading, loading-label, context-mode (icon|chip), preview-dialog-width, preview-dialog-title, preview-overflow-to-preview, preview-threshold-chars, preview-auto-clickable, preview-loading, preview-loading-label, preview-scrollbar, error-message, debug, effects-off, color-top-start, color-top-mid, color-top-end, color-top-accent, color-layout, style
+- Prompt: placeholder, value, rows, enter-submit, actions-layout (collapsible|inline), actions-fan, fan-open, disabled, loading, loading-label, context-mode (icon|chip), preview-dialog-width, preview-dialog-title, preview-overflow-to-preview, preview-threshold-chars, preview-auto-clickable, preview-loading, preview-loading-label, preview-scrollbar, error-message, debug, effects-off, color-top-start, color-top-mid, color-top-end, color-top-accent, color-layout, style
 - ChatMessage: size (x-small|small|medium|large), variant (default|ghost), density (default|compact), style
 - PreviewChip: value, badge, label, bg-image, image-tint, accent, inverted, show-text, badge-only, animated, loading, loading-label, clickable, animation-mode, style
 - ActionToggle: mode (icon|chip), style`,
@@ -217,6 +224,7 @@ export const muiscanAddendum = `MUI SCAN NORMALIZATION RULES:
 
 TEXT NODE RULES FOR MUISCAN:
 - TEXT is input-only; collapse into the nearest valid Redactd text model
+- For mui-body and mui-heading preserve authored trim, wrap, tabular, truncate and clamp in props.
 - Collapse TEXT -> props.text for:
   - mui-body -> Body.props.text
   - mui-heading -> Heading.props.text
@@ -233,6 +241,7 @@ TEXT NODE RULES FOR MUISCAN:
   - mui-status: consume TEXT as the status's direct rendered text; preserve before/after icon slot children; do not invent Body, Badge, or Message inside Status
   - mui-chip: consume TEXT as the chip's direct rendered text; preserve before/after slot children; do not invent Body
   - mui-card: preserve surface/surface-level/concentric/size/borderless/usage and direct CardHeader, CardBody and CardFooter sections
-  - mui-alert: preserve variant/label/hide-label/layout/start-accent/size, convert default content to Span, consume TEXT into Span.props.text, keep inline children such as Link, do not invent Body
-  - mui-message: map scanned heading directly to Message.props.heading, preserve variant/icon/size/start-accent, keep remaining children as default message content; if there is no supporting body content, prefer Body or FormMessage instead of Message
+  - mui-form-section, mui-dialog, mui-drawer and mui-header-bar: preserve authored surface and surface-level. Preserve elevate-on-scroll on HeaderBar
+  - mui-alert: preserve surface/variant/label/hide-label/layout/start-accent/size, convert default content to Span, consume TEXT into Span.props.text, keep inline children such as Link, do not invent Body
+  - mui-message: map scanned heading directly to Message.props.heading, preserve surface/variant/icon/size/start-accent, keep remaining children as default message content; if there is no supporting body content, prefer Body or FormMessage instead of Message
 - Do not invent wrappers when the target already supports text`;

@@ -42,7 +42,6 @@ class StoryPrompt extends HTMLElement {
         title="${storyMeta["preview-data"].title}"
         description="${storyMeta["preview-data"].description || ""}"
         usage="${storyMeta["preview-data"].usage}"
-      > (containing [context-toggle] and [context-chip]) to switch toolbar state from app logic.|||Theme the hover/focus mesh using --prompt-accent-primary and optional --prompt-accent-secondary.|||React expectation: keep value controlled, then map CustomEvent handlers to state updates."
       >
         <mui-v-stack slot="body" space="var(--space-200)">
           <mui-prompt actions-fan debug
@@ -128,6 +127,20 @@ class StoryPrompt extends HTMLElement {
         </story-code-block>
       </story-card>
 
+      <story-card id="actions-layout" title="${storyMeta["actions-layout"].title}" description="${storyMeta["actions-layout"].description}" usage="${storyMeta["actions-layout"].usage}">
+        <mui-v-stack slot="body" space="var(--space-400)">
+          <mui-select id="layoutChoice" label="Leading actions" size="small" value="inline"
+            options='[{"value":"inline","label":"Inline"},{"value":"collapsible","label":"Collapsible"}]'></mui-select>
+          <mui-prompt id="layoutPrompt" actions-layout="inline" placeholder="Describe your design…">
+            <mui-dropdown slot="actions" position="left" vertical-position="up" size="small">
+              <mui-button slot="action" size="small"><span id="modelName">Fast</span><mui-icon-down-chevron slot="after" size="x-small"></mui-icon-down-chevron></mui-button>
+              <mui-menu><mui-button size="small">Fast</mui-button><mui-button size="small">Reasoning</mui-button></mui-menu>
+            </mui-dropdown>
+          </mui-prompt>
+        </mui-v-stack>
+        <story-code-block slot="footer" scrollable></story-code-block>
+      </story-card>
+
       <story-card
         id="prompt-in-dialog"
         title="${storyMeta["prompt-in-dialog"].title}"
@@ -137,6 +150,10 @@ class StoryPrompt extends HTMLElement {
         <mui-button id="promptDialogOpen" slot="body" variant="primary">Open</mui-button>
         <dialog id="promptNativeDialog" slot="body" aria-label="Prompt dialog" style="width: min(90vw, 48rem); max-width: 90vw; padding: var(--space-500); border: none; background: transparent;">
           <mui-prompt id="promptInDialog" placeholder="Describe what you want to create..." enter-submit>
+            <mui-button slot="dismiss" type="button" variant="tertiary" size="small" aria-label="Close prompt" aria-keyshortcuts="Escape">
+              <span class="esc-key" aria-hidden="true">Esc</span>
+              <mui-icon-close size="x-small" aria-hidden="true"></mui-icon-close>
+            </mui-button>
             <mui-dropdown slot="actions" position="left" vertical-position="up" size="small">
               <mui-button slot="action" variant="tertiary" icon-only size="small" aria-label="Add context">
                 <mui-icon-paperclip size="small"></mui-icon-paperclip>
@@ -158,14 +175,20 @@ class StoryPrompt extends HTMLElement {
           </mui-prompt>
         </dialog>
         <story-code-block slot="footer" scrollable>
-          &lt;dialog&gt;<br />
+          &lt;dialog id="promptDialog" aria-label="Prompt dialog"&gt;<br />
           &nbsp;&nbsp;&lt;mui-prompt&gt;<br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button slot="dismiss" type="button" aria-label="Close prompt" aria-keyshortcuts="Escape"&gt;Esc&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-dropdown slot=&quot;actions&quot; vertical-position=&quot;up&quot;&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-button slot=&quot;action&quot;&gt;...&lt;/mui-button&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-menu width=&quot;min(100%, 16rem)&quot;&gt;...&lt;/mui-menu&gt;<br />
           &nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-dropdown&gt;<br />
           &nbsp;&nbsp;&lt;/mui-prompt&gt;<br />
-          &lt;/dialog&gt;
+          &lt;/dialog&gt;<br />
+          &lt;script&gt;<br />
+          &nbsp;&nbsp;const dialog = document.getElementById("promptDialog");<br />
+          &nbsp;&nbsp;dialog.querySelector('[slot="dismiss"]').addEventListener('click', () =&gt; dialog.close());<br />
+          &nbsp;&nbsp;dialog.showModal();<br />
+          &lt;/script&gt;
         </story-code-block>
       </story-card>
 
@@ -993,6 +1016,16 @@ class StoryPrompt extends HTMLElement {
 
     this.shadowRoot.innerHTML = /*html*/ `
       <style>
+        #promptInDialog [slot="dismiss"] { position: relative; }
+        #promptInDialog .esc-key { opacity: 0; transform: rotate(-90deg); }
+        #promptInDialog mui-icon-close { position: absolute; inset: 0; margin: auto; }
+        @media (hover: hover) and (pointer: fine) {
+          #promptInDialog [slot="dismiss"]:not(:hover, :focus-within) .esc-key { opacity: 1; transform: none; }
+          #promptInDialog [slot="dismiss"]:not(:hover, :focus-within) mui-icon-close { opacity: 0; transform: rotate(90deg); }
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          #promptInDialog .esc-key, #promptInDialog mui-icon-close { transition: opacity var(--speed-200), transform var(--speed-200); }
+        }
         #promptNativeDialog::backdrop {
           background: var(--backdrop-overlay);
         }
@@ -1037,8 +1070,27 @@ class StoryPrompt extends HTMLElement {
       </story-template>
     `;
 
+    const choice = this.shadowRoot.querySelector("#layoutChoice");
+    const layoutPrompt = this.shadowRoot.querySelector("#layoutPrompt");
+    const syncLayout = () => {
+      layoutPrompt.actionsLayout = choice.value === "inline" ? "inline" : null;
+      this.shadowRoot.querySelector("#actions-layout story-code-block").textContent =
+        `<mui-prompt${choice.value === "inline" ? ' actions-layout="inline"' : ""}>
+  <mui-dropdown slot="actions" vertical-position="up">
+    <mui-button slot="action">Fast</mui-button>
+    <mui-menu><mui-button>Fast</mui-button><mui-button>Reasoning</mui-button></mui-menu>
+  </mui-dropdown>
+</mui-prompt>`;
+    };
+    choice.addEventListener("change", syncLayout);
+    syncLayout();
+    layoutPrompt.querySelectorAll("mui-menu mui-button").forEach(item => {
+      item.addEventListener("click", () => { layoutPrompt.querySelector("#modelName").textContent = item.textContent; });
+    });
+
     const promptNativeDialog = this.shadowRoot.querySelector("#promptNativeDialog");
     this.shadowRoot.querySelector("#promptDialogOpen")?.addEventListener("click", () => promptNativeDialog?.showModal());
+    promptNativeDialog?.querySelector('[slot="dismiss"]').addEventListener("click", () => promptNativeDialog.close());
     promptNativeDialog?.addEventListener("click", (event) => {
       if (event.target !== promptNativeDialog) return;
 

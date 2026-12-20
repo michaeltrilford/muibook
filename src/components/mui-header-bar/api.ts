@@ -2,7 +2,16 @@ export const muiApi = {
   "mui-header-bar": {
     description:
       "A standalone Web Component for top application shell and workspace page headers, with drawer-aligned side columns, token-bound heights, surface variants, and optional resize rails.",
+    members: [
+      { kind: "field", name: "surface", type: { text: "string" }, description: "Reflects surface. Assign null to restore the default." },
+      { kind: "field", name: "surfaceLevel", type: { text: "string | number" }, description: "Reflects surface-level. Assign null to restore level 100." },
+      { kind: "field", name: "elevateOnScroll", type: { text: "boolean" }, description: "Reflects elevate-on-scroll." },
+      { kind: "field", name: "scrollTarget", type: { text: "HTMLElement | null" }, description: "Optional scrolling element, for example a sibling panel. Assign null to resume automatic detection." },
+    ],
     attributes: [
+      { name: "surface", type: { text: '"default" | "elevated" | "transparent"' }, default: "default", description: "Default uses Elevated 100 with a divider. Transparent clears the fill. Elevated shows a permanent shadow." },
+      { name: "surface-level", type: { text: '"50" | "100" | "200" | "300"' }, default: "100", description: "Selects the fill for the elevated surface. Shadow strength stays the same." },
+      { name: "elevate-on-scroll", type: { text: "boolean" }, default: "false", description: "Raises the header while the nearest vertical scroll container or page is scrolled. Position the header in your layout. An explicit elevated surface stays raised." },
       {
         name: "size",
         type: { text: '"x-small" | "small" | "medium" | "large"' },
@@ -32,12 +41,6 @@ export const muiApi = {
         type: { text: "boolean" },
         default: "true",
         description: "Applies a bottom separating border (border-bottom: var(--border-thin)). Set to false to remove.",
-      },
-      {
-        name: "surface",
-        type: { text: '"default" | "transparent"' },
-        default: "default",
-        description: "Controls header background surface styling. Default uses var(--surface-elevated-100).",
       },
       {
         name: "resize-rail",

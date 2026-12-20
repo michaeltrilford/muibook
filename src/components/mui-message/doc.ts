@@ -19,6 +19,7 @@ export const muiDocs: MuiDocs = {
 
     usage: {
       list: [
+        "Elevation adds a shadow and preserves the variant colour, border, icon and accent.",
         "Use start-accent=solid or start-accent=pattern for an optional leading strip. Its pattern follows the variant even when you override the icon. Keep the status clear in the heading.",
         "Use Message for persistent page-level or section-level notices that apply to the surrounding workflow.",
         "Always provide a specific heading and place the supporting copy in the default slot using Body, List, Link, or other content components.",
@@ -107,9 +108,9 @@ export const muiDocs: MuiDocs = {
       items: [
         {
           key: "appearance",
-          title: "Message accent",
+          title: "Message appearance",
           description: "Compare leading accents across message variants and sizes.",
-          list: ["Choose Theme to inherit the brand treatment or None to hide it."],
+          list: ["Choose Theme to inherit the brand accent or None to hide it.", "Elevation adds a shadow and preserves the variant colour, border, icon and accent."],
         },
         { key: "default", title: "Default", description: "A persistent page-level notice with a heading and supporting content.", list: ["Use Message for information that remains relevant within the current page or workflow."] },
         { key: "lighter-guidance", title: "Use Lighter Guidance", description: "Uses lighter components for inline context and form guidance.", list: ["Use Body with an info icon for lightweight inline guidance.", "Use Form Message inside Field for validation, status, or helper copy."] },

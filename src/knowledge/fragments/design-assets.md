@@ -3,11 +3,18 @@
 Use only these CSS variables. Always wrap as `var(--name)`.
 - Spacing: `--space-000`, `025`, `050`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800`. Use 100-300 for tight/form, 400-800 for layout.
 - Radius: `--radius-100`, `150`, `200`, `300`
-- Surface: `--surface`, `--surface-elevated-100`, `--surface-elevated-200`, `--surface-elevated-300`, `--surface-recessed-100`, `--surface-recessed-200`, `--surface-recessed-300`
+- Use `--surface` for the page or canvas. Each level describes separation from that base. Choose 50 for a subtle change, 100 for a standard panel or inset, 200 for stronger separation and 300 for the strongest. Nested components choose levels independently.
+- Raised fills use `--surface-elevated-50`, `--surface-elevated-100`, `--surface-elevated-200`, `--surface-elevated-300`.
+- Inset fills use `--surface-recessed-50`, `--surface-recessed-100`, `--surface-recessed-200`, `--surface-recessed-300`.
+- A bordered Card already uses Elevated 100. For depth, use the component's surface attribute. The theme supplies `--surface-elevated-shadow` or `--surface-recessed-shadow`. Try Recessed 50 inside Elevated 100.
 - Text: `--text-color`, `--heading-text-color`, `--text-color-secondary`, `--text-color-info`, `--text-color-positive`, `--text-color-warning`, `--text-color-attention`
 - Border: `--border-color`
 - Foundations if needed: `--grey-50` to `--grey-1400`; `--red`|`--orange`|`--green`|`--blue-100` to `1000`
 Do not invent `--color-*` aliases. Do not use raw `#hex` or color names.
+
+## Typography
+
+Heading and Body keep normal spacing by default. Use `trim="start"` for the first title in a card, `end` for a final baseline and `both` for an isolated metric. Keep paragraphs and icon rows untrimmed. Check accents and descenders. Use `wrap="balance"` for short headlines, `wrap="pretty"` for prose and `tabular` for aligned or changing digits when the font supports it. Keep ordinary numbers in prose proportional where available. Truncate wins over clamp and wrapping. Either overflow limit suspends trim.
 
 ## Assets
 

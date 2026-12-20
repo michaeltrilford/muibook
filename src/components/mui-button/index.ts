@@ -10,6 +10,8 @@ class MuiButton extends HTMLElement {
       "onclick",
       "type",
       "aria-label",
+      "aria-expanded",
+      "aria-keyshortcuts",
       "disabled",
       "pending",
       "variant",
@@ -1173,7 +1175,6 @@ class MuiButton extends HTMLElement {
       part="${partMap}"
       onclick="${this.getAttribute("onclick")}" 
       type="${this.getAttribute("type") || "button"}" 
-      aria-label="${this.getAttribute("aria-label") || ""}"
       aria-busy="${this.hasAttribute("pending") ? "true" : "false"}"
       ${this.hasAttribute("disabled") ? "disabled" : ""}
     >
@@ -1188,6 +1189,10 @@ class MuiButton extends HTMLElement {
     this.shadowRoot.innerHTML = html;
 
     const button = this.shadowRoot.querySelector("button");
+    for (const name of ["aria-label", "aria-expanded", "aria-keyshortcuts"]) {
+      const value = this.getAttribute(name);
+      if (value !== null) button?.setAttribute(name, value);
+    }
     button?.addEventListener("click", (event) => {
       if (this.hasAttribute("pending")) {
         event.preventDefault();
@@ -1224,7 +1229,14 @@ class MuiButton extends HTMLElement {
     requestAnimationFrame(() => this.syncButtonState());
   }
 
-  attributeChangedCallback(name: string, oldValue: string, newValue: string) {
+  attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
+    if (name === "aria-label" || name === "aria-expanded" || name === "aria-keyshortcuts") {
+      const button = this.shadowRoot?.querySelector("button");
+      if (newValue === null) button?.removeAttribute(name);
+      else button?.setAttribute(name, newValue);
+      return;
+    }
+
     if (name === "disabled") {
       const button = this.shadowRoot?.querySelector("button");
       if (button) {

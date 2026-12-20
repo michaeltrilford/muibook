@@ -2,7 +2,7 @@
 <!-- Run with npm run dev at /scripts/test-surfaces.html. No test dependencies. -->
 <html lang="en" data-theme="light">
 <meta charset="utf-8">
-<title>Card, Alert and Message update checks</title>
+<title>Surface and corner update checks</title>
 <link rel="stylesheet" href="/css/mui-brand.css">
 <link rel="stylesheet" href="/css/mui-tokens.css">
 <link rel="stylesheet" href="/css/mui-base.css">
@@ -14,9 +14,18 @@
   <mui-card><mui-card-body size="small">Draft</mui-card-body></mui-card>
   <mui-alert>Saved</mui-alert>
   <mui-message heading="Draft"><mui-body>Changes pending</mui-body></mui-message>
+  <mui-dialog><span slot="title">Preview</span></mui-dialog>
+  <mui-form-section heading="Profile"></mui-form-section>
+  <mui-drawer variant="persistent" mobile-presentation="stack" breakpoint="9999">
+    <button slot="actions">Done</button>
+  </mui-drawer>
 </main>
 <script type="module">
   import "../src/components/mui-card";
+  import "../src/components/mui-dialog";
+  import "../src/components/mui-form-section";
+  import "../src/components/mui-drawer";
+  import "../src/components/mui-header-bar";
   import "../src/components/mui-alert";
   import "../src/components/mui-message";
   import "../src/components/mui-button";
@@ -24,7 +33,8 @@
   import "../src/components/mui-link";
 
   const result = document.querySelector("output");
-  const [card, alert, message] = document.querySelector("main").children;
+  const [card, alert, message, dialog, form, drawer] = document.querySelector("main").children;
+  const dialogRadius = () => getComputedStyle(dialog.shadowRoot.querySelector("dialog")).borderTopLeftRadius;
   const html = document.documentElement;
   const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
   const section = el => el.shadowRoot.querySelector("section");
@@ -35,6 +45,74 @@
     if (!test) throw new Error(description);
     count++;
   }
+  function checkCorners(panelRadius, alertRadius, messageRadius) {
+    const brand = html.dataset.brand || "default";
+    const actions = getComputedStyle(drawer.shadowRoot.querySelector(".actions"));
+    check(getComputedStyle(form.shadowRoot.querySelector("fieldset")).borderTopLeftRadius === panelRadius, brand + " form section");
+    check(getComputedStyle(drawer.shadowRoot.querySelector(".inner")).borderTopLeftRadius === panelRadius, brand + " stacked drawer");
+    check(actions.borderBottomLeftRadius === panelRadius && actions.borderBottomRightRadius === panelRadius, brand + " drawer actions");
+    check(getComputedStyle(section(alert)).borderTopLeftRadius === alertRadius, brand + " alert");
+    check(getComputedStyle(section(message)).borderTopLeftRadius === messageRadius, brand + " message");
+  }
+  const panelStyle = (el, selector) => getComputedStyle(el.shadowRoot.querySelector(selector));
+  async function checkScroll(header) {
+    const container = document.createElement("div");
+    container.style.cssText = "height: 120px; overflow-y: auto";
+    container.innerHTML = '<div style="height: 600px"></div>';
+    header.style.cssText = "position: sticky; top: 0";
+    header.surface = "transparent";
+    header.elevateOnScroll = true;
+    container.prepend(header);
+    const wrapper = document.createElement("div");
+    const root = wrapper.attachShadow({ mode: "open" });
+    wrapper.append(container);
+    document.body.append(wrapper);
+    await frame();
+    root.innerHTML = "<slot></slot>";
+    await frame();
+    await frame();
+    const elevated = () => panelStyle(header, "header").boxShadow !== "none";
+    const flat = panelStyle(header, "header").backgroundColor;
+    check(!elevated(), "Header flat at top");
+    container.scrollTop = 40;
+    await frame();
+    await frame();
+    check(elevated() && panelStyle(header, "header").backgroundColor !== flat, "Container scroll raises a late-slotted header");
+    header.removeAttribute("elevate-on-scroll");
+    check(!elevated() && panelStyle(header, "header").backgroundColor === flat, "Header restores transparent surface");
+    header.setAttribute("elevate-on-scroll", "");
+    check(elevated(), "Header reads existing offset");
+    header.remove();
+    document.body.append(header);
+    container.scrollTop = 40;
+    header.scrollTarget = container;
+    check(elevated(), "Separate scroll target");
+    container.scrollTop = 0;
+    await frame();
+    await frame();
+    check(!elevated(), "Back at the top");
+    header.scrollTarget = null;
+    container.scrollTop = 30;
+    await frame();
+    check(!elevated(), "Previous target detached");
+    const spacer = document.createElement("div");
+    spacer.style.height = "150vh";
+    document.body.append(spacer);
+    window.scrollTo({ top: 30, behavior: "instant" });
+    await frame();
+    await frame();
+    check(elevated(), "Page scroll raises header");
+    header.surface = "elevated";
+    window.scrollTo({ top: 0, behavior: "instant" });
+    await frame();
+    await frame();
+    check(elevated(), "Permanent elevation takes priority");
+    header.surface = null;
+    check(!elevated(), "Page at the top");
+    header.remove();
+    wrapper.remove();
+    spacer.remove();
+  }
   try {
     await frame();
     const body = card.firstElementChild;
@@ -43,6 +121,10 @@
     const select = document.createElement("mui-select");
     select.setAttribute("label", "Brand expression");
     document.body.append(radiusButton, select);
+    const header = document.createElement("mui-header-bar");
+    const overlay = document.createElement("mui-drawer");
+    overlay.setAttribute("variant", "overlay");
+    document.body.append(header, overlay);
     const corners = () => [radiusButton.shadowRoot.querySelector("button"), select.shadowRoot.querySelector("select")]
       .map(el => getComputedStyle(el).borderTopLeftRadius).join(" ");
     for (const mode of ["light", "dark"]) {
@@ -58,6 +140,22 @@
       }
       const background = getComputedStyle(card).backgroundColor;
       check(getComputedStyle(card).borderTopLeftRadius === "16px", mode + " Mui card radius");
+      check(dialogRadius() === "16px", mode + " Mui dialog radius");
+      checkCorners("16px", "12px", "12px");
+      html.dataset.brand = "mui";
+      checkCorners("16px", "12px", "12px");
+      check(dialogRadius() === "16px", mode + " Explicit Mui dialog radius");
+      html.dataset.brand = "custom";
+      checkCorners("8px", "4px", "6px");
+      check(dialogRadius() === "6px", mode + " Custom brand retains its dialog radius");
+      html.dataset.brand = "paperclip";
+      checkCorners("8px", "0px", "0px");
+      check(dialogRadius() === "0px", mode + " Paperclip dialog stays square");
+      delete html.dataset.brand;
+      dialog.style.setProperty("--dialog-radius", "10px");
+      check(dialogRadius() === "10px", mode + " Dialog radius override");
+      dialog.style.removeProperty("--dialog-radius");
+      check(dialogRadius() === "16px", mode + " Dialog radius restored");
       check(getComputedStyle(card).boxShadow === "none" && parseFloat(getComputedStyle(card).borderWidth) > 0, "Default card");
       for (const surface of ["elevated", "recessed"]) {
         card.surface = surface;
@@ -77,6 +175,30 @@
       }
       card.removeAttribute("surface");
       check(getComputedStyle(card).backgroundColor === background && getComputedStyle(card).boxShadow === "none", "Surface removal");
+      for (const [element, target] of [[form, "fieldset"], [dialog, "dialog"], [drawer, ".inner"], [overlay, ".inner"], [header, "header"]]) {
+        const original = element.shadowRoot.querySelector(target);
+        const css = getComputedStyle(original);
+        const before = [css.backgroundColor, css.boxShadow, css.border].join();
+        for (const surface of ["elevated", "recessed"]) {
+          element.surface = surface;
+          if (surface === "recessed" && element !== form) {
+            check([css.backgroundColor, css.boxShadow, css.border].join() === before, element.localName + " ignores recessed");
+            continue;
+          }
+          body.style.boxShadow = "var(--surface-" + surface + "-shadow)";
+          check(css.boxShadow === getComputedStyle(body).boxShadow, element.localName + " " + surface + " shadow");
+          for (const level of [50, 100, 200, 300, 999, null]) {
+            element.surfaceLevel = level;
+            body.style.backgroundColor = "var(--surface-" + surface + "-" + (level === 999 || !level ? 100 : level) + ")";
+            check(css.backgroundColor === getComputedStyle(body).backgroundColor, element.localName + " " + surface + " " + level);
+            if (element === drawer) check(panelStyle(drawer, ".actions").backgroundColor === css.backgroundColor, "Drawer footer fill");
+          }
+          body.style.removeProperty("box-shadow");
+        }
+        element.surface = null;
+        check(!element.hasAttribute("surface-level") && !element.hasAttribute("surface"), "Remove surface attributes");
+        check(element.shadowRoot.querySelector(target) === original && [css.backgroundColor, css.boxShadow, css.border].join() === before, "Restore " + element.localName);
+      }
       for (const el of [alert, message]) {
         const initial = padding(el);
         el.startAccent = "pattern";
@@ -86,6 +208,14 @@
         for (const intent of ["info", "positive", "warning", "attention"]) {
           el.setAttribute("variant", intent);
           patterns.add(accent(el).backgroundImage);
+          const css = getComputedStyle(section(el));
+          const colours = [css.backgroundColor, css.borderColor, accent(el).backgroundImage].join();
+          const shadow = css.boxShadow;
+          el.surface = "elevated";
+          check(css.boxShadow !== shadow && [css.backgroundColor, css.borderColor, accent(el).backgroundImage].join() === colours, el.localName + " preserves " + intent);
+          el.surface = "recessed";
+          check(css.boxShadow === shadow, "Feedback ignores recessed");
+          el.removeAttribute("surface");
         }
         check(patterns.size === 4, "Variant patterns");
         el.startAccent = "solid";
@@ -104,6 +234,8 @@
     }
     radiusButton.remove();
     select.remove();
+    overlay.remove();
+    await checkScroll(header);
     card.setAttribute("size", "large");
     card.setAttribute("usage", "grid");
     card.prepend(document.createElement("mui-card-header"));

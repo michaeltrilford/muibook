@@ -19,8 +19,9 @@ export const muiDocs: MuiDocs = {
 
     usage: {
       list: [
+        "Trim the start of a card title, balance a short headline or use tabular digits for a changing display value.",
         "Blog/Info Pages: Follow a structured, descending order to create clear sections. E.g. H1 → H2 → H3.",
-        "Rich Data or Workflows: Headings may be used out of strict order to maintain visual balance and usability. E.g. Skip an H3 if H4 better suits the layout.",
+        "Choose size independently of level to preserve heading order.",
         "Use only one H1 per page to establish a clear primary title and improve accessibility.",
         "Use H2–H6 to structure content logically, maintaining a clear hierarchy.",
         "Use level='none' only when Heading typography is needed for display text, such as a prominent metric or financial value, that does not introduce a section.",
@@ -152,6 +153,35 @@ export const muiDocs: MuiDocs = {
           "list": [
             "Use level='none' for prominent values or display text that does not introduce a section.",
             "Use a semantic level from 1 to 6 whenever the text labels the content that follows."
+          ]
+        },
+        {
+          "key": "trim",
+          "title": "Vertical trim",
+          "description": "Control the space above the first line and below the last.",
+          "list": [
+            "Use start for a title at the top of a card, end for a final label, or both for a standalone metric.",
+            "Keep normal spacing for paragraphs and tightly clipped layouts. Check accents and descenders in translated text.",
+            "Truncate and clamp suspend trimming. Browsers without text-box keep the original spacing."
+          ]
+        },
+        {
+          "key": "wrap",
+          "title": "Line wrapping",
+          "description": "Compare natural, balanced and pretty line breaks at different widths.",
+          "list": [
+            "Balance short titles or captions when lines should look even. Avoid it for long paragraphs.",
+            "Pretty helps avoid a short final line in prose. Keep normal wrapping for single lines and fixed breaks.",
+            "Results depend on the browser. Truncate keeps one line."
+          ]
+        },
+        {
+          "key": "tabular",
+          "title": "Tabular numbers",
+          "description": "Compare changing digits without shifting the surrounding text.",
+          "list": [
+            "Use for timers, live values and aligned columns. Leave dates and numbers in prose in the font default.",
+            "Only digits gain equal widths. The font may already use tabular digits or lack the feature."
           ]
         },
         {

@@ -1,6 +1,7 @@
+import { MuiTypography, typographyStyles } from "../../utils/typography";
 import { getPartMap } from "../../utils/part-map";
 
-class MuiBody extends HTMLElement {
+class MuiBody extends MuiTypography {
   static get observedAttributes() {
     return ["size", "weight", "variant", "truncate", "clamp"];
   }
@@ -118,6 +119,8 @@ class MuiBody extends HTMLElement {
         width: auto;
         max-width: 100%;
       }
+
+      ${typographyStyles}
 
       .content {
         max-width: 100%;

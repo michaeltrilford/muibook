@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- Run with npm run dev at /scripts/test-prompt-actions.html -->
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<title>Prompt actions and dismissal</title>
+<link rel="stylesheet" href="/css/mui-brand.css">
+<link rel="stylesheet" href="/css/mui-tokens.css">
+<link rel="stylesheet" href="/css/mui-base.css">
+<link rel="stylesheet" href="/css/mui-reset.css">
+<output>Checking…</output>
+<dialog style="width: 360px">
+  <mui-prompt>
+    <mui-button slot="dismiss" aria-label="Close prompt" size="small">Esc</mui-button>
+    <mui-button slot="actions" size="small">Model</mui-button>
+  </mui-prompt>
+</dialog>
+<script type="module">
+  import "../src/components/mui-prompt";
+  import "../src/components/mui-dropdown";
+  import "../src/components/mui-menu";
+  const dialog = document.querySelector("dialog");
+  const prompt = document.querySelector("mui-prompt");
+  const action = prompt.querySelector('[slot="actions"]');
+  const dismiss = prompt.querySelector('[slot="dismiss"]');
+  const root = prompt.shadowRoot;
+  const textarea = root.querySelector("textarea");
+  const trigger = root.getElementById("promptDefaultActionsTrigger");
+  const rule = root.getElementById("promptDefaultActionsRule");
+  const output = document.querySelector("output");
+  const frame = () => new Promise(requestAnimationFrame);
+  const shown = node => node.getClientRects().length > 0;
+  function check(value, label) {
+    if (!value) throw Error(output.textContent = "Failed " + label);
+  }
+  dismiss.addEventListener("click", () => dialog.close());
+  dialog.showModal();
+  await frame();
+  const button = trigger.shadowRoot.querySelector("button");
+  check(shown(trigger) && !shown(rule) && !shown(action), "collapsed");
+  check(button.getAttribute("aria-expanded") === "false" && button.getAttribute("aria-label") === "Show actions", "initial semantics");
+  check(textarea.getBoundingClientRect().right <= dismiss.getBoundingClientRect().left, "dismiss clearance");
+  const narrow = textarea.clientWidth;
+  dismiss.remove();
+  await frame();
+  check(textarea.clientWidth > narrow, "reclaim space");
+  prompt.prepend(dismiss);
+  textarea.value = "Keep this draft";
+  textarea.dispatchEvent(new Event("input"));
+  button.click();
+  check(shown(rule) && shown(action) && button.getAttribute("aria-label") === "Hide actions", "open");
+  action.focus();
+  let escapes = 0;
+  prompt.addEventListener("escape", () => escapes++);
+  const escape = () => new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true, composed: true });
+  check(!action.dispatchEvent(escape()) && !prompt.fanOpen && trigger.matches(":focus-within") && escapes === 0, "collapse and focus");
+  check(textarea.dispatchEvent(escape()) && escapes === 1, "second Escape");
+  for (let i = 0; i < 10; i++) button.click();
+  await frame();
+  check(!shown(action) && !action.hasAttribute("inert") && !action.hasAttribute("tabindex"), "rapid toggle");
+  prompt.actionsLayout = "inline";
+  check(shown(action) && !shown(trigger) && !shown(rule), "inline");
+  prompt.fanOpen = true;
+  check(textarea.dispatchEvent(escape()) && prompt.fanOpen && shown(action), "inline Escape");
+  prompt.removeAttribute("actions-layout");
+  check(shown(trigger) && shown(action) && button.getAttribute("aria-expanded") === "true", "layout removal");
+  prompt.removeAttribute("fan-open");
+  action.hidden = true;
+  await frame();
+  check(!shown(trigger), "hidden action");
+  action.hidden = false;
+  await frame();
+  check(shown(trigger) && !shown(action), "unhide");
+  action.remove();
+  await frame();
+  check(!shown(trigger) && !prompt.hasAttribute("has-actions"), "remove");
+  prompt.append(action);
+  await frame();
+  check(shown(trigger) && !shown(action) && textarea.value === "Keep this draft", "restore");
+  check(shown(root.getElementById("promptDefaultSubmitAction")), "submit");
+  const dropdown = document.createElement("mui-dropdown");
+  dropdown.slot = "actions";
+  dropdown.innerHTML = '<mui-button slot="action">Pick</mui-button><mui-menu><mui-button>Fast</mui-button></mui-menu>';
+  prompt.append(dropdown);
+  prompt.fanOpen = true;
+  await frame();
+  const picker = dropdown.querySelector('[slot="action"]');
+  picker.click();
+  check(picker.getAttribute("aria-expanded") === "true", "picker open");
+  check(!picker.dispatchEvent(escape()), "immediate Escape consumed");
+  await frame();
+  check(picker.getAttribute("aria-expanded") === "false" && prompt.fanOpen && dialog.open, "picker before actions");
+  prompt.fanOpen = false;
+  textarea.focus();
+  output.textContent = "Passed";
+</script>
+</html>

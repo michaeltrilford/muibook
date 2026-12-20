@@ -61,6 +61,12 @@ const iconTags: Record<MessageVariant, string> = {
 
 /* Mui Message */
 class MuiMessage extends HTMLElement {
+  get surface() { return this.getAttribute("surface") ?? "default"; }
+  set surface(value: string | null) {
+    if (value == null) this.removeAttribute("surface");
+    else this.setAttribute("surface", value);
+  }
+
   private slots = new FeedbackSlots();
 
   get startAccent() { return this.getAttribute("start-accent") ?? "none"; }
@@ -143,6 +149,10 @@ class MuiMessage extends HTMLElement {
       }
 
       ${feedbackAccent("message", variant)}
+
+      :host([surface="elevated"]) section {
+        box-shadow: var(--surface-elevated-shadow);
+      }
 
       .icon {
         margin-top: var(--space-025);

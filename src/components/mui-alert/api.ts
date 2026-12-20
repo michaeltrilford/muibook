@@ -2,10 +2,12 @@ export const muiApi = {
   "mui-alert": {
     description: "Surfaces task-related feedback with an intent icon, message content and optional action.",
     members: [
+      { kind: "field", name: "surface", type: { text: "string" }, description: "Reflects surface. Assign null to restore the default." },
       { kind: "field", name: "startAccent", type: { text: "string" }, description: "Reflects start-accent. Assign null to restore the theme default." },
       { kind: "field", name: "layout", type: { text: "string" }, description: "Reflects layout. Assign null to restore the inline label." },
     ],
     attributes: [
+      { name: "surface", type: { text: '"default" | "elevated"' }, default: "default", description: "Elevation adds a shadow and preserves the variant colour, border, icon and accent." },
       {
         name: "start-accent",
         type: { text: '"none" | "solid" | "pattern"' },

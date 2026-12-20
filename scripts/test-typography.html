@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Run with npm run dev at /scripts/test-typography.html -->
+<html lang="en" data-theme="light">
+<meta charset="utf-8">
+<title>Heading and Body updates</title>
+<link rel="stylesheet" href="/css/mui-brand.css">
+<link rel="stylesheet" href="/css/mui-tokens.css">
+<link rel="stylesheet" href="/css/mui-base.css">
+<link rel="stylesheet" href="/css/mui-reset.css">
+<output>Checking…</output>
+<main style="width: 240px"></main>
+<script type="module">
+  import "../src/components/mui-heading";
+  import "../src/components/mui-body";
+
+  const output = document.querySelector("output");
+  for (const tag of ["mui-heading", "mui-body"]) {
+    const el = document.createElement(tag);
+    el.setAttribute("size", tag === "mui-heading" ? "3" : "large");
+    el.textContent = "Summit track";
+    document.querySelector("main").append(el);
+    await Promise.resolve();
+    const content = () => el.shadowRoot.querySelector(".content");
+    const style = () => getComputedStyle(content());
+    const height = () => el.getBoundingClientRect().height;
+    function check(ok, label) {
+      if (!ok) throw Error(output.textContent = tag + " failed " + label);
+    }
+
+    const original = height();
+    const digits = style().fontVariantNumeric;
+    const wrapping = style().textWrapStyle;
+    const canTrim = CSS.supports("text-box: trim-both cap alphabetic");
+    el.setAttribute("trim", "start");
+    const start = height();
+    check(el.trim === "start" && (canTrim ? start < original : start === original), "trim start");
+    el.trim = "end";
+    check(!canTrim || style().textBoxTrim === "trim-end", "trim end");
+    el.trim = "both";
+    const trimmedSpace = original - height();
+    check(canTrim ? height() < start : height() === original, "trim both");
+    el.removeAttribute("trim");
+    check(el.trim === null && height() === original, "trim removal");
+    el.trim = "invalid";
+    check(height() === original, "invalid trim");
+
+    el.textContent = "Follow the ridge to the lookout above Lake Wānaka.";
+    const lines = height();
+    el.trim = "both";
+    check(!canTrim || Math.abs(lines - height() - trimmedSpace) < 1, "multiline trim");
+    el.tabular = true;
+    el.setAttribute("wrap", "balance");
+    check(el.hasAttribute("tabular") && style().fontVariantNumeric === "tabular-nums", "tabular");
+    for (const mode of ["balance", "pretty"]) {
+      el.wrap = mode;
+      check(!CSS.supports("text-wrap-style", mode) || style().textWrapStyle === mode, mode);
+    }
+    el.setAttribute("clamp", "2");
+    check(style().webkitLineClamp === "2" && (!canTrim || style().textBoxTrim === "none"), "clamp");
+    el.setAttribute("truncate", "");
+    check(style().whiteSpace === "nowrap" && style().textOverflow === "ellipsis", "truncate");
+    el.removeAttribute("truncate");
+    el.removeAttribute("clamp");
+    check(!canTrim || style().textBoxTrim === "trim-both", "trim resumed");
+    el.trim = null;
+    el.removeAttribute("wrap");
+    el.tabular = false;
+    check(height() === lines && style().textWrapStyle === wrapping && style().fontVariantNumeric === digits, "reset");
+    el.setAttribute("tabular", "");
+    el.textContent = "11:11:11";
+    check(el.tabular && style().fontVariantNumeric === "tabular-nums", "content change");
+    el.removeAttribute("tabular");
+    check(!el.tabular && style().fontVariantNumeric === digits, "attribute removal");
+    el.setAttribute("wrap", "pretty");
+    el.wrap = null;
+    check(!el.hasAttribute("wrap") && style().textWrapStyle === wrapping, "property removal");
+    if (tag === "mui-body") {
+      const icon = document.createElement("span");
+      icon.slot = "before";
+      icon.textContent = "★";
+      el.prepend(icon);
+      await new Promise(requestAnimationFrame);
+      el.trim = "start";
+      check(icon.assignedSlot?.name === "before" && el.hasAttribute("has-before"), "leading slot");
+      icon.remove();
+      await new Promise(requestAnimationFrame);
+      check(!el.hasAttribute("has-before"), "leading slot removal");
+    }
+  }
+  output.textContent = "Passed";
+</script>
+</html>

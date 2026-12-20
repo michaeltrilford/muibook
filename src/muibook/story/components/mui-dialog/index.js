@@ -1,3 +1,4 @@
+import { connectSurfaceExample, surfaceExample } from "../surface-examples.js";
 import { getComponentDocs } from "../../../utils/story-data";
 import VisaBlack from "../../../images/networks/visa-black.svg";
 import Guides from "../../../images/guru/guides.svg";
@@ -65,6 +66,8 @@ class storyDialog extends HTMLElement {
     const stories = /*html*/ `
       <mui-v-stack space="var(--space-100)">
         <story-api-types tag="mui-dialog" title="Dialog"></story-api-types>
+
+        ${surfaceExample("dialog", storyMeta.appearance)}
       </mui-v-stack>
 
       <!-- Dialog with Actions -->
@@ -659,6 +662,7 @@ class storyDialog extends HTMLElement {
         ${stories}
       </story-template>
     `;
+    connectSurfaceExample(this.shadowRoot, "dialog");
 
     this.storyActionBindings.forEach(({ target }) => target.removeEventListener("click", this.handleStoryActionClick));
     const storyActions = Array.from(

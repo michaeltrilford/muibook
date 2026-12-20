@@ -1,3 +1,4 @@
+import { connectTypographyExamples, typographyExamples } from "../typography-examples.js";
 import { getComponentDocs } from "../../../utils/story-data";
 
 class storyBody extends HTMLElement {
@@ -324,6 +325,8 @@ class storyBody extends HTMLElement {
 
           </story-card>
 
+          ${typographyExamples("mui-body", storyMeta)}
+
           <story-card id="overflow" title="${storyMeta["overflow"].title}" description="${storyMeta["overflow"].description}" usage="${storyMeta["overflow"].usage}">
 
             <div slot="body">
@@ -407,6 +410,7 @@ class storyBody extends HTMLElement {
         ${stories}
       </story-template>
     `;
+    connectTypographyExamples(this.shadowRoot);
   }
 }
 

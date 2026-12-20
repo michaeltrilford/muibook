@@ -16,13 +16,14 @@ export const muiApi = {
         default: "true",
         description: "Submits when Enter is pressed; Shift+Enter inserts a new line.",
       },
+      { name: "actions-layout", type: { text: '"collapsible" | "inline"' }, default: "collapsible", description: "Collapsible shows a sliders button for leading actions. Inline shows the actions directly without a trigger or divider." },
       {
         name: "actions-fan",
         type: { text: "boolean" },
         default: "false",
-        description: "Explicitly enables fan-mode actions; this is otherwise derived from slotted actions.",
+        description: "Legacy opt-in for collapsible actions. Inline layout takes precedence.",
       },
-      { name: "fan-open", type: { text: "boolean" }, default: "false", description: "Opens fan actions by default." },
+      { name: "fan-open", type: { text: "boolean" }, default: "false", description: "Expands collapsible actions. Inline layout preserves this state until the layout changes back." },
       { name: "ring", type: { text: "boolean" }, default: "false", description: "Replaces the default border with a lively animated glowing stroke ring." },
       { name: "disabled", type: { text: "boolean" }, default: "false", description: "Disables prompt input." },
       {
@@ -166,10 +167,13 @@ export const muiApi = {
       { name: "context-below", description: "Optional context content displayed below the prompt surface, usually `mui-context-bar` or a composed stack containing it." },
       { name: "preview", description: "Preview items displayed above the prompt input, typically `mui-preview-chip`." },
       { name: "input", description: "Optional replacement content for the built-in textarea region." },
+      { name: "dismiss", description: "Optional top-right control. The host supplies its accessible label and handles closing the containing dialog or panel." },
       { name: "actions", description: "Leading prompt actions such as buttons, icons, toggles, or rules." },
       { name: "actions-right", description: "Trailing action override for the built-in submit or state action." },
     ],
     members: [
+      { kind: "field", name: "actionsLayout", type: { text: '"collapsible" | "inline" | null' }, description: "Reflects actions-layout. Set null to restore the default." },
+      { kind: "field", name: "fanOpen", type: { text: "boolean" }, description: "Reflects fan-open. Set false to collapse the controls." },
       { kind: "field", name: "value", type: { text: "string" }, description: "Gets or sets the current prompt text." },
       { kind: "field", name: "errorMessage", type: { text: "string" }, description: "Gets or sets the current error message." },
       { kind: "method", name: "submit", description: "Requests submission of the current prompt value." },
@@ -179,6 +183,7 @@ export const muiApi = {
       { kind: "method", name: "focus", description: "Moves focus to the prompt text input." },
     ],
     events: [
+      { name: "escape", description: "Emitted from the text input when Escape was not used to collapse actions or close a menu." },
       { name: "input", description: "Dispatched when the prompt value is changed." },
       { name: "before-submit", description: "Cancelable event dispatched before submission; prevent it to block submission." },
       { name: "submit", description: "Dispatched after an accepted submit request with value and source details." },

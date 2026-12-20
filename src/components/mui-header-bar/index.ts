@@ -1,6 +1,8 @@
+import { surfaceLevels } from "../../utils/surface-levels";
+
 export class MuiHeaderBar extends HTMLElement {
   static get observedAttributes(): string[] {
-    return ["size", "stretch-actions", "left-width", "right-width", "bottom-border", "surface", "resize-rail", "resize-min-column-width", "resize-min-main-width"];
+    return ["size", "stretch-actions", "left-width", "right-width", "bottom-border", "surface", "elevate-on-scroll", "resize-rail", "resize-min-column-width", "resize-min-main-width"];
   }
 
   get size(): string {
@@ -46,11 +48,29 @@ export class MuiHeaderBar extends HTMLElement {
     }
   }
 
-  get surface(): string {
-    return this.getAttribute("surface") || "default";
+  get surface() { return this.getAttribute("surface") || "default"; }
+  set surface(value: string | null) {
+    if (value == null) this.removeAttribute("surface");
+    else this.setAttribute("surface", value);
   }
-  set surface(val: string) {
-    this.setAttribute("surface", val);
+
+  get surfaceLevel() { return this.getAttribute("surface-level") ?? "100"; }
+  set surfaceLevel(value: string | number | null) {
+    if (value == null) this.removeAttribute("surface-level");
+    else this.setAttribute("surface-level", String(value));
+  }
+
+  get elevateOnScroll() { return this.hasAttribute("elevate-on-scroll"); }
+  set elevateOnScroll(value: boolean) { this.toggleAttribute("elevate-on-scroll", value); }
+
+  private explicitTarget: HTMLElement | null = null;
+  private scrollSource: HTMLElement | Document | null = null;
+  private scrollLayoutObserver?: ResizeObserver;
+
+  get scrollTarget() { return this.explicitTarget; }
+  set scrollTarget(value: HTMLElement | null) {
+    this.explicitTarget = value;
+    this.syncScrollSource();
   }
 
   get resizeRail(): boolean {
@@ -76,6 +96,7 @@ export class MuiHeaderBar extends HTMLElement {
     this.render();
     this.setupSlots();
     this.syncAllState();
+    this.syncScrollSource();
     this.contextObserver = new MutationObserver(() => this.syncDescendantContexts());
     this.contextObserver.observe(this, { childList: true, subtree: true });
     Promise.all([customElements.whenDefined("mui-dropdown"), customElements.whenDefined("mui-button")]).then(() => {
@@ -84,15 +105,71 @@ export class MuiHeaderBar extends HTMLElement {
   }
 
   disconnectedCallback(): void {
+    this.stopScrollTracking();
     window.removeEventListener("pointermove", this.handleResizeMove);
     window.removeEventListener("pointerup", this.handleResizeEnd);
     this.contextObserver?.disconnect();
     this.restoreDescendantContexts();
   }
 
-  attributeChangedCallback(_name: string, oldValue: string | null, newValue: string | null): void {
+  attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null): void {
     if (oldValue === newValue) return;
+    if (name === "elevate-on-scroll") {
+      this.syncScrollSource();
+      return;
+    }
     this.syncAllState();
+  }
+
+  private nearestScroller(): HTMLElement | Document {
+    let node: Element = this;
+    while (node) {
+      const root = node.getRootNode();
+      const parent: Element | null = node.assignedSlot ?? node.parentElement ?? (root instanceof ShadowRoot ? root.host : null);
+      if (!parent || parent === this.ownerDocument.documentElement) break;
+      if (parent instanceof HTMLElement && /^(auto|scroll|overlay)$/.test(getComputedStyle(parent).overflowY)) {
+        return parent;
+      }
+      node = parent;
+    }
+    return this.ownerDocument;
+  }
+
+  private updateElevation = () => {
+    const source = this.scrollSource;
+    const top = source instanceof Document ? source.scrollingElement?.scrollTop : source?.scrollTop;
+    this.shadowRoot?.querySelector(".header-bar")?.classList.toggle("is-scrolled", (top ?? 0) > 0);
+  };
+
+  private stopScrollTracking() {
+    this.scrollLayoutObserver?.disconnect();
+    this.scrollSource?.removeEventListener("scroll", this.updateElevation);
+    this.scrollSource = null;
+  }
+
+  private resolveScrollSource = () => {
+    const source = this.scrollTarget ?? this.nearestScroller();
+    if (source !== this.scrollSource) {
+      this.scrollSource?.removeEventListener("scroll", this.updateElevation);
+      this.scrollSource = source;
+      source.addEventListener("scroll", this.updateElevation, { passive: true });
+    }
+    this.updateElevation();
+  };
+
+  private syncScrollSource() {
+    this.stopScrollTracking();
+    if (!this.isConnected || !this.elevateOnScroll) {
+      this.updateElevation();
+      return;
+    }
+    this.resolveScrollSource();
+    // A slotted header can connect before its parent has rendered a slot.
+    // Resolve again once layout exposes the actual scrolling ancestor.
+    if (!this.scrollTarget) {
+      this.scrollLayoutObserver ??= new ResizeObserver(this.resolveScrollSource);
+      this.scrollLayoutObserver.observe(this);
+    }
   }
 
   private render(): void {
@@ -131,9 +208,16 @@ export class MuiHeaderBar extends HTMLElement {
           border-bottom: none;
         }
 
-        /* Surface variants: default (var(--surface-elevated-100)) or transparent */
+        ${surfaceLevels("elevated")}
         :host([surface="transparent"]) .header-bar {
           background: transparent;
+        }
+
+        :host([surface="elevated"]) .header-bar,
+        :host([elevate-on-scroll]) .header-bar.is-scrolled {
+          background: var(--header-bar-background, var(--_mui-elevated-fill));
+          box-shadow: var(--surface-elevated-shadow);
+          border-bottom-color: transparent;
         }
 
         /* Size scale */

@@ -1,3 +1,4 @@
+import { surfaceLevels } from "../../utils/surface-levels";
 import "../mui-icons/close";
 import "../mui-icons/left-chevron";
 import "../mui-body";
@@ -23,6 +24,18 @@ const RESIZE_RAIL_POINTER_CLICK_THRESHOLD = 4;
  * @csspart color - Visual part applied to the drawer panel text color.
  */
 class MuiDrawer extends HTMLElement {
+  get surface() { return this.getAttribute("surface") ?? "default"; }
+  set surface(value: string | null) {
+    if (value == null) this.removeAttribute("surface");
+    else this.setAttribute("surface", value);
+  }
+
+  get surfaceLevel() { return this.getAttribute("surface-level") ?? "100"; }
+  set surfaceLevel(value: string | number | null) {
+    if (value == null) this.removeAttribute("surface-level");
+    else this.setAttribute("surface-level", String(value));
+  }
+
   private innerEl: HTMLElement | null = null;
   private overlayEl: HTMLElement | null = null;
   private footerEl: HTMLElement | null = null;
@@ -378,6 +391,26 @@ class MuiDrawer extends HTMLElement {
         --drawer-safe-left: 0px;
         --drawer-safe-right: 0px;
         --drawer-safe-inline: 0px;
+      }
+
+      ${surfaceLevels("elevated")}
+      :host([surface="elevated"]) .inner,
+      :host([surface="elevated"]) .actions,
+      :host([surface="elevated"]) .workspace-panel {
+        background: var(--_mui-elevated-fill);
+      }
+
+      /* Push and workspace panels clip their contents. Paint the shadow on
+         the outside of that clip, except for the inset mobile stack. */
+      :host([surface="elevated"]) > .inner,
+      :host([surface="elevated"]) .outer {
+        box-shadow: var(--surface-elevated-shadow);
+      }
+
+      @media (min-width: ${breakpoint + 1}px) {
+        :host([surface="elevated"]) .outer {
+          z-index: 1;
+        }
       }
 
       :host([variant="overlay"]:not([contained])) {
@@ -1079,11 +1112,19 @@ class MuiDrawer extends HTMLElement {
         }
 
         /* Persistent */
+        :host([variant="persistent"][mobile-presentation="stack"][surface="elevated"]) .outer {
+          box-shadow: none;
+        }
+
+        :host([variant="persistent"][mobile-presentation="stack"][surface="elevated"]) .inner {
+          box-shadow: var(--surface-elevated-shadow);
+        }
+
         :host([variant="persistent"][mobile-presentation="stack"]) .inner {
           width: 100%;
           position: static;
           height: auto;
-          border-radius: var(--radius-200);
+          border-radius: var(--_mui-panel-radius, var(--radius-200));
         }
 
         :host([variant="persistent"][mobile-presentation="stack"]) .shell {
@@ -1113,8 +1154,8 @@ class MuiDrawer extends HTMLElement {
         }
 
         :host([variant="persistent"][mobile-presentation="stack"]) .actions {
-          border-bottom-right-radius: var(--radius-200);
-          border-bottom-left-radius: var(--radius-200);
+          border-bottom-right-radius: inherit;
+          border-bottom-left-radius: inherit;
           width: 100%;
           padding: var(--space-400) var(--space-500) var(--space-400);
         }

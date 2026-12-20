@@ -47,7 +47,7 @@ class Onboarding extends HTMLElement {
           <mui-container small center slot="body">
             <mui-card>
               <mui-card-header>
-                <mui-heading size="3">Sign up for our product!</mui-heading>
+                <mui-heading size="3" trim="start" wrap="balance">Sign up for our product!</mui-heading>
               </mui-card-header>
               <mui-card-body>
                 <form>
@@ -119,7 +119,7 @@ class Onboarding extends HTMLElement {
             &lt;mui-container&nbsp;small&nbsp;center&gt;<br />
             &nbsp;&nbsp;&lt;mui-card&gt;<br /><br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-card-header&gt;<br />
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-heading&nbsp;size="3"&gt;Sign&nbsp;up&nbsp;for&nbsp;our&nbsp;product!&lt;/mui-heading&gt;<br />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-heading&nbsp;size="3"&nbsp;trim="start"&nbsp;wrap="balance"&gt;Sign&nbsp;up&nbsp;for&nbsp;our&nbsp;product!&lt;/mui-heading&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;/mui-card-header&gt;<br /><br />
             &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-card-body&gt;<br />
             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;form&gt;<br />

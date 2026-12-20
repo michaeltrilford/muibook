@@ -51,8 +51,8 @@ export const keywords: Record<string, string[]> = {
     "subtract",
     "minus",
   ],
-  heading: ["heading", "title", "h1", "h2", "h3", "size", "level"],
-  body: ["body", "text", "paragraph", "copy", "default", "secondary", "info", "positive", "warning", "attention"],
+  heading: ["heading", "title", "h1", "h2", "h3", "size", "level", "trim", "cap height", "wrap", "balance", "pretty", "tabular", "tabular numbers", "truncate", "clamp"],
+  body: ["body", "text", "paragraph", "copy", "default", "secondary", "info", "positive", "warning", "attention", "trim", "cap height", "wrap", "balance", "pretty", "tabular", "tabular numbers", "truncate", "clamp"],
   span: ["span", "inline", "text", "rich text", "inline link"],
   code: ["code", "snippet", "monospace", "pre", "syntax"],
   quote: ["quote", "blockquote", "citation", "pull quote"],
@@ -119,7 +119,8 @@ export const keywords: Record<string, string[]> = {
   rule: ["rule", "divider", "separator", "line", "hr"],
 
   // SURFACES
-  card: ["card", "panel", "box", "tile"],
+  "header-bar": ["header bar", "app bar", "sticky header", "elevate on scroll"],
+  card: ["card", "elevated card", "recessed card", "panel", "box", "tile"],
   dialog: ["dialog", "modal", "popup", "overlay", "lightbox", "confirm"],
   drawer: ["drawer", "sidebar", "panel", "slide", "overlay", "push", "persistent", "left", "right"],
   slat: [
@@ -217,7 +218,7 @@ export const keywords: Record<string, string[]> = {
   switch: ["switch", "toggle", "on off", "enable", "disable", "boolean"],
   field: ["field", "form field", "label", "input wrapper", "validation", "error", "success", "warning"],
   "form-group": ["form group", "form", "group", "vertical", "horizontal", "fieldset"],
-  "form-section": ["form section", "section", "form heading", "grouped fields"],
+  "form-section": ["form section", "recessed section", "elevated section", "section", "form heading", "grouped fields"],
   formSectionFooter: ["form section footer", "form footer", "form actions", "section actions"],
   "form-message": ["form message", "hint", "helper text", "validation message", "field message"],
   formHint: ["form hint", "hint", "helper text", "field help", "supporting text"],
@@ -245,7 +246,7 @@ export const keywords: Record<string, string[]> = {
   stepper: ["stepper", "steps", "wizard", "progress steps", "multi step", "step indicator"],
 
   // PROMPT
-  prompt: ["prompt", "ai prompt", "chat input", "message input", "fan", "context", "preview", "submit"],
+  prompt: ["prompt", "ai prompt", "chat input", "message input", "fan", "actions-layout", "inline actions", "collapsible", "dismiss", "context", "preview", "submit"],
   agentPrompt: ["agent prompt", "assistant prompt", "system prompt", "llm prompt", "agent input"],
   agentBubble: ["agent bubble", "assistant bubble", "chat bubble", "ai response", "agent message"],
   chatMessage: ["chat message", "prompt message", "ai message", "ghost", "compact", "density"],

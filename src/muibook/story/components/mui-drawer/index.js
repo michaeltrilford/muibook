@@ -1,3 +1,4 @@
+import { connectSurfaceExample, surfaceExample } from "../surface-examples.js";
 import { getComponentDocs } from "../../../utils/story-data";
 
 import MikeAvatar from "../../../images/mui/avatar-mike.jpg";
@@ -695,6 +696,8 @@ class storyDrawer extends HTMLElement {
     const stories = /*html*/ `
       <mui-v-stack space="var(--space-100)">
         <story-api-types tag="mui-drawer" title="Drawer"></story-api-types>
+
+        ${surfaceExample("drawer", storyMeta.appearance)}
       </mui-v-stack>
 
       <story-card id="drawer-overlay-left" title="${storyMeta["drawer-overlay-left"].title}" description="${storyMeta["drawer-overlay-left"].description}" usage="${storyMeta["drawer-overlay-left"].usage}">
@@ -1817,6 +1820,7 @@ class storyDrawer extends HTMLElement {
         ${stories}
       </story-template>
     `;
+    connectSurfaceExample(this.shadowRoot, "drawer");
 
     // Open drawer buttons
     this.shadowRoot.querySelectorAll("mui-button[data-drawer]").forEach((btn) => {

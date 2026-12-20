@@ -1,8 +1,21 @@
+import { surfaceLevels } from "../../utils/surface-levels";
 import "../mui-icons/close";
 import "../mui-button";
 import { applySurfaceUsage } from "../../utils/surface-usage";
 
 class MuiDialog extends HTMLElement {
+  get surface() { return this.getAttribute("surface") ?? "default"; }
+  set surface(value: string | null) {
+    if (value == null) this.removeAttribute("surface");
+    else this.setAttribute("surface", value);
+  }
+
+  get surfaceLevel() { return this.getAttribute("surface-level") ?? "100"; }
+  set surfaceLevel(value: string | number | null) {
+    if (value == null) this.removeAttribute("surface-level");
+    else this.setAttribute("surface-level", String(value));
+  }
+
   private dialogEl!: HTMLDialogElement;
   private footerEl!: HTMLElement | null;
   private actionsSlot!: HTMLSlotElement | null;
@@ -64,6 +77,13 @@ class MuiDialog extends HTMLElement {
       dialog:focus,
       dialog:focus-visible {
        outline: none;
+      }
+
+      ${surfaceLevels("elevated")}
+      :host([surface="elevated"]) dialog {
+        background: var(--_mui-elevated-fill);
+        box-shadow: var(--surface-elevated-shadow);
+        border: none;
       }
 
       dialog::backdrop {

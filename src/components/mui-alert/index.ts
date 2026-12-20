@@ -15,6 +15,12 @@ function isVariant(value: string): value is Variant {
 }
 
 class MuiAlert extends HTMLElement {
+  get surface() { return this.getAttribute("surface") ?? "default"; }
+  set surface(value: string | null) {
+    if (value == null) this.removeAttribute("surface");
+    else this.setAttribute("surface", value);
+  }
+
   private slots = new FeedbackSlots();
 
   get startAccent() { return this.getAttribute("start-accent") ?? "none"; }
@@ -138,6 +144,10 @@ class MuiAlert extends HTMLElement {
         box-sizing: border-box;
         border: var(--feedback-${variant}-border);
         background: var(--feedback-${variant}-background);
+      }
+
+      :host([surface="elevated"]) section {
+        box-shadow: var(--surface-elevated-shadow);
       }
 
       .icon {

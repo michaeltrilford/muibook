@@ -1,6 +1,19 @@
+import { surfaceLevels } from "../../utils/surface-levels";
 import "../mui-heading";
 
 class MuiFormSection extends HTMLElement {
+  get surface() { return this.getAttribute("surface") ?? "default"; }
+  set surface(value: string | null) {
+    if (value == null) this.removeAttribute("surface");
+    else this.setAttribute("surface", value);
+  }
+
+  get surfaceLevel() { return this.getAttribute("surface-level") ?? "100"; }
+  set surfaceLevel(value: string | number | null) {
+    if (value == null) this.removeAttribute("surface-level");
+    else this.setAttribute("surface-level", String(value));
+  }
+
   static get observedAttributes() {
     return ["heading", "heading-level", "disabled", "borderless"];
   }
@@ -46,13 +59,25 @@ class MuiFormSection extends HTMLElement {
         fieldset {
           border: var(--border-thin);
           border-color: var(--border-color);
-          border-radius: var(--radius-200);
+          border-radius: var(--_mui-panel-radius, var(--radius-200));
           padding: var(--space-500);
           background: var(--surface-elevated-100);
           box-sizing: border-box;
           min-inline-size: 0;
           margin: 0;
         }
+        ${surfaceLevels("elevated")}
+        ${surfaceLevels("recessed")}
+        :host([surface="elevated"]) fieldset {
+          background: var(--_mui-elevated-fill);
+          box-shadow: var(--surface-elevated-shadow);
+        }
+        :host([surface="recessed"]) fieldset {
+          background: var(--_mui-recessed-fill);
+          box-shadow: var(--surface-recessed-shadow);
+        }
+        :host([surface="elevated"]) fieldset,
+        :host([surface="recessed"]) fieldset,
         :host([borderless]) fieldset {
           border: none;
         }

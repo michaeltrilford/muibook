@@ -20,6 +20,7 @@ export const muiDocs: MuiDocs = {
 
     usage: {
       list: [
+        "Try pretty wrapping for prose and tabular digits for aligned amounts. Keep normal spacing for long copy and icon rows.",
         "Use for supporting content or descriptions.",
         "Use states like Default, Info, Success, Warning and Error to align with feedback or messaging contexts.",
         "Match the body size to the layout’s overall design and readability.",
@@ -142,6 +143,35 @@ export const muiDocs: MuiDocs = {
           "description": "Before/after slots stay aligned when body text wraps to multiple lines.",
           "list": [
             "Choose size and variant from the surrounding content hierarchy rather than using Body for decorative emphasis."
+          ]
+        },
+        {
+          "key": "trim",
+          "title": "Vertical trim",
+          "description": "Control the space above the first line and below the last.",
+          "list": [
+            "Use start for a title at the top of a card, end for a final label, or both for a standalone metric.",
+            "Keep normal spacing for paragraphs and tightly clipped layouts. Check accents and descenders in translated text.",
+            "Truncate and clamp suspend trimming. Browsers without text-box keep the original spacing."
+          ]
+        },
+        {
+          "key": "wrap",
+          "title": "Line wrapping",
+          "description": "Compare natural, balanced and pretty line breaks at different widths.",
+          "list": [
+            "Balance short titles or captions when lines should look even. Avoid it for long paragraphs.",
+            "Pretty helps avoid a short final line in prose. Keep normal wrapping for single lines and fixed breaks.",
+            "Results depend on the browser. Truncate keeps one line."
+          ]
+        },
+        {
+          "key": "tabular",
+          "title": "Tabular numbers",
+          "description": "Compare changing digits without shifting the surrounding text.",
+          "list": [
+            "Use for timers, live values and aligned columns. Leave dates and numbers in prose in the font default.",
+            "Only digits gain equal widths. The font may already use tabular digits or lack the feature."
           ]
         },
         {

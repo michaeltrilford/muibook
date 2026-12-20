@@ -21,6 +21,8 @@ export const muiDocs: MuiDocs = {
     website: ["https://muibook.com/drawer"],
     usage: {
       list: [
+        "Elevation applies to the panel and its actions. The page and resize rails keep their own styling.",
+        "Choose surface-level 50 for a subtle shift, 100 for standard depth, 200 for stronger separation or 300 for the strongest fill.",
         "Used for navigation, settings and detailed tasks.",
         "Can be a temporary overlay Drawer that appears over content. E.g. Navigation",
         "Can be a persistent push Drawer until workflow complete. E.g. Tasks",
@@ -88,6 +90,12 @@ export const muiDocs: MuiDocs = {
 
     stories: {
       items: [
+        {
+          key: "appearance",
+          title: "Drawer elevation",
+          description: "Choose a surface level and open the panel to compare the fill and shadow.",
+          list: ["Elevation applies to the panel and its actions. The page and resize rails keep their own styling."],
+        },
         { key: "drawer-overlay-left", title: "Overlay Left", description: "Displays a modal drawer from the left viewport edge.", list: ["Use for navigation or supporting tasks that temporarily cover the page.", "Provide a clear title and dismissal action; overlay drawers also close with Escape or the backdrop."] },
         { key: "drawer-overlay-right", title: "Overlay Right", description: "Displays a modal drawer from the right viewport edge.", list: ["Use for focused tasks or details that relate to the current page.", "Keep primary and cancel actions in the fixed footer when the workflow requires a decision."] },
         { key: "drawer-close-shape", title: "Close Shape", description: "Uses a circular treatment for the built-in close action.", list: ["Use close-shape='circle' when the close affordance should match circular icon actions elsewhere in the interface.", "The default close treatment remains unchanged when close-shape is omitted."] },

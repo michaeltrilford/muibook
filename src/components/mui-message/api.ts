@@ -3,9 +3,11 @@ export const muiApi = {
     description:
       "Presents a persistent page-level notification with an intent icon, heading, and slotted supporting body content. Use Form Message for form guidance and Body with an info icon for lightweight inline notes.",
     members: [
+      { kind: "field", name: "surface", type: { text: "string" }, description: "Reflects surface. Assign null to restore the default." },
       { kind: "field", name: "startAccent", type: { text: "string" }, description: "Reflects start-accent. Assign null to restore the theme default." },
     ],
     attributes: [
+      { name: "surface", type: { text: '"default" | "elevated"' }, default: "default", description: "Elevation adds a shadow and preserves the variant colour, border, icon and accent." },
       {
         name: "start-accent",
         type: { text: '"none" | "solid" | "pattern"' },

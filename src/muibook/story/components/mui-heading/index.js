@@ -1,3 +1,4 @@
+import { connectTypographyExamples, typographyExamples } from "../typography-examples.js";
 import { getComponentDocs } from "../../../utils/story-data";
 
 class storyHeading extends HTMLElement {
@@ -81,17 +82,19 @@ class storyHeading extends HTMLElement {
           <mui-card-body size="small">
             <mui-v-stack space="var(--space-100)">
               <mui-body size="x-small" variant="secondary">Portfolio value</mui-body>
-              <mui-heading size="3" level="none">$42,680.24</mui-heading>
+              <mui-heading size="3" level="none" tabular>$42,680.24</mui-heading>
               <mui-body size="small" variant="positive">+2.4% today</mui-body>
             </mui-v-stack>
           </mui-card-body>
         </mui-card>
         <story-code-block slot="footer" scrollable>
           &lt;mui-body size=&quot;x-small&quot; variant=&quot;secondary&quot;&gt;Portfolio value&lt;/mui-body&gt;<br />
-          &lt;mui-heading size=&quot;3&quot; level=&quot;none&quot;&gt;$42,680.24&lt;/mui-heading&gt;<br />
+          &lt;mui-heading size=&quot;3&quot; level=&quot;none&quot; tabular&gt;$42,680.24&lt;/mui-heading&gt;<br />
           &lt;mui-body size=&quot;small&quot; variant=&quot;positive&quot;&gt;+2.4% today&lt;/mui-body&gt;
         </story-code-block>
       </story-card>
+
+      ${typographyExamples("mui-heading", storyMeta)}
 
       <story-card id="overflow" title="${storyMeta["overflow"].title}" description="${storyMeta["overflow"].description}" usage="${storyMeta["overflow"].usage}">
         <div slot="body">
@@ -149,6 +152,7 @@ class storyHeading extends HTMLElement {
         ${stories}
       </story-template>
     `;
+    connectTypographyExamples(this.shadowRoot);
   }
 }
 

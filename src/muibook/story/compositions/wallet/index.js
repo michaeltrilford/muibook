@@ -72,7 +72,7 @@ class compWallet extends HTMLElement {
                     </mui-v-stack>
                     <mui-v-stack space="0" slot="end" alignX="end">
                       <mui-body size="small">Pending</mui-body>
-                      <mui-body size="small">-$8.12</mui-body>
+                      <mui-body size="small" tabular>-$8.12</mui-body>
                     </mui-v-stack>
                   </mui-slat>
                   <mui-slat variant="row" col="1fr auto">
@@ -87,7 +87,7 @@ class compWallet extends HTMLElement {
                     </mui-v-stack>
                     <mui-v-stack space="0" slot="end" alignX="end">
                       <mui-body size="small">Pending</mui-body>
-                      <mui-body size="small">-$4.99</mui-body>
+                      <mui-body size="small" tabular>-$4.99</mui-body>
                     </mui-v-stack>
                   </mui-slat>
                   <mui-slat variant="header">
@@ -108,7 +108,7 @@ class compWallet extends HTMLElement {
                     </mui-v-stack>
                     <mui-v-stack space="0" slot="end" alignX="end">
                       <mui-body size="small">Pending</mui-body>
-                      <mui-body size="medium">-$26.89</mui-body>
+                      <mui-body size="medium" tabular>-$26.89</mui-body>
                     </mui-v-stack>
                   </mui-slat>
                 </mui-slat-group>

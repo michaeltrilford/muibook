@@ -87,6 +87,7 @@ const muiscanRules = `MUI SCAN NORMALIZATION RULES:
 
 TEXT NODE RULES FOR MUISCAN:
 - TEXT is input-only; collapse into the nearest valid Redactd text model
+- For mui-body and mui-heading preserve authored trim, wrap, tabular, truncate and clamp in props.
 - Collapse TEXT -> props.text for:
   - mui-body -> Body.props.text
   - mui-heading -> Heading.props.text
@@ -103,8 +104,9 @@ TEXT NODE RULES FOR MUISCAN:
   - mui-status: consume TEXT as the status's direct rendered text; preserve before/after icon slot children; do not invent Body, Badge, or Message inside Status
   - mui-chip: consume TEXT as the chip's direct rendered text; preserve before/after slot children; do not invent Body
   - mui-card: preserve surface/surface-level/concentric/size/borderless/usage and direct CardHeader, CardBody and CardFooter sections
-  - mui-alert: preserve variant/label/hide-label/layout/start-accent/size, convert default content to Span, consume TEXT into Span.props.text, keep inline children such as Link, do not invent Body
-  - mui-message: map scanned heading directly to Message.props.heading, preserve variant/icon/size/start-accent, keep remaining children as default message content; if there is no supporting body content, prefer Body or FormMessage instead of Message
+  - mui-form-section, mui-dialog, mui-drawer and mui-header-bar: preserve authored surface and surface-level. Preserve elevate-on-scroll on HeaderBar
+  - mui-alert: preserve surface/variant/label/hide-label/layout/start-accent/size, convert default content to Span, consume TEXT into Span.props.text, keep inline children such as Link, do not invent Body
+  - mui-message: map scanned heading directly to Message.props.heading, preserve surface/variant/icon/size/start-accent, keep remaining children as default message content; if there is no supporting body content, prefer Body or FormMessage instead of Message
 - Do not invent wrappers when the target already supports text`;
 
 // Read the curated components

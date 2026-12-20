@@ -23,37 +23,21 @@ class MuiDropdown extends HTMLElement {
     return this.portalMenu || this.menu;
   }
 
+  // A menu is already open to the user while its first animation frame is pending.
+  private get isMenuOpen() {
+    return this.activeMenu?.classList.contains("show") ||
+      (MuiDropdown.openDropdown === this && this.button?.getAttribute("aria-expanded") === "true");
+  }
+
   private handleKeyDown(event: KeyboardEvent) {
-    if (event.key === "Escape") {
-      const menu = this.activeMenu;
-      if (!menu || !menu.classList.contains("show")) return;
-      event.preventDefault();
-
-      // Close menu visually
-      menu.classList.remove("show");
-
-      // Restore inert
-      menu.setAttribute("inert", "true");
-      this.restorePortalItems();
-
-      // Clear open dropdown if needed
-      if (MuiDropdown.openDropdown === this) MuiDropdown.openDropdown = null;
-      this.button?.setAttribute("aria-expanded", "false");
-      this.button?.focus();
-
-      // Fire event
-      this.dispatchEvent(
-        new CustomEvent("dropdown-toggle", {
-          detail: { open: false },
-          bubbles: true,
-        })
-      );
-    }
+    if (event.key !== "Escape" || event.isComposing || event.defaultPrevented || !this.isMenuOpen) return;
+    event.preventDefault();
+    this.close();
   }
 
   close() {
     const menu = this.activeMenu;
-    if (!menu || !menu.classList.contains("show")) return;
+    if (!menu || !this.isMenuOpen) return;
 
     // Close menu visually
     menu.classList.remove("show");
@@ -375,7 +359,7 @@ class MuiDropdown extends HTMLElement {
 
   closeWithAnimation() {
     const menu = this.activeMenu;
-    if (!menu?.classList.contains("show")) return;
+    if (!menu || !this.isMenuOpen) return;
 
     menu.classList.remove("show");
     this.button?.setAttribute("aria-expanded", "false");
@@ -398,7 +382,7 @@ class MuiDropdown extends HTMLElement {
     event.stopPropagation();
     if (!this.menu) return;
 
-    const isOpen = this.activeMenu?.classList.contains("show");
+    const isOpen = this.isMenuOpen;
 
     // Close any other open dropdown first
     if (!isOpen && MuiDropdown.openDropdown && MuiDropdown.openDropdown !== this) {
@@ -424,6 +408,7 @@ class MuiDropdown extends HTMLElement {
       }
       this.adjustPosition(true);
       requestAnimationFrame(() => {
+        if (this.activeMenu !== menu || MuiDropdown.openDropdown !== this || !this.isMenuOpen) return;
         menu.classList.add("show");
         menu.removeAttribute("inert"); // enable interaction
         this.schedulePositionUpdate();
@@ -445,7 +430,7 @@ class MuiDropdown extends HTMLElement {
       if (this.button && path.includes(this.button)) return;
     }
 
-    if (!this.activeMenu?.classList.contains("show")) return;
+    if (!this.isMenuOpen) return;
 
     // Otherwise, close
     this.closeWithAnimation();

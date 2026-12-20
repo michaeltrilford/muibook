@@ -1,3 +1,4 @@
+import { connectSurfaceExample, surfaceExample } from "../surface-examples.js";
 import { getComponentDocs } from "../../../utils/story-data";
 
 class StoryFormSection extends HTMLElement {
@@ -26,6 +27,8 @@ class StoryFormSection extends HTMLElement {
 
     const stories = /*html*/ `
       <story-api-types tag="mui-form-section" title="Form Section"></story-api-types>
+
+        ${surfaceExample("form-section", storyMeta.appearance)}
 
       <story-card id="account-setup-section" title="${storyMeta["account-setup-section"].title}" description="${storyMeta["account-setup-section"].description}" usage="${storyMeta["account-setup-section"].usage}">
         <div slot="body" class="story-form-surface">
@@ -425,6 +428,7 @@ class StoryFormSection extends HTMLElement {
         ${stories}
       </story-template>
     `;
+    connectSurfaceExample(this.shadowRoot, "form-section");
     this.setupHostContractDemo();
   }
 

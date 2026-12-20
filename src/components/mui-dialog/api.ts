@@ -2,10 +2,14 @@ export const muiApi = {
   "mui-dialog": {
     description: "Presents modal content and optional actions in a native dialog surface.",
     members: [
+      { kind: "field", name: "surface", type: { text: "string" }, description: "Reflects surface. Assign null to restore the default." },
+      { kind: "field", name: "surfaceLevel", type: { text: "string | number" }, description: "Reflects surface-level. Assign null to restore level 100." },
       { kind: "method", name: "open", description: "Opens the dialog." },
       { kind: "method", name: "close", description: "Closes the dialog." },
     ],
     attributes: [
+      { name: "surface", type: { text: '"default" | "elevated"' }, default: "default", description: "Use elevation to separate the dialog from its backdrop. The default dialog retains its border." },
+      { name: "surface-level", type: { text: '"50" | "100" | "200" | "300"' }, default: "100", description: "Selects the fill for the elevated surface. Shadow strength stays the same." },
       { name: "open", type: { text: "boolean" }, default: "false", description: "Controls whether the dialog is open." },
       { name: "width", type: { text: "string" }, default: "350px", description: "Dialog width. Accepts any valid CSS width value." },
       { name: "max-height", type: { text: "string" }, default: "90dvh", description: "Maximum height of the complete Dialog surface, including header and actions. Accepts any valid CSS max-height value." },

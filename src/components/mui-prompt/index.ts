@@ -8,8 +8,8 @@ import "../mui-button";
 import "../mui-body";
 import "../mui-link";
 import "../mui-spinner";
-import "../mui-icons/grid";
-import "../mui-icons/close";
+import "../mui-icons/sliders";
+import "../mui-rule";
 import "../mui-icons/toggle";
 import "../mui-icons/up-arrow";
 import "../mui-icons/stop";
@@ -35,6 +35,7 @@ class MuiPrompt extends HTMLElement {
       "disabled",
       "rows",
       "enter-submit",
+      "actions-layout",
       "actions-fan",
       "fan-open",
       "preview-overflow-to-preview",
@@ -69,8 +70,6 @@ class MuiPrompt extends HTMLElement {
   private previewRowEl: HTMLElement | null = null;
   private previewSlotEl: HTMLSlotElement | null = null;
   private previewResizeObserver: ResizeObserver | null = null;
-  private fanAnimations = new Map<HTMLElement, Animation>();
-  private previousFanOpen = false;
   private pendingColorFade = false;
   private lastDebugPayload = '{"event":"idle"}';
   private lightDomObserver: MutationObserver | null = null;
@@ -325,23 +324,25 @@ class MuiPrompt extends HTMLElement {
     }
   };
 
-  private onKeyDown = (event: Event) => {
-    const keyboardEvent = event as KeyboardEvent;
-    if (keyboardEvent.key === "Escape") {
-      if (this.hasAttribute("fan-open")) {
-        this.removeAttribute("fan-open");
-        this.updateActionsLayout();
-      }
-      this.dispatchEvent(
-        new CustomEvent("escape", {
-          detail: { value: this.getValue() },
-          bubbles: true,
-          composed: true,
-        }),
-      );
+  private onEscape = (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+    // Dropdown handles Escape on document, after the event passes the composer.
+    if (this.querySelector('mui-dropdown [slot="action"][aria-expanded="true"]')) return;
+    if (this.triggerEl && !this.triggerEl.hidden && this.fanOpen) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.fanOpen = false;
       return;
     }
+    if (event.composedPath()[0] === this.shadowRoot?.querySelector("textarea")) {
+      this.dispatchEvent(new CustomEvent("escape", {
+        detail: { value: this.getValue() }, bubbles: true, composed: true,
+      }));
+    }
+  };
 
+  private onKeyDown = (event: Event) => {
+    const keyboardEvent = event as KeyboardEvent;
     const shouldSubmitOnEnter = this.getAttribute("enter-submit") !== "false";
     if (!shouldSubmitOnEnter) return;
     if (keyboardEvent.key !== "Enter" || keyboardEvent.shiftKey || keyboardEvent.isComposing) return;
@@ -470,30 +471,17 @@ class MuiPrompt extends HTMLElement {
     this.updateActionsLayout();
   };
 
-  private hasTruthyFlagAttribute(name: string) {
-    const raw = this.getAttribute(name);
-    return raw !== null && raw !== "false";
+  get actionsLayout(): "collapsible" | "inline" {
+    return this.getAttribute("actions-layout") === "inline" ? "inline" : "collapsible";
   }
 
-  private shouldUseFanModeByActions() {
-    if (!this.shadowRoot) return false;
-    const actionSlot = this.shadowRoot.querySelector('slot[name="actions"]') as HTMLSlotElement | null;
-    if (!actionSlot) return false;
-    const slottedActions = (actionSlot.assignedElements({ flatten: true }) as HTMLElement[]).filter(
-      (el) => !el.hasAttribute("hidden"),
-    );
-    return slottedActions.length > 0;
+  set actionsLayout(value: "collapsible" | "inline" | null) {
+    if (value === null) this.removeAttribute("actions-layout");
+    else this.setAttribute("actions-layout", value);
   }
 
-  private isFanModeEnabled() {
-    if (this.hasTruthyFlagAttribute("actions-fan")) return true;
-    return this.shouldUseFanModeByActions();
-  }
-
-  private ensureFanMode() {
-    // Intentionally no-op: do not mutate public input attributes from inside component.
-    // Fan behavior is derived from slotted actions (+ optional actions-fan opt-in).
-  }
+  get fanOpen() { return this.hasAttribute("fan-open"); }
+  set fanOpen(value: boolean) { this.toggleAttribute("fan-open", value); }
 
   constructor() {
     super();
@@ -502,13 +490,9 @@ class MuiPrompt extends HTMLElement {
 
   connectedCallback() {
     if (!this.hasAttribute("context-mode")) this.setAttribute("context-mode", "icon");
-    this.ensureFanMode();
     this.render();
     this.bindEvents();
     this.updateActionsLayout();
-    queueMicrotask(() => this.updateActionsLayout());
-    requestAnimationFrame(() => this.updateActionsLayout());
-    requestAnimationFrame(() => requestAnimationFrame(() => this.updateActionsLayout()));
     const textarea = this.shadowRoot?.querySelector("textarea") as HTMLTextAreaElement | null;
     if (textarea) {
       this.syncTextareaHeight(textarea);
@@ -565,8 +549,7 @@ class MuiPrompt extends HTMLElement {
       return;
     }
 
-    if (name === "fan-open" || name === "actions-fan") {
-      this.ensureFanMode();
+    if (name === "fan-open" || name === "actions-fan" || name === "actions-layout") {
       this.updateActionsLayout();
       return;
     }
@@ -894,7 +877,9 @@ class MuiPrompt extends HTMLElement {
     this.syncErrorVisibility();
     this.syncContextBarPositions();
     this.bindPreviewOverflow();
-    this.bindActionTrigger();
+    this.addEventListener("keydown", this.onEscape);
+    this.triggerEl = this.shadowRoot.getElementById("promptDefaultActionsTrigger");
+    this.triggerEl?.addEventListener("click", this.toggleFanOpen);
     this.syncLoadingState();
   }
 
@@ -915,6 +900,7 @@ class MuiPrompt extends HTMLElement {
     this.contextSlotEls = [];
     this.clearContextBarPositions();
     this.removeEventListener("preview-chip-open", this.onPreviewOpen as EventListener);
+    this.removeEventListener("keydown", this.onEscape);
     this.removeEventListener("click", this.onContextToggleClick);
     this.removeEventListener("dismiss", this.onContextChipDismiss as EventListener);
     if (this.triggerEl) {
@@ -1145,225 +1131,43 @@ class MuiPrompt extends HTMLElement {
   }
 
   private toggleFanOpen = () => {
-    this.toggleAttribute("fan-open");
-    this.updateActionsLayout();
+    this.fanOpen = !this.fanOpen;
   };
 
-
-
-  private bindActionTrigger() {
-    if (!this.shadowRoot || !this.isFanModeEnabled()) return;
-    const actionSlot = this.shadowRoot.querySelector('slot[name="actions"]') as HTMLSlotElement | null;
-    const defaultTrigger = this.shadowRoot.querySelector("#promptDefaultActionsTrigger") as HTMLElement | null;
-    const defaultRule = this.shadowRoot.querySelector("#promptDefaultActionsRule") as HTMLElement | null;
-    if (!actionSlot) return;
-
-    if (this.triggerEl) {
-      this.triggerEl.removeEventListener("click", this.toggleFanOpen);
-      this.triggerEl = null;
-    }
-
-    const slottedActions = (actionSlot.assignedElements({ flatten: true }) as HTMLElement[]).filter(
-      (el) => !el.hasAttribute("hidden"),
-    );
-    const hasToolbarActions = slottedActions.length > 0;
-    if (!hasToolbarActions) {
-      if (defaultTrigger) {
-        defaultTrigger.setAttribute("hidden", "");
-        defaultTrigger.style.display = "none";
-      }
-      if (defaultRule) {
-        defaultRule.setAttribute("hidden", "");
-        defaultRule.style.display = "none";
-      }
-      return;
-    }
-
-    const hideDefaultTrigger = !hasToolbarActions;
-    if (defaultTrigger) {
-      defaultTrigger.toggleAttribute("hidden", hideDefaultTrigger);
-      defaultTrigger.style.display = hideDefaultTrigger ? "none" : "inline-flex";
-    }
-    if (defaultRule) {
-      defaultRule.toggleAttribute("hidden", hideDefaultTrigger);
-      defaultRule.style.display = hideDefaultTrigger ? "none" : "inline-flex";
-    }
-    const trigger = hideDefaultTrigger ? null : defaultTrigger;
-    if (!trigger) return;
-
-    this.triggerEl = trigger;
-    this.triggerEl.addEventListener("click", this.toggleFanOpen);
-    this.syncTriggerIconState();
-  }
-
-  private syncTriggerIconState() {
-    if (!this.triggerEl) return;
-    const iconToggle = this.triggerEl.querySelector("mui-icon-toggle") as HTMLElement | null;
-    if (!iconToggle) return;
-    const isOpen = this.hasAttribute("fan-open");
-    iconToggle.toggleAttribute("toggle", isOpen);
-    iconToggle.setAttribute("aria-pressed", String(isOpen));
-  }
-
-  private setFanItemInert(element: HTMLElement, shouldBeInert: boolean) {
-    if (!shouldBeInert) {
-      element.removeAttribute("inert");
-      element.removeAttribute("aria-hidden");
-      const previousTabIndex = element.getAttribute("data-fan-tabindex");
-      if (previousTabIndex !== null) {
-        if (previousTabIndex === "__none__") element.removeAttribute("tabindex");
-        else element.setAttribute("tabindex", previousTabIndex);
-        element.removeAttribute("data-fan-tabindex");
-      }
-      return;
-    }
-
-    if (!element.hasAttribute("data-fan-tabindex")) {
-      element.setAttribute("data-fan-tabindex", element.getAttribute("tabindex") ?? "__none__");
-    }
-    element.setAttribute("tabindex", "-1");
-    element.setAttribute("inert", "");
-    element.setAttribute("aria-hidden", "true");
-  }
-
   private updateActionsLayout() {
-    if (!this.shadowRoot) return;
+    const root = this.shadowRoot;
+    const trigger = this.triggerEl;
+    if (!root || !trigger) return;
     this.syncContextModeUI();
-    const actionSlot = this.shadowRoot.querySelector('slot[name="actions"]') as HTMLSlotElement | null;
-    const defaultTrigger = this.shadowRoot.querySelector("#promptDefaultActionsTrigger") as HTMLElement | null;
-    const defaultRule = this.shadowRoot.querySelector("#promptDefaultActionsRule") as HTMLElement | null;
-    if (!actionSlot) return;
-
-    const slottedActions = (actionSlot.assignedElements({ flatten: true }) as HTMLElement[]).filter(
-      (el) => !el.hasAttribute("hidden"),
-    );
-    const hasToolbarActions = slottedActions.length > 0;
-    const leftActionsSlot = this.shadowRoot.querySelector(".actions-slot-left") as HTMLElement | null;
-    if (leftActionsSlot) leftActionsSlot.style.display = hasToolbarActions ? "inline-flex" : "none";
-
-    const hideDefaultTrigger = !hasToolbarActions;
-    if (defaultTrigger) {
-      defaultTrigger.toggleAttribute("hidden", hideDefaultTrigger);
-      defaultTrigger.style.display = hideDefaultTrigger ? "none" : "inline-flex";
-    }
-    if (defaultRule) {
-      defaultRule.toggleAttribute("hidden", hideDefaultTrigger);
-      defaultRule.style.display = hideDefaultTrigger ? "none" : "inline-flex";
-    }
-    const trigger = hideDefaultTrigger ? null : defaultTrigger;
-    const ruleItem = hideDefaultTrigger ? null : defaultRule;
-    const nonTriggerActions = slottedActions.filter((action) => action !== trigger);
-    const actions = trigger ? [trigger, ...(ruleItem ? [ruleItem] : []), ...nonTriggerActions] : slottedActions;
-    const rightActionSlot = this.shadowRoot.querySelector('slot[name="actions-right"]') as HTMLSlotElement | null;
-    const rightActions = (rightActionSlot?.assignedElements({ flatten: true }) || []) as HTMLElement[];
-    const hasExtraFanActions = nonTriggerActions.length > 0;
-    this.toggleAttribute("has-actions", hasToolbarActions);
-    this.toggleAttribute("has-extra-actions", hasExtraFanActions);
-    const fanMode = hasToolbarActions || this.hasTruthyFlagAttribute("actions-fan");
-    const fanOpen = this.hasAttribute("fan-open");
-    const fanSpeed = 100;
     this.enforceActionVariants();
-    actions.forEach((action, index) => {
-      action.style.transition = `transform ${fanSpeed}ms ease, opacity ${fanSpeed}ms ease`;
-      action.style.zIndex = "";
-      const existing = this.fanAnimations.get(action);
-      if (existing) {
-        existing.cancel();
-        this.fanAnimations.delete(action);
-      }
 
-      if (!fanMode) {
-        this.setFanItemInert(action, false);
-        action.style.transitionDelay = "";
-        action.style.transform = "";
-        action.style.opacity = "";
-        action.style.pointerEvents = "";
-        action.style.filter = "";
-        return;
-      }
+    const slot = root.querySelector<HTMLSlotElement>('slot[name="actions"]');
+    const toolbar = root.querySelector<HTMLElement>(".actions-slot-left");
+    const divider = root.getElementById("promptDefaultActionsRule");
+    if (!slot || !toolbar || !divider) return;
 
-      if (index === 0) {
-        this.setFanItemInert(action, false);
-        action.style.transitionDelay = "";
-        action.style.transform = "translateX(0)";
-        action.style.opacity = "1";
-        action.style.pointerEvents = "";
-        action.style.filter = "";
-        return;
-      }
+    const actions = slot.assignedElements().filter(el => !el.hasAttribute("hidden"));
+    const hasActions = actions.length > 0;
+    const collapsible = hasActions && this.actionsLayout === "collapsible";
+    const expanded = collapsible && this.fanOpen;
+    const label = expanded ? "Hide actions" : "Show actions";
 
-      if (fanOpen && this.previousFanOpen) {
-        this.setFanItemInert(action, false);
-        action.style.transitionDelay = "";
-        action.style.transform = "translateX(0)";
-        action.style.opacity = "1";
-        action.style.pointerEvents = "";
-        action.style.filter = "";
-        return;
-      }
-
-      if (!fanOpen) {
-        this.setFanItemInert(action, true);
-        action.style.transitionDelay = "";
-        action.style.transform = "translateX(0) scale(0.8)";
-        action.style.opacity = "0";
-        action.style.pointerEvents = "none";
-        action.style.filter = "";
-        return;
-      }
-
-      const x = "0px";
-      const staggerDelay = index * 50;
-      action.style.transition = `opacity ${Math.max(120, fanSpeed - 40)}ms ease, transform ${fanSpeed}ms cubic-bezier(0.22, 1, 0.36, 1)`;
-      action.style.transitionDelay = `${staggerDelay}ms`;
-      action.style.transform = "translateX(0) scale(0.92)";
-      action.style.opacity = "0";
-      action.style.pointerEvents = "none";
-      action.style.filter = "";
-      this.setFanItemInert(action, true);
-
-      requestAnimationFrame(() => {
-        action.style.transform = `translateX(${x})`;
-        action.style.opacity = "1";
-        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (prefersReducedMotion) {
-          action.style.pointerEvents = "";
-          this.setFanItemInert(action, false);
-          return;
-        }
-
-        const bounce = action.animate(
-          [
-            { transform: "translateX(0) scale(0.92)" },
-            { transform: `translateX(${x}) scale(1.03)`, offset: 0.68 },
-            { transform: `translateX(calc(${x} - var(--space-050))) scale(0.99)`, offset: 0.86 },
-            { transform: `translateX(${x}) scale(1)` },
-          ],
-          {
-            duration: fanSpeed + 180,
-            delay: staggerDelay,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-            fill: "forwards",
-          },
-        );
-        this.fanAnimations.set(action, bounce);
-        bounce.finished
-          .catch(() => undefined)
-          .finally(() => {
-            action.style.pointerEvents = "";
-            this.setFanItemInert(action, false);
-          });
-      });
-    });
-
-    rightActions.forEach((action) => {
-      action.style.transition = "";
-      action.style.zIndex = "";
-    });
-
-    this.bindActionTrigger();
-    this.syncTriggerIconState();
-    this.previousFanOpen = fanOpen;
+    // Keep authored tab order, styles and disabled states intact on the slotted controls.
+    if (collapsible && !expanded && actions.some(el => el.matches(":focus-within"))) {
+      trigger.hidden = false;
+      trigger.focus({ preventScroll: true });
+    } else if (!collapsible && trigger.matches(":focus-within")) {
+      this.focus();
+    }
+    this.toggleAttribute("has-actions", hasActions);
+    this.toggleAttribute("has-extra-actions", hasActions);
+    toolbar.hidden = !hasActions;
+    trigger.hidden = !collapsible;
+    trigger.setAttribute("aria-expanded", String(expanded));
+    trigger.setAttribute("aria-label", label);
+    trigger.title = label;
+    divider.hidden = !expanded;
+    slot.hidden = collapsible && !expanded;
   }
 
   render() {
@@ -1797,12 +1601,29 @@ class MuiPrompt extends HTMLElement {
         }
 
         .input-wrap {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) auto;
           position: relative;
           z-index: 2;
           width: 100%;
           padding-bottom: 5rem;
           box-sizing: border-box;
           overflow: visible;
+        }
+        .preview-shell, slot[name="input"] {
+          grid-column: 1;
+          min-width: 0;
+        }
+        slot[name="input"] { display: block; }
+        slot[name="dismiss"] {
+          display: flex;
+          align-self: start;
+          grid-column: 2;
+          grid-row: 1 / 3;
+        }
+        slot[name="dismiss"]::slotted(:not([hidden])) {
+          margin-block-start: var(--space-300);
+          margin-inline-end: var(--space-300);
         }
         :host([has-error]) .input-wrap {
           padding-bottom: calc(5rem + var(--space-500));
@@ -2050,6 +1871,24 @@ class MuiPrompt extends HTMLElement {
           left: var(--space-300);
           gap: 0;
         }
+        .actions-slot-left[hidden],
+        .actions-slot-left > [hidden],
+        slot[name="actions"]::slotted([hidden]) {
+          display: none !important;
+        }
+        #promptDefaultActionsTrigger[aria-expanded="true"] {
+          --action-tertiary-background: var(--action-tertiary-background-hover);
+        }
+        @media (prefers-reduced-motion: no-preference) {
+          #promptDefaultActionsTrigger[aria-expanded="true"] ~ slot[name="actions"] {
+            transform-origin: left center;
+            animation: revealActions 180ms ease-out;
+          }
+          @keyframes revealActions {
+            from { opacity: 0; transform: scale(0.94); }
+            70% { transform: scale(1.015); }
+          }
+        }
         .actions-slot-right {
           right: var(--space-300);
         }
@@ -2243,13 +2082,11 @@ class MuiPrompt extends HTMLElement {
               ${disabled ? "disabled" : ""}
             >${value}</textarea>
           </slot>
+          <slot name="dismiss"></slot>
         </div>
-        <div class="actions-slot actions-slot-left">
-          <mui-button id="promptDefaultActionsTrigger" variant="tertiary" fan-trigger icon-only size="small" aria-label="More actions">
-            <mui-icon-toggle rotate size="small">
-              <mui-icon-grid slot="start" size="small"></mui-icon-grid>
-              <mui-icon-close slot="end" size="small"></mui-icon-close>
-            </mui-icon-toggle>
+        <div class="actions-slot actions-slot-left" hidden>
+          <mui-button id="promptDefaultActionsTrigger" variant="tertiary" icon-only size="small" aria-label="Show actions" aria-expanded="false">
+            <mui-icon-sliders aria-hidden="true" size="small"></mui-icon-sliders>
           </mui-button>
           <mui-rule id="promptDefaultActionsRule" direction="vertical" length="var(--space-400)" weight="var(--stroke-size-100)" style="margin-inline: var(--space-200); pointer-events: none;" aria-hidden="true"></mui-rule>
           <slot name="actions"></slot>
