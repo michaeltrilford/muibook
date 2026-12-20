@@ -81,7 +81,7 @@ class MuiDialog extends HTMLElement {
 
       ${surfaceLevels("elevated")}
       :host([surface="elevated"]) dialog {
-        background: var(--_mui-elevated-fill);
+        background: var(--mui-elevated-fill);
         box-shadow: var(--surface-elevated-shadow);
         border: none;
       }

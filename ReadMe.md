@@ -30,6 +30,39 @@ import "@muibook/components/css/mui-base.css";
 import "@muibook/components/css/mui-reset.css";
 ```
 
+**The default import adapts to the browser.** `mui-tokens.css` uses native `--colour()` where CSS functions are supported and equivalent `color-mix()` declarations elsewhere. Both respond to changes in base colours. Keep using `var(--surface)` in components. No JavaScript or configuration is required.
+
+For custom overrides, supply a default and guard the function call. The package only generates fallbacks for its own tokens. This example darkens the default dark canvas from strength 800 to 810.
+
+```css
+html[data-theme="dark"] {
+  --surface: color-mix(in oklab, var(--grey) 38%, var(--black));
+}
+
+@supports (color: --colour(red, 500, 50%)) {
+  html[data-theme="dark"] {
+    --surface: --colour(var(--grey), 810);
+  }
+}
+```
+
+Check contrast on the new surface. To test native functions alone, replace the token import with `@muibook/components/css/mui-tokens-native.css`. This optional file requires CSS `@function` support and omits the fallback. Load only one token file.
+
+#### Upgrading to 28.0.0
+
+The four standard imports work unchanged for components and semantic tokens. If your own CSS still reads a numbered grey, red, orange, green or blue swatch or a black or white opacity step, add this import immediately after `mui-brand.css` and before your overrides.
+
+```javascript
+import "@muibook/components/css/mui-legacy.css";
+```
+
+This optional file restores 55 swatches and 24 opacity steps. The old categorical and avatar aliases are removed in v28. Browser fallback works independently. Remove the import once your styles no longer reference those names.
+
+- For categorical colours, replace the `-200` and `-800` suffixes with `-light` and `-dark`. For example, use `--categorical-purple-light` for the lighter tone in either mode, or `--categorical-purple` to follow the theme. For avatar fills, use `--avatar-background-purple`. Move any old overrides to the new names so components pick them up.
+- For an exact midpoint such as `--blue-500`, use `--blue`.
+- For a label or surface, use its semantic token. The old `--grey-800` and strength 800 produce different colours. Measure contrast before choosing a new strength.
+- For `--black-opacity-40`, use `--colour(var(--black), 500, 40%)` with the guard above and `color-mix(in oklab, var(--black) 40%, transparent)` as the fallback.
+
 #### Agent Usage
 
 ```javascript
@@ -234,7 +267,7 @@ For editable saved themes, keep the input settings, package version, generated `
 
 Author semantic and component colours in `token-build/mui-tokens.css`. Start from a named base and tune the strength of an individual role. See [Dynamic colour strengths](DESIGN.md#dynamic-colour-strengths) and the [playground](https://muibook.com/dynamic-design-tokens).
 
-Run `npm run token-build` after editing the source. It expands `--colour()` to `color-mix()` in `public/css/mui-tokens.css`. The brand formatter generates named bases and a separate compatibility section from the original samples in `token-build/tokens/mui.json`. The numbered swatches remain available for existing projects. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
+Run `npm run token-build` after editing the source. It generates the fallback and native overrides in `public/css/mui-tokens.css` and the native-only version in `public/css/mui-tokens-native.css`. The brand formatter writes named bases to `mui-brand.css` and the original swatch and opacity names to [optional legacy CSS](#upgrading-to-2800) from `token-build/tokens/mui.json`. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
 
 Run `node scripts/check-feedback-colours.mjs --brands --apca` for legacy colour parity, WCAG AA pairings and experimental APCA targets. Add `--native` to measure the source recipes in a browser with CSS functions.
 

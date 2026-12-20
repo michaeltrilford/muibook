@@ -13,74 +13,49 @@
 /* 1. BRAND PRIMITIVES  ------> ./mui-brand.css                                                         */
 /* ==================================================================================================== */
 :where(html) {
+  /* Preserve the slight tint of translucent highlights when composited over black. */
+  --mui-overlay-light: oklch(100% 0.00011 271.152);
+
   /* Internal component colours shared across modes. */
-  --_mui-prompt-placeholder-light: color-mix(in oklab, var(--grey) 34.2%, var(--black));
-  --_mui-prompt-gap-light: color-mix(in oklab, var(--grey) 41.4%, var(--white));
-  --_mui-prompt-gap-dark: color-mix(in oklab, var(--grey) 81.4%, var(--black));
-  --_mui-smart-card-start: color-mix(in oklab, var(--grey) 21%, var(--white));
-  --_mui-smart-card-inverted-start: color-mix(in oklab, var(--grey) 56%, var(--black));
-  --_mui-media-tint: color-mix(in oklab, var(--grey) 10.6%, var(--white));
-  --_mui-media-shade: color-mix(in oklab, var(--grey) 34.2%, var(--black));
+  --mui-shadow-soft: color-mix(in oklab, var(--black) 5%, transparent);
+  --mui-prompt-placeholder-light: color-mix(in oklab, var(--grey) 34.2%, var(--black));
+  --mui-prompt-gap-light: color-mix(in oklab, var(--grey) 41.4%, var(--white));
+  --mui-prompt-gap-dark: color-mix(in oklab, var(--grey) 81.4%, var(--black));
+  --mui-smart-card-start: color-mix(in oklab, var(--grey) 21%, var(--white));
+  --mui-smart-card-inverted-start: color-mix(in oklab, var(--grey) 56%, var(--black));
+  --mui-media-tint: color-mix(in oklab, var(--grey) 10.6%, var(--white));
+  --mui-media-shade: color-mix(in oklab, var(--grey) 34.2%, var(--black));
 
-  /* Categorical Colors */
-  --categorical-purple-200: oklch(69.998% 0.12881 306.598);
-  --categorical-purple-800: oklch(39.825% 0.15525 302.768);
-  --categorical-violet-200: oklch(68.7% 0.11278 294.579);
-  --categorical-violet-800: oklch(37.751% 0.1414 289.195);
-  --categorical-pink-200: oklch(75% 0.12171 349.037);
-  --categorical-pink-800: oklch(49.567% 0.17587 355.522);
-  --categorical-magenta-200: oklch(73.607% 0.1553 324.203);
-  --categorical-magenta-800: oklch(46.026% 0.18151 324.267);
-  --categorical-red-200: oklch(69.219% 0.13185 21.008);
-  --categorical-red-800: oklch(43.588% 0.15193 26.224);
-  --categorical-orange-200: oklch(78.978% 0.10803 55.747);
-  --categorical-orange-800: oklch(51.737% 0.12922 49.443);
-  --categorical-amber-200: oklch(88.238% 0.11573 91.663);
-  --categorical-amber-800: oklch(65.465% 0.13065 86.837);
-  --categorical-yellow-200: oklch(92.328% 0.116 104.198);
-  --categorical-yellow-800: oklch(72.736% 0.14925 103.38);
-  --categorical-lime-200: oklch(84.773% 0.11998 130.068);
-  --categorical-lime-800: oklch(57.802% 0.13829 132.375);
-  --categorical-green-200: oklch(82.146% 0.10519 154.481);
-  --categorical-green-800: oklch(55.196% 0.1248 150.768);
-  --categorical-teal-200: oklch(83.949% 0.08537 182.617);
-  --categorical-teal-800: oklch(57.358% 0.092 179.632);
-  --categorical-cyan-200: oklch(81.649% 0.07802 211.528);
-  --categorical-cyan-800: oklch(54.656% 0.08505 214.39);
-  --categorical-blue-200: oklch(74.949% 0.09578 248.783);
-  --categorical-blue-800: oklch(45.925% 0.11981 252.499);
-  --categorical-indigo-200: oklch(69.039% 0.10593 274.775);
-  --categorical-indigo-800: oklch(38.197% 0.13614 269.807);
-
-  /* Avatar colour aliases */
-  --avatar-purple-200: var(--categorical-purple-200);
-  --avatar-purple-800: var(--categorical-purple-800);
-  --avatar-violet-200: var(--categorical-violet-200);
-  --avatar-violet-800: var(--categorical-violet-800);
-  --avatar-pink-200: var(--categorical-pink-200);
-  --avatar-pink-800: var(--categorical-pink-800);
-  --avatar-magenta-200: var(--categorical-magenta-200);
-  --avatar-magenta-800: var(--categorical-magenta-800);
-  --avatar-red-200: var(--categorical-red-200);
-  --avatar-red-800: var(--categorical-red-800);
-  --avatar-orange-200: var(--categorical-orange-200);
-  --avatar-orange-800: var(--categorical-orange-800);
-  --avatar-amber-200: var(--categorical-amber-200);
-  --avatar-amber-800: var(--categorical-amber-800);
-  --avatar-yellow-200: var(--categorical-yellow-200);
-  --avatar-yellow-800: var(--categorical-yellow-800);
-  --avatar-lime-200: var(--categorical-lime-200);
-  --avatar-lime-800: var(--categorical-lime-800);
-  --avatar-green-200: var(--categorical-green-200);
-  --avatar-green-800: var(--categorical-green-800);
-  --avatar-teal-200: var(--categorical-teal-200);
-  --avatar-teal-800: var(--categorical-teal-800);
-  --avatar-cyan-200: var(--categorical-cyan-200);
-  --avatar-cyan-800: var(--categorical-cyan-800);
-  --avatar-blue-200: var(--categorical-blue-200);
-  --avatar-blue-800: var(--categorical-blue-800);
-  --avatar-indigo-200: var(--categorical-indigo-200);
-  --avatar-indigo-800: var(--categorical-indigo-800);
+  /* Each hue has two independently tuned tones. Both are available in either mode.
+     Use the unsuffixed alias for the theme choice, or tune a specific tone by strength. */
+  --categorical-purple-light: oklch(69.998% 0.12881 306.598);
+  --categorical-purple-dark: oklch(39.825% 0.15525 302.768);
+  --categorical-violet-light: oklch(68.7% 0.11278 294.579);
+  --categorical-violet-dark: oklch(37.751% 0.1414 289.195);
+  --categorical-pink-light: oklch(75% 0.12171 349.037);
+  --categorical-pink-dark: oklch(49.567% 0.17587 355.522);
+  --categorical-magenta-light: oklch(73.607% 0.1553 324.203);
+  --categorical-magenta-dark: oklch(46.026% 0.18151 324.267);
+  --categorical-red-light: oklch(69.219% 0.13185 21.008);
+  --categorical-red-dark: oklch(43.588% 0.15193 26.224);
+  --categorical-orange-light: oklch(78.978% 0.10803 55.747);
+  --categorical-orange-dark: oklch(51.737% 0.12922 49.443);
+  --categorical-amber-light: oklch(88.238% 0.11573 91.663);
+  --categorical-amber-dark: oklch(65.465% 0.13065 86.837);
+  --categorical-yellow-light: oklch(92.328% 0.116 104.198);
+  --categorical-yellow-dark: oklch(72.736% 0.14925 103.38);
+  --categorical-lime-light: oklch(84.773% 0.11998 130.068);
+  --categorical-lime-dark: oklch(57.802% 0.13829 132.375);
+  --categorical-green-light: oklch(82.146% 0.10519 154.481);
+  --categorical-green-dark: oklch(55.196% 0.1248 150.768);
+  --categorical-teal-light: oklch(83.949% 0.08537 182.617);
+  --categorical-teal-dark: oklch(57.358% 0.092 179.632);
+  --categorical-cyan-light: oklch(81.649% 0.07802 211.528);
+  --categorical-cyan-dark: oklch(54.656% 0.08505 214.39);
+  --categorical-blue-light: oklch(74.949% 0.09578 248.783);
+  --categorical-blue-dark: oklch(45.925% 0.11981 252.499);
+  --categorical-indigo-light: oklch(69.039% 0.10593 274.775);
+  --categorical-indigo-dark: oklch(38.197% 0.13614 269.807);
 
   /* Slide Frame - Foundation */
   --slide-frame-padding-small: var(--space-300);
@@ -143,20 +118,20 @@ html[data-theme="light"] {
   --surface-lift-color: rgb(0 0 0 / 14%);
   --surface-inset-color: rgb(0 0 0 / 12%);
   /* Categorical */
-  --categorical-purple: var(--categorical-purple-200);
-  --categorical-violet: var(--categorical-violet-200);
-  --categorical-pink: var(--categorical-pink-200);
-  --categorical-magenta: var(--categorical-magenta-200);
-  --categorical-red: var(--categorical-red-200);
-  --categorical-orange: var(--categorical-orange-200);
-  --categorical-amber: var(--categorical-amber-200);
-  --categorical-yellow: var(--categorical-yellow-200);
-  --categorical-lime: var(--categorical-lime-200);
-  --categorical-green: var(--categorical-green-200);
-  --categorical-teal: var(--categorical-teal-200);
-  --categorical-cyan: var(--categorical-cyan-200);
-  --categorical-blue: var(--categorical-blue-200);
-  --categorical-indigo: var(--categorical-indigo-200);
+  --categorical-purple: var(--categorical-purple-light);
+  --categorical-violet: var(--categorical-violet-light);
+  --categorical-pink: var(--categorical-pink-light);
+  --categorical-magenta: var(--categorical-magenta-light);
+  --categorical-red: var(--categorical-red-light);
+  --categorical-orange: var(--categorical-orange-light);
+  --categorical-amber: var(--categorical-amber-light);
+  --categorical-yellow: var(--categorical-yellow-light);
+  --categorical-lime: var(--categorical-lime-light);
+  --categorical-green: var(--categorical-green-light);
+  --categorical-teal: var(--categorical-teal-light);
+  --categorical-cyan: var(--categorical-cyan-light);
+  --categorical-blue: var(--categorical-blue-light);
+  --categorical-indigo: var(--categorical-indigo-light);
 
   /* Form */
   --form-default-text-color: color-mix(in oklab, var(--grey) 56%, var(--black));
@@ -206,9 +181,9 @@ html[data-theme="light"] {
   --action-secondary-border-color-hover: color-mix(in oklab, var(--grey) 41.4%, var(--white));
   --action-secondary-border-color-focus: color-mix(in oklab, var(--grey) 41.4%, var(--white));
   --action-secondary-border-color-disabled: color-mix(in oklab, var(--grey) 70.2%, var(--white));
-  --action-secondary-background: var(--white-opacity-0);
-  --action-secondary-background-hover: var(--black-opacity-5);
-  --action-secondary-background-focus: var(--black-opacity-5);
+  --action-secondary-background: color-mix(in oklab, var(--white) 0%, transparent);
+  --action-secondary-background-hover: color-mix(in oklab, var(--black) 5%, transparent);
+  --action-secondary-background-focus: color-mix(in oklab, var(--black) 5%, transparent);
   --action-secondary-background-disabled: color-mix(in oklab, var(--grey) 21%, var(--white));
   --action-secondary-text-color: color-mix(in oklab, var(--grey) 56%, var(--black));
   --action-secondary-text-color-hover: color-mix(in oklab, var(--grey) 45.4%, var(--black));
@@ -216,9 +191,9 @@ html[data-theme="light"] {
   --action-secondary-text-color-disabled: color-mix(in oklab, var(--grey) 70.2%, var(--white));
 
   /* Action - Tertiary (Button & Link) */
-  --action-tertiary-background: var(--white-opacity-0);
-  --action-tertiary-background-hover: var(--black-opacity-5);
-  --action-tertiary-background-focus: var(--black-opacity-5);
+  --action-tertiary-background: color-mix(in oklab, var(--white) 0%, transparent);
+  --action-tertiary-background-hover: color-mix(in oklab, var(--black) 5%, transparent);
+  --action-tertiary-background-focus: color-mix(in oklab, var(--black) 5%, transparent);
   --action-tertiary-background-disabled: color-mix(in oklab, var(--grey) 10.6%, var(--white));
   --action-tertiary-text-color: color-mix(in oklab, var(--grey) 56%, var(--black));
   --action-tertiary-text-color-hover: color-mix(in oklab, var(--grey) 45.4%, var(--black));
@@ -262,7 +237,7 @@ html[data-theme="light"] {
   --prompt-hover-border-pulse-speed: var(--speed-500);
   --prompt-hover-sweep-speed: var(--speed-500);
   --prompt-placeholder-color: var(--form-default-placeholder-color);
-  --preview-chip-background: var(--white-opacity-10);
+  --preview-chip-background: color-mix(in oklab, var(--white) 10%, transparent);
   --preview-chip-accent-mix-100: 10%;
   --preview-chip-accent-mix-200: 8%;
   --preview-chip-accent-mix-300: 6%;
@@ -270,37 +245,37 @@ html[data-theme="light"] {
   --preview-chip-accent-mix-500: 4%;
   --preview-chip-dismiss-secondary-background: color-mix(in oklab, var(--grey) 10.6%, var(--white));
   --preview-chip-dismiss-secondary-background-hover: color-mix(in oklab, var(--grey) 21%, var(--white));
-  --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--black-opacity-20);
-  --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--black-opacity-30);
-  --preview-chip-top-shade-start: var(--white-opacity-20);
+  --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) color-mix(in oklab, var(--black) 20%, transparent);
+  --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) color-mix(in oklab, var(--black) 30%, transparent);
+  --preview-chip-top-shade-start: color-mix(in oklab, var(--white) 20%, transparent);
   --prompt-border-color-focus: var(--blue);
   --prompt-hover-glow-color: var(--mui-brand-400);
   --prompt-focus-ring-color: var(--mui-brand-400);
   --prompt-focus-glow-color: var(--mui-brand-400);
   --prompt-spectrum-start: var(--mui-brand-400);
   --prompt-spectrum-end: var(--blue);
-  --prompt-surface-filter: drop-shadow(0 var(--stroke-size-100) 0 var(--black-opacity-5));
+  --prompt-surface-filter: drop-shadow(0 var(--stroke-size-100) 0 color-mix(in oklab, var(--black) 5%, transparent));
 
   /* Media Player */
   --media-player-seek-color: color-mix(in oklab, var(--grey) 34.2%, var(--black));
   --media-player-seek-time-background: var(--surface-elevated-100);
   --media-player-seek-time-border-color: var(--border-color);
-  --media-player-range-track-color: var(--black-opacity-20);
-  --media-player-range-preview-color: var(--black-opacity-40);
-  --media-player-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 var(--black-opacity-30);
+  --media-player-range-track-color: color-mix(in oklab, var(--black) 20%, transparent);
+  --media-player-range-preview-color: color-mix(in oklab, var(--black) 40%, transparent);
+  --media-player-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 color-mix(in oklab, var(--black) 30%, transparent);
   --media-player-audio-controls-peek-background: color-mix(in oklab, var(--grey) 56%, var(--black));
-  --media-player-audio-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 var(--white-opacity-30);
+  --media-player-audio-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 color-mix(in oklab, var(--white) 30%, transparent);
   --media-player-meta-text-shadow: none;
-  --media-player-dark-overlay-controls-background: var(--black-opacity-80);
-  --media-player-waveform-color: var(--black-opacity-50);
-  --media-player-waveform-mirror-color: var(--black-opacity-30);
+  --media-player-dark-overlay-controls-background: color-mix(in oklab, var(--black) 80%, transparent);
+  --media-player-waveform-color: color-mix(in oklab, var(--black) 50%, transparent);
+  --media-player-waveform-mirror-color: color-mix(in oklab, var(--black) 30%, transparent);
   --media-player-waveform-active-color: var(--media-player-range-color);
-  --media-player-waveform-active-mirror-color: var(--black-opacity-40);
-  --media-player-waveform-current-color: var(--black-opacity-80);
-  --media-player-waveform-current-mirror-color: var(--black-opacity-40);
+  --media-player-waveform-active-mirror-color: color-mix(in oklab, var(--black) 40%, transparent);
+  --media-player-waveform-current-color: color-mix(in oklab, var(--black) 80%, transparent);
+  --media-player-waveform-current-mirror-color: color-mix(in oklab, var(--black) 40%, transparent);
 
   /* Skeleton */
-  --skeleton-highlight: var(--white-opacity-70);
+  --skeleton-highlight: color-mix(in oklab, var(--white) 70%, transparent);
 
   /* Shadow */
   --shadow-color-thin: color-mix(in oklab, var(--grey) 41.4%, var(--white));
@@ -309,7 +284,7 @@ html[data-theme="light"] {
 
   /* Stroke */
   --outline-color: var(--blue);
-  --border-color: var(--black-opacity-20);
+  --border-color: color-mix(in oklab, var(--black) 20%, transparent);
 
   /* Text */
   --text-color: color-mix(in oklab, var(--grey) 56%, var(--black));
@@ -330,8 +305,8 @@ html[data-theme="light"] {
   --icon-color-default: var(--black);
   --icon-color-inverted: var(--white);
   --file-icon-filter: brightness(0.8) contrast(1);
-  --illustration-shadow-color-default: var(--black-opacity-20);
-  --illustration-shadow-color-inverted: var(--white-opacity-20);
+  --illustration-shadow-color-default: color-mix(in oklab, var(--black) 20%, transparent);
+  --illustration-shadow-color-inverted: color-mix(in oklab, var(--white) 20%, transparent);
 
   /* Badge */
   --badge-background-neutral: color-mix(in oklab, var(--grey) 21%, var(--white));
@@ -339,20 +314,20 @@ html[data-theme="light"] {
   --badge-background-warning: color-mix(in srgb, color-mix(in oklab, var(--orange) 45.4%, var(--white)) 100%, white 30%);
   --badge-background-attention: color-mix(in srgb, color-mix(in oklab, var(--red) 47.4%, var(--white)) 100%, white 30%);
   --badge-background-grey: color-mix(in oklab, var(--grey) 21%, var(--white));
-  --badge-background-purple: color-mix(in srgb, var(--categorical-purple-200) 100%, white 60%);
-  --badge-background-violet: color-mix(in srgb, var(--categorical-violet-200) 100%, white 60%);
-  --badge-background-pink: color-mix(in srgb, var(--categorical-pink-200) 100%, white 20%);
-  --badge-background-magenta: color-mix(in srgb, var(--categorical-magenta-200) 100%, white 20%);
-  --badge-background-red: color-mix(in srgb, var(--categorical-red-200) 100%, white 40%);
-  --badge-background-orange: color-mix(in srgb, var(--categorical-orange-200) 100%, white 20%);
-  --badge-background-amber: color-mix(in srgb, var(--categorical-amber-200) 92%, white 0%);
-  --badge-background-yellow: color-mix(in srgb, var(--categorical-yellow-200) 88%, white 0%);
-  --badge-background-lime: color-mix(in srgb, var(--categorical-lime-200) 100%, black 0%);
-  --badge-background-green: color-mix(in srgb, var(--categorical-green-200) 100%, black 0%);
-  --badge-background-teal: color-mix(in srgb, var(--categorical-teal-200) 100%, black 0%);
-  --badge-background-cyan: color-mix(in srgb, var(--categorical-cyan-200) 100%, black 0%);
-  --badge-background-blue: color-mix(in srgb, var(--categorical-blue-200) 100%, white 40%);
-  --badge-background-indigo: color-mix(in srgb, var(--categorical-indigo-200) 100%, white 40%);
+  --badge-background-purple: color-mix(in srgb, var(--categorical-purple-light) 100%, white 60%);
+  --badge-background-violet: color-mix(in srgb, var(--categorical-violet-light) 100%, white 60%);
+  --badge-background-pink: color-mix(in srgb, var(--categorical-pink-light) 100%, white 20%);
+  --badge-background-magenta: color-mix(in srgb, var(--categorical-magenta-light) 100%, white 20%);
+  --badge-background-red: color-mix(in srgb, var(--categorical-red-light) 100%, white 40%);
+  --badge-background-orange: color-mix(in srgb, var(--categorical-orange-light) 100%, white 20%);
+  --badge-background-amber: color-mix(in srgb, var(--categorical-amber-light) 92%, white 0%);
+  --badge-background-yellow: color-mix(in srgb, var(--categorical-yellow-light) 88%, white 0%);
+  --badge-background-lime: color-mix(in srgb, var(--categorical-lime-light) 100%, black 0%);
+  --badge-background-green: color-mix(in srgb, var(--categorical-green-light) 100%, black 0%);
+  --badge-background-teal: color-mix(in srgb, var(--categorical-teal-light) 100%, black 0%);
+  --badge-background-cyan: color-mix(in srgb, var(--categorical-cyan-light) 100%, black 0%);
+  --badge-background-blue: color-mix(in srgb, var(--categorical-blue-light) 100%, white 40%);
+  --badge-background-indigo: color-mix(in srgb, var(--categorical-indigo-light) 100%, white 40%);
   --badge-text-color-overlay: var(--white);
 
   /* Heading */
@@ -366,6 +341,7 @@ html[data-theme="light"] {
 
   /* Input */
   --input-background: var(--white);
+  --chip-input-background: color-mix(in oklab, var(--grey) 41.4%, var(--white));
   --input-background-disabled: color-mix(in oklab, var(--grey) 10.6%, var(--white));
 
   /* Checkbox */
@@ -391,7 +367,7 @@ html[data-theme="light"] {
   --tab-text-color: color-mix(in oklab, var(--grey) 56%, var(--black));
   --tab-icon-active: var(--black);
   --tab-text-color-active: var(--black);
-  --tab-shadow-active-color: var(--black-opacity-5);
+  --tab-shadow-active-color: color-mix(in oklab, var(--black) 5%, transparent);
   --tab-dot-color: color-mix(in oklab, var(--grey) 41.4%, var(--white));
   --tab-dot-color-active: color-mix(in oklab, var(--grey) 56%, var(--black));
 
@@ -417,48 +393,48 @@ html[data-theme="light"] {
   --status-grey-background: color-mix(in srgb, color-mix(in oklab, var(--grey) 21%, var(--white)) 72%, white 28%);
   --status-grey-border-color: color-mix(in oklab, var(--grey) 70.2%, var(--white));
   --status-grey-text-color: color-mix(in srgb, color-mix(in oklab, var(--grey) 45.4%, var(--black)) 72%, black 28%);
-  --status-purple-background: color-mix(in srgb, var(--categorical-purple-200) 60%, white 95%);
-  --status-purple-border-color: color-mix(in srgb, var(--categorical-purple-200) 78%, black 12%);
-  --status-purple-text-color: color-mix(in srgb, var(--categorical-purple-800) 72%, black 28%);
-  --status-violet-background: color-mix(in srgb, var(--categorical-violet-200) 60%, white 95%);
-  --status-violet-border-color: color-mix(in srgb, var(--categorical-violet-200) 78%, black 12%);
-  --status-violet-text-color: color-mix(in srgb, var(--categorical-violet-800) 72%, black 28%);
-  --status-pink-background: color-mix(in srgb, var(--categorical-pink-200) 60%, white 95%);
-  --status-pink-border-color: color-mix(in srgb, var(--categorical-pink-200) 78%, black 12%);
-  --status-pink-text-color: color-mix(in srgb, var(--categorical-pink-800) 72%, black 28%);
-  --status-magenta-background: color-mix(in srgb, var(--categorical-magenta-200) 60%, white 95%);
-  --status-magenta-border-color: color-mix(in srgb, var(--categorical-magenta-200) 78%, black 12%);
-  --status-magenta-text-color: color-mix(in srgb, var(--categorical-magenta-800) 72%, black 28%);
-  --status-red-background: color-mix(in srgb, var(--categorical-red-200) 60%, white 95%);
-  --status-red-border-color: color-mix(in srgb, var(--categorical-red-200) 78%, black 12%);
-  --status-red-text-color: color-mix(in srgb, var(--categorical-red-800) 72%, black 28%);
-  --status-orange-background: color-mix(in srgb, var(--categorical-orange-200) 60%, white 95%);
-  --status-orange-border-color: color-mix(in srgb, var(--categorical-orange-200) 78%, black 12%);
-  --status-orange-text-color: color-mix(in srgb, var(--categorical-orange-800) 72%, black 28%);
-  --status-amber-background: color-mix(in srgb, var(--categorical-amber-200) 60%, white 95%);
-  --status-amber-border-color: color-mix(in srgb, var(--categorical-amber-200) 78%, black 24%);
-  --status-amber-text-color: color-mix(in srgb, var(--categorical-amber-800) 72%, black 28%);
-  --status-yellow-background: color-mix(in srgb, var(--categorical-yellow-200) 60%, white 95%);
-  --status-yellow-border-color: color-mix(in srgb, var(--categorical-yellow-200) 84%, black 33%);
-  --status-yellow-text-color: color-mix(in srgb, var(--categorical-yellow-800) 62%, black 38%);
-  --status-lime-background: color-mix(in srgb, var(--categorical-lime-200) 60%, white 95%);
-  --status-lime-border-color: color-mix(in srgb, var(--categorical-lime-200) 78%, black 22%);
-  --status-lime-text-color: color-mix(in srgb, var(--categorical-lime-800) 72%, black 28%);
-  --status-green-background: color-mix(in srgb, var(--categorical-green-200) 60%, white 95%);
-  --status-green-border-color: color-mix(in srgb, var(--categorical-green-200) 78%, black 24%);
-  --status-green-text-color: color-mix(in srgb, var(--categorical-green-800) 72%, black 28%);
-  --status-teal-background: color-mix(in srgb, var(--categorical-teal-200) 60%, white 95%);
-  --status-teal-border-color: color-mix(in srgb, var(--categorical-teal-200) 78%, black 20%);
-  --status-teal-text-color: color-mix(in srgb, var(--categorical-teal-800) 72%, black 28%);
-  --status-cyan-background: color-mix(in srgb, var(--categorical-cyan-200) 60%, white 95%);
-  --status-cyan-border-color: color-mix(in srgb, var(--categorical-cyan-200) 78%, black 18%);
-  --status-cyan-text-color: color-mix(in srgb, var(--categorical-cyan-800) 72%, black 28%);
-  --status-blue-background: color-mix(in srgb, var(--categorical-blue-200) 60%, white 95%);
-  --status-blue-border-color: color-mix(in srgb, var(--categorical-blue-200) 78%, black 12%);
-  --status-blue-text-color: color-mix(in srgb, var(--categorical-blue-800) 72%, black 28%);
-  --status-indigo-background: color-mix(in srgb, var(--categorical-indigo-200) 60%, white 95%);
-  --status-indigo-border-color: color-mix(in srgb, var(--categorical-indigo-200) 78%, black 12%);
-  --status-indigo-text-color: color-mix(in srgb, var(--categorical-indigo-800) 72%, black 28%);
+  --status-purple-background: color-mix(in srgb, var(--categorical-purple-light) 60%, white 95%);
+  --status-purple-border-color: color-mix(in srgb, var(--categorical-purple-light) 78%, black 12%);
+  --status-purple-text-color: color-mix(in srgb, var(--categorical-purple-dark) 72%, black 28%);
+  --status-violet-background: color-mix(in srgb, var(--categorical-violet-light) 60%, white 95%);
+  --status-violet-border-color: color-mix(in srgb, var(--categorical-violet-light) 78%, black 12%);
+  --status-violet-text-color: color-mix(in srgb, var(--categorical-violet-dark) 72%, black 28%);
+  --status-pink-background: color-mix(in srgb, var(--categorical-pink-light) 60%, white 95%);
+  --status-pink-border-color: color-mix(in srgb, var(--categorical-pink-light) 78%, black 12%);
+  --status-pink-text-color: color-mix(in srgb, var(--categorical-pink-dark) 72%, black 28%);
+  --status-magenta-background: color-mix(in srgb, var(--categorical-magenta-light) 60%, white 95%);
+  --status-magenta-border-color: color-mix(in srgb, var(--categorical-magenta-light) 78%, black 12%);
+  --status-magenta-text-color: color-mix(in srgb, var(--categorical-magenta-dark) 72%, black 28%);
+  --status-red-background: color-mix(in srgb, var(--categorical-red-light) 60%, white 95%);
+  --status-red-border-color: color-mix(in srgb, var(--categorical-red-light) 78%, black 12%);
+  --status-red-text-color: color-mix(in srgb, var(--categorical-red-dark) 72%, black 28%);
+  --status-orange-background: color-mix(in srgb, var(--categorical-orange-light) 60%, white 95%);
+  --status-orange-border-color: color-mix(in srgb, var(--categorical-orange-light) 78%, black 12%);
+  --status-orange-text-color: color-mix(in srgb, var(--categorical-orange-dark) 72%, black 28%);
+  --status-amber-background: color-mix(in srgb, var(--categorical-amber-light) 60%, white 95%);
+  --status-amber-border-color: color-mix(in srgb, var(--categorical-amber-light) 78%, black 24%);
+  --status-amber-text-color: color-mix(in srgb, var(--categorical-amber-dark) 72%, black 28%);
+  --status-yellow-background: color-mix(in srgb, var(--categorical-yellow-light) 60%, white 95%);
+  --status-yellow-border-color: color-mix(in srgb, var(--categorical-yellow-light) 84%, black 33%);
+  --status-yellow-text-color: color-mix(in srgb, var(--categorical-yellow-dark) 62%, black 38%);
+  --status-lime-background: color-mix(in srgb, var(--categorical-lime-light) 60%, white 95%);
+  --status-lime-border-color: color-mix(in srgb, var(--categorical-lime-light) 78%, black 22%);
+  --status-lime-text-color: color-mix(in srgb, var(--categorical-lime-dark) 72%, black 28%);
+  --status-green-background: color-mix(in srgb, var(--categorical-green-light) 60%, white 95%);
+  --status-green-border-color: color-mix(in srgb, var(--categorical-green-light) 78%, black 24%);
+  --status-green-text-color: color-mix(in srgb, var(--categorical-green-dark) 72%, black 28%);
+  --status-teal-background: color-mix(in srgb, var(--categorical-teal-light) 60%, white 95%);
+  --status-teal-border-color: color-mix(in srgb, var(--categorical-teal-light) 78%, black 20%);
+  --status-teal-text-color: color-mix(in srgb, var(--categorical-teal-dark) 72%, black 28%);
+  --status-cyan-background: color-mix(in srgb, var(--categorical-cyan-light) 60%, white 95%);
+  --status-cyan-border-color: color-mix(in srgb, var(--categorical-cyan-light) 78%, black 18%);
+  --status-cyan-text-color: color-mix(in srgb, var(--categorical-cyan-dark) 72%, black 28%);
+  --status-blue-background: color-mix(in srgb, var(--categorical-blue-light) 60%, white 95%);
+  --status-blue-border-color: color-mix(in srgb, var(--categorical-blue-light) 78%, black 12%);
+  --status-blue-text-color: color-mix(in srgb, var(--categorical-blue-dark) 72%, black 28%);
+  --status-indigo-background: color-mix(in srgb, var(--categorical-indigo-light) 60%, white 95%);
+  --status-indigo-border-color: color-mix(in srgb, var(--categorical-indigo-light) 78%, black 12%);
+  --status-indigo-text-color: color-mix(in srgb, var(--categorical-indigo-dark) 72%, black 28%);
 
   /* Chip */
   --chip-background-menu: var(--white);
@@ -473,15 +449,15 @@ html[data-theme="light"] {
   --chip-border-color-active: color-mix(in oklab, var(--grey) 45.4%, var(--black));
   --chip-text-color-active: color-mix(in oklab, var(--grey) 45.4%, var(--black));
   --chip-icon-fill: var(--black);
-  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-5));
+  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) color-mix(in oklab, var(--black) 5%, transparent));
   --chip-dismiss-action-background: color-mix(in oklab, var(--grey) 16%, var(--white));
-  --chip-dismiss-action-background-hover: var(--black-opacity-0);
+  --chip-dismiss-action-background-hover: color-mix(in oklab, var(--black) 0%, transparent);
   --chip-dismiss-action-background-disabled: color-mix(in oklab, var(--grey) 21%, var(--white));
 
   /* Dropdown */
   --menu-background: color-mix(in oklab, var(--grey) 10.6%, var(--white));
-  --menu-border-color: var(--black-opacity-20);
-  --menu-shadow-color: var(--black-opacity-10);
+  --menu-border-color: color-mix(in oklab, var(--black) 20%, transparent);
+  --menu-shadow-color: color-mix(in oklab, var(--black) 10%, transparent);
   --menu-section-header: color-mix(in oklab, var(--grey) 81.4%, var(--black));
   --dropdown-button-background-hover: var(--white);
 
@@ -491,19 +467,25 @@ html[data-theme="light"] {
 
   /* Progress */
   --progress-bar-background: color-mix(in oklab, var(--blue) 91.8%, var(--black));
+  --progress-bar-background-positive: color-mix(in oklab, var(--green) 90%, var(--black));
+  --progress-bar-background-warning: color-mix(in oklab, var(--orange) 89.8%, var(--black));
+  --progress-bar-background-attention: color-mix(in oklab, var(--red) 83.8%, var(--black));
   --progress-track-background: color-mix(in oklab, var(--grey) 21%, var(--white));
   --progress-loading-bar-100: color-mix(in oklab, var(--grey) 21%, var(--white));
   --progress-loading-bar-200: color-mix(in oklab, var(--grey) 41.4%, var(--white));
 
   /* Range Input */
   --range-input-thumb-color: var(--black);
+  --range-input-accent-color: color-mix(in oklab, var(--grey) 34.2%, var(--black));
+  --range-input-bubble-background: var(--surface-elevated-100);
+  --range-input-bubble-border-color: var(--border-color);
 
   /* Financial Chart */
   --financial-chart-border-color: var(--border-color);
   --financial-chart-text-color: var(--text-color);
   --financial-chart-text-color-secondary: var(--text-color-secondary);
-  --financial-chart-grid-color: var(--black-opacity-10);
-  --financial-chart-crosshair-color: var(--black-opacity-50);
+  --financial-chart-grid-color: color-mix(in oklab, var(--black) 10%, transparent);
+  --financial-chart-crosshair-color: color-mix(in oklab, var(--black) 50%, transparent);
   --financial-chart-positive-color: color-mix(in oklab, var(--green) 90%, var(--black));
   --financial-chart-negative-color: color-mix(in oklab, var(--red) 83.8%, var(--black));
   --financial-chart-series-color: color-mix(in oklab, var(--grey) 81.4%, var(--black));
@@ -516,8 +498,8 @@ html[data-theme="light"] {
   --financial-chart-volume-positive-color: color-mix(in oklab, color-mix(in oklab, var(--green) 90%, var(--black)) 45%, transparent);
   --financial-chart-volume-negative-color: color-mix(in oklab, color-mix(in oklab, var(--red) 83.8%, var(--black)) 45%, transparent);
   --financial-chart-action-background-hover: var(--action-tertiary-background-hover);
-  --financial-chart-action-background-active: var(--action-primary-background);
-  --financial-chart-action-text-color-active: var(--action-primary-text-color);
+  --financial-chart-action-background-active: color-mix(in oklab, var(--grey) 56%, var(--black));
+  --financial-chart-action-text-color-active: var(--white);
 
   /* Market Sparkline */
   --market-sparkline-text-color: var(--text-color-secondary);
@@ -534,8 +516,8 @@ html[data-theme="light"] {
   /* Financial Bar Chart */
   --financial-bar-chart-text-color: var(--text-color-secondary);
   --financial-bar-chart-border-color: var(--border-color);
-  --financial-bar-chart-grid-color: var(--black-opacity-10);
-  --financial-bar-chart-crosshair-color: var(--black-opacity-50);
+  --financial-bar-chart-grid-color: color-mix(in oklab, var(--black) 10%, transparent);
+  --financial-bar-chart-crosshair-color: color-mix(in oklab, var(--black) 50%, transparent);
   --financial-bar-chart-neutral-color: color-mix(in oklab, var(--grey) 81.4%, var(--black));
   --financial-bar-chart-positive-color: color-mix(in oklab, var(--green) 90%, var(--black));
   --financial-bar-chart-negative-color: color-mix(in oklab, var(--red) 83.8%, var(--black));
@@ -544,15 +526,16 @@ html[data-theme="light"] {
   /* Comparison Chart */
   --comparison-chart-text-color: var(--text-color-secondary);
   --comparison-chart-border-color: var(--border-color);
-  --comparison-chart-grid-color: var(--black-opacity-10);
-  --comparison-chart-crosshair-color: var(--black-opacity-50);
+  --comparison-chart-grid-color: color-mix(in oklab, var(--black) 10%, transparent);
+  --comparison-chart-crosshair-color: color-mix(in oklab, var(--black) 50%, transparent);
   --comparison-chart-reference-color: var(--border-color);
-  --comparison-chart-series-1: var(--badge-background-blue);
-  --comparison-chart-series-2: var(--badge-background-green);
-  --comparison-chart-series-3: var(--badge-background-magenta);
-  --comparison-chart-series-4: var(--badge-background-orange);
-  --comparison-chart-series-5: var(--badge-background-cyan);
-  --comparison-chart-series-6: var(--badge-background-purple);
+  /* Preserve the light series’ sRGB blends independently of badge colours. */
+  --comparison-chart-series-1: color-mix(in srgb, var(--categorical-blue-light) 100%, white 40%);
+  --comparison-chart-series-2: var(--categorical-green-light);
+  --comparison-chart-series-3: color-mix(in srgb, var(--categorical-magenta-light) 100%, white 20%);
+  --comparison-chart-series-4: color-mix(in srgb, var(--categorical-orange-light) 100%, white 20%);
+  --comparison-chart-series-5: var(--categorical-cyan-light);
+  --comparison-chart-series-6: color-mix(in srgb, var(--categorical-purple-light) 100%, white 60%);
 
   /* Stepper */
   --stepper-color: color-mix(in oklab, var(--grey) 71.8%, var(--black));
@@ -574,20 +557,20 @@ html[data-theme="dark"] {
   --surface-lift-color: rgb(0 0 0 / 32%);
   --surface-inset-color: rgb(0 0 0 / 42%);
   /* Categorical */
-  --categorical-purple: var(--categorical-purple-800);
-  --categorical-violet: var(--categorical-violet-800);
-  --categorical-pink: var(--categorical-pink-800);
-  --categorical-magenta: var(--categorical-magenta-800);
-  --categorical-red: var(--categorical-red-800);
-  --categorical-orange: var(--categorical-orange-800);
-  --categorical-amber: var(--categorical-amber-800);
-  --categorical-yellow: var(--categorical-yellow-800);
-  --categorical-lime: var(--categorical-lime-800);
-  --categorical-green: var(--categorical-green-800);
-  --categorical-teal: var(--categorical-teal-800);
-  --categorical-cyan: var(--categorical-cyan-800);
-  --categorical-blue: var(--categorical-blue-800);
-  --categorical-indigo: var(--categorical-indigo-800);
+  --categorical-purple: var(--categorical-purple-dark);
+  --categorical-violet: var(--categorical-violet-dark);
+  --categorical-pink: var(--categorical-pink-dark);
+  --categorical-magenta: var(--categorical-magenta-dark);
+  --categorical-red: var(--categorical-red-dark);
+  --categorical-orange: var(--categorical-orange-dark);
+  --categorical-amber: var(--categorical-amber-dark);
+  --categorical-yellow: var(--categorical-yellow-dark);
+  --categorical-lime: var(--categorical-lime-dark);
+  --categorical-green: var(--categorical-green-dark);
+  --categorical-teal: var(--categorical-teal-dark);
+  --categorical-cyan: var(--categorical-cyan-dark);
+  --categorical-blue: var(--categorical-blue-dark);
+  --categorical-indigo: var(--categorical-indigo-dark);
 
   /* Form */
   --form-default-text-color: color-mix(in oklab, var(--grey) 21%, var(--white));
@@ -637,9 +620,9 @@ html[data-theme="dark"] {
   --action-secondary-border-color-hover: color-mix(in oklab, var(--grey) 81.4%, var(--black));
   --action-secondary-border-color-focus: color-mix(in oklab, var(--grey) 81.4%, var(--black));
   --action-secondary-border-color-disabled: color-mix(in oklab, var(--grey) 81.4%, var(--black));
-  --action-secondary-background: var(--black-opacity-0);
-  --action-secondary-background-hover: var(--white-opacity-5);
-  --action-secondary-background-focus: var(--white-opacity-5);
+  --action-secondary-background: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-secondary-background-hover: color-mix(in oklab, var(--white) 5%, transparent);
+  --action-secondary-background-focus: color-mix(in oklab, var(--white) 5%, transparent);
   --action-secondary-background-disabled: color-mix(in oklab, var(--grey) 56%, var(--black));
   --action-secondary-text-color: color-mix(in oklab, var(--grey) 10.6%, var(--white));
   --action-secondary-text-color-hover: color-mix(in oklab, var(--grey) 10.6%, var(--white));
@@ -647,9 +630,9 @@ html[data-theme="dark"] {
   --action-secondary-text-color-disabled: color-mix(in oklab, var(--grey) 81.4%, var(--black));
 
   /* Action - Tertiary (Button & Link) */
-  --action-tertiary-background: var(--black-opacity-0);
-  --action-tertiary-background-hover: var(--white-opacity-5);
-  --action-tertiary-background-focus: var(--white-opacity-5);
+  --action-tertiary-background: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-tertiary-background-hover: color-mix(in oklab, var(--white) 5%, transparent);
+  --action-tertiary-background-focus: color-mix(in oklab, var(--white) 5%, transparent);
   --action-tertiary-background-disabled: color-mix(in oklab, var(--grey) 56%, var(--black));
   --action-tertiary-text-color: color-mix(in oklab, var(--grey) 10.6%, var(--white));
   --action-tertiary-text-color-hover: color-mix(in oklab, var(--grey) 10.6%, var(--white));
@@ -693,7 +676,7 @@ html[data-theme="dark"] {
   --prompt-hover-border-pulse-speed: var(--speed-500);
   --prompt-hover-sweep-speed: var(--speed-500);
   --prompt-placeholder-color: var(--form-default-placeholder-color);
-  --preview-chip-background: var(--black-opacity-10);
+  --preview-chip-background: color-mix(in oklab, var(--black) 10%, transparent);
   --preview-chip-accent-mix-100: 14%;
   --preview-chip-accent-mix-200: 10%;
   --preview-chip-accent-mix-300: 8%;
@@ -701,46 +684,46 @@ html[data-theme="dark"] {
   --preview-chip-accent-mix-500: 6%;
   --preview-chip-dismiss-secondary-background: var(--surface-recessed-100);
   --preview-chip-dismiss-secondary-background-hover: var(--surface-recessed-200);
-  --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--white-opacity-30);
-  --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--white-opacity-50);
-  --preview-chip-top-shade-start: var(--black-opacity-0);
+  --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) color-mix(in oklab, var(--white) 30%, transparent);
+  --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) color-mix(in oklab, var(--white) 50%, transparent);
+  --preview-chip-top-shade-start: color-mix(in oklab, var(--black) 0%, transparent);
   --prompt-border-color-focus: color-mix(in oklab, var(--blue) 66.6%, var(--white));
   --prompt-hover-glow-color: var(--mui-brand-300);
   --prompt-focus-ring-color: var(--mui-brand-300);
   --prompt-focus-glow-color: var(--mui-brand-300);
   --prompt-spectrum-start: var(--mui-brand-300);
   --prompt-spectrum-end: color-mix(in oklab, var(--blue) 66.6%, var(--white));
-  --prompt-surface-filter: drop-shadow(0 var(--stroke-size-100) 0 var(--black-opacity-10));
+  --prompt-surface-filter: drop-shadow(0 var(--stroke-size-100) 0 color-mix(in oklab, var(--black) 10%, transparent));
 
   /* Media Player */
   --media-player-seek-color: var(--white);
   --media-player-seek-time-background: var(--surface-recessed-100);
-  --media-player-seek-time-border-color: var(--white-opacity-20);
-  --media-player-range-track-color: var(--white-opacity-20);
-  --media-player-range-preview-color: var(--white-opacity-50);
-  --media-player-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 var(--white-opacity-30);
+  --media-player-seek-time-border-color: color-mix(in oklab, var(--white) 20%, transparent);
+  --media-player-range-track-color: color-mix(in oklab, var(--white) 20%, transparent);
+  --media-player-range-preview-color: color-mix(in oklab, var(--white) 50%, transparent);
+  --media-player-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 color-mix(in oklab, var(--white) 30%, transparent);
   --media-player-audio-controls-peek-background: var(--white);
-  --media-player-audio-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 var(--black-opacity-30);
-  --media-player-meta-text-shadow: 0 var(--stroke-size-100) var(--stroke-size-300) var(--black-opacity-30);
-  --media-player-dark-overlay-controls-background: var(--black-opacity-90);
-  --media-player-waveform-color: var(--white-opacity-50);
-  --media-player-waveform-mirror-color: var(--white-opacity-30);
+  --media-player-audio-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 color-mix(in oklab, var(--black) 30%, transparent);
+  --media-player-meta-text-shadow: 0 var(--stroke-size-100) var(--stroke-size-300) color-mix(in oklab, var(--black) 30%, transparent);
+  --media-player-dark-overlay-controls-background: color-mix(in oklab, var(--black) 90%, transparent);
+  --media-player-waveform-color: color-mix(in oklab, var(--white) 50%, transparent);
+  --media-player-waveform-mirror-color: color-mix(in oklab, var(--white) 30%, transparent);
   --media-player-waveform-active-color: var(--white);
-  --media-player-waveform-active-mirror-color: var(--white-opacity-60);
-  --media-player-waveform-current-color: var(--white-opacity-80);
-  --media-player-waveform-current-mirror-color: var(--white-opacity-40);
+  --media-player-waveform-active-mirror-color: color-mix(in oklab, var(--white) 60%, transparent);
+  --media-player-waveform-current-color: color-mix(in oklab, var(--white) 80%, transparent);
+  --media-player-waveform-current-mirror-color: color-mix(in oklab, var(--white) 40%, transparent);
 
   /* Skeleton */
-  --skeleton-highlight: var(--white-opacity-30);
+  --skeleton-highlight: color-mix(in oklab, var(--white) 30%, transparent);
 
   /* Shadow */
-  --shadow-color-thin: var(--black-opacity-20);
-  --shadow-color-medium: var(--black-opacity-20);
-  --shadow-color-thick: var(--black-opacity-30);
+  --shadow-color-thin: color-mix(in oklab, var(--black) 20%, transparent);
+  --shadow-color-medium: color-mix(in oklab, var(--black) 20%, transparent);
+  --shadow-color-thick: color-mix(in oklab, var(--black) 30%, transparent);
 
   /* Stroke */
   --outline-color: color-mix(in oklab, var(--blue) 66.6%, var(--white));
-  --border-color: var(--white-opacity-20);
+  --border-color: color-mix(in oklab, var(--white) 20%, transparent);
 
   /* Text */
   --text-color: color-mix(in oklab, var(--grey) 16%, var(--white));
@@ -761,8 +744,8 @@ html[data-theme="dark"] {
   --icon-color-default: var(--white);
   --icon-color-inverted: var(--black);
   --file-icon-filter: brightness(2) contrast(2);
-  --illustration-shadow-color-default: var(--black-opacity-30);
-  --illustration-shadow-color-inverted: var(--black-opacity-20);
+  --illustration-shadow-color-default: color-mix(in oklab, var(--black) 30%, transparent);
+  --illustration-shadow-color-inverted: color-mix(in oklab, var(--black) 20%, transparent);
 
   /* Badge */
   --badge-background-neutral: color-mix(in oklab, var(--grey) 70.2%, var(--white));
@@ -770,20 +753,20 @@ html[data-theme="dark"] {
   --badge-background-warning: color-mix(in srgb, color-mix(in oklab, var(--orange) 68.2%, var(--white)) 100%, white 25%);
   --badge-background-attention: color-mix(in srgb, color-mix(in oklab, var(--red) 73.6%, var(--white)) 100%, white 25%);
   --badge-background-grey: color-mix(in oklab, var(--grey) 70.2%, var(--white));
-  --badge-background-purple: color-mix(in srgb, var(--categorical-purple-200) 100%, white 0%);
-  --badge-background-violet: color-mix(in srgb, var(--categorical-violet-200) 100%, white 0%);
-  --badge-background-pink: color-mix(in srgb, var(--categorical-pink-200) 100%, white 0%);
-  --badge-background-magenta: color-mix(in srgb, var(--categorical-magenta-200) 100%, white 0%);
-  --badge-background-red: color-mix(in srgb, var(--categorical-red-200) 100%, white 0%);
-  --badge-background-orange: color-mix(in srgb, var(--categorical-orange-200) 100%, white 0%);
-  --badge-background-amber: color-mix(in srgb, var(--categorical-amber-200) 100%, white 0%);
-  --badge-background-yellow: color-mix(in srgb, var(--categorical-yellow-200) 100%, white 0%);
-  --badge-background-lime: color-mix(in srgb, var(--categorical-lime-200) 100%, white 0%);
-  --badge-background-green: color-mix(in srgb, var(--categorical-green-200) 100%, white 0%);
-  --badge-background-teal: color-mix(in srgb, var(--categorical-teal-200) 100%, white 0%);
-  --badge-background-cyan: color-mix(in srgb, var(--categorical-cyan-200) 100%, white 0%);
-  --badge-background-blue: color-mix(in srgb, var(--categorical-blue-200) 100%, white 0%);
-  --badge-background-indigo: color-mix(in srgb, var(--categorical-indigo-200) 100%, white 0%);
+  --badge-background-purple: color-mix(in srgb, var(--categorical-purple-light) 100%, white 0%);
+  --badge-background-violet: color-mix(in srgb, var(--categorical-violet-light) 100%, white 0%);
+  --badge-background-pink: color-mix(in srgb, var(--categorical-pink-light) 100%, white 0%);
+  --badge-background-magenta: color-mix(in srgb, var(--categorical-magenta-light) 100%, white 0%);
+  --badge-background-red: color-mix(in srgb, var(--categorical-red-light) 100%, white 0%);
+  --badge-background-orange: color-mix(in srgb, var(--categorical-orange-light) 100%, white 0%);
+  --badge-background-amber: color-mix(in srgb, var(--categorical-amber-light) 100%, white 0%);
+  --badge-background-yellow: color-mix(in srgb, var(--categorical-yellow-light) 100%, white 0%);
+  --badge-background-lime: color-mix(in srgb, var(--categorical-lime-light) 100%, white 0%);
+  --badge-background-green: color-mix(in srgb, var(--categorical-green-light) 100%, white 0%);
+  --badge-background-teal: color-mix(in srgb, var(--categorical-teal-light) 100%, white 0%);
+  --badge-background-cyan: color-mix(in srgb, var(--categorical-cyan-light) 100%, white 0%);
+  --badge-background-blue: color-mix(in srgb, var(--categorical-blue-light) 100%, white 0%);
+  --badge-background-indigo: color-mix(in srgb, var(--categorical-indigo-light) 100%, white 0%);
   --badge-text-color-overlay: color-mix(in oklab, var(--grey) 41.4%, var(--white));
 
   /* Heading */
@@ -797,6 +780,7 @@ html[data-theme="dark"] {
 
   /* Input */
   --input-background: color-mix(in oklab, var(--grey) 56%, var(--black));
+  --chip-input-background: color-mix(in oklab, var(--grey) 81.4%, var(--black));
   --input-background-disabled: color-mix(in oklab, var(--grey) 64.8%, var(--black));
 
   /* Checkbox */
@@ -822,7 +806,7 @@ html[data-theme="dark"] {
   --tab-text-color: color-mix(in oklab, var(--grey) 70.2%, var(--white));
   --tab-icon-active: var(--white);
   --tab-text-color-active: var(--white);
-  --tab-shadow-active-color: var(--black-opacity-10);
+  --tab-shadow-active-color: color-mix(in oklab, var(--black) 10%, transparent);
   --tab-dot-color: color-mix(in oklab, var(--grey) 56%, var(--black));
   --tab-dot-color-active: color-mix(in oklab, var(--grey) 70.2%, var(--white));
 
@@ -848,48 +832,48 @@ html[data-theme="dark"] {
   --status-grey-background: color-mix(in srgb, color-mix(in oklab, var(--grey) 64.8%, var(--black)) 86%, black 14%);
   --status-grey-border-color: var(--grey);
   --status-grey-text-color: color-mix(in srgb, var(--grey) 72%, white 85%);
-  --status-purple-background: var(--categorical-purple-800);
-  --status-purple-border-color: var(--categorical-purple-200);
-  --status-purple-text-color: color-mix(in srgb, var(--categorical-purple-200) 78%, white 75%);
-  --status-violet-background: var(--categorical-violet-800);
-  --status-violet-border-color: var(--categorical-violet-200);
-  --status-violet-text-color: color-mix(in srgb, var(--categorical-violet-200) 78%, white 75%);
-  --status-pink-background: color-mix(in srgb, var(--categorical-pink-800) 86%, black 14%);
-  --status-pink-border-color: var(--categorical-pink-200);
-  --status-pink-text-color: color-mix(in srgb, var(--categorical-pink-200) 80%, white 74%);
-  --status-magenta-background: var(--categorical-magenta-800);
-  --status-magenta-border-color: var(--categorical-magenta-200);
-  --status-magenta-text-color: color-mix(in srgb, var(--categorical-magenta-200) 70%, white 78%);
-  --status-red-background: color-mix(in srgb, var(--categorical-red-800) 78%, black 22%);
-  --status-red-border-color: var(--categorical-red-200);
-  --status-red-text-color: color-mix(in srgb, var(--categorical-red-200) 82%, white 78%);
-  --status-orange-background: color-mix(in srgb, var(--categorical-orange-800) 68%, black 32%);
-  --status-orange-border-color: color-mix(in srgb, var(--categorical-orange-200) 40%, white 22%);
-  --status-orange-text-color: color-mix(in srgb, var(--categorical-orange-200) 84%, white 45%);
-  --status-amber-background: color-mix(in srgb, var(--categorical-amber-800) 58%, black 42%);
-  --status-amber-border-color: color-mix(in srgb, var(--categorical-amber-200) 40%, white 22%);
-  --status-amber-text-color: color-mix(in srgb, var(--categorical-amber-200) 82%, white 18%);
-  --status-yellow-background: color-mix(in srgb, var(--categorical-yellow-800) 50%, black 50%);
-  --status-yellow-border-color: color-mix(in srgb, var(--categorical-yellow-200) 40%, white 22%);
-  --status-yellow-text-color: color-mix(in srgb, var(--categorical-yellow-200) 82%, white 18%);
-  --status-lime-background: color-mix(in srgb, var(--categorical-lime-800) 72%, black 28%);
-  --status-lime-border-color: var(--categorical-lime-200);
-  --status-lime-text-color: color-mix(in srgb, var(--categorical-lime-200) 80%, white 65%);
-  --status-green-background: color-mix(in srgb, var(--categorical-green-800) 74%, black 26%);
-  --status-green-border-color: var(--categorical-green-200);
-  --status-green-text-color: color-mix(in srgb, var(--categorical-green-200) 80%, white 68%);
-  --status-teal-background: color-mix(in srgb, var(--categorical-teal-800) 72%, black 28%);
-  --status-teal-border-color: color-mix(in srgb, var(--categorical-teal-200) 40%, white 22%);
-  --status-teal-text-color: color-mix(in srgb, var(--categorical-teal-200) 80%, white 60%);
-  --status-cyan-background: color-mix(in srgb, var(--categorical-cyan-800) 72%, black 28%);
-  --status-cyan-border-color: var(--categorical-cyan-200);
-  --status-cyan-text-color: color-mix(in srgb, var(--categorical-cyan-200) 80%, white 60%);
-  --status-blue-background: color-mix(in srgb, var(--categorical-blue-800) 86%, black 14%);
-  --status-blue-border-color: var(--categorical-blue-200);
-  --status-blue-text-color: color-mix(in srgb, var(--categorical-blue-200) 78%, white 62%);
-  --status-indigo-background: var(--categorical-indigo-800);
-  --status-indigo-border-color: var(--categorical-indigo-200);
-  --status-indigo-text-color: color-mix(in srgb, var(--categorical-indigo-200) 78%, white 82%);
+  --status-purple-background: var(--categorical-purple-dark);
+  --status-purple-border-color: var(--categorical-purple-light);
+  --status-purple-text-color: color-mix(in srgb, var(--categorical-purple-light) 78%, white 75%);
+  --status-violet-background: var(--categorical-violet-dark);
+  --status-violet-border-color: var(--categorical-violet-light);
+  --status-violet-text-color: color-mix(in srgb, var(--categorical-violet-light) 78%, white 75%);
+  --status-pink-background: color-mix(in srgb, var(--categorical-pink-dark) 86%, black 14%);
+  --status-pink-border-color: var(--categorical-pink-light);
+  --status-pink-text-color: color-mix(in srgb, var(--categorical-pink-light) 80%, white 74%);
+  --status-magenta-background: var(--categorical-magenta-dark);
+  --status-magenta-border-color: var(--categorical-magenta-light);
+  --status-magenta-text-color: color-mix(in srgb, var(--categorical-magenta-light) 70%, white 78%);
+  --status-red-background: color-mix(in srgb, var(--categorical-red-dark) 78%, black 22%);
+  --status-red-border-color: var(--categorical-red-light);
+  --status-red-text-color: color-mix(in srgb, var(--categorical-red-light) 82%, white 78%);
+  --status-orange-background: color-mix(in srgb, var(--categorical-orange-dark) 68%, black 32%);
+  --status-orange-border-color: color-mix(in srgb, var(--categorical-orange-light) 40%, white 22%);
+  --status-orange-text-color: color-mix(in srgb, var(--categorical-orange-light) 84%, white 45%);
+  --status-amber-background: color-mix(in srgb, var(--categorical-amber-dark) 58%, black 42%);
+  --status-amber-border-color: color-mix(in srgb, var(--categorical-amber-light) 40%, white 22%);
+  --status-amber-text-color: color-mix(in srgb, var(--categorical-amber-light) 82%, white 18%);
+  --status-yellow-background: color-mix(in srgb, var(--categorical-yellow-dark) 50%, black 50%);
+  --status-yellow-border-color: color-mix(in srgb, var(--categorical-yellow-light) 40%, white 22%);
+  --status-yellow-text-color: color-mix(in srgb, var(--categorical-yellow-light) 82%, white 18%);
+  --status-lime-background: color-mix(in srgb, var(--categorical-lime-dark) 72%, black 28%);
+  --status-lime-border-color: var(--categorical-lime-light);
+  --status-lime-text-color: color-mix(in srgb, var(--categorical-lime-light) 80%, white 65%);
+  --status-green-background: color-mix(in srgb, var(--categorical-green-dark) 74%, black 26%);
+  --status-green-border-color: var(--categorical-green-light);
+  --status-green-text-color: color-mix(in srgb, var(--categorical-green-light) 80%, white 68%);
+  --status-teal-background: color-mix(in srgb, var(--categorical-teal-dark) 72%, black 28%);
+  --status-teal-border-color: color-mix(in srgb, var(--categorical-teal-light) 40%, white 22%);
+  --status-teal-text-color: color-mix(in srgb, var(--categorical-teal-light) 80%, white 60%);
+  --status-cyan-background: color-mix(in srgb, var(--categorical-cyan-dark) 72%, black 28%);
+  --status-cyan-border-color: var(--categorical-cyan-light);
+  --status-cyan-text-color: color-mix(in srgb, var(--categorical-cyan-light) 80%, white 60%);
+  --status-blue-background: color-mix(in srgb, var(--categorical-blue-dark) 86%, black 14%);
+  --status-blue-border-color: var(--categorical-blue-light);
+  --status-blue-text-color: color-mix(in srgb, var(--categorical-blue-light) 78%, white 62%);
+  --status-indigo-background: var(--categorical-indigo-dark);
+  --status-indigo-border-color: var(--categorical-indigo-light);
+  --status-indigo-text-color: color-mix(in srgb, var(--categorical-indigo-light) 78%, white 82%);
 
   /* Chip */
   --chip-background-menu: color-mix(in oklab, var(--grey) 64.8%, var(--black));
@@ -904,33 +888,39 @@ html[data-theme="dark"] {
   --chip-border-color-active: color-mix(in oklab, var(--grey) 10.6%, var(--white));
   --chip-text-color-active: color-mix(in oklab, var(--grey) 10.6%, var(--white));
   --chip-icon-fill: var(--white);
-  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-20));
+  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) color-mix(in oklab, var(--black) 20%, transparent));
   --chip-dismiss-action-background: color-mix(in oklab, var(--grey) 71.8%, var(--black));
-  --chip-dismiss-action-background-hover: var(--white-opacity-0);
+  --chip-dismiss-action-background-hover: color-mix(in oklab, var(--white) 0%, transparent);
   --chip-dismiss-action-background-disabled: color-mix(in oklab, var(--grey) 56%, var(--black));
 
   /* Dropdown */
   --menu-background: color-mix(in oklab, var(--grey) 56%, var(--black));
-  --menu-border-color: var(--white-opacity-20);
-  --menu-shadow-color: var(--black-opacity-20);
+  --menu-border-color: color-mix(in oklab, var(--white) 20%, transparent);
+  --menu-shadow-color: color-mix(in oklab, var(--black) 20%, transparent);
   --menu-section-header: color-mix(in oklab, var(--grey) 70.2%, var(--white));
   --dropdown-button-background-hover: color-mix(in oklab, var(--grey) 56%, var(--black));
 
   /* Progress */
   --progress-bar-background: var(--blue);
+  --progress-bar-background-positive: color-mix(in oklab, var(--green) 51.6%, var(--white));
+  --progress-bar-background-warning: color-mix(in oklab, var(--orange) 68.2%, var(--white));
+  --progress-bar-background-attention: color-mix(in oklab, var(--red) 73.6%, var(--white));
   --progress-track-background: color-mix(in oklab, var(--grey) 71.8%, var(--black));
   --progress-loading-bar-100: color-mix(in oklab, var(--grey) 56%, var(--black));
   --progress-loading-bar-200: color-mix(in oklab, var(--grey) 45.4%, var(--black));
 
   /* Range Input */
   --range-input-thumb-color: var(--white);
+  --range-input-accent-color: var(--white);
+  --range-input-bubble-background: var(--surface-recessed-100);
+  --range-input-bubble-border-color: color-mix(in oklab, var(--white) 20%, transparent);
 
   /* Financial Chart */
   --financial-chart-border-color: var(--border-color);
   --financial-chart-text-color: var(--text-color);
   --financial-chart-text-color-secondary: var(--text-color-secondary);
-  --financial-chart-grid-color: var(--white-opacity-10);
-  --financial-chart-crosshair-color: var(--white-opacity-50);
+  --financial-chart-grid-color: color-mix(in oklab, var(--white) 10%, transparent);
+  --financial-chart-crosshair-color: color-mix(in oklab, var(--white) 50%, transparent);
   --financial-chart-positive-color: color-mix(in oklab, var(--green) 51.6%, var(--white));
   --financial-chart-negative-color: color-mix(in oklab, var(--red) 73.6%, var(--white));
   --financial-chart-series-color: color-mix(in oklab, var(--grey) 41.4%, var(--white));
@@ -943,8 +933,8 @@ html[data-theme="dark"] {
   --financial-chart-volume-positive-color: color-mix(in oklab, color-mix(in oklab, var(--green) 51.6%, var(--white)) 50%, transparent);
   --financial-chart-volume-negative-color: color-mix(in oklab, color-mix(in oklab, var(--red) 73.6%, var(--white)) 50%, transparent);
   --financial-chart-action-background-hover: var(--action-tertiary-background-hover);
-  --financial-chart-action-background-active: var(--action-primary-background);
-  --financial-chart-action-text-color-active: var(--action-primary-text-color);
+  --financial-chart-action-background-active: color-mix(in oklab, var(--grey) 21%, var(--white));
+  --financial-chart-action-text-color-active: color-mix(in oklab, var(--grey) 56%, var(--black));
 
   /* Market Sparkline */
   --market-sparkline-text-color: var(--text-color-secondary);
@@ -961,8 +951,8 @@ html[data-theme="dark"] {
   /* Financial Bar Chart */
   --financial-bar-chart-text-color: var(--text-color-secondary);
   --financial-bar-chart-border-color: var(--border-color);
-  --financial-bar-chart-grid-color: var(--white-opacity-10);
-  --financial-bar-chart-crosshair-color: var(--white-opacity-50);
+  --financial-bar-chart-grid-color: color-mix(in oklab, var(--white) 10%, transparent);
+  --financial-bar-chart-crosshair-color: color-mix(in oklab, var(--white) 50%, transparent);
   --financial-bar-chart-neutral-color: color-mix(in oklab, var(--grey) 41.4%, var(--white));
   --financial-bar-chart-positive-color: color-mix(in oklab, var(--green) 51.6%, var(--white));
   --financial-bar-chart-negative-color: color-mix(in oklab, var(--red) 73.6%, var(--white));
@@ -971,15 +961,15 @@ html[data-theme="dark"] {
   /* Comparison Chart */
   --comparison-chart-text-color: var(--text-color-secondary);
   --comparison-chart-border-color: var(--border-color);
-  --comparison-chart-grid-color: var(--white-opacity-10);
-  --comparison-chart-crosshair-color: var(--white-opacity-50);
+  --comparison-chart-grid-color: color-mix(in oklab, var(--white) 10%, transparent);
+  --comparison-chart-crosshair-color: color-mix(in oklab, var(--white) 50%, transparent);
   --comparison-chart-reference-color: var(--border-color);
-  --comparison-chart-series-1: var(--badge-background-blue);
-  --comparison-chart-series-2: var(--badge-background-green);
-  --comparison-chart-series-3: var(--badge-background-magenta);
-  --comparison-chart-series-4: var(--badge-background-orange);
-  --comparison-chart-series-5: var(--badge-background-cyan);
-  --comparison-chart-series-6: var(--badge-background-purple);
+  --comparison-chart-series-1: var(--categorical-blue-light);
+  --comparison-chart-series-2: var(--categorical-green-light);
+  --comparison-chart-series-3: var(--categorical-magenta-light);
+  --comparison-chart-series-4: var(--categorical-orange-light);
+  --comparison-chart-series-5: var(--categorical-cyan-light);
+  --comparison-chart-series-6: var(--categorical-purple-light);
 
   /* Stepper */
   --stepper-color: var(--white);
@@ -1031,8 +1021,53 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme="light"] {
   --border-color: color-mix(in oklab, var(--grey) 95%, var(--black));
   --form-default-border-color: color-mix(in oklab, var(--grey) 86%, var(--black));
   --chip-input-background: var(--surface-recessed-200);
-  --badge-background-amber: var(--categorical-amber-200);
-  --badge-background-yellow: var(--categorical-yellow-200);
+  --badge-background-amber: var(--categorical-amber-light);
+  --badge-background-yellow: var(--categorical-yellow-light);
+
+  --outline-color: color-mix(in oklab, var(--blue) 72%, var(--black));
+  --link-text-color-default: color-mix(in oklab, var(--grey) 48%, var(--black));
+  --link-text-color-default-hover: color-mix(in oklab, var(--grey) 39%, var(--black));
+
+  --form-default-text-color: color-mix(in oklab, var(--grey) 48%, var(--black));
+  --form-default-text-color-hover: color-mix(in oklab, var(--grey) 39%, var(--black));
+  --form-default-placeholder-color: color-mix(in oklab, var(--grey) 53%, var(--black));
+  --form-default-border-color-hover: color-mix(in oklab, var(--grey) 53%, var(--black));
+  --form-success-border-color: color-mix(in oklab, var(--green) 74%, var(--black));
+  --form-warning-border-color: color-mix(in oklab, var(--orange) 68%, var(--black));
+  --form-error-border-color: color-mix(in oklab, var(--red) 88%, var(--black));
+  --form-success-border-color-hover: color-mix(in oklab, var(--green) 45%, var(--black));
+  --form-warning-border-color-hover: color-mix(in oklab, var(--orange) 42.4%, var(--black));
+  --form-error-border-color-hover: color-mix(in oklab, var(--red) 53%, var(--black));
+  --form-success-text-color: color-mix(in oklab, var(--green) 45%, var(--black));
+  --form-warning-text-color: color-mix(in oklab, var(--orange) 42.4%, var(--black));
+  --form-error-text-color: color-mix(in oklab, var(--red) 53%, var(--black));
+
+  --action-primary-background: color-mix(in oklab, var(--grey) 48%, var(--black));
+  --action-primary-background-hover: color-mix(in oklab, var(--grey) 39%, var(--black));
+  --action-attention-background: color-mix(in oklab, var(--red) 88%, var(--black));
+  --action-attention-background-hover: color-mix(in oklab, var(--red) 53%, var(--black));
+  --action-secondary-text-color: color-mix(in oklab, var(--grey) 48%, var(--black));
+  --action-secondary-text-color-hover: color-mix(in oklab, var(--grey) 39%, var(--black));
+  --action-tertiary-text-color: color-mix(in oklab, var(--grey) 48%, var(--black));
+  --action-tertiary-text-color-hover: color-mix(in oklab, var(--grey) 39%, var(--black));
+  --action-secondary-border-color: color-mix(in oklab, var(--grey) 86%, var(--black));
+  --action-secondary-border-color-hover: color-mix(in oklab, var(--grey) 53%, var(--black));
+
+  --tab-background-active: color-mix(in oklab, var(--grey) 48%, var(--black));
+  --tab-text-color: color-mix(in oklab, var(--grey) 48%, var(--black));
+  --tab-text-color-active: var(--white);
+  --tab-dot-color-active: color-mix(in oklab, var(--grey) 48%, var(--black));
+
+  --switch-track-background: color-mix(in oklab, var(--grey) 86%, var(--black));
+  --switch-track-background-checked: color-mix(in oklab, var(--green) 74%, var(--black));
+
+  --progress-bar-background: color-mix(in oklab, var(--blue) 72%, var(--black));
+  --progress-bar-background-positive: color-mix(in oklab, var(--green) 74%, var(--black));
+  --progress-bar-background-warning: color-mix(in oklab, var(--orange) 68%, var(--black));
+  --progress-bar-background-attention: color-mix(in oklab, var(--red) 88%, var(--black));
+
+  --financial-chart-action-background-active: color-mix(in oklab, var(--grey) 48%, var(--black));
+  --financial-chart-action-text-color-active: var(--white);
 }
 
 html:where(:not([data-brand]), [data-brand="mui"])[data-theme="dark"] {
@@ -1066,87 +1101,99 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme="dark"] {
   --feedback-warning-border-color: var(--feedback-warning-seed);
   --feedback-attention-border-color: color-mix(in oklab, var(--feedback-attention-seed) 72%, var(--white));
 
-  --action-primary-text-color: var(--surface);
+  --action-primary-text-color: color-mix(in oklab, var(--grey) 40%, var(--black));
   --action-attention-text-color: var(--black);
   --border-color: var(--grey);
   --form-default-border-color: color-mix(in oklab, var(--grey) 78%, var(--white));
   --chip-input-background: var(--surface-elevated-300);
   --badge-text-color-overlay: var(--white);
-  --avatar-background-amber: color-mix(in oklab, var(--categorical-amber-800) 78%, var(--black));
-  --avatar-background-yellow: color-mix(in oklab, var(--categorical-yellow-800) 70%, var(--black));
-  --avatar-background-lime: color-mix(in oklab, var(--categorical-lime-800) 86%, var(--black));
-  --avatar-background-green: color-mix(in oklab, var(--categorical-green-800) 86%, var(--black));
-  --avatar-background-teal: color-mix(in oklab, var(--categorical-teal-800) 86%, var(--black));
-  --avatar-background-cyan: color-mix(in oklab, var(--categorical-cyan-800) 86%, var(--black));
+  --avatar-background-amber: color-mix(in oklab, var(--categorical-amber-dark) 78%, var(--black));
+  --avatar-background-yellow: color-mix(in oklab, var(--categorical-yellow-dark) 70%, var(--black));
+  --avatar-background-lime: color-mix(in oklab, var(--categorical-lime-dark) 86%, var(--black));
+  --avatar-background-green: color-mix(in oklab, var(--categorical-green-dark) 86%, var(--black));
+  --avatar-background-teal: color-mix(in oklab, var(--categorical-teal-dark) 86%, var(--black));
+  --avatar-background-cyan: color-mix(in oklab, var(--categorical-cyan-dark) 86%, var(--black));
+
+  --outline-color: var(--blue);
+  --link-text-color-default: color-mix(in oklab, var(--grey) 18%, var(--white));
+  --link-text-color-default-hover: color-mix(in oklab, var(--grey) 8%, var(--white));
+
+  --form-default-text-color: color-mix(in oklab, var(--grey) 18%, var(--white));
+  --form-default-text-color-hover: color-mix(in oklab, var(--grey) 8%, var(--white));
+  --form-default-placeholder-color: color-mix(in oklab, var(--grey) 28.4%, var(--white));
+  --form-default-border-color-hover: color-mix(in oklab, var(--grey) 28.4%, var(--white));
+  --form-success-border-color: color-mix(in oklab, var(--green) 85%, var(--white));
+  --form-warning-border-color: var(--orange);
+  --form-error-border-color: color-mix(in oklab, var(--red) 72%, var(--white));
+  --form-success-border-color-hover: color-mix(in oklab, var(--green) 37.6%, var(--white));
+  --form-warning-border-color-hover: color-mix(in oklab, var(--orange) 46%, var(--white));
+  --form-error-border-color-hover: color-mix(in oklab, var(--red) 26%, var(--white));
+  --form-success-text-color: color-mix(in oklab, var(--green) 37.6%, var(--white));
+  --form-warning-text-color: color-mix(in oklab, var(--orange) 46%, var(--white));
+  --form-error-text-color: color-mix(in oklab, var(--red) 26%, var(--white));
+
+  --action-primary-background: color-mix(in oklab, var(--grey) 18%, var(--white));
+  --action-primary-background-hover: color-mix(in oklab, var(--grey) 8%, var(--white));
+  --action-attention-background: color-mix(in oklab, var(--red) 72%, var(--white));
+  --action-attention-background-hover: color-mix(in oklab, var(--red) 26%, var(--white));
+  --action-secondary-text-color: color-mix(in oklab, var(--grey) 18%, var(--white));
+  --action-secondary-text-color-hover: color-mix(in oklab, var(--grey) 8%, var(--white));
+  --action-tertiary-text-color: color-mix(in oklab, var(--grey) 18%, var(--white));
+  --action-tertiary-text-color-hover: color-mix(in oklab, var(--grey) 8%, var(--white));
+  --action-secondary-border-color: color-mix(in oklab, var(--grey) 78%, var(--white));
+  --action-secondary-border-color-hover: color-mix(in oklab, var(--grey) 28.4%, var(--white));
+
+  --tab-background-active: color-mix(in oklab, var(--grey) 18%, var(--white));
+  --tab-text-color: color-mix(in oklab, var(--grey) 18%, var(--white));
+  --tab-text-color-active: color-mix(in oklab, var(--grey) 40%, var(--black));
+  --tab-dot-color-active: color-mix(in oklab, var(--grey) 18%, var(--white));
+
+  --switch-track-background: color-mix(in oklab, var(--grey) 78%, var(--white));
+  --switch-track-background-checked: color-mix(in oklab, var(--green) 85%, var(--white));
+
+  --progress-bar-background: var(--blue);
+  --progress-bar-background-positive: color-mix(in oklab, var(--green) 85%, var(--white));
+  --progress-bar-background-warning: var(--orange);
+  --progress-bar-background-attention: color-mix(in oklab, var(--red) 72%, var(--white));
+
+  --financial-chart-action-background-active: color-mix(in oklab, var(--grey) 18%, var(--white));
+  --financial-chart-action-text-color-active: color-mix(in oklab, var(--grey) 40%, var(--black));
 }
 
 html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   /* Keep default form controls and actions aligned at each size. */
   --form-radius-x-small: var(--radius-150);
   --form-radius-small: var(--radius-200);
-  --form-radius-medium: var(--_mui-medium-radius);
+  --form-radius-medium: var(--mui-medium-radius);
   --action-radius-x-small: var(--form-radius-x-small);
   --action-radius-small: var(--form-radius-small);
   --action-radius-medium: var(--form-radius-medium);
 
-  --outline-color: var(--feedback-info-border-color);
-  --link-text-color-default: var(--text-color);
-  --link-text-color-default-hover: var(--heading-text-color);
-  --link-text-color-default-focus: var(--heading-text-color);
+  --link-text-color-default-focus: var(--link-text-color-default-hover);
 
   --input-background: var(--surface-elevated-100);
-  --form-default-text-color: var(--text-color);
-  --form-default-text-color-hover: var(--heading-text-color);
-  --form-default-placeholder-color: var(--text-color-secondary);
-  --form-default-placeholder-color-hover: var(--text-color-secondary);
-  --form-default-placeholder-color-focus: var(--text-color-secondary);
-  --form-default-border-color-hover: var(--text-color-secondary);
-  --form-success-border-color: var(--feedback-positive-border-color);
-  --form-warning-border-color: var(--feedback-warning-border-color);
-  --form-error-border-color: var(--feedback-attention-border-color);
-  --form-success-border-color-hover: var(--text-color-positive);
-  --form-warning-border-color-hover: var(--text-color-warning);
-  --form-error-border-color-hover: var(--text-color-attention);
-  --form-success-text-color: var(--text-color-positive);
-  --form-warning-text-color: var(--text-color-warning);
-  --form-error-text-color: var(--text-color-attention);
+  --form-default-placeholder-color-hover: var(--form-default-placeholder-color);
+  --form-default-placeholder-color-focus: var(--form-default-placeholder-color);
   --form-success-text-color-hover: var(--form-success-text-color);
   --form-warning-text-color-hover: var(--form-warning-text-color);
   --form-error-text-color-hover: var(--form-error-text-color);
 
-  --action-primary-background: var(--text-color);
-  --action-primary-background-hover: var(--heading-text-color);
-  --action-attention-background: var(--feedback-attention-border-color);
-  --action-attention-background-hover: var(--text-color-attention);
+  --action-secondary-text-color-focus: var(--action-secondary-text-color-hover);
+  --action-tertiary-text-color-focus: var(--action-tertiary-text-color-hover);
+  --action-secondary-border-color-focus: var(--action-secondary-border-color-hover);
   --action-primary-background-focus: var(--action-primary-background-hover);
   --action-primary-text-color-hover: var(--action-primary-text-color);
   --action-primary-text-color-focus: var(--action-primary-text-color);
   --action-attention-background-focus: var(--action-attention-background-hover);
   --action-attention-text-color-hover: var(--action-attention-text-color);
   --action-attention-text-color-focus: var(--action-attention-text-color);
-  --action-secondary-text-color: var(--text-color);
-  --action-secondary-text-color-hover: var(--heading-text-color);
-  --action-secondary-text-color-focus: var(--heading-text-color);
-  --action-tertiary-text-color: var(--text-color);
-  --action-tertiary-text-color-hover: var(--heading-text-color);
-  --action-tertiary-text-color-focus: var(--heading-text-color);
-  --action-secondary-border-color: var(--form-default-border-color);
-  --action-secondary-border-color-hover: var(--form-default-border-color-hover);
-  --action-secondary-border-color-focus: var(--form-default-border-color-hover);
 
   --tab-background: var(--surface-recessed-100);
   --tab-background-surface: var(--tab-background);
-  --tab-background-active: var(--action-primary-background);
   --tab-background-active-surface: var(--tab-background-active);
-  --tab-text-color: var(--text-color);
   --tab-icon: var(--tab-text-color);
-  --tab-text-color-active: var(--action-primary-text-color);
   --tab-icon-active: var(--tab-text-color-active);
-  --tab-dot-color-active: var(--action-primary-background);
-  --switch-track-background: var(--form-default-border-color);
-  --switch-track-background-checked: var(--feedback-positive-border-color);
   --progress-track-background: var(--surface-recessed-300);
-  --progress-bar-background: var(--feedback-info-border-color);
   --badge-text-color: var(--black);
 }
 
@@ -1163,7 +1210,7 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
 
   /* Tabs */
   --tab-border-color: var(--surface-recessed-50);
-  --tab-border-color-surface: var(--black-opacity-5);
+  --tab-border-color-surface: color-mix(in oklab, var(--black) 5%, transparent);
   --tab-border-color-active-inset: var(--tab-background-surface);
   --tab-background: var(--surface-recessed-50);
   --tab-background-surface: var(--surface);
@@ -1202,37 +1249,37 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   --form-default-placeholder-color-disabled: var(--grey);
 
   /* Action - Primary (Button & Link) */
-  --action-primary-border-color: var(--black-opacity-0);
-  --action-primary-border-color-hover: var(--black-opacity-0);
-  --action-primary-border-color-focus: var(--black-opacity-0);
-  --action-primary-border-color-disabled: var(--black-opacity-0);
+  --action-primary-border-color: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-primary-border-color-hover: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-primary-border-color-focus: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-primary-border-color-disabled: color-mix(in oklab, var(--black) 0%, transparent);
   --action-primary-text-color-disabled: color-mix(in oklab, var(--grey) 70.2%, var(--white));
 
   /* Action - Tertiary (Button & Link) */
-  --action-tertiary-border-color: var(--black-opacity-0);
-  --action-tertiary-border-color-hover: var(--black-opacity-0);
-  --action-tertiary-border-color-focus: var(--black-opacity-0);
-  --action-tertiary-border-color-disabled: var(--black-opacity-0);
+  --action-tertiary-border-color: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-tertiary-border-color-hover: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-tertiary-border-color-focus: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-tertiary-border-color-disabled: color-mix(in oklab, var(--black) 0%, transparent);
 
   /* Action - Overlay (Button & Link) */
-  --action-overlay-border-color: var(--white-opacity-30);
-  --action-overlay-border-color-hover: var(--white-opacity-30);
-  --action-overlay-border-color-focus: var(--white-opacity-30);
-  --action-overlay-border-color-disabled: var(--white-opacity-20);
-  --action-overlay-background: var(--black-opacity-60);
-  --action-overlay-background-hover: var(--black-opacity-70);
-  --action-overlay-background-focus: var(--black-opacity-70);
-  --action-overlay-background-disabled: var(--black-opacity-40);
+  --action-overlay-border-color: color-mix(in oklab, var(--white) 30%, transparent);
+  --action-overlay-border-color-hover: color-mix(in oklab, var(--white) 30%, transparent);
+  --action-overlay-border-color-focus: color-mix(in oklab, var(--white) 30%, transparent);
+  --action-overlay-border-color-disabled: color-mix(in oklab, var(--white) 20%, transparent);
+  --action-overlay-background: color-mix(in oklab, var(--black) 60%, transparent);
+  --action-overlay-background-hover: color-mix(in oklab, var(--black) 70%, transparent);
+  --action-overlay-background-focus: color-mix(in oklab, var(--black) 70%, transparent);
+  --action-overlay-background-disabled: color-mix(in oklab, var(--black) 40%, transparent);
   --action-overlay-text-color: var(--white);
   --action-overlay-text-color-hover: var(--white);
   --action-overlay-text-color-focus: var(--white);
-  --action-overlay-text-color-disabled: var(--white-opacity-40);
+  --action-overlay-text-color-disabled: color-mix(in oklab, var(--white) 40%, transparent);
 
   /* Action - Attention (Button & Link) */
-  --action-attention-border-color: var(--black-opacity-0);
-  --action-attention-border-color-hover: var(--black-opacity-0);
-  --action-attention-border-color-focus: var(--black-opacity-0);
-  --action-attention-border-color-disabled: var(--black-opacity-0);
+  --action-attention-border-color: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-attention-border-color-hover: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-attention-border-color-focus: color-mix(in oklab, var(--black) 0%, transparent);
+  --action-attention-border-color-disabled: color-mix(in oklab, var(--black) 0%, transparent);
   --action-attention-text-color: var(--white);
   --action-attention-text-color-hover: var(--white);
   --action-attention-text-color-focus: var(--white);
@@ -1246,7 +1293,7 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   --prompt-focus-surface-background: var(--surface-elevated-100);
 
   /* Backdrop */
-  --backdrop-overlay: var(--black-opacity-70);
+  --backdrop-overlay: color-mix(in oklab, var(--black) 70%, transparent);
 
   /* Switch */
   --switch-track-background-checked: var(--green);
@@ -1263,8 +1310,8 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
 
   /* Badge */
   --badge-text-color: color-mix(in oklab, var(--grey) 56%, var(--black));
-  --badge-background-overlay: var(--black-opacity-60);
-  --badge-border-overlay: var(--stroke-size-100) var(--stroke-solid) var(--white-opacity-30);
+  --badge-background-overlay: color-mix(in oklab, var(--black) 60%, transparent);
+  --badge-border-overlay: var(--stroke-size-100) var(--stroke-solid) color-mix(in oklab, var(--white) 30%, transparent);
 
   /* Avatar */
   --avatar-background-purple: var(--categorical-purple);
@@ -1303,12 +1350,9 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
 
   /* Chip */
   --chip-text-color-disabled: color-mix(in oklab, var(--grey) 70.2%, var(--white));
-  --chip-dismiss-action-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-0));
+  --chip-dismiss-action-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) color-mix(in oklab, var(--black) 0%, transparent));
 
   /* Progress */
-  --progress-bar-background-positive: var(--feedback-positive-border-color);
-  --progress-bar-background-warning: var(--feedback-warning-border-color);
-  --progress-bar-background-attention: var(--feedback-attention-border-color);
   --progress-syncing-bar-background: var(--progress-bar-background);
 
   /* Stepper */
@@ -1324,9 +1368,9 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   /* Prompt */
   --preview-chip-code-background: var(--code-background);
   --preview-chip-top-shade-height: calc(var(--space-600) + var(--space-100));
-  --preview-chip-top-shade-end: var(--black-opacity-0);
-  --preview-chip-top-shade-start-overlay: var(--black-opacity-50);
-  --preview-chip-top-shade-end-overlay: var(--black-opacity-0);
+  --preview-chip-top-shade-end: color-mix(in oklab, var(--black) 0%, transparent);
+  --preview-chip-top-shade-start-overlay: color-mix(in oklab, var(--black) 50%, transparent);
+  --preview-chip-top-shade-end-overlay: color-mix(in oklab, var(--black) 0%, transparent);
   --prompt-border-color-hover: var(--form-default-border-color-hover);
   --prompt-hover-ring-color: var(--outline-color);
   --prompt-spectrum-mid: var(--outline-color);
@@ -1349,15 +1393,15 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   --media-player-control-background: var(--surface-elevated-200);
   --media-player-control-color: var(--text-color);
   --media-player-center-action-background: var(--surface-elevated-200);
-  --media-player-center-action-overlay-background: var(--black-opacity-80);
-  --media-player-center-action-overlay-background-hover: var(--black-opacity-90);
+  --media-player-center-action-overlay-background: color-mix(in oklab, var(--black) 80%, transparent);
+  --media-player-center-action-overlay-background-hover: color-mix(in oklab, var(--black) 90%, transparent);
   --media-player-controls-peek-background: var(--white);
   --media-player-frame-shadow: var(--shadow-medium);
   --media-player-video-shadow: var(--shadow-thick);
   --media-player-artwork-shadow: var(--shadow-medium);
   --media-player-thumbnail-shadow: var(--shadow-thin);
-  --media-player-dark-thumbnail-border: var(--stroke-size-100) var(--stroke-solid) var(--white-opacity-40);
-  --media-player-dark-thumbnail-shadow: 0 var(--space-050) var(--space-100) var(--black-opacity-30);
+  --media-player-dark-thumbnail-border: var(--stroke-size-100) var(--stroke-solid) color-mix(in oklab, var(--white) 40%, transparent);
+  --media-player-dark-thumbnail-shadow: 0 var(--space-050) var(--space-100) color-mix(in oklab, var(--black) 30%, transparent);
   --media-player-meta-icon-shadow: var(--shadow-thin);
   --media-player-range-thumb-shadow: var(--shadow-thin);
   --media-player-surface-overlay-start: var(--surface-elevated-100);
@@ -1366,16 +1410,13 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   --media-player-dark-control-color: var(--white);
   --media-player-dark-range-color: var(--white);
   --media-player-dark-range-thumb-color: var(--white);
-  --media-player-dark-range-track-color: var(--white-opacity-30);
-  --media-player-dark-range-thumb-shadow: 0 var(--space-050) var(--space-100) var(--black-opacity-40);
-  --media-player-dark-control-background-hover: var(--white-opacity-10);
-  --media-player-dark-overlay-background: var(--black-opacity-50);
+  --media-player-dark-range-track-color: color-mix(in oklab, var(--white) 30%, transparent);
+  --media-player-dark-range-thumb-shadow: 0 var(--space-050) var(--space-100) color-mix(in oklab, var(--black) 40%, transparent);
+  --media-player-dark-control-background-hover: color-mix(in oklab, var(--white) 10%, transparent);
+  --media-player-dark-overlay-background: color-mix(in oklab, var(--black) 50%, transparent);
 
   /* Range Input */
-  --range-input-accent-color: var(--media-player-seek-color);
-  --range-input-track-color: var(--black-opacity-20);
-  --range-input-bubble-background: var(--media-player-seek-time-background);
-  --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
+  --range-input-track-color: color-mix(in oklab, var(--black) 20%, transparent);
   --range-input-track-height: var(--space-100);
   --range-input-track-radius: var(--radius-500);
   --range-input-thumb-size: var(--space-400);
@@ -1634,7 +1675,6 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
   --radio-size: calc(var(--space-500) - 2px);
 
   /* Chip */
-  --chip-input-background: var(--form-default-border-color);
   --chip-radius: var(--chip-radius-medium);
   --chip-radius-x-small: var(--radius-300);
   --chip-radius-small: var(--radius-400);
@@ -1676,9 +1716,755 @@ html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
 
 /* Default Mui corners. Other brands keep their own component mappings. */
 :where(html:not([data-brand]), html[data-brand="mui"]) {
-  --_mui-medium-radius: calc((var(--radius-200) + var(--radius-300)) / 2);
-  --_mui-panel-radius: var(--radius-300);
-  --alert-radius: var(--_mui-medium-radius);
-  --message-radius: var(--_mui-medium-radius);
-  --dialog-radius: var(--_mui-panel-radius);
+  --mui-medium-radius: calc((var(--radius-200) + var(--radius-300)) / 2);
+  --mui-panel-radius: var(--radius-300);
+  --alert-radius: var(--mui-medium-radius);
+  --message-radius: var(--mui-medium-radius);
+  --dialog-radius: var(--mui-panel-radius);
+}
+
+/* Native CSS functions where supported. */
+@supports (color: --colour(red, 500, 50%)) {
+  @function --colour(
+    --base <color>,
+    --strength <number>: 500,
+    --opacity <percentage>: 100%
+  ) returns <color> {
+    --light: clamp(0%, (500 - var(--strength)) * 0.2%, 100%);
+    --dark: clamp(0%, (var(--strength) - 500) * 0.2%, 100%);
+    --tint: color-mix(in oklab, var(--base), var(--white, white) var(--light));
+    --shade: color-mix(in oklab, var(--tint), var(--black, black) var(--dark));
+    result: color-mix(in oklab, var(--shade) var(--opacity), transparent);
+  }
+
+  :where(html) {
+    --mui-shadow-soft: --colour(var(--black), 500, 5%);
+    --mui-prompt-placeholder-light: --colour(var(--grey), 829);
+    --mui-prompt-gap-light: --colour(var(--grey), 207);
+    --mui-prompt-gap-dark: --colour(var(--grey), 593);
+    --mui-smart-card-start: --colour(var(--grey), 105);
+    --mui-smart-card-inverted-start: --colour(var(--grey), 720);
+    --mui-media-tint: --colour(var(--grey), 53);
+    --mui-media-shade: --colour(var(--grey), 829);
+  }
+  html[data-theme] {
+
+    --feedback-neutral-background: --colour(var(--feedback-neutral-seed), var(--feedback-background-strength));
+    --feedback-neutral-action-background: --colour(var(--feedback-neutral-seed), var(--feedback-action-background-strength));
+    --feedback-neutral-text: --colour(var(--feedback-neutral-seed), var(--feedback-text-strength));
+    --feedback-neutral-icon: --colour(var(--feedback-neutral-seed), var(--feedback-icon-strength));
+
+    --feedback-positive-background: --colour(var(--feedback-positive-seed), var(--feedback-background-strength));
+    --feedback-positive-action-background: --colour(var(--feedback-positive-seed), var(--feedback-action-background-strength));
+    --feedback-positive-text: --colour(var(--feedback-positive-seed), var(--feedback-text-strength));
+    --feedback-positive-icon: --colour(var(--feedback-positive-seed), var(--feedback-icon-strength));
+
+    --feedback-info-background: --colour(var(--feedback-info-seed), var(--feedback-background-strength));
+    --feedback-info-action-background: --colour(var(--feedback-info-seed), var(--feedback-action-background-strength));
+    --feedback-info-text: --colour(var(--feedback-info-seed), var(--feedback-text-strength));
+    --feedback-info-icon: --colour(var(--feedback-info-seed), var(--feedback-icon-strength));
+
+    --feedback-warning-background: --colour(var(--feedback-warning-seed), var(--feedback-background-strength));
+    --feedback-warning-action-background: --colour(var(--feedback-warning-seed), var(--feedback-action-background-strength));
+    --feedback-warning-text: --colour(var(--feedback-warning-seed), var(--feedback-text-strength));
+    --feedback-warning-icon: --colour(var(--feedback-warning-seed), var(--feedback-icon-strength));
+
+    --feedback-attention-background: --colour(var(--feedback-attention-seed), var(--feedback-background-strength));
+    --feedback-attention-action-background: --colour(var(--feedback-attention-seed), var(--feedback-action-background-strength));
+    --feedback-attention-text: --colour(var(--feedback-attention-seed), var(--feedback-text-strength));
+    --feedback-attention-icon: --colour(var(--feedback-attention-seed), var(--feedback-icon-strength));
+  }
+  html[data-theme="light"] {
+    --form-default-text-color: --colour(var(--grey), 720);
+    --form-success-text-color: --colour(var(--green), 593);
+    --form-warning-text-color: --colour(var(--orange), 590);
+    --form-error-text-color: --colour(var(--red), 629);
+    --form-default-text-color-hover: --colour(var(--grey), 676);
+    --form-success-text-color-hover: --colour(var(--green), 629);
+    --form-warning-text-color-hover: --colour(var(--orange), 635);
+    --form-error-text-color-hover: --colour(var(--red), 677);
+    --form-default-border-color: --colour(var(--grey), 207);
+    --form-success-border-color: --colour(var(--green), 550);
+    --form-warning-border-color: --colour(var(--orange), 551);
+    --form-error-border-color: --colour(var(--red), 581);
+    --form-default-border-color-hover: --colour(var(--grey), 351);
+    --form-success-border-color-hover: --colour(var(--green), 593);
+    --form-warning-border-color-hover: --colour(var(--orange), 590);
+    --form-error-border-color-hover: --colour(var(--red), 629);
+    --form-default-placeholder-color-hover: --colour(var(--grey), 641);
+    --form-default-placeholder-color-focus: --colour(var(--grey), 641);
+    --feedback-neutral-border-color: --colour(var(--black), 500, var(--feedback-neutral-border-opacity));
+    --feedback-positive-border-color: --colour(var(--green), 550);
+    --feedback-info-border-color: --colour(var(--blue), 541);
+    --feedback-warning-border-color: --colour(var(--orange), 551);
+    --feedback-attention-border-color: --colour(var(--red), 581);
+    --action-primary-background: --colour(var(--grey), 720);
+    --action-primary-background-hover: --colour(var(--grey), 773);
+    --action-primary-background-focus: --colour(var(--grey), 773);
+    --action-primary-background-disabled: --colour(var(--grey), 105);
+    --action-primary-text-color: var(--white);
+    --action-primary-text-color-hover: var(--white);
+    --action-primary-text-color-focus: var(--white);
+    --action-secondary-border-color: --colour(var(--grey), 207);
+    --action-secondary-border-color-hover: --colour(var(--grey), 207);
+    --action-secondary-border-color-focus: --colour(var(--grey), 207);
+    --action-secondary-border-color-disabled: --colour(var(--grey), 351);
+    --action-secondary-background: --colour(var(--white), 500, 0%);
+    --action-secondary-background-hover: --colour(var(--black), 500, 5%);
+    --action-secondary-background-focus: --colour(var(--black), 500, 5%);
+    --action-secondary-background-disabled: --colour(var(--grey), 105);
+    --action-secondary-text-color: --colour(var(--grey), 720);
+    --action-secondary-text-color-hover: --colour(var(--grey), 773);
+    --action-secondary-text-color-focus: --colour(var(--grey), 773);
+    --action-secondary-text-color-disabled: --colour(var(--grey), 351);
+    --action-tertiary-background: --colour(var(--white), 500, 0%);
+    --action-tertiary-background-hover: --colour(var(--black), 500, 5%);
+    --action-tertiary-background-focus: --colour(var(--black), 500, 5%);
+    --action-tertiary-background-disabled: --colour(var(--grey), 53);
+    --action-tertiary-text-color: --colour(var(--grey), 720);
+    --action-tertiary-text-color-hover: --colour(var(--grey), 773);
+    --action-tertiary-text-color-focus: --colour(var(--grey), 773);
+    --action-tertiary-text-color-disabled: --colour(var(--grey), 351);
+    --action-attention-background: var(--red);
+    --action-attention-background-hover: --colour(var(--red), 581);
+    --action-attention-background-focus: --colour(var(--red), 581);
+    --action-attention-background-disabled: --colour(var(--red), 26);
+    --action-avatar-background: --colour(var(--grey), 105);
+    --action-avatar-background-hover: --colour(var(--grey), 207);
+    --surface: --colour(var(--grey), 53);
+    --surface-elevated-50: color-mix(in oklch, --colour(var(--grey), 53) 50%, var(--white));
+    --surface-elevated-100: var(--white);
+    --surface-elevated-200: --colour(var(--grey), 53);
+    --surface-elevated-300: --colour(var(--grey), 105);
+    --surface-recessed-50: color-mix(in oklch, --colour(var(--grey), 53) 50%, --colour(var(--grey), 207));
+    --surface-recessed-100: --colour(var(--grey), 207);
+    --surface-recessed-200: --colour(var(--grey), 351);
+    --surface-recessed-300: var(--grey);
+    --prompt-accent-secondary: var(--blue);
+    --preview-chip-background: --colour(var(--white), 500, 10%);
+    --preview-chip-dismiss-secondary-background: --colour(var(--grey), 53);
+    --preview-chip-dismiss-secondary-background-hover: --colour(var(--grey), 105);
+    --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) --colour(var(--black), 500, 20%);
+    --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) --colour(var(--black), 500, 30%);
+    --preview-chip-top-shade-start: --colour(var(--white), 500, 20%);
+    --prompt-border-color-focus: var(--blue);
+    --prompt-spectrum-end: var(--blue);
+    --prompt-surface-filter: drop-shadow(0 var(--stroke-size-100) 0 --colour(var(--black), 500, 5%));
+    --media-player-seek-color: --colour(var(--grey), 829);
+    --media-player-seek-time-border-color: var(--border-color);
+    --media-player-range-track-color: --colour(var(--black), 500, 20%);
+    --media-player-range-preview-color: --colour(var(--black), 500, 40%);
+    --media-player-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 --colour(var(--black), 500, 30%);
+    --media-player-audio-controls-peek-background: --colour(var(--grey), 720);
+    --media-player-audio-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 --colour(var(--white), 500, 30%);
+    --media-player-meta-text-shadow: none;
+    --media-player-dark-overlay-controls-background: --colour(var(--black), 500, 80%);
+    --media-player-waveform-color: --colour(var(--black), 500, 50%);
+    --media-player-waveform-mirror-color: --colour(var(--black), 500, 30%);
+    --media-player-waveform-active-mirror-color: --colour(var(--black), 500, 40%);
+    --media-player-waveform-current-color: --colour(var(--black), 500, 80%);
+    --media-player-waveform-current-mirror-color: --colour(var(--black), 500, 40%);
+    --skeleton-highlight: --colour(var(--white), 500, 70%);
+    --shadow-color-thin: --colour(var(--grey), 207);
+    --shadow-color-medium: --colour(var(--grey), 207);
+    --shadow-color-thick: --colour(var(--grey), 351);
+    --outline-color: var(--blue);
+    --border-color: --colour(var(--black), 500, 20%);
+    --text-color: --colour(var(--grey), 720);
+    --text-color-info: --colour(var(--blue), 541);
+    --text-color-positive: --colour(var(--green), 550);
+    --text-color-warning: --colour(var(--orange), 551);
+    --text-color-attention: --colour(var(--red), 581);
+    --text-color-secondary: --colour(var(--grey), 593);
+    --switch-track-background: --colour(var(--grey), 207);
+    --illustration-shadow-color-default: --colour(var(--black), 500, 20%);
+    --illustration-shadow-color-inverted: --colour(var(--white), 500, 20%);
+    --badge-background-neutral: --colour(var(--grey), 105);
+    --badge-background-positive: color-mix(in srgb, --colour(var(--green), 200) 100%, white 30%);
+    --badge-background-warning: color-mix(in srgb, --colour(var(--orange), 227) 100%, white 30%);
+    --badge-background-attention: color-mix(in srgb, --colour(var(--red), 237) 100%, white 30%);
+    --badge-background-grey: --colour(var(--grey), 105);
+    --badge-text-color-overlay: var(--white);
+    --heading-text-color: --colour(var(--grey), 773);
+    --link-text-color-default: --colour(var(--grey), 720);
+    --link-text-color-default-hover: --colour(var(--grey), 773);
+    --link-text-color-default-focus: --colour(var(--grey), 773);
+    --link-text-color-default-disabled: --colour(var(--grey), 676);
+    --input-background: var(--white);
+    --chip-input-background: --colour(var(--grey), 207);
+    --input-background-disabled: --colour(var(--grey), 53);
+    --checkbox-background: var(--white);
+    --checkbox-background-checked: --colour(var(--grey), 720);
+    --checkbox-icon-color-checked: --colour(var(--grey), 105);
+    --checkbox-background-disabled: --colour(var(--grey), 53);
+    --checkbox-background-checked-disabled: --colour(var(--grey), 676);
+    --checkbox-icon-color-checked-disabled: --colour(var(--grey), 53);
+    --radio-background: var(--white);
+    --radio-border-color-checked: --colour(var(--grey), 720);
+    --radio-dot-color-checked: --colour(var(--grey), 720);
+    --radio-background-disabled: --colour(var(--grey), 53);
+    --radio-border-color-disabled: --colour(var(--grey), 207);
+    --addon-background: --colour(var(--grey), 53);
+    --tab-icon: --colour(var(--grey), 720);
+    --tab-text-color: --colour(var(--grey), 720);
+    --tab-text-color-active: var(--black);
+    --tab-shadow-active-color: --colour(var(--black), 500, 5%);
+    --tab-dot-color: --colour(var(--grey), 207);
+    --tab-dot-color-active: --colour(var(--grey), 720);
+    --avatar-background-neutral: --colour(var(--grey), 105);
+    --avatar-background-positive: --colour(var(--green), 133);
+    --avatar-background-warning: --colour(var(--orange), 136);
+    --avatar-background-attention: --colour(var(--red), 66);
+    --status-positive-background: --colour(var(--green), 63);
+    --status-positive-border-color: var(--green);
+    --status-positive-text-color: --colour(var(--green), 700);
+    --status-info-background: --colour(var(--blue), 81);
+    --status-info-border-color: var(--blue);
+    --status-info-text-color: --colour(var(--blue), 671);
+    --status-warning-background: --colour(var(--orange), 45);
+    --status-warning-border-color: var(--orange);
+    --status-warning-text-color: --colour(var(--orange), 712);
+    --status-attention-background: --colour(var(--red), 26);
+    --status-attention-border-color: var(--red);
+    --status-attention-text-color: --colour(var(--red), 774);
+    --status-grey-background: color-mix(in srgb, --colour(var(--grey), 105) 72%, white 28%);
+    --status-grey-border-color: --colour(var(--grey), 351);
+    --status-grey-text-color: color-mix(in srgb, --colour(var(--grey), 773) 72%, black 28%);
+    --chip-background-menu: var(--white);
+    --chip-background: var(--white);
+    --chip-background-hover: var(--white);
+    --chip-background-focus: var(--white);
+    --chip-background-active: var(--white);
+    --chip-background-disabled: --colour(var(--grey), 53);
+    --chip-border-color: --colour(var(--grey), 105);
+    --chip-border-color-hover: --colour(var(--grey), 207);
+    --chip-border-color-focus: --colour(var(--grey), 207);
+    --chip-border-color-active: --colour(var(--grey), 773);
+    --chip-text-color-active: --colour(var(--grey), 773);
+    --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) --colour(var(--black), 500, 5%));
+    --chip-dismiss-action-background: --colour(var(--grey), 80);
+    --chip-dismiss-action-background-hover: --colour(var(--black), 500, 0%);
+    --chip-dismiss-action-background-disabled: --colour(var(--grey), 105);
+    --menu-background: --colour(var(--grey), 53);
+    --menu-border-color: --colour(var(--black), 500, 20%);
+    --menu-shadow-color: --colour(var(--black), 500, 10%);
+    --menu-section-header: --colour(var(--grey), 593);
+    --dropdown-button-background-hover: var(--white);
+    --work-log-shimmer-color-primary: --colour(var(--grey), 799);
+    --work-log-shimmer-color-secondary: --colour(var(--grey), 351);
+    --progress-bar-background: --colour(var(--blue), 541);
+    --progress-bar-background-positive: --colour(var(--green), 550);
+    --progress-bar-background-warning: --colour(var(--orange), 551);
+    --progress-bar-background-attention: --colour(var(--red), 581);
+    --progress-track-background: --colour(var(--grey), 105);
+    --progress-loading-bar-100: --colour(var(--grey), 105);
+    --progress-loading-bar-200: --colour(var(--grey), 207);
+    --range-input-accent-color: --colour(var(--grey), 829);
+    --range-input-bubble-border-color: var(--border-color);
+    --financial-chart-grid-color: --colour(var(--black), 500, 10%);
+    --financial-chart-crosshair-color: --colour(var(--black), 500, 50%);
+    --financial-chart-positive-color: --colour(var(--green), 550);
+    --financial-chart-negative-color: --colour(var(--red), 581);
+    --financial-chart-series-color: --colour(var(--grey), 593);
+    --financial-chart-area-top-color: --colour(var(--grey), 593, 38%);
+    --financial-chart-area-bottom-color: --colour(var(--grey), 593, 2%);
+    --financial-chart-positive-area-top-color: --colour(var(--green), 550, 38%);
+    --financial-chart-positive-area-bottom-color: --colour(var(--green), 550, 2%);
+    --financial-chart-negative-area-top-color: --colour(var(--red), 581, 38%);
+    --financial-chart-negative-area-bottom-color: --colour(var(--red), 581, 2%);
+    --financial-chart-volume-positive-color: --colour(var(--green), 550, 45%);
+    --financial-chart-volume-negative-color: --colour(var(--red), 581, 45%);
+    --financial-chart-action-background-active: --colour(var(--grey), 720);
+    --financial-chart-action-text-color-active: --colour(var(--white), 500);
+    --market-sparkline-positive-color: --colour(var(--green), 550);
+    --market-sparkline-negative-color: --colour(var(--red), 581);
+    --market-sparkline-neutral-color: --colour(var(--grey), 593);
+    --market-sparkline-positive-area-top-color: --colour(var(--green), 550, 32%);
+    --market-sparkline-positive-area-bottom-color: --colour(var(--green), 550, 2%);
+    --market-sparkline-negative-area-top-color: --colour(var(--red), 581, 32%);
+    --market-sparkline-negative-area-bottom-color: --colour(var(--red), 581, 2%);
+    --market-sparkline-neutral-area-top-color: --colour(var(--grey), 593, 32%);
+    --market-sparkline-neutral-area-bottom-color: --colour(var(--grey), 593, 2%);
+    --financial-bar-chart-grid-color: --colour(var(--black), 500, 10%);
+    --financial-bar-chart-crosshair-color: --colour(var(--black), 500, 50%);
+    --financial-bar-chart-neutral-color: --colour(var(--grey), 593);
+    --financial-bar-chart-positive-color: --colour(var(--green), 550);
+    --financial-bar-chart-negative-color: --colour(var(--red), 581);
+    --comparison-chart-grid-color: --colour(var(--black), 500, 10%);
+    --comparison-chart-crosshair-color: --colour(var(--black), 500, 50%);
+    --comparison-chart-series-1: color-mix(in srgb, var(--categorical-blue-light) 100%, white 40%);
+    --comparison-chart-series-2: --colour(var(--categorical-green-light), 500);
+    --comparison-chart-series-3: color-mix(in srgb, var(--categorical-magenta-light) 100%, white 20%);
+    --comparison-chart-series-4: color-mix(in srgb, var(--categorical-orange-light) 100%, white 20%);
+    --comparison-chart-series-5: --colour(var(--categorical-cyan-light), 500);
+    --comparison-chart-series-6: color-mix(in srgb, var(--categorical-purple-light) 100%, white 60%);
+    --stepper-color: --colour(var(--grey), 641);
+    --stepper-icon-color: var(--white);
+    --stepper-warning-color: --colour(var(--orange), 590);
+    --stepper-error-color: var(--text-color-attention);
+  }
+  html[data-theme="dark"] {
+    --form-default-text-color: --colour(var(--grey), 105);
+    --form-success-text-color: --colour(var(--green), 258);
+    --form-warning-text-color: --colour(var(--orange), 341);
+    --form-error-text-color: --colour(var(--red), 368);
+    --form-default-text-color-hover: --colour(var(--grey), 53);
+    --form-success-text-color-hover: --colour(var(--green), 200);
+    --form-warning-text-color-hover: --colour(var(--orange), 227);
+    --form-error-text-color-hover: --colour(var(--red), 237);
+    --form-default-border-color: --colour(var(--grey), 593);
+    --form-success-border-color: --colour(var(--green), 258);
+    --form-warning-border-color: --colour(var(--orange), 341);
+    --form-error-border-color: --colour(var(--red), 368);
+    --form-default-border-color-hover: var(--grey);
+    --form-success-border-color-hover: --colour(var(--green), 200);
+    --form-warning-border-color-hover: --colour(var(--orange), 227);
+    --form-error-border-color-hover: --colour(var(--red), 237);
+    --form-default-placeholder-color-hover: --colour(var(--grey), 351);
+    --form-default-placeholder-color-focus: --colour(var(--grey), 351);
+    --feedback-neutral-border-color: --colour(var(--white), 500, var(--feedback-neutral-border-opacity));
+    --feedback-positive-border-color: --colour(var(--green), 258);
+    --feedback-info-border-color: --colour(var(--blue), 393);
+    --feedback-warning-border-color: --colour(var(--orange), 341);
+    --feedback-attention-border-color: --colour(var(--red), 368);
+    --action-primary-background: --colour(var(--grey), 105);
+    --action-primary-background-hover: --colour(var(--grey), 53);
+    --action-primary-background-focus: --colour(var(--grey), 53);
+    --action-primary-background-disabled: --colour(var(--grey), 676);
+    --action-primary-text-color: --colour(var(--grey), 720);
+    --action-primary-text-color-hover: --colour(var(--grey), 720);
+    --action-primary-text-color-focus: --colour(var(--grey), 720);
+    --action-secondary-border-color: --colour(var(--grey), 593);
+    --action-secondary-border-color-hover: --colour(var(--grey), 593);
+    --action-secondary-border-color-focus: --colour(var(--grey), 593);
+    --action-secondary-border-color-disabled: --colour(var(--grey), 593);
+    --action-secondary-background: --colour(var(--black), 500, 0%);
+    --action-secondary-background-hover: --colour(var(--white), 500, 5%);
+    --action-secondary-background-focus: --colour(var(--white), 500, 5%);
+    --action-secondary-background-disabled: --colour(var(--grey), 720);
+    --action-secondary-text-color: --colour(var(--grey), 53);
+    --action-secondary-text-color-hover: --colour(var(--grey), 53);
+    --action-secondary-text-color-focus: --colour(var(--grey), 53);
+    --action-secondary-text-color-disabled: --colour(var(--grey), 593);
+    --action-tertiary-background: --colour(var(--black), 500, 0%);
+    --action-tertiary-background-hover: --colour(var(--white), 500, 5%);
+    --action-tertiary-background-focus: --colour(var(--white), 500, 5%);
+    --action-tertiary-background-disabled: --colour(var(--grey), 720);
+    --action-tertiary-text-color: --colour(var(--grey), 53);
+    --action-tertiary-text-color-hover: --colour(var(--grey), 53);
+    --action-tertiary-text-color-focus: --colour(var(--grey), 53);
+    --action-tertiary-text-color-disabled: --colour(var(--grey), 593);
+    --action-attention-background: --colour(var(--red), 581);
+    --action-attention-background-hover: --colour(var(--red), 629);
+    --action-attention-background-focus: --colour(var(--red), 629);
+    --action-attention-background-disabled: --colour(var(--red), 726);
+    --action-avatar-background: --colour(var(--grey), 773);
+    --action-avatar-background-hover: --colour(var(--grey), 799);
+    --surface: --colour(var(--grey), 720);
+    --surface-elevated-50: color-mix(in oklch, --colour(var(--grey), 720) 50%, --colour(var(--grey), 676));
+    --surface-elevated-100: --colour(var(--grey), 676);
+    --surface-elevated-200: --colour(var(--grey), 720);
+    --surface-elevated-300: --colour(var(--grey), 773);
+    --surface-recessed-50: color-mix(in oklch, --colour(var(--grey), 720) 50%, --colour(var(--grey), 829));
+    --surface-recessed-100: --colour(var(--grey), 829);
+    --surface-recessed-200: --colour(var(--grey), 858);
+    --surface-recessed-300: --colour(var(--grey), 908);
+    --prompt-accent-secondary: color-mix(in srgb, var(--prompt-accent-primary) 64%, --colour(var(--grey), 829) 36%);
+    --preview-chip-background: --colour(var(--black), 500, 10%);
+    --preview-chip-dismiss-secondary-background: var(--surface-recessed-100);
+    --preview-chip-dismiss-secondary-background-hover: var(--surface-recessed-200);
+    --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) --colour(var(--white), 500, 30%);
+    --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) --colour(var(--white), 500, 50%);
+    --preview-chip-top-shade-start: --colour(var(--black), 500, 0%);
+    --prompt-border-color-focus: --colour(var(--blue), 333);
+    --prompt-spectrum-end: --colour(var(--blue), 333);
+    --prompt-surface-filter: drop-shadow(0 var(--stroke-size-100) 0 --colour(var(--black), 500, 10%));
+    --media-player-seek-color: var(--white);
+    --media-player-seek-time-border-color: --colour(var(--white), 500, 20%);
+    --media-player-range-track-color: --colour(var(--white), 500, 20%);
+    --media-player-range-preview-color: --colour(var(--white), 500, 50%);
+    --media-player-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 --colour(var(--white), 500, 30%);
+    --media-player-audio-controls-peek-background: var(--white);
+    --media-player-audio-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 --colour(var(--black), 500, 30%);
+    --media-player-meta-text-shadow: 0 var(--stroke-size-100) var(--stroke-size-300) --colour(var(--black), 500, 30%);
+    --media-player-dark-overlay-controls-background: --colour(var(--black), 500, 90%);
+    --media-player-waveform-color: --colour(var(--white), 500, 50%);
+    --media-player-waveform-mirror-color: --colour(var(--white), 500, 30%);
+    --media-player-waveform-active-mirror-color: --colour(var(--white), 500, 60%);
+    --media-player-waveform-current-color: --colour(var(--white), 500, 80%);
+    --media-player-waveform-current-mirror-color: --colour(var(--white), 500, 40%);
+    --skeleton-highlight: --colour(var(--white), 500, 30%);
+    --shadow-color-thin: --colour(var(--black), 500, 20%);
+    --shadow-color-medium: --colour(var(--black), 500, 20%);
+    --shadow-color-thick: --colour(var(--black), 500, 30%);
+    --outline-color: --colour(var(--blue), 333);
+    --border-color: --colour(var(--white), 500, 20%);
+    --text-color: --colour(var(--grey), 80);
+    --text-color-info: --colour(var(--blue), 393);
+    --text-color-positive: --colour(var(--green), 258);
+    --text-color-warning: --colour(var(--orange), 341);
+    --text-color-attention: --colour(var(--red), 368);
+    --text-color-secondary: --colour(var(--grey), 207);
+    --switch-track-background: --colour(var(--grey), 593);
+    --illustration-shadow-color-default: --colour(var(--black), 500, 30%);
+    --illustration-shadow-color-inverted: --colour(var(--black), 500, 20%);
+    --badge-background-neutral: --colour(var(--grey), 351);
+    --badge-background-positive: --colour(var(--green), 258);
+    --badge-background-warning: color-mix(in srgb, --colour(var(--orange), 341) 100%, white 25%);
+    --badge-background-attention: color-mix(in srgb, --colour(var(--red), 368) 100%, white 25%);
+    --badge-background-grey: --colour(var(--grey), 351);
+    --badge-text-color-overlay: --colour(var(--grey), 207);
+    --heading-text-color: --colour(var(--grey), 53);
+    --link-text-color-default: --colour(var(--grey), 105);
+    --link-text-color-default-hover: --colour(var(--grey), 53);
+    --link-text-color-default-focus: --colour(var(--grey), 53);
+    --link-text-color-default-disabled: --colour(var(--grey), 593);
+    --input-background: --colour(var(--grey), 720);
+    --chip-input-background: --colour(var(--grey), 593);
+    --input-background-disabled: --colour(var(--grey), 676);
+    --checkbox-background: --colour(var(--grey), 720);
+    --checkbox-background-checked: --colour(var(--grey), 105);
+    --checkbox-icon-color-checked: --colour(var(--grey), 720);
+    --checkbox-background-disabled: --colour(var(--grey), 676);
+    --checkbox-background-checked-disabled: var(--grey);
+    --checkbox-icon-color-checked-disabled: --colour(var(--grey), 720);
+    --radio-background: --colour(var(--grey), 720);
+    --radio-border-color-checked: --colour(var(--grey), 105);
+    --radio-dot-color-checked: --colour(var(--grey), 105);
+    --radio-background-disabled: --colour(var(--grey), 676);
+    --radio-border-color-disabled: --colour(var(--grey), 593);
+    --addon-background: --colour(var(--grey), 773);
+    --tab-icon: --colour(var(--grey), 351);
+    --tab-text-color: --colour(var(--grey), 351);
+    --tab-text-color-active: var(--white);
+    --tab-shadow-active-color: --colour(var(--black), 500, 10%);
+    --tab-dot-color: --colour(var(--grey), 720);
+    --tab-dot-color-active: --colour(var(--grey), 351);
+    --avatar-background-neutral: --colour(var(--grey), 773);
+    --avatar-background-positive: --colour(var(--green), 671);
+    --avatar-background-warning: --colour(var(--orange), 673);
+    --avatar-background-attention: --colour(var(--red), 726);
+    --status-positive-background: --colour(var(--green), 671);
+    --status-positive-border-color: --colour(var(--green), 200);
+    --status-positive-text-color: --colour(var(--green), 63);
+    --status-info-background: --colour(var(--blue), 644);
+    --status-info-border-color: --colour(var(--blue), 333);
+    --status-info-text-color: --colour(var(--blue), 81);
+    --status-warning-background: --colour(var(--orange), 712);
+    --status-warning-border-color: --colour(var(--orange), 227);
+    --status-warning-text-color: --colour(var(--orange), 45);
+    --status-attention-background: --colour(var(--red), 726);
+    --status-attention-border-color: --colour(var(--red), 237);
+    --status-attention-text-color: --colour(var(--red), 26);
+    --status-grey-background: color-mix(in srgb, --colour(var(--grey), 676) 86%, black 14%);
+    --status-grey-border-color: var(--grey);
+    --status-grey-text-color: color-mix(in srgb, var(--grey) 72%, white 85%);
+    --chip-background-menu: --colour(var(--grey), 676);
+    --chip-background: --colour(var(--grey), 676);
+    --chip-background-hover: --colour(var(--grey), 676);
+    --chip-background-focus: --colour(var(--grey), 676);
+    --chip-background-active: --colour(var(--grey), 676);
+    --chip-background-disabled: --colour(var(--grey), 676);
+    --chip-border-color: --colour(var(--grey), 593);
+    --chip-border-color-hover: --colour(var(--grey), 641);
+    --chip-border-color-focus: --colour(var(--grey), 641);
+    --chip-border-color-active: --colour(var(--grey), 53);
+    --chip-text-color-active: --colour(var(--grey), 53);
+    --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) --colour(var(--black), 500, 20%));
+    --chip-dismiss-action-background: --colour(var(--grey), 641);
+    --chip-dismiss-action-background-hover: --colour(var(--white), 500, 0%);
+    --chip-dismiss-action-background-disabled: --colour(var(--grey), 720);
+    --menu-background: --colour(var(--grey), 720);
+    --menu-border-color: --colour(var(--white), 500, 20%);
+    --menu-shadow-color: --colour(var(--black), 500, 20%);
+    --menu-section-header: --colour(var(--grey), 351);
+    --dropdown-button-background-hover: --colour(var(--grey), 720);
+    --progress-bar-background: var(--blue);
+    --progress-bar-background-positive: --colour(var(--green), 258);
+    --progress-bar-background-warning: --colour(var(--orange), 341);
+    --progress-bar-background-attention: --colour(var(--red), 368);
+    --progress-track-background: --colour(var(--grey), 641);
+    --progress-loading-bar-100: --colour(var(--grey), 720);
+    --progress-loading-bar-200: --colour(var(--grey), 773);
+    --range-input-accent-color: --colour(var(--white), 500);
+    --range-input-bubble-border-color: --colour(var(--white), 500, 20%);
+    --financial-chart-grid-color: --colour(var(--white), 500, 10%);
+    --financial-chart-crosshair-color: --colour(var(--white), 500, 50%);
+    --financial-chart-positive-color: --colour(var(--green), 258);
+    --financial-chart-negative-color: --colour(var(--red), 368);
+    --financial-chart-series-color: --colour(var(--grey), 207);
+    --financial-chart-area-top-color: --colour(var(--grey), 207, 42%);
+    --financial-chart-area-bottom-color: --colour(var(--grey), 207, 3%);
+    --financial-chart-positive-area-top-color: --colour(var(--green), 258, 42%);
+    --financial-chart-positive-area-bottom-color: --colour(var(--green), 258, 3%);
+    --financial-chart-negative-area-top-color: --colour(var(--red), 368, 42%);
+    --financial-chart-negative-area-bottom-color: --colour(var(--red), 368, 3%);
+    --financial-chart-volume-positive-color: --colour(var(--green), 258, 50%);
+    --financial-chart-volume-negative-color: --colour(var(--red), 368, 50%);
+    --financial-chart-action-background-active: --colour(var(--grey), 105);
+    --financial-chart-action-text-color-active: --colour(var(--grey), 720);
+    --market-sparkline-positive-color: --colour(var(--green), 258);
+    --market-sparkline-negative-color: --colour(var(--red), 368);
+    --market-sparkline-neutral-color: --colour(var(--grey), 207);
+    --market-sparkline-positive-area-top-color: --colour(var(--green), 258, 36%);
+    --market-sparkline-positive-area-bottom-color: --colour(var(--green), 258, 3%);
+    --market-sparkline-negative-area-top-color: --colour(var(--red), 368, 36%);
+    --market-sparkline-negative-area-bottom-color: --colour(var(--red), 368, 3%);
+    --market-sparkline-neutral-area-top-color: --colour(var(--grey), 207, 36%);
+    --market-sparkline-neutral-area-bottom-color: --colour(var(--grey), 207, 3%);
+    --financial-bar-chart-grid-color: --colour(var(--white), 500, 10%);
+    --financial-bar-chart-crosshair-color: --colour(var(--white), 500, 50%);
+    --financial-bar-chart-neutral-color: --colour(var(--grey), 207);
+    --financial-bar-chart-positive-color: --colour(var(--green), 258);
+    --financial-bar-chart-negative-color: --colour(var(--red), 368);
+    --comparison-chart-grid-color: --colour(var(--white), 500, 10%);
+    --comparison-chart-crosshair-color: --colour(var(--white), 500, 50%);
+    --comparison-chart-series-1: --colour(var(--categorical-blue-light), 500);
+    --comparison-chart-series-2: --colour(var(--categorical-green-light), 500);
+    --comparison-chart-series-3: --colour(var(--categorical-magenta-light), 500);
+    --comparison-chart-series-4: --colour(var(--categorical-orange-light), 500);
+    --comparison-chart-series-5: --colour(var(--categorical-cyan-light), 500);
+    --comparison-chart-series-6: --colour(var(--categorical-purple-light), 500);
+    --stepper-color: var(--white);
+    --stepper-icon-color: --colour(var(--grey), 799);
+    --stepper-warning-color: --colour(var(--orange), 227);
+    --stepper-error-color: --colour(var(--red), 237);
+    --work-log-shimmer-color-primary: var(--white);
+    --work-log-shimmer-color-secondary: var(--grey);
+  }
+  html:where(:not([data-brand]), [data-brand="mui"])[data-theme="light"] {
+    --surface: --colour(var(--grey), 80);
+    --surface-elevated-50: --colour(var(--grey), 60);
+    --surface-elevated-100: --colour(var(--grey), 40);
+    --surface-elevated-200: --colour(var(--grey), 20);
+    --surface-elevated-300: var(--white);
+    --surface-recessed-50: --colour(var(--grey), 96);
+    --surface-recessed-100: --colour(var(--grey), 112);
+    --surface-recessed-200: --colour(var(--grey), 128);
+    --surface-recessed-300: --colour(var(--grey), 144);
+    --heading-text-color: --colour(var(--grey), 805);
+    --text-color: --colour(var(--grey), 760);
+    --text-color-secondary: --colour(var(--grey), 735);
+    --text-color-info: --colour(var(--feedback-info-seed), 775);
+    --text-color-positive: --colour(var(--feedback-positive-seed), 775);
+    --text-color-warning: --colour(var(--feedback-warning-seed), 788);
+    --text-color-attention: --colour(var(--feedback-attention-seed), 735);
+
+    --badge-background-attention: --colour(var(--red), 185);
+    --feedback-positive-border-color: --colour(var(--feedback-positive-seed), 630);
+    --feedback-info-border-color: --colour(var(--feedback-info-seed), 640);
+    --feedback-warning-border-color: --colour(var(--feedback-warning-seed), 660);
+    --feedback-attention-border-color: --colour(var(--feedback-attention-seed), 560);
+
+    --border-color: --colour(var(--grey), 525);
+    --form-default-border-color: --colour(var(--grey), 570);
+    --chip-input-background: var(--surface-recessed-200);
+
+    --outline-color: --colour(var(--blue), 640);
+    --link-text-color-default: --colour(var(--grey), 760);
+    --link-text-color-default-hover: --colour(var(--grey), 805);
+
+    --form-default-text-color: --colour(var(--grey), 760);
+    --form-default-text-color-hover: --colour(var(--grey), 805);
+    --form-default-placeholder-color: --colour(var(--grey), 735);
+    --form-default-border-color-hover: --colour(var(--grey), 735);
+    --form-success-border-color: --colour(var(--green), 630);
+    --form-warning-border-color: --colour(var(--orange), 660);
+    --form-error-border-color: --colour(var(--red), 560);
+    --form-success-border-color-hover: --colour(var(--green), 775);
+    --form-warning-border-color-hover: --colour(var(--orange), 788);
+    --form-error-border-color-hover: --colour(var(--red), 735);
+    --form-success-text-color: --colour(var(--green), 775);
+    --form-warning-text-color: --colour(var(--orange), 788);
+    --form-error-text-color: --colour(var(--red), 735);
+
+    --action-primary-background: --colour(var(--grey), 760);
+    --action-primary-background-hover: --colour(var(--grey), 805);
+    --action-attention-background: --colour(var(--red), 560);
+    --action-attention-background-hover: --colour(var(--red), 735);
+    --action-secondary-text-color: --colour(var(--grey), 760);
+    --action-secondary-text-color-hover: --colour(var(--grey), 805);
+    --action-tertiary-text-color: --colour(var(--grey), 760);
+    --action-tertiary-text-color-hover: --colour(var(--grey), 805);
+    --action-secondary-border-color: --colour(var(--grey), 570);
+    --action-secondary-border-color-hover: --colour(var(--grey), 735);
+
+    --tab-background-active: --colour(var(--grey), 760);
+    --tab-text-color: --colour(var(--grey), 760);
+    --tab-text-color-active: --colour(var(--white), 500);
+    --tab-dot-color-active: --colour(var(--grey), 760);
+
+    --switch-track-background: --colour(var(--grey), 570);
+    --switch-track-background-checked: --colour(var(--green), 630);
+
+    --progress-bar-background: --colour(var(--blue), 640);
+    --progress-bar-background-positive: --colour(var(--green), 630);
+    --progress-bar-background-warning: --colour(var(--orange), 660);
+    --progress-bar-background-attention: --colour(var(--red), 560);
+
+    --financial-chart-action-background-active: --colour(var(--grey), 760);
+    --financial-chart-action-text-color-active: --colour(var(--white), 500);
+  }
+
+  html:where(:not([data-brand]), [data-brand="mui"])[data-theme="dark"] {
+    --surface: --colour(var(--grey), 800);
+    --surface-elevated-50: --colour(var(--grey), 776);
+    --surface-elevated-100: --colour(var(--grey), 752);
+    --surface-elevated-200: --colour(var(--grey), 728);
+    --surface-elevated-300: --colour(var(--grey), 704);
+    --surface-recessed-50: --colour(var(--grey), 824);
+    --surface-recessed-100: --colour(var(--grey), 848);
+    --surface-recessed-200: --colour(var(--grey), 872);
+    --surface-recessed-300: --colour(var(--grey), 896);
+    --heading-text-color: --colour(var(--grey), 40);
+    --text-color: --colour(var(--grey), 90);
+    --text-color-secondary: --colour(var(--grey), 142);
+    --text-color-info: --colour(var(--feedback-info-seed), 199);
+    --text-color-positive: --colour(var(--feedback-positive-seed), 188);
+    --text-color-warning: --colour(var(--feedback-warning-seed), 230);
+    --text-color-attention: --colour(var(--feedback-attention-seed), 130);
+
+    --badge-background-neutral: --colour(var(--grey), 210);
+    --badge-background-positive: --colour(var(--green), 275);
+    --badge-background-warning: --colour(var(--orange), 325);
+    --badge-background-attention: --colour(var(--red), 185);
+    --feedback-positive-border-color: --colour(var(--feedback-positive-seed), 425);
+    --feedback-info-border-color: --colour(var(--feedback-info-seed), 500);
+    --feedback-warning-border-color: --colour(var(--feedback-warning-seed), 500);
+    --feedback-attention-border-color: --colour(var(--feedback-attention-seed), 360);
+
+    --action-primary-text-color: --colour(var(--grey), 800);
+    --border-color: --colour(var(--grey), 500);
+    --form-default-border-color: --colour(var(--grey), 390);
+    --chip-input-background: var(--surface-elevated-300);
+    --badge-text-color-overlay: var(--white);
+    --avatar-background-amber: --colour(var(--categorical-amber-dark), 610);
+    --avatar-background-yellow: --colour(var(--categorical-yellow-dark), 650);
+    --avatar-background-lime: --colour(var(--categorical-lime-dark), 570);
+    --avatar-background-green: --colour(var(--categorical-green-dark), 570);
+    --avatar-background-teal: --colour(var(--categorical-teal-dark), 570);
+    --avatar-background-cyan: --colour(var(--categorical-cyan-dark), 570);
+
+    --outline-color: --colour(var(--blue), 500);
+    --link-text-color-default: --colour(var(--grey), 90);
+    --link-text-color-default-hover: --colour(var(--grey), 40);
+
+    --form-default-text-color: --colour(var(--grey), 90);
+    --form-default-text-color-hover: --colour(var(--grey), 40);
+    --form-default-placeholder-color: --colour(var(--grey), 142);
+    --form-default-border-color-hover: --colour(var(--grey), 142);
+    --form-success-border-color: --colour(var(--green), 425);
+    --form-warning-border-color: --colour(var(--orange), 500);
+    --form-error-border-color: --colour(var(--red), 360);
+    --form-success-border-color-hover: --colour(var(--green), 188);
+    --form-warning-border-color-hover: --colour(var(--orange), 230);
+    --form-error-border-color-hover: --colour(var(--red), 130);
+    --form-success-text-color: --colour(var(--green), 188);
+    --form-warning-text-color: --colour(var(--orange), 230);
+    --form-error-text-color: --colour(var(--red), 130);
+
+    --action-primary-background: --colour(var(--grey), 90);
+    --action-primary-background-hover: --colour(var(--grey), 40);
+    --action-attention-background: --colour(var(--red), 360);
+    --action-attention-background-hover: --colour(var(--red), 130);
+    --action-secondary-text-color: --colour(var(--grey), 90);
+    --action-secondary-text-color-hover: --colour(var(--grey), 40);
+    --action-tertiary-text-color: --colour(var(--grey), 90);
+    --action-tertiary-text-color-hover: --colour(var(--grey), 40);
+    --action-secondary-border-color: --colour(var(--grey), 390);
+    --action-secondary-border-color-hover: --colour(var(--grey), 142);
+
+    --tab-background-active: --colour(var(--grey), 90);
+    --tab-text-color: --colour(var(--grey), 90);
+    --tab-text-color-active: --colour(var(--grey), 800);
+    --tab-dot-color-active: --colour(var(--grey), 90);
+
+    --switch-track-background: --colour(var(--grey), 390);
+    --switch-track-background-checked: --colour(var(--green), 425);
+
+    --progress-bar-background: --colour(var(--blue), 500);
+    --progress-bar-background-positive: --colour(var(--green), 425);
+    --progress-bar-background-warning: --colour(var(--orange), 500);
+    --progress-bar-background-attention: --colour(var(--red), 360);
+
+    --financial-chart-action-background-active: --colour(var(--grey), 90);
+    --financial-chart-action-text-color-active: --colour(var(--grey), 800);
+  }
+
+  html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
+
+    --link-text-color-default-focus: var(--link-text-color-default-hover);
+
+    --input-background: var(--surface-elevated-100);
+    --form-default-placeholder-color-hover: var(--form-default-placeholder-color);
+    --form-default-placeholder-color-focus: var(--form-default-placeholder-color);
+    --form-success-text-color-hover: var(--form-success-text-color);
+    --form-warning-text-color-hover: var(--form-warning-text-color);
+    --form-error-text-color-hover: var(--form-error-text-color);
+
+    --action-secondary-text-color-focus: var(--action-secondary-text-color-hover);
+    --action-tertiary-text-color-focus: var(--action-tertiary-text-color-hover);
+    --action-secondary-border-color-focus: var(--action-secondary-border-color-hover);
+    --action-primary-background-focus: var(--action-primary-background-hover);
+    --action-primary-text-color-hover: var(--action-primary-text-color);
+    --action-primary-text-color-focus: var(--action-primary-text-color);
+    --action-attention-background-focus: var(--action-attention-background-hover);
+    --tab-icon: var(--tab-text-color);
+    --progress-track-background: var(--surface-recessed-300);
+    --badge-text-color: var(--black);
+  }
+  :where(html) {
+    --tab-border-color-surface: --colour(var(--black), 500, 5%);
+    --tab-background-active: var(--surface);
+    --form-default-placeholder-color: var(--grey);
+    --action-primary-border-color: --colour(var(--black), 500, 0%);
+    --action-primary-border-color-hover: --colour(var(--black), 500, 0%);
+    --action-primary-border-color-focus: --colour(var(--black), 500, 0%);
+    --action-primary-border-color-disabled: --colour(var(--black), 500, 0%);
+    --action-primary-text-color-disabled: --colour(var(--grey), 351);
+    --action-tertiary-border-color: --colour(var(--black), 500, 0%);
+    --action-tertiary-border-color-hover: --colour(var(--black), 500, 0%);
+    --action-tertiary-border-color-focus: --colour(var(--black), 500, 0%);
+    --action-tertiary-border-color-disabled: --colour(var(--black), 500, 0%);
+    --action-overlay-border-color: --colour(var(--white), 500, 30%);
+    --action-overlay-border-color-hover: --colour(var(--white), 500, 30%);
+    --action-overlay-border-color-focus: --colour(var(--white), 500, 30%);
+    --action-overlay-border-color-disabled: --colour(var(--white), 500, 20%);
+    --action-overlay-background: --colour(var(--black), 500, 60%);
+    --action-overlay-background-hover: --colour(var(--black), 500, 70%);
+    --action-overlay-background-focus: --colour(var(--black), 500, 70%);
+    --action-overlay-background-disabled: --colour(var(--black), 500, 40%);
+    --action-overlay-text-color-disabled: --colour(var(--white), 500, 40%);
+    --action-attention-border-color: --colour(var(--black), 500, 0%);
+    --action-attention-border-color-hover: --colour(var(--black), 500, 0%);
+    --action-attention-border-color-focus: --colour(var(--black), 500, 0%);
+    --action-attention-border-color-disabled: --colour(var(--black), 500, 0%);
+    --action-attention-text-color-disabled: --colour(var(--red), 237);
+    --backdrop-overlay: --colour(var(--black), 500, 70%);
+    --switch-track-background-checked: var(--green);
+    --badge-text-color: --colour(var(--grey), 720);
+    --badge-background-overlay: --colour(var(--black), 500, 60%);
+    --badge-border-overlay: var(--stroke-size-100) var(--stroke-solid) --colour(var(--white), 500, 30%);
+    --avatar-background-amber: var(--categorical-amber);
+    --avatar-background-yellow: var(--categorical-yellow);
+    --avatar-background-lime: var(--categorical-lime);
+    --avatar-background-green: var(--categorical-green);
+    --avatar-background-teal: var(--categorical-teal);
+    --avatar-background-cyan: var(--categorical-cyan);
+    --chip-text-color-disabled: --colour(var(--grey), 351);
+    --chip-dismiss-action-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) --colour(var(--black), 500, 0%));
+    --preview-chip-top-shade-end: --colour(var(--black), 500, 0%);
+    --preview-chip-top-shade-start-overlay: --colour(var(--black), 500, 50%);
+    --preview-chip-top-shade-end-overlay: --colour(var(--black), 500, 0%);
+    --prompt-accent-secondary: var(--prompt-spectrum-end);
+    --media-player-center-action-overlay-background: --colour(var(--black), 500, 80%);
+    --media-player-center-action-overlay-background-hover: --colour(var(--black), 500, 90%);
+    --media-player-dark-thumbnail-border: var(--stroke-size-100) var(--stroke-solid) --colour(var(--white), 500, 40%);
+    --media-player-dark-thumbnail-shadow: 0 var(--space-050) var(--space-100) --colour(var(--black), 500, 30%);
+    --media-player-dark-range-track-color: --colour(var(--white), 500, 30%);
+    --media-player-dark-range-thumb-shadow: 0 var(--space-050) var(--space-100) --colour(var(--black), 500, 40%);
+    --media-player-dark-control-background-hover: --colour(var(--white), 500, 10%);
+    --media-player-dark-overlay-background: --colour(var(--black), 500, 50%);
+    --range-input-track-color: --colour(var(--black), 500, 20%);
+  }
 }

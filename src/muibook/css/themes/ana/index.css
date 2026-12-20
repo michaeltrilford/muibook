@@ -28,13 +28,16 @@ html[data-brand="ana"] {
 html[data-brand="ana"][data-theme="light"] {
   --icon-color-default: var(--blue);
   --link-text-color-default: var(--blue);
-  --action-tertiary-background: var(--white-opacity-0);
+  --action-tertiary-background: --colour(var(--white), 500, 0%);
   --link-text-color-default-hover: --colour(var(--blue), 545);
   --link-text-color-default-focus: --colour(var(--blue), 545);
   --text-color-secondary: --colour(var(--grey), 746);
   --form-default-placeholder-color: --colour(var(--grey), 668);
   --progress-track-background: --colour(var(--grey), 55);
   --progress-bar-background: var(--blue);
+  --progress-bar-background-positive: --colour(var(--green), 655);
+  --progress-bar-background-warning: --colour(var(--orange), 655);
+  --progress-bar-background-attention: --colour(var(--red), 655);
   --text-color-positive: --colour(var(--feedback-positive-seed), 785);
   --text-color-warning: --colour(var(--feedback-warning-seed), 800);
   --text-color-attention: --colour(var(--feedback-attention-seed), 757);
@@ -54,7 +57,7 @@ html[data-brand="ana"][data-theme="light"] {
   --form-error-border-color-hover: --colour(var(--red), 700);
   --form-error-text-color-hover: --colour(var(--red), 750);
 
-  --chip-background-menu: var(--input-background);
+  --chip-background-menu: --colour(var(--white), 500);
   --work-log-shimmer-color-primary: --colour(var(--grey), 878);
   --work-log-shimmer-color-secondary: --colour(var(--grey), 370);
 
@@ -83,30 +86,30 @@ html[data-brand="ana"][data-theme="light"] {
   --action-primary-text-color-focus: var(--white);
   --action-primary-text-color-disabled: --colour(var(--grey), 122);
 
-  --action-secondary-border-color: var(--link-text-color-default);
-  --action-secondary-border-color-hover: var(--link-text-color-default-hover);
-  --action-secondary-border-color-focus: var(--link-text-color-default-focus);
+  --action-secondary-border-color: --colour(var(--blue), 500);
+  --action-secondary-border-color-hover: --colour(var(--blue), 545);
+  --action-secondary-border-color-focus: --colour(var(--blue), 545);
   --action-secondary-border-color-disabled: --colour(var(--grey), 370);
-  --action-secondary-background: var(--white-opacity-0);
+  --action-secondary-background: --colour(var(--white), 500, 0%);
   --action-secondary-background-hover: var(--mist);
   --action-secondary-background-focus: var(--mist);
-  --action-secondary-background-disabled: var(--white-opacity-0);
-  --action-secondary-text-color: var(--link-text-color-default);
-  --action-secondary-text-color-hover: var(--link-text-color-default-hover);
-  --action-secondary-text-color-focus: var(--link-text-color-default-focus);
+  --action-secondary-background-disabled: --colour(var(--white), 500, 0%);
+  --action-secondary-text-color: --colour(var(--blue), 500);
+  --action-secondary-text-color-hover: --colour(var(--blue), 545);
+  --action-secondary-text-color-focus: --colour(var(--blue), 545);
   --action-secondary-text-color-disabled: --colour(var(--grey), 370);
 
-  --action-tertiary-border-color: var(--white-opacity-0);
-  --action-tertiary-border-color-hover: var(--white-opacity-0);
-  --action-tertiary-border-color-focus: var(--white-opacity-0);
-  --action-tertiary-border-color-disabled: var(--white-opacity-0);
+  --action-tertiary-border-color: --colour(var(--white), 500, 0%);
+  --action-tertiary-border-color-hover: --colour(var(--white), 500, 0%);
+  --action-tertiary-border-color-focus: --colour(var(--white), 500, 0%);
+  --action-tertiary-border-color-disabled: --colour(var(--white), 500, 0%);
   --action-tertiary-background-hover: var(--mist);
   --action-tertiary-background-focus: var(--mist);
   --action-tertiary-background-focus: var(--mist);
   --action-tertiary-background-disabled: --colour(var(--grey), 122);
-  --action-tertiary-text-color: var(--link-text-color-default);
-  --action-tertiary-text-color-hover: var(--link-text-color-default-hover);
-  --action-tertiary-text-color-focus: var(--link-text-color-default-focus);
+  --action-tertiary-text-color: --colour(var(--blue), 500);
+  --action-tertiary-text-color-hover: --colour(var(--blue), 545);
+  --action-tertiary-text-color-focus: --colour(var(--blue), 545);
   --action-tertiary-text-color-disabled: --colour(var(--grey), 248);
 
   --action-attention-border-color: var(--action-attention-background);
@@ -135,10 +138,10 @@ html[data-brand="ana"][data-theme="light"] {
   /* Type */
   --text-color: --colour(var(--grey), 839);
   --heading-text-color: var(--blue);
-  --illustration-main-color-default: var(--heading-text-color);
+  --illustration-main-color-default: --colour(var(--blue), 500);
   --illustration-main-color-inverted: var(--white);
-  --illustration-shadow-color-default: var(--black-opacity-30);
-  --illustration-shadow-color-inverted: var(--white-opacity-20);
+  --illustration-shadow-color-default: --colour(var(--black), 500, 30%);
+  --illustration-shadow-color-inverted: --colour(var(--white), 500, 20%);
   --illustration-size-x-small: 6.4rem;
   --illustration-size-small: 8rem;
   --illustration-size-medium: 9.6rem;
@@ -147,6 +150,7 @@ html[data-brand="ana"][data-theme="light"] {
 
   /* Input */
   --input-background: var(--white);
+  --chip-input-background: color-mix(in oklab, var(--blue) 55%, var(--mist));
 
   /* Border */
   --border-color: var(--mist);
@@ -167,19 +171,19 @@ html[data-brand="ana"][data-theme="light"] {
   --switch-track-background-checked: var(--blue);
 
   /* Tabs */
-  --tab-border-color: var(--outline-color);
-  --tab-border-color-surface: var(--outline-color);
+  --tab-border-color: color-mix(in oklab, var(--sky) 48%, var(--blue));
+  --tab-border-color-surface: color-mix(in oklab, var(--sky) 48%, var(--blue));
 
   --tab-background: var(--mist);
   --tab-background-surface: var(--tab-background);
   --tab-icon: var(--tab-text-color);
   --tab-text-color: var(--blue);
 
-  --tab-background-active: var(--action-primary-background);
+  --tab-background-active: --colour(var(--blue), 500);
   --tab-background-active-surface: var(--tab-background-active);
-  --tab-icon-active: var(--action-primary-text-color);
-  --tab-text-color-active: var(--action-primary-text-color);
-  --tab-shadow-active: var(--black-opacity-10);
+  --tab-icon-active: var(--tab-text-color-active);
+  --tab-text-color-active: --colour(var(--white), 500);
+  --tab-shadow-active: --colour(var(--black), 500, 10%);
   --tabs-ghost-box-shadow: none;
 
   /* Carousel */
@@ -199,29 +203,29 @@ html[data-brand="ana"][data-theme="light"] {
   --avatar-background-attention: --colour(var(--red), 289);
 
   /* Chip */
-  --chip-background: var(--input-background);
+  --chip-background: --colour(var(--white), 500);
   --chip-background-hover: --colour(var(--blue), 33);
   --chip-background-focus: var(--white);
   --chip-background-active: var(--mist);
   --chip-border-color: --colour(var(--grey), 248);
   --chip-border-color-hover: --colour(var(--grey), 248);
   --chip-border-color-focus: --colour(var(--grey), 248);
-  --chip-border-color-active: var(--link-text-color-default);
+  --chip-border-color-active: --colour(var(--blue), 500);
   --chip-text-color-active: var(--blue);
   --chip-icon-fill: var(--black);
   --chip-dismiss-action-background: --colour(var(--blue), 33);
-  --chip-dismiss-action-background-hover: var(--black-opacity-0);
-  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-0));
+  --chip-dismiss-action-background-hover: --colour(var(--black), 500, 0%);
+  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) --colour(var(--black), 500, 0%));
 
   /* Media Player */
   --media-player-seek-color: --colour(var(--grey), 897);
   --media-player-seek-time-background: var(--surface-elevated-100);
   --media-player-seek-time-border-color: var(--border-color);
-  --range-input-accent-color: var(--media-player-seek-color);
-  --range-input-bubble-background: var(--media-player-seek-time-background);
-  --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
+  --range-input-accent-color: --colour(var(--grey), 897);
+  --range-input-bubble-background: --colour(var(--mist), 78);
+  --range-input-bubble-border-color: --colour(var(--mist), 500);
   --skeleton-background: var(--surface-elevated-200);
-  --skeleton-highlight: var(--white-opacity-70);
+  --skeleton-highlight: --colour(var(--white), 500, 70%);
   --skeleton-radius: var(--radius-200);
   --skeleton-animation-speed: 2000ms;
   --skeleton-gap: var(--space-200);
@@ -291,6 +295,8 @@ html[data-brand="ana"][data-theme="light"] {
   --progress-loading-bar-200: --colour(var(--grey), 248);
   --financial-chart-positive-color: --colour(var(--green), 573);
   --financial-chart-negative-color: --colour(var(--red), 558);
+  --financial-chart-action-text-color-active: --colour(var(--white), 500);
+  --financial-chart-action-background-active: --colour(var(--blue), 500);
   --financial-chart-series-color: --colour(var(--grey), 668);
   --financial-chart-area-top-color: --colour(var(--grey), 668, 38%);
   --financial-chart-area-bottom-color: --colour(var(--grey), 668, 2%);
@@ -331,6 +337,9 @@ html[data-brand="ana"][data-theme="dark"] {
   --form-default-placeholder-color: --colour(var(--grey), 160);
   --progress-track-background: --colour(var(--grey), 839);
   --progress-bar-background: var(--sky);
+  --progress-bar-background-positive: --colour(var(--green), 175);
+  --progress-bar-background-warning: --colour(var(--orange), 175);
+  --progress-bar-background-attention: --colour(var(--red), 175);
   --text-color-positive: --colour(var(--feedback-positive-seed), 166);
   --text-color-warning: --colour(var(--feedback-warning-seed), 110);
   --text-color-attention: --colour(var(--feedback-attention-seed), 110);
@@ -350,7 +359,7 @@ html[data-brand="ana"][data-theme="dark"] {
   --form-error-border-color-hover: --colour(var(--red), 300);
   --form-error-text-color-hover: --colour(var(--red), 250);
 
-  --chip-background-menu: var(--input-background);
+  --chip-background-menu: --colour(var(--navy), 445);
   --work-log-shimmer-color-primary: --colour(var(--grey), 55);
   --work-log-shimmer-color-secondary: var(--grey);
 
@@ -379,30 +388,30 @@ html[data-brand="ana"][data-theme="dark"] {
   --action-primary-text-color-focus: var(--navy);
   --action-primary-text-color-disabled: --colour(var(--grey), 122);
 
-  --action-secondary-border-color: var(--link-text-color-default);
-  --action-secondary-border-color-hover: var(--link-text-color-default-hover);
-  --action-secondary-border-color-focus: var(--link-text-color-default-focus);
+  --action-secondary-border-color: --colour(var(--cyan), 340);
+  --action-secondary-border-color-hover: --colour(var(--white), 500);
+  --action-secondary-border-color-focus: --colour(var(--white), 500);
   --action-secondary-border-color-disabled: --colour(var(--grey), 370);
-  --action-secondary-background: var(--white-opacity-0);
+  --action-secondary-background: --colour(var(--white), 500, 0%);
   --action-secondary-background-hover: var(--surface-elevated-200);
   --action-secondary-background-focus: var(--surface-elevated-200);
-  --action-secondary-background-disabled: var(--white-opacity-0);
-  --action-secondary-text-color: var(--link-text-color-default);
-  --action-secondary-text-color-hover: var(--link-text-color-default-hover);
-  --action-secondary-text-color-focus: var(--link-text-color-default-focus);
+  --action-secondary-background-disabled: --colour(var(--white), 500, 0%);
+  --action-secondary-text-color: --colour(var(--cyan), 340);
+  --action-secondary-text-color-hover: --colour(var(--white), 500);
+  --action-secondary-text-color-focus: --colour(var(--white), 500);
   --action-secondary-text-color-disabled: --colour(var(--grey), 370);
 
-  --action-tertiary-border-color: var(--white-opacity-0);
-  --action-tertiary-border-color-hover: var(--white-opacity-0);
-  --action-tertiary-border-color-focus: var(--white-opacity-0);
-  --action-tertiary-border-color-disabled: var(--white-opacity-0);
-  --action-tertiary-background: var(--white-opacity-0);
+  --action-tertiary-border-color: --colour(var(--white), 500, 0%);
+  --action-tertiary-border-color-hover: --colour(var(--white), 500, 0%);
+  --action-tertiary-border-color-focus: --colour(var(--white), 500, 0%);
+  --action-tertiary-border-color-disabled: --colour(var(--white), 500, 0%);
+  --action-tertiary-background: --colour(var(--white), 500, 0%);
   --action-tertiary-background-hover: var(--surface-elevated-200);
   --action-tertiary-background-focus: var(--surface-elevated-200);
   --action-tertiary-background-disabled: --colour(var(--grey), 858);
-  --action-tertiary-text-color: var(--link-text-color-default);
-  --action-tertiary-text-color-hover: var(--link-text-color-default-hover);
-  --action-tertiary-text-color-focus: var(--link-text-color-default-focus);
+  --action-tertiary-text-color: --colour(var(--cyan), 340);
+  --action-tertiary-text-color-hover: --colour(var(--white), 500);
+  --action-tertiary-text-color-focus: --colour(var(--white), 500);
   --action-tertiary-text-color-disabled: --colour(var(--grey), 693);
 
   --action-attention-border-color: --colour(var(--red), 225);
@@ -431,10 +440,10 @@ html[data-brand="ana"][data-theme="dark"] {
   /* Type */
   --text-color: --colour(var(--mist), 150);
   --heading-text-color: var(--white);
-  --illustration-main-color-default: var(--heading-text-color);
+  --illustration-main-color-default: --colour(var(--white), 500);
   --illustration-main-color-inverted: var(--black);
-  --illustration-shadow-color-default: var(--black-opacity-30);
-  --illustration-shadow-color-inverted: var(--black-opacity-20);
+  --illustration-shadow-color-default: --colour(var(--black), 500, 30%);
+  --illustration-shadow-color-inverted: --colour(var(--black), 500, 20%);
   --illustration-size-x-small: 6.4rem;
   --illustration-size-small: 8rem;
   --illustration-size-medium: 9.6rem;
@@ -443,6 +452,7 @@ html[data-brand="ana"][data-theme="dark"] {
 
   /* Input */
   --input-background: var(--surface-elevated-100);
+  --chip-input-background: color-mix(in oklab, var(--sky) 35%, var(--mist));
 
   /* Border */
   --border-color: color-mix(in oklab, var(--navy) 66%, var(--mist));
@@ -463,19 +473,19 @@ html[data-brand="ana"][data-theme="dark"] {
   --switch-track-background-checked: var(--sky);
 
   /* Tabs */
-  --tab-border-color: var(--outline-color);
-  --tab-border-color-surface: var(--outline-color);
+  --tab-border-color: --colour(var(--sky), 500);
+  --tab-border-color-surface: --colour(var(--sky), 500);
 
   --tab-background: var(--surface-recessed-100);
   --tab-background-surface: var(--tab-background);
   --tab-icon: var(--tab-text-color);
   --tab-text-color: var(--mist);
 
-  --tab-background-active: var(--action-primary-background);
+  --tab-background-active: --colour(var(--cyan), 495);
   --tab-background-active-surface: var(--tab-background-active);
-  --tab-icon-active: var(--action-primary-text-color);
-  --tab-text-color-active: var(--action-primary-text-color);
-  --tab-shadow-active: var(--black-opacity-10);
+  --tab-icon-active: var(--tab-text-color-active);
+  --tab-text-color-active: --colour(var(--navy), 500);
+  --tab-shadow-active: --colour(var(--black), 500, 10%);
   --tabs-ghost-box-shadow: none;
 
   /* Carousel */
@@ -495,29 +505,29 @@ html[data-brand="ana"][data-theme="dark"] {
   --avatar-background-attention: --colour(var(--red), 803);
 
   /* Chip */
-  --chip-background: var(--input-background);
+  --chip-background: --colour(var(--navy), 445);
   --chip-background-hover: var(--surface-elevated-200);
   --chip-background-focus: --colour(var(--grey), 756);
   --chip-background-active: var(--surface-elevated-200);
   --chip-border-color: --colour(var(--grey), 668);
   --chip-border-color-hover: --colour(var(--grey), 693);
   --chip-border-color-focus: --colour(var(--grey), 693);
-  --chip-border-color-active: var(--link-text-color-default);
+  --chip-border-color-active: --colour(var(--cyan), 340);
   --chip-text-color-active: var(--white);
   --chip-icon-fill: var(--white);
   --chip-dismiss-action-background: var(--surface);
-  --chip-dismiss-action-background-hover: var(--white-opacity-0);
-  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-0));
+  --chip-dismiss-action-background-hover: --colour(var(--white), 500, 0%);
+  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) --colour(var(--black), 500, 0%));
 
   /* Media Player */
   --media-player-seek-color: var(--white);
   --media-player-seek-time-background: var(--surface-recessed-100);
-  --media-player-seek-time-border-color: var(--white-opacity-20);
-  --range-input-accent-color: var(--media-player-seek-color);
-  --range-input-bubble-background: var(--media-player-seek-time-background);
-  --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
+  --media-player-seek-time-border-color: --colour(var(--white), 500, 20%);
+  --range-input-accent-color: --colour(var(--white), 500);
+  --range-input-bubble-background: --colour(var(--navy), 600);
+  --range-input-bubble-border-color: --colour(var(--white), 500, 20%);
   --skeleton-background: var(--surface-elevated-200);
-  --skeleton-highlight: var(--white-opacity-30);
+  --skeleton-highlight: --colour(var(--white), 500, 30%);
   --skeleton-radius: var(--radius-200);
   --skeleton-animation-speed: 2000ms;
   --skeleton-gap: var(--space-200);
@@ -585,6 +595,8 @@ html[data-brand="ana"][data-theme="dark"] {
   --progress-loading-bar-200: --colour(var(--grey), 858);
   --financial-chart-positive-color: --colour(var(--green), 431);
   --financial-chart-negative-color: --colour(var(--red), 469);
+  --financial-chart-action-text-color-active: --colour(var(--navy), 500);
+  --financial-chart-action-background-active: --colour(var(--cyan), 495);
   --financial-chart-series-color: --colour(var(--grey), 248);
   --financial-chart-area-top-color: --colour(var(--grey), 248, 42%);
   --financial-chart-area-bottom-color: --colour(var(--grey), 248, 3%);
@@ -632,7 +644,6 @@ html[data-brand="ana"] {
   /* Tab */
   --tab-radius: var(--radius-400);
   /* Chip */
-  --chip-input-background: var(--form-default-border-color);
   --chip-icon-fill: var(--icon-color-default);
   /* Dialog */
   --dialog-radius: var(--radius-400);

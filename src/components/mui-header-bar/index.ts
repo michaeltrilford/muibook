@@ -215,7 +215,7 @@ export class MuiHeaderBar extends HTMLElement {
 
         :host([surface="elevated"]) .header-bar,
         :host([elevate-on-scroll]) .header-bar.is-scrolled {
-          background: var(--header-bar-background, var(--_mui-elevated-fill));
+          background: var(--header-bar-background, var(--mui-elevated-fill));
           box-shadow: var(--surface-elevated-shadow);
           border-bottom-color: transparent;
         }

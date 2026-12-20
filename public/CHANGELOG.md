@@ -1,8 +1,40 @@
 ## Header [Start]
 
-## v27.6.0
+## v28.0.0
 
 _Status: Upcoming_
+
+## Header [End]
+
+### Breaking changes
+
+- The default brand stylesheet now omits the 55 numbered colour swatches and 24 black and white opacity steps. To keep those names, import `@muibook/components/css/mui-legacy.css` after `mui-brand.css`. Components and the browser fallback work without the optional file.
+- The 14 categorical hues now use `-light` and `-dark` for the former `-200` and `-800` tones. Both tones retain their original colours. Use `--categorical-purple` to follow the theme or `--avatar-background-purple` for the avatar fill. The 56 former categorical and avatar names have been removed entirely. Update references and overrides even if you load `mui-legacy.css`.
+- Internal `--_mui-*` helpers now use the `--mui-*` prefix. Customise components through their documented tokens.
+
+### Added
+
+- The default [token stylesheet](https://muibook.com/css-setup) automatically uses native `--colour()` in supporting browsers and `color-mix()` elsewhere. The optional `mui-tokens-native.css` import lets you test without the fallback.
+
+### Fixed & Improved
+
+- [Button](https://muibook.com/button) and [Link](https://muibook.com/link) icons inside an [Alert](https://muibook.com/alert) keep the alert’s icon colour on hover and keyboard focus.
+- Translucent backgrounds, borders and shadows now use the base black or white token with an explicit opacity.
+
+### Theme migration
+
+- Actions, form borders, tabs, switches, progress bars, charts and range inputs now keep their existing colours independently of unrelated roles. If your theme relied on a text override to recolour a primary button, set `--action-primary-background` and `--action-primary-background-hover` directly. Focus follows hover in the default theme.
+- Use named bases and tune each role independently. For example, `--blue-500` becomes `--blue`. Other step numbers can differ from the new strengths. If you customised `--white-opacity-5` for secondary actions, override `--action-secondary-background-hover` and `--action-secondary-background-focus` directly to keep that treatment.
+
+---
+
+## Header [Start]
+
+## v27.6.0
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/27.6.0)
 
 ## Header [End]
 

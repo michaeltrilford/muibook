@@ -397,7 +397,7 @@ class MuiDrawer extends HTMLElement {
       :host([surface="elevated"]) .inner,
       :host([surface="elevated"]) .actions,
       :host([surface="elevated"]) .workspace-panel {
-        background: var(--_mui-elevated-fill);
+        background: var(--mui-elevated-fill);
       }
 
       /* Push and workspace panels clip their contents. Paint the shadow on
@@ -1124,7 +1124,7 @@ class MuiDrawer extends HTMLElement {
           width: 100%;
           position: static;
           height: auto;
-          border-radius: var(--_mui-panel-radius, var(--radius-200));
+          border-radius: var(--mui-panel-radius, var(--radius-200));
         }
 
         :host([variant="persistent"][mobile-presentation="stack"]) .shell {

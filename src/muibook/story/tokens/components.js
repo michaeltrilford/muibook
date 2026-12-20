@@ -25,7 +25,7 @@ class tokensComponents extends HTMLElement {
 
       <story-template
         title="Components"
-        description="Tokens that map brand and semantic decisions to UI components, applying consistent, themed styling across components and their states."
+        description="Component tokens control how each component looks across states. Expand a --colour() expression to inspect the current theme’s resolved value."
         figma="${figmaPages.tokens}"
         github="https://github.com/michaeltrilford/muibook/blob/main/token-build/mui-tokens.css"
       >

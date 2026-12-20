@@ -53,7 +53,7 @@ class storyCarousel extends HTMLElement {
           padding-bottom: var(--space-000);
         }
         .hero {
-          background: var(--black-opacity-0);
+          background: transparent;
           padding: var(--space-000);
         }
         .content {
@@ -70,7 +70,7 @@ class storyCarousel extends HTMLElement {
           padding-bottom: var(--space-000);
         }
         .hero {
-          background: var(--black-opacity-0);
+          background: transparent;
         }
         .content {
           padding: var(--space-000);
@@ -258,7 +258,7 @@ class storyCarousel extends HTMLElement {
           }<br /><br />
           .hero {<br />
           &nbsp;&nbsp;display: flex;<br />
-          &nbsp;&nbsp;background: var(--black-opacity-40);<br />
+          &nbsp;&nbsp;background: color-mix(in oklab, var(--black) 40%, transparent);<br />
           &nbsp;&nbsp;padding: var(--space-400);<br />
           &nbsp;&nbsp;padding-bottom: var(--space-000);<br />
           }<br /><br />
@@ -367,7 +367,7 @@ class storyCarousel extends HTMLElement {
           }<br /><br />
           .hero {<br />
           &nbsp;&nbsp;display: flex;<br />
-          &nbsp;&nbsp;background: var(--black-opacity-40);<br />
+          &nbsp;&nbsp;background: color-mix(in oklab, var(--black) 40%, transparent);<br />
           &nbsp;&nbsp;padding: var(--space-400);<br />
           &nbsp;&nbsp;padding-bottom: var(--space-000);<br />
           }<br /><br />

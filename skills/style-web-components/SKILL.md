@@ -61,7 +61,7 @@ Use `--colour()` in Muibook theme source or a stylesheet that defines the functi
 
 Check the weakest pairing across both modes, surface levels and interaction states. The experimental APCA targets are |Lc| ≥ 75 for regular text and ≥ 60 for headings. Check the rendered font size and weight, and keep WCAG AA checks for text and essential graphics. If mixing towards white washes out an accent, choose another named base, as ANA does with cyan. Keep the change scoped to that role.
 
-Mui retains the original numbered swatches for existing consumers. Their names are compatibility labels. For example, `--grey-1200` falls outside the strength scale. Never copy a step number into a mix without measuring the result. New brand themes only need named bases. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
+From v28 the numbered colour swatches and black and white opacity steps require `@muibook/components/css/mui-legacy.css` after `mui-brand.css`. Omit this optional file for new work. Browser fallback is independent. Their names are compatibility labels. For example, `--grey-1200` falls outside the strength scale. Never copy a step number into a mix without measuring the result. New brand themes only need named bases. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
 
 ## Base Theme Structure
 

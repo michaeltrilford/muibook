@@ -68,8 +68,8 @@ class MuiSmartCard extends HTMLElement {
       surfaceStyle = `
         background: ${
           inverted
-            ? "linear-gradient(180deg, var(--_mui-smart-card-inverted-start) 0%, var(--black) 100%)"
-            : "linear-gradient(180deg, var(--_mui-smart-card-start) 0%, var(--white) 100%)"
+            ? "linear-gradient(180deg, var(--mui-smart-card-inverted-start) 0%, var(--black) 100%)"
+            : "linear-gradient(180deg, var(--mui-smart-card-start) 0%, var(--white) 100%)"
         };
       `;
     }
@@ -169,8 +169,8 @@ class MuiSmartCard extends HTMLElement {
         img { 
           filter: ${
             inverted
-              ? "drop-shadow(0px 1px 0px var(--black-opacity-60))"
-              : "drop-shadow(0px 1px 0px var(--white-opacity-60))"
+              ? "drop-shadow(0px 1px 0px color-mix(in oklab, var(--black) 60%, transparent))"
+              : "drop-shadow(0px 1px 0px color-mix(in oklab, var(--mui-overlay-light) 60%, transparent))"
           };
         }
 

@@ -1506,8 +1506,8 @@ class MuiMediaPlayer extends HTMLElement {
             var(--media-player-range-color) 42%,
             transparent
           );
-          --media-player-waveform-current-color: var(--black-opacity-80);
-          --media-player-waveform-current-mirror-color: var(--black-opacity-40);
+          --media-player-waveform-current-color: color-mix(in oklab, var(--black) 80%, transparent);
+          --media-player-waveform-current-mirror-color: color-mix(in oklab, var(--black) 40%, transparent);
           --menu-min-width: 16rem;
           --dropdown-offset: var(--space-100);
         }
@@ -1571,7 +1571,7 @@ class MuiMediaPlayer extends HTMLElement {
           --media-player-range-color: var(--media-player-dark-range-color);
           --media-player-range-thumb-color: var(--media-player-dark-range-thumb-color);
           --media-player-range-track-color: var(--media-player-dark-range-track-color);
-          --media-player-range-preview-color: var(--white-opacity-50);
+          --media-player-range-preview-color: color-mix(in oklab, var(--mui-overlay-light) 50%, transparent);
           --media-player-range-thumb-shadow: var(--media-player-dark-range-thumb-shadow);
           --media-player-waveform-color: rgba(255, 255, 255, 0.48);
           --media-player-waveform-mirror-color: rgba(255, 255, 255, 0.22);
@@ -1581,8 +1581,8 @@ class MuiMediaPlayer extends HTMLElement {
             var(--media-player-range-color) 42%,
             transparent
           );
-          --media-player-waveform-current-color: var(--white-opacity-80);
-          --media-player-waveform-current-mirror-color: var(--white-opacity-40);
+          --media-player-waveform-current-color: color-mix(in oklab, var(--mui-overlay-light) 80%, transparent);
+          --media-player-waveform-current-mirror-color: color-mix(in oklab, var(--mui-overlay-light) 40%, transparent);
           --action-tertiary-background: transparent;
           --action-tertiary-background-hover: var(--media-player-dark-control-background-hover);
           --action-tertiary-background-focus: var(--media-player-dark-control-background-hover);
@@ -1592,13 +1592,13 @@ class MuiMediaPlayer extends HTMLElement {
           --action-tertiary-text-color: var(--white);
           --action-tertiary-text-color-hover: var(--white);
           --action-tertiary-text-color-focus: var(--white);
-          --menu-background: var(--black-opacity-80);
-          --menu-border-color: var(--white-opacity-30);
-          --menu-shadow-color: var(--black-opacity-30);
+          --menu-background: color-mix(in oklab, var(--black) 80%, transparent);
+          --menu-border-color: color-mix(in oklab, var(--mui-overlay-light) 30%, transparent);
+          --menu-shadow-color: color-mix(in oklab, var(--black) 30%, transparent);
           --menu-radius: 1.2rem;
-          --hint-background: var(--black-opacity-80);
-          --hint-border-color: var(--white-opacity-30);
-          --hint-shadow: 0 var(--space-100) var(--space-200) var(--black-opacity-30);
+          --hint-background: color-mix(in oklab, var(--black) 80%, transparent);
+          --hint-border-color: color-mix(in oklab, var(--mui-overlay-light) 30%, transparent);
+          --hint-shadow: 0 var(--space-100) var(--space-200) color-mix(in oklab, var(--black) 30%, transparent);
           --hint-text-color: var(--white);
         }
         .audio-frame.custom-controls {
@@ -1628,14 +1628,14 @@ class MuiMediaPlayer extends HTMLElement {
           position: absolute;
           inset: 0;
           pointer-events: none;
-          background: linear-gradient(to top, var(--black-opacity-80) 0%, transparent 44%);
+          background: linear-gradient(to top, color-mix(in oklab, var(--black) 80%, transparent) 0%, transparent 44%);
           opacity: 1;
           transition: opacity var(--speed-300) ease;
         }
         .video-frame.custom-controls.has-metadata .media-shell::after {
           background:
-            linear-gradient(to bottom, var(--black-opacity-70) 0%, transparent 28%),
-            linear-gradient(to top, var(--black-opacity-80) 0%, transparent 44%);
+            linear-gradient(to bottom, color-mix(in oklab, var(--black) 70%, transparent) 0%, transparent 28%),
+            linear-gradient(to top, color-mix(in oklab, var(--black) 80%, transparent) 0%, transparent 44%);
         }
         .video-frame.custom-controls.is-playing .media-shell::after {
           opacity: 0.42;
@@ -1713,8 +1713,8 @@ class MuiMediaPlayer extends HTMLElement {
           background: linear-gradient(
             180deg,
             transparent 0%,
-            color-mix(in srgb, var(--media-player-surface-overlay-end) 72%, var(--_mui-media-tint) 28%) 50%,
-            color-mix(in srgb, var(--media-player-surface-overlay-end) 62%, var(--_mui-media-tint) 38%) 100%
+            color-mix(in srgb, var(--media-player-surface-overlay-end) 72%, var(--mui-media-tint) 28%) 50%,
+            color-mix(in srgb, var(--media-player-surface-overlay-end) 62%, var(--mui-media-tint) 38%) 100%
           );
         }
         :host-context(html[data-theme="dark"])
@@ -1723,8 +1723,8 @@ class MuiMediaPlayer extends HTMLElement {
           background: linear-gradient(
             180deg,
             transparent 0%,
-            color-mix(in srgb, var(--media-player-surface-overlay-end) 72%, var(--_mui-media-shade) 28%) 50%,
-            color-mix(in srgb, var(--media-player-surface-overlay-end) 62%, var(--_mui-media-shade) 38%) 100%
+            color-mix(in srgb, var(--media-player-surface-overlay-end) 72%, var(--mui-media-shade) 28%) 50%,
+            color-mix(in srgb, var(--media-player-surface-overlay-end) 62%, var(--mui-media-shade) 38%) 100%
           );
         }
         .video-frame.custom-controls .controls,
@@ -1926,7 +1926,7 @@ class MuiMediaPlayer extends HTMLElement {
           background: color-mix(
             in srgb,
             var(--media-player-center-action-background) 82%,
-            var(--_mui-media-shade) 18%
+            var(--mui-media-shade) 18%
           );
         }
         .audio-frame.custom-controls .center-play {
@@ -2068,13 +2068,13 @@ class MuiMediaPlayer extends HTMLElement {
         }
         .audio-visual.has-artwork::after {
           z-index: 1;
-          background: linear-gradient(to top, var(--black-opacity-80) 0%, transparent 44%);
+          background: linear-gradient(to top, color-mix(in oklab, var(--black) 80%, transparent) 0%, transparent 44%);
           opacity: 1;
         }
         .audio-frame.custom-controls.has-artwork.has-metadata .audio-visual::after {
           background:
-            linear-gradient(to bottom, var(--black-opacity-70) 0%, transparent 28%),
-            linear-gradient(to top, var(--black-opacity-80) 0%, transparent 44%);
+            linear-gradient(to bottom, color-mix(in oklab, var(--black) 70%, transparent) 0%, transparent 28%),
+            linear-gradient(to top, color-mix(in oklab, var(--black) 80%, transparent) 0%, transparent 44%);
         }
         .audio-artwork {
           position: relative;
@@ -2113,13 +2113,13 @@ class MuiMediaPlayer extends HTMLElement {
         .audio-visual.has-artwork .audio-waveform {
           z-index: 3;
           opacity: 1;
-          filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-100) var(--black-opacity-90));
-          --media-player-waveform-color: var(--white-opacity-50);
-          --media-player-waveform-mirror-color: var(--white-opacity-30);
+          filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-100) color-mix(in oklab, var(--black) 90%, transparent));
+          --media-player-waveform-color: color-mix(in oklab, var(--mui-overlay-light) 50%, transparent);
+          --media-player-waveform-mirror-color: color-mix(in oklab, var(--mui-overlay-light) 30%, transparent);
           --media-player-waveform-active-color: var(--white);
-          --media-player-waveform-active-mirror-color: var(--white-opacity-60);
-          --media-player-waveform-current-color: var(--white-opacity-80);
-          --media-player-waveform-current-mirror-color: var(--white-opacity-40);
+          --media-player-waveform-active-mirror-color: color-mix(in oklab, var(--mui-overlay-light) 60%, transparent);
+          --media-player-waveform-current-color: color-mix(in oklab, var(--mui-overlay-light) 80%, transparent);
+          --media-player-waveform-current-mirror-color: color-mix(in oklab, var(--mui-overlay-light) 40%, transparent);
         }
         .audio-visual.has-waveform:not(.has-artwork) {
           --media-player-audio-height: 14rem;
@@ -2299,6 +2299,8 @@ class MuiMediaPlayer extends HTMLElement {
         }
         /* Range controls */
         .range {
+          --mui-range-track: var(--media-player-range-track-color, color-mix(in oklab, var(--mui-overlay-light) 30%, transparent));
+          --mui-range-preview: var(--media-player-range-preview-color, color-mix(in oklab, var(--mui-overlay-light) 50%, transparent));
           flex: 1 1 auto;
           min-width: 0;
           appearance: none;
@@ -2333,10 +2335,10 @@ class MuiMediaPlayer extends HTMLElement {
               to right,
               var(--media-player-range-color, var(--white)) 0%,
               var(--media-player-range-color, var(--white)) var(--media-player-range-solid-end),
-              var(--media-player-range-preview-color, var(--white-opacity-50)) var(--media-player-range-preview-start),
-              var(--media-player-range-preview-color, var(--white-opacity-50)) var(--media-player-range-preview-end),
-              var(--media-player-range-track-color, var(--white-opacity-30)) var(--media-player-range-preview-end),
-              var(--media-player-range-track-color, var(--white-opacity-30)) 100%
+              var(--mui-range-preview) var(--media-player-range-preview-start),
+              var(--mui-range-preview) var(--media-player-range-preview-end),
+              var(--mui-range-track) var(--media-player-range-preview-end),
+              var(--mui-range-track) 100%
             );
         }
         .range::-moz-range-track {
@@ -2346,12 +2348,12 @@ class MuiMediaPlayer extends HTMLElement {
           background:
             linear-gradient(
               to right,
-              var(--media-player-range-track-color, var(--white-opacity-30)) 0%,
-              var(--media-player-range-track-color, var(--white-opacity-30)) var(--media-player-range-preview-start),
-              var(--media-player-range-preview-color, var(--white-opacity-50)) var(--media-player-range-preview-start),
-              var(--media-player-range-preview-color, var(--white-opacity-50)) var(--media-player-range-preview-end),
-              var(--media-player-range-track-color, var(--white-opacity-30)) var(--media-player-range-preview-end),
-              var(--media-player-range-track-color, var(--white-opacity-30)) 100%
+              var(--mui-range-track) 0%,
+              var(--mui-range-track) var(--media-player-range-preview-start),
+              var(--mui-range-preview) var(--media-player-range-preview-start),
+              var(--mui-range-preview) var(--media-player-range-preview-end),
+              var(--mui-range-track) var(--media-player-range-preview-end),
+              var(--mui-range-track) 100%
             );
         }
         .range::-moz-range-progress {

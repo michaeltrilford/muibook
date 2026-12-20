@@ -315,7 +315,7 @@ class MuiPreviewChip extends HTMLElement {
           border: var(--border-thin);
           border-radius: var(--radius-200);
           box-shadow:
-            0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-5);
+            0 var(--stroke-size-100) var(--stroke-size-200) var(--mui-shadow-soft);
           background: ${imageBackground};
           box-sizing: border-box;
           width: 100%;
@@ -419,7 +419,7 @@ class MuiPreviewChip extends HTMLElement {
           background: linear-gradient(
             100deg,
             transparent 0%,
-            color-mix(in srgb, var(--white-opacity-70) 35%, transparent 65%) 45%,
+            color-mix(in oklab, var(--mui-overlay-light) 24.5%, transparent) 45%,
             transparent 100%
           );
           transform: translateX(-120%);
@@ -434,7 +434,7 @@ class MuiPreviewChip extends HTMLElement {
           background: linear-gradient(
             100deg,
             transparent 0%,
-            color-mix(in srgb, var(--white-opacity-30) 35%, transparent 65%) 45%,
+            color-mix(in oklab, var(--mui-overlay-light) 10.5%, transparent) 45%,
             transparent 100%
           );
         }
@@ -504,7 +504,7 @@ class MuiPreviewChip extends HTMLElement {
         .box.has-image mui-badge,
         .box.inverted mui-badge {
           box-shadow:
-            0 var(--space-025) var(--space-100) var(--black-opacity-60);
+            0 var(--space-025) var(--space-100) color-mix(in oklab, var(--black) 60%, transparent);
           border-radius: var(--badge-radius);
           -webkit-backdrop-filter: blur(var(--space-050));
           backdrop-filter: blur(var(--space-050));

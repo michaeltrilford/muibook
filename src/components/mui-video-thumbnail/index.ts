@@ -138,7 +138,7 @@ class MuiVideoThumbnail extends HTMLElement {
 
         :host(:hover) .overlay,
         .frame:hover .overlay {
-          background: var(--video-thumbnail-overlay-background-hover, var(--black-opacity-20));
+          background: var(--video-thumbnail-overlay-background-hover, color-mix(in oklab, var(--black) 20%, transparent));
         }
 
         .play {
@@ -152,7 +152,7 @@ class MuiVideoThumbnail extends HTMLElement {
           width: var(--video-thumbnail-play-size, var(--action-icon-only-size-large));
           height: var(--video-thumbnail-play-size, var(--action-icon-only-size-large));
           border-radius: var(--video-thumbnail-play-size, var(--action-icon-only-size-large));
-          background: var(--video-thumbnail-play-background, var(--black-opacity-80));
+          background: var(--video-thumbnail-play-background, color-mix(in oklab, var(--black) 80%, transparent));
           color: var(--video-thumbnail-play-color, var(--white));
           opacity: var(--video-thumbnail-play-opacity, 0);
           transform: translate(-50%, -50%);
@@ -164,7 +164,7 @@ class MuiVideoThumbnail extends HTMLElement {
 
         :host(:hover) .play,
         .frame:hover .play {
-          background: var(--video-thumbnail-play-background-hover, var(--black-opacity-70));
+          background: var(--video-thumbnail-play-background-hover, color-mix(in oklab, var(--black) 70%, transparent));
           opacity: var(--video-thumbnail-play-opacity-hover, 1);
         }
 

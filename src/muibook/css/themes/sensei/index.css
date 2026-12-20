@@ -14,16 +14,14 @@
 
 /* Feedback colour seeds */
 html[data-brand="sensei"] {
+  --mui-overlay-light: var(--white);
+  /* The prompt and preview chip use a neutral shadow even with Sensei’s green-black ink. */
+  --mui-shadow-soft: rgb(0 0 0 / 5%);
   --action-overlay-background: --colour(var(--forest), 476, 80%);
   --action-overlay-background-hover: --colour(var(--forest), 476);
   --action-overlay-background-focus: --colour(var(--forest), 476);
   --badge-background-overlay: --colour(var(--forest), 476, 80%);
   --badge-text-color-overlay: var(--white);
-  --radio-background: var(--checkbox-background);
-  --radio-border-color-checked: var(--outline-color);
-  --radio-dot-color-checked: var(--outline-color);
-  --range-input-track-color: var(--progress-track-background);
-  --range-input-thumb-color: var(--text-color);
   --menu-section-header: var(--text-color-secondary);
   --stepper-icon-color: var(--surface-elevated-300);
   --stepper-warning-color: var(--text-color-warning);
@@ -82,10 +80,10 @@ html[data-brand="sensei"][data-theme="light"] {
   --feedback-warning-border-color: --colour(var(--orange), 737);
   --feedback-attention-border-color: --colour(var(--red), 677);
   /* Action - Primary (Button & Link) */
-  --action-primary-border-color: var(--black-opacity-0);
-  --action-primary-border-color-hover: var(--black-opacity-0);
-  --action-primary-border-color-focus: var(--black-opacity-0);
-  --action-primary-border-color-disabled: var(--black-opacity-0);
+  --action-primary-border-color: --colour(var(--black), 500, 0%);
+  --action-primary-border-color-hover: --colour(var(--black), 500, 0%);
+  --action-primary-border-color-focus: --colour(var(--black), 500, 0%);
+  --action-primary-border-color-disabled: --colour(var(--black), 500, 0%);
   --action-primary-background: --colour(var(--green), 868);
   --action-primary-background-hover: --colour(var(--forest), 476);
   --action-primary-background-focus: --colour(var(--forest), 476);
@@ -99,20 +97,20 @@ html[data-brand="sensei"][data-theme="light"] {
   --action-secondary-border-color-hover: --colour(var(--forest), 476);
   --action-secondary-border-color-focus: --colour(var(--forest), 476);
   --action-secondary-border-color-disabled: --colour(var(--grey), 193);
-  --action-secondary-background: var(--white-opacity-0);
-  --action-secondary-background-hover: var(--white-opacity-10);
-  --action-secondary-background-focus: var(--white-opacity-10);
+  --action-secondary-background: --colour(var(--white), 500, 0%);
+  --action-secondary-background-hover: --colour(var(--white), 500, 10%);
+  --action-secondary-background-focus: --colour(var(--white), 500, 10%);
   --action-secondary-background-disabled: --colour(var(--grey), 80);
   --action-secondary-text-color: --colour(var(--forest), 435);
   --action-secondary-text-color-hover: --colour(var(--forest), 435);
   --action-secondary-text-color-focus: --colour(var(--forest), 435);
   --action-secondary-text-color-disabled: --colour(var(--grey), 364);
   /* Action - Tertiary (Button & Link) */
-  --action-tertiary-border-color: var(--black-opacity-0);
-  --action-tertiary-border-color-hover: var(--black-opacity-0);
-  --action-tertiary-border-color-focus: var(--black-opacity-0);
-  --action-tertiary-border-color-disabled: var(--black-opacity-0);
-  --action-tertiary-background: var(--white-opacity-0);
+  --action-tertiary-border-color: --colour(var(--black), 500, 0%);
+  --action-tertiary-border-color-hover: --colour(var(--black), 500, 0%);
+  --action-tertiary-border-color-focus: --colour(var(--black), 500, 0%);
+  --action-tertiary-border-color-disabled: --colour(var(--black), 500, 0%);
+  --action-tertiary-background: --colour(var(--white), 500, 0%);
   --action-tertiary-background-hover: --colour(var(--green), 389);
   --action-tertiary-background-focus: --colour(var(--green), 389);
   --action-tertiary-background-disabled: --colour(var(--grey), 80);
@@ -121,10 +119,10 @@ html[data-brand="sensei"][data-theme="light"] {
   --action-tertiary-text-color-focus: --colour(var(--forest), 455);
   --action-tertiary-text-color-disabled: --colour(var(--grey), 364);
   /* Action - Attention (Button & Link) */
-  --action-attention-border-color: var(--black-opacity-0);
-  --action-attention-border-color-hover: var(--black-opacity-0);
-  --action-attention-border-color-focus: var(--black-opacity-0);
-  --action-attention-border-color-disabled: var(--black-opacity-0);
+  --action-attention-border-color: --colour(var(--black), 500, 0%);
+  --action-attention-border-color-hover: --colour(var(--black), 500, 0%);
+  --action-attention-border-color-focus: --colour(var(--black), 500, 0%);
+  --action-attention-border-color-disabled: --colour(var(--black), 500, 0%);
   --action-attention-background: var(--red);
   --action-attention-background-hover: --colour(var(--red), 677);
   --action-attention-background-focus: --colour(var(--red), 677);
@@ -152,7 +150,7 @@ html[data-brand="sensei"][data-theme="light"] {
   /* Text */
   --text-color: --colour(var(--forest), 476);
   --text-color-info: var(--sensei-content);
-  --illustration-main-color-default: var(--heading-text-color);
+  --illustration-main-color-default: --colour(var(--green), 868);
   --illustration-main-color-inverted: --colour(var(--green), 278);
   --illustration-shadow-color-default: --colour(var(--green), 930, 42%);
   --illustration-shadow-color-inverted: --colour(var(--green), 28, 20%);
@@ -182,20 +180,20 @@ html[data-brand="sensei"][data-theme="light"] {
   --badge-text-color: var(--white);
   /* Named badges share white text, including the lighter yellow and lime hues. */
   --badge-background-grey: --colour(var(--grey), 629);
-  --badge-background-purple: --colour(var(--categorical-purple-800), 660);
-  --badge-background-violet: --colour(var(--categorical-violet-800), 660);
-  --badge-background-pink: --colour(var(--categorical-pink-800), 660);
-  --badge-background-magenta: --colour(var(--categorical-magenta-800), 660);
-  --badge-background-red: --colour(var(--categorical-red-800), 660);
-  --badge-background-orange: --colour(var(--categorical-orange-800), 660);
-  --badge-background-amber: --colour(var(--categorical-amber-800), 660);
-  --badge-background-yellow: --colour(var(--categorical-yellow-800), 695);
-  --badge-background-lime: --colour(var(--categorical-lime-800), 660);
-  --badge-background-green: --colour(var(--categorical-green-800), 660);
-  --badge-background-teal: --colour(var(--categorical-teal-800), 660);
-  --badge-background-cyan: --colour(var(--categorical-cyan-800), 660);
-  --badge-background-blue: --colour(var(--categorical-blue-800), 660);
-  --badge-background-indigo: --colour(var(--categorical-indigo-800), 660);
+  --badge-background-purple: --colour(var(--categorical-purple-dark), 660);
+  --badge-background-violet: --colour(var(--categorical-violet-dark), 660);
+  --badge-background-pink: --colour(var(--categorical-pink-dark), 660);
+  --badge-background-magenta: --colour(var(--categorical-magenta-dark), 660);
+  --badge-background-red: --colour(var(--categorical-red-dark), 660);
+  --badge-background-orange: --colour(var(--categorical-orange-dark), 660);
+  --badge-background-amber: --colour(var(--categorical-amber-dark), 660);
+  --badge-background-yellow: --colour(var(--categorical-yellow-dark), 695);
+  --badge-background-lime: --colour(var(--categorical-lime-dark), 660);
+  --badge-background-green: --colour(var(--categorical-green-dark), 660);
+  --badge-background-teal: --colour(var(--categorical-teal-dark), 660);
+  --badge-background-cyan: --colour(var(--categorical-cyan-dark), 660);
+  --badge-background-blue: --colour(var(--categorical-blue-dark), 660);
+  --badge-background-indigo: --colour(var(--categorical-indigo-dark), 660);
   --badge-background-neutral: --colour(var(--green), 789);
   --badge-background-positive: var(--sensei-control);
   --badge-background-warning: --colour(var(--orange), 737);
@@ -209,10 +207,14 @@ html[data-brand="sensei"][data-theme="light"] {
   --link-text-color-default-disabled: var(--green);
   /* Input */
   --input-background: var(--surface-elevated-300);
+  --chip-input-background: --colour(var(--white), 500);
   --input-background-disabled: --colour(var(--green), 139);
 
   /* Checkbox */
   --checkbox-background: --colour(var(--green), 28);
+  --radio-dot-color-checked: --colour(var(--green), 765);
+  --radio-border-color-checked: --colour(var(--green), 765);
+  --radio-background: --colour(var(--green), 28);
   --checkbox-background-checked: var(--sensei-control);
   --checkbox-icon-color-checked: --colour(var(--green), 139);
 
@@ -223,7 +225,7 @@ html[data-brand="sensei"][data-theme="light"] {
   /* Addon */
   --addon-background: --colour(var(--green), 139);
   /* Tabs */
-  --tab-border-color: var(--outline-color);
+  --tab-border-color: --colour(var(--green), 765);
   --tab-border-color-surface: var(--tab-border-color);
 
   --tab-background: var(--surface-recessed-100);
@@ -235,7 +237,7 @@ html[data-brand="sensei"][data-theme="light"] {
   --tab-background-active-surface: var(--tab-background-active);
   --tab-icon-active: var(--tab-text-color-active);
   --tab-text-color-active: var(--white);
-  --tab-shadow-active: var(--black-opacity-10);
+  --tab-shadow-active: --colour(var(--black), 500, 10%);
   --tabs-ghost-box-shadow: none;
 
   /* Carousel */
@@ -259,31 +261,35 @@ html[data-brand="sensei"][data-theme="light"] {
   --chip-text-color-active: --colour(var(--green), 139);
   --chip-icon-fill: --colour(var(--green), 868);
   --chip-dismiss-action-background: --colour(var(--green), 278);
-  --chip-dismiss-action-background-hover: var(--black-opacity-0);
-  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-20));
+  --chip-dismiss-action-background-hover: --colour(var(--black), 500, 0%);
+  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) --colour(var(--black), 500, 20%));
 
   /* Media Player */
   --media-player-seek-color: --colour(var(--grey), 1000);
   --media-player-seek-time-background: var(--surface-elevated-100);
   --media-player-seek-time-border-color: var(--border-color);
-  --range-input-accent-color: var(--text-color);
-  --range-input-bubble-background: var(--media-player-seek-time-background);
-  --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
+  --range-input-accent-color: --colour(var(--forest), 476);
+  --range-input-track-color: --colour(var(--green), 278);
+  --range-input-thumb-color: --colour(var(--forest), 476);
+  --range-input-bubble-background: --colour(var(--green), 28);
+  --range-input-bubble-border-color: --colour(var(--green), 728);
   --skeleton-background: var(--surface-elevated-200);
-  --skeleton-highlight: var(--white-opacity-70);
+  --skeleton-highlight: --colour(var(--white), 500, 70%);
   --skeleton-radius: var(--radius-200);
   --skeleton-animation-speed: 2000ms;
   --skeleton-gap: var(--space-200);
 
   /* Dropdown */
   --menu-background: var(--surface-elevated-100);
-  --menu-border-color: var(--black-opacity-20);
+  --menu-border-color: --colour(var(--black), 500, 20%);
   --menu-shadow-color: --colour(var(--green), 389);
   --dropdown-button-background-hover: --colour(var(--green), 139);
 
   /* Progress */
   --progress-bar-background: var(--sensei-control);
   --progress-bar-background-positive: --colour(var(--green), 745);
+  --progress-bar-background-warning: --colour(var(--orange), 737);
+  --progress-bar-background-attention: --colour(var(--red), 677);
   --progress-track-background: --colour(var(--green), 278);
   --progress-loading-bar-100: var(--green);
   --progress-loading-bar-200: --colour(var(--green), 389);
@@ -339,6 +345,8 @@ html[data-brand="sensei"][data-theme="light"] {
   --chip-dismiss-action-background-disabled: --colour(var(--grey), 80);
   --financial-chart-positive-color: --colour(var(--green), 526);
   --financial-chart-negative-color: --colour(var(--red), 677);
+  --financial-chart-action-text-color-active: --colour(var(--white), 500);
+  --financial-chart-action-background-active: --colour(var(--green), 868);
   --financial-chart-series-color: --colour(var(--grey), 532);
   --financial-chart-area-top-color: --colour(var(--grey), 532, 38%);
   --financial-chart-area-bottom-color: --colour(var(--grey), 532, 2%);
@@ -362,6 +370,14 @@ html[data-brand="sensei"][data-theme="light"] {
   --financial-bar-chart-negative-color: var(--financial-chart-negative-color);
   --radio-dot-color-checked-disabled: var(--grey);
   --chip-text-color-disabled: --colour(var(--grey), 364);
+
+  /* Comparison chart */
+  --comparison-chart-series-1: --colour(var(--categorical-blue-dark), 660);
+  --comparison-chart-series-2: --colour(var(--categorical-green-dark), 660);
+  --comparison-chart-series-3: --colour(var(--categorical-magenta-dark), 660);
+  --comparison-chart-series-4: --colour(var(--categorical-orange-dark), 660);
+  --comparison-chart-series-5: --colour(var(--categorical-cyan-dark), 660);
+  --comparison-chart-series-6: --colour(var(--categorical-purple-dark), 660);
 }
 
 /* ==================================================================================================== */
@@ -410,10 +426,10 @@ html[data-brand="sensei"][data-theme="dark"] {
   --feedback-warning-border-color: --colour(var(--orange), 389);
   --feedback-attention-border-color: --colour(var(--red), 261);
   /* Action - Primary (Button & Link) */
-  --action-primary-border-color: var(--black-opacity-0);
-  --action-primary-border-color-hover: var(--black-opacity-0);
-  --action-primary-border-color-focus: var(--black-opacity-0);
-  --action-primary-border-color-disabled: var(--black-opacity-0);
+  --action-primary-border-color: --colour(var(--black), 500, 0%);
+  --action-primary-border-color-hover: --colour(var(--black), 500, 0%);
+  --action-primary-border-color-focus: --colour(var(--black), 500, 0%);
+  --action-primary-border-color-disabled: --colour(var(--black), 500, 0%);
   --action-primary-background: --colour(var(--green), 445);
   --action-primary-background-hover: --colour(var(--green), 389);
   --action-primary-background-focus: --colour(var(--green), 389);
@@ -427,7 +443,7 @@ html[data-brand="sensei"][data-theme="dark"] {
   --action-secondary-border-color-hover: var(--green);
   --action-secondary-border-color-focus: var(--green);
   --action-secondary-border-color-disabled: var(--green);
-  --action-secondary-background: var(--black-opacity-0);
+  --action-secondary-background: --colour(var(--black), 500, 0%);
   --action-secondary-background-hover: --colour(var(--green), 930);
   --action-secondary-background-focus: --colour(var(--green), 930);
   --action-secondary-background-disabled: --colour(var(--forest), 476);
@@ -436,11 +452,11 @@ html[data-brand="sensei"][data-theme="dark"] {
   --action-secondary-text-color-focus: --colour(var(--green), 195);
   --action-secondary-text-color-disabled: var(--green);
   /* Action - Tertiary (Button & Link) */
-  --action-tertiary-border-color: var(--black-opacity-0);
-  --action-tertiary-border-color-hover: var(--black-opacity-0);
-  --action-tertiary-border-color-focus: var(--black-opacity-0);
-  --action-tertiary-border-color-disabled: var(--black-opacity-0);
-  --action-tertiary-background: var(--black-opacity-0);
+  --action-tertiary-border-color: --colour(var(--black), 500, 0%);
+  --action-tertiary-border-color-hover: --colour(var(--black), 500, 0%);
+  --action-tertiary-border-color-focus: --colour(var(--black), 500, 0%);
+  --action-tertiary-border-color-disabled: --colour(var(--black), 500, 0%);
+  --action-tertiary-background: --colour(var(--black), 500, 0%);
   --action-tertiary-background-hover: --colour(var(--green), 930);
   --action-tertiary-background-focus: --colour(var(--green), 930);
   --action-tertiary-background-disabled: --colour(var(--forest), 476);
@@ -449,10 +465,10 @@ html[data-brand="sensei"][data-theme="dark"] {
   --action-tertiary-text-color-focus: --colour(var(--green), 195);
   --action-tertiary-text-color-disabled: --colour(var(--green), 930);
   /* Action - Attention (Button & Link) */
-  --action-attention-border-color: var(--black-opacity-0);
-  --action-attention-border-color-hover: var(--black-opacity-0);
-  --action-attention-border-color-focus: var(--black-opacity-0);
-  --action-attention-border-color-disabled: var(--black-opacity-0);
+  --action-attention-border-color: --colour(var(--black), 500, 0%);
+  --action-attention-border-color-hover: --colour(var(--black), 500, 0%);
+  --action-attention-border-color-focus: --colour(var(--black), 500, 0%);
+  --action-attention-border-color-disabled: --colour(var(--black), 500, 0%);
   --action-attention-background: --colour(var(--red), 261);
   --action-attention-background-hover: --colour(var(--red), 159);
   --action-attention-background-focus: --colour(var(--red), 159);
@@ -481,7 +497,7 @@ html[data-brand="sensei"][data-theme="dark"] {
   /* Text */
   --text-color: --colour(var(--green), 139);
   --text-color-info: var(--sensei-content);
-  --illustration-main-color-default: var(--heading-text-color);
+  --illustration-main-color-default: --colour(var(--green), 278);
   --illustration-main-color-inverted: --colour(var(--green), 868);
   --illustration-shadow-color-default: --colour(var(--green), 728, 42%);
   --illustration-shadow-color-inverted: --colour(var(--green), 789, 38%);
@@ -522,9 +538,13 @@ html[data-brand="sensei"][data-theme="dark"] {
   --link-text-color-default-disabled: --colour(var(--green), 658);
   /* Input */
   --input-background: var(--surface-recessed-100);
+  --chip-input-background: --colour(var(--forest), 476);
   --input-background-disabled: --colour(var(--forest), 476);
   /* Checkbox */
   --checkbox-background: --colour(var(--forest), 476);
+  --radio-dot-color-checked: --colour(var(--green), 525);
+  --radio-border-color-checked: --colour(var(--green), 525);
+  --radio-background: --colour(var(--forest), 476);
   --checkbox-background-checked: var(--green);
   --checkbox-icon-color-checked: --colour(var(--forest), 476);
   --checkbox-background-disabled: --colour(var(--forest), 435);
@@ -533,7 +553,7 @@ html[data-brand="sensei"][data-theme="dark"] {
   /* Addon */
   --addon-background: --colour(var(--forest), 476);
   /* Tabs */
-  --tab-border-color: var(--outline-color);
+  --tab-border-color: --colour(var(--green), 525);
   --tab-border-color-surface: var(--tab-border-color);
 
   --tab-background: var(--surface-recessed-100);
@@ -553,20 +573,20 @@ html[data-brand="sensei"][data-theme="dark"] {
 
   /* Avatar */
   /* Named avatars inherit the light body text in dark mode. */
-  --avatar-background-purple: --colour(var(--categorical-purple-800), 675);
-  --avatar-background-violet: --colour(var(--categorical-violet-800), 675);
-  --avatar-background-pink: --colour(var(--categorical-pink-800), 675);
-  --avatar-background-magenta: --colour(var(--categorical-magenta-800), 675);
-  --avatar-background-red: --colour(var(--categorical-red-800), 675);
-  --avatar-background-orange: --colour(var(--categorical-orange-800), 675);
-  --avatar-background-amber: --colour(var(--categorical-amber-800), 675);
-  --avatar-background-yellow: --colour(var(--categorical-yellow-800), 730);
-  --avatar-background-lime: --colour(var(--categorical-lime-800), 675);
-  --avatar-background-green: --colour(var(--categorical-green-800), 675);
-  --avatar-background-teal: --colour(var(--categorical-teal-800), 675);
-  --avatar-background-cyan: --colour(var(--categorical-cyan-800), 675);
-  --avatar-background-blue: --colour(var(--categorical-blue-800), 675);
-  --avatar-background-indigo: --colour(var(--categorical-indigo-800), 675);
+  --avatar-background-purple: --colour(var(--categorical-purple-dark), 675);
+  --avatar-background-violet: --colour(var(--categorical-violet-dark), 675);
+  --avatar-background-pink: --colour(var(--categorical-pink-dark), 675);
+  --avatar-background-magenta: --colour(var(--categorical-magenta-dark), 675);
+  --avatar-background-red: --colour(var(--categorical-red-dark), 675);
+  --avatar-background-orange: --colour(var(--categorical-orange-dark), 675);
+  --avatar-background-amber: --colour(var(--categorical-amber-dark), 675);
+  --avatar-background-yellow: --colour(var(--categorical-yellow-dark), 730);
+  --avatar-background-lime: --colour(var(--categorical-lime-dark), 675);
+  --avatar-background-green: --colour(var(--categorical-green-dark), 675);
+  --avatar-background-teal: --colour(var(--categorical-teal-dark), 675);
+  --avatar-background-cyan: --colour(var(--categorical-cyan-dark), 675);
+  --avatar-background-blue: --colour(var(--categorical-blue-dark), 675);
+  --avatar-background-indigo: --colour(var(--categorical-indigo-dark), 675);
   --avatar-background-neutral: --colour(var(--green), 868);
   --avatar-background-positive: --colour(var(--green), 789);
   --avatar-background-warning: --colour(var(--orange), 781);
@@ -584,30 +604,35 @@ html[data-brand="sensei"][data-theme="dark"] {
   --chip-text-color-active: --colour(var(--forest), 476);
   --chip-icon-fill: var(--white);
   --chip-dismiss-action-background: --colour(var(--forest), 435);
-  --chip-dismiss-action-background-hover: var(--white-opacity-0);
-  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-40));
+  --chip-dismiss-action-background-hover: --colour(var(--white), 500, 0%);
+  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) --colour(var(--black), 500, 40%));
 
   /* Media Player */
   --media-player-seek-color: var(--white);
   --media-player-seek-time-background: var(--surface-recessed-100);
-  --media-player-seek-time-border-color: var(--white-opacity-20);
-  --range-input-accent-color: var(--text-color);
-  --range-input-bubble-background: var(--media-player-seek-time-background);
-  --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
+  --media-player-seek-time-border-color: --colour(var(--white), 500, 20%);
+  --range-input-accent-color: --colour(var(--green), 139);
+  --range-input-track-color: --colour(var(--forest), 435);
+  --range-input-thumb-color: --colour(var(--green), 139);
+  --range-input-bubble-background: --colour(var(--forest), 476);
+  --range-input-bubble-border-color: --colour(var(--white), 500, 20%);
   --skeleton-background: var(--surface-elevated-200);
-  --skeleton-highlight: var(--white-opacity-30);
+  --skeleton-highlight: --colour(var(--white), 500, 30%);
   --skeleton-radius: var(--radius-200);
   --skeleton-animation-speed: 2000ms;
   --skeleton-gap: var(--space-200);
 
   /* Dropdown */
   --menu-background: var(--surface-elevated-100);
-  --menu-border-color: var(--black-opacity-20);
-  --menu-shadow-color: var(--black-opacity-20);
+  --menu-border-color: --colour(var(--black), 500, 20%);
+  --menu-shadow-color: --colour(var(--black), 500, 20%);
   --dropdown-button-background-hover: --colour(var(--forest), 435);
 
   /* Progress */
   --progress-bar-background: var(--green);
+  --progress-bar-background-positive: --colour(var(--green), 525);
+  --progress-bar-background-warning: --colour(var(--orange), 389);
+  --progress-bar-background-attention: --colour(var(--red), 261);
   --progress-track-background: --colour(var(--forest), 435);
   --progress-loading-bar-100: --colour(var(--green), 868);
   --progress-loading-bar-200: --colour(var(--green), 930);
@@ -658,6 +683,8 @@ html[data-brand="sensei"][data-theme="dark"] {
   --chip-dismiss-action-background-disabled: --colour(var(--grey), 839);
   --financial-chart-positive-color: --colour(var(--green), 389);
   --financial-chart-negative-color: --colour(var(--red), 364);
+  --financial-chart-action-text-color-active: --colour(var(--forest), 476);
+  --financial-chart-action-background-active: --colour(var(--green), 445);
   --financial-chart-series-color: --colour(var(--grey), 193);
   --financial-chart-area-top-color: --colour(var(--grey), 193, 42%);
   --financial-chart-area-bottom-color: --colour(var(--grey), 193, 3%);
@@ -728,7 +755,6 @@ html[data-brand="sensei"] {
   /* Tab */
   --tab-radius: var(--radius-400);
   /* Chip */
-  --chip-input-background: var(--input-background);
   --chip-icon-fill: var(--icon-color-default);
   /* Dialog */
   --dialog-radius: var(--radius-400);

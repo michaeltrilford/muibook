@@ -628,9 +628,9 @@ class storyIcon extends HTMLElement {
           </story-icon-grid>
 
           <story-icon-grid center>
-            <mui-icon-menu slot="body" color="var(--blue-500)"></mui-icon-menu>
+            <mui-icon-menu slot="body" color="var(--blue)"></mui-icon-menu>
             <mui-body size="x-small" weight="bold" class="color-options" slot="body">Custom Token</mui-body>
-            <mui-code slot="footer" scrollable>color="var(--blue-500)"</mui-code>
+            <mui-code slot="footer" scrollable>color="var(--blue)"</mui-code>
           </story-icon-grid>
 
         </mui-grid>

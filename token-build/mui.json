@@ -8,6 +8,11 @@
         {
           "destination": "mui-brand.css",
           "format": "css/variables-with-typography-doc"
+        },
+        {
+          "destination": "mui-legacy.css",
+          "format": "css/variables-with-typography-doc",
+          "options": { "legacy": true }
         }
       ]
     },
@@ -18,6 +23,11 @@
         {
           "destination": "mui-brand.css",
           "format": "css/variables-with-typography-doc"
+        },
+        {
+          "destination": "mui-legacy.css",
+          "format": "css/variables-with-typography-doc",
+          "options": { "legacy": true }
         }
       ]
     },

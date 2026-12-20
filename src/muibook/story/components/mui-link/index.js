@@ -32,11 +32,11 @@ class storyLink extends HTMLElement {
       }
 
       mui-link.custom-wc::part(color) {
-        color: var(--red-600);
+        color: color-mix(in oklch, var(--red) 41%, oklch(45.05084746% 0.19 25));
       }
 
       mui-link.custom-wc::part(color):hover {
-        color: var(--red-800);
+        color: color-mix(in oklch, var(--red) 32%, oklch(29.64705882% 0.19 25));
       }
 
       mui-link.custom-wc::part(font-weight) {
@@ -72,8 +72,8 @@ class storyLink extends HTMLElement {
         background:
           linear-gradient(
             180deg,
-            color-mix(in srgb, var(--canvas-tint, var(--grey-1200)) 20%, transparent) 0%,
-            color-mix(in srgb, var(--canvas-tint, var(--grey-1200)) 58%, transparent) 100%
+            color-mix(in srgb, var(--canvas-tint, var(--mui-media-shade)) 20%, transparent) 0%,
+            color-mix(in srgb, var(--canvas-tint, var(--mui-media-shade)) 58%, transparent) 100%
           ),
           var(--canvas-image) center / cover no-repeat;
         filter: saturate(0.9);
@@ -402,7 +402,7 @@ class storyLink extends HTMLElement {
             class="overlay-canvas"
             style="
               --canvas-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80');
-              --canvas-tint: var(--grey-1200);
+              --canvas-tint: var(--mui-media-shade);
               padding: var(--space-300);
             "
           >
@@ -451,7 +451,7 @@ class storyLink extends HTMLElement {
             class="overlay-canvas"
             style="
               --canvas-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80');
-              --canvas-tint: var(--grey-1200);
+              --canvas-tint: var(--mui-media-shade);
             "
           >
             <mui-link variant="overlay">Dismiss</mui-link>
@@ -461,7 +461,7 @@ class storyLink extends HTMLElement {
             class="overlay-canvas"
             style="
               --canvas-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1400&q=80');
-              --canvas-tint: var(--grey-1100);
+              --canvas-tint: color-mix(in oklab, var(--grey) 40.2%, var(--black));
             "
           >
             <mui-link variant="overlay" icon-only aria-label="Close">
@@ -649,11 +649,11 @@ class storyLink extends HTMLElement {
           <br />
 
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mui-link::part(color) {<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color: var(--red-600);<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color: color-mix(in oklch, var(--red) 41%, oklch(45.05084746% 0.19 25));<br>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
 
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mui-link::part(color):hover {<br>
-          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color: var(--red-700);<br>
+          &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color: color-mix(in oklch, var(--red) 32%, oklch(29.64705882% 0.19 25));<br>
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
 
           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;mui-link::part(font-weight) {<br>

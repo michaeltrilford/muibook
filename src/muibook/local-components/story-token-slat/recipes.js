@@ -25,7 +25,7 @@ function readRecipes(root) {
   return values;
 }
 
-export function colourRecipe(token) {
+export function colourRecipe(token, resolved) {
   const root = document.documentElement;
   const { brand, theme } = root.dataset;
   if (brand === "custom") return;
@@ -35,10 +35,33 @@ export function colourRecipe(token) {
 
   // A component can inherit its colour through several semantic aliases.
   const seen = new Set();
+  let prefix = "";
+  let fallback;
   while (token && !seen.has(token)) {
     seen.add(token);
     const value = values.get(token);
-    if (value?.includes("--colour(")) return value;
-    token = value?.match(/^var\((--[\w-]+)\)$/)?.[1];
+    if (value?.includes("--colour(") || value?.startsWith("color-mix(")) {
+      // Keep the named seed and show the active mode's strength or opacity.
+      return prefix + value.replace(/var\((--feedback-[\w-]+-(?:strength|opacity))\)/g,
+        (reference, name) => values.get(name) ?? reference);
+    }
+
+    // Keep the rendered dimensions and follow the final colour reference.
+    const shadow = /^--shadow-(thin|medium|thick)$/.test(token);
+    const colour = shadow
+      ? value?.match(/ var\((--[\w-]+)\)$/)?.[1]
+      : value?.match(/\svar\((--(?:[\w-]+-)?(?:border|outline)-color(?:-[\w-]+)?)\)$/)?.[1];
+    if (colour) {
+      prefix = resolved.match(shadow ? /^(?:\S+\s+){3}/ : /^(?:\S+\s+){2}/)?.[0];
+      if (!prefix) return;
+      fallback = `${prefix}var(${colour})`;
+      token = colour;
+      continue;
+    }
+    // Keep the final colour reference regardless of how the browser serialises it.
+    const alias = value?.match(/^var\((--[\w-]+)\)$/)?.[1];
+    if (alias && (prefix || CSS.supports("color", resolved))) fallback = prefix + value;
+    token = alias;
   }
+  return fallback;
 }

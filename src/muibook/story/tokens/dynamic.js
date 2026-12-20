@@ -132,7 +132,7 @@ class TokensDynamic extends HTMLElement {
           --tab-panel-padding: var(--space-300) var(--space-400);
           background: var(--surface-recessed-50);
           border-radius: var(--radius-200);
-          box-shadow: inset 0 1px 3px var(--black-opacity-20);
+          box-shadow: inset 0 1px 3px color-mix(in oklab, var(--black) 20%, transparent);
         }
         .action-pair {
           display: grid;
@@ -285,7 +285,10 @@ class TokensDynamic extends HTMLElement {
                   <mui-code wrap id="active"></mui-code>
                   <mui-accordion-inline heading="Function and browser support" level="4">
                     <mui-v-stack slot="detail" space="var(--space-300)" padding="var(--space-300) 0 0">
-                      <mui-body size="small">This preview defines --colour() locally. The package ships equivalent color-mix() rules. Strength runs from white at 0 through the base colour at 500 to black at 1000. Opacity defaults to 100%.</mui-body>
+                      <mui-body size="small">Strength runs from white at 0 through the base colour at 500 to black at 1000. Opacity defaults to 100%.</mui-body>
+                      <mui-body size="small">The default import uses the function below where supported and equivalent <mui-code inline>color-mix()</mui-code> rules elsewhere. Include your own fallback when overriding a token with <mui-code inline>--colour()</mui-code>.</mui-body>
+                      <mui-code wrap>import "@muibook/components/css/mui-tokens.css";</mui-code>
+                      <mui-link href="/css-setup">See how to write a custom override</mui-link>
                       <mui-code wrap id="definition"></mui-code>
                       <mui-link href="https://web-platform-dx.github.io/web-features-explorer/features/function/">Check current browser versions</mui-link>
                       <mui-link href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@function">CSS @function on MDN</mui-link>
@@ -299,7 +302,7 @@ class TokensDynamic extends HTMLElement {
                   <mui-accordion-inline heading="Install and try it" level="4">
                     <mui-v-stack slot="detail" space="var(--space-300)" padding="var(--space-300) 0 0">
                       <mui-body size="small">Run <mui-code inline>Extensions: Install from VSIX</mui-code> in the VS Code Command Palette and select the downloaded file.</mui-body>
-                      <mui-body size="small">Open a CSS file. Run <mui-code inline>Muibook: Insert --colour() definition</mui-code> at the top level after imports, then try this example.</mui-body>
+                      <mui-body size="small">Muibook already includes the function. For a standalone CSS file, run <mui-code inline>Muibook: Insert --colour() definition</mui-code> at the top level after imports, then try this example.</mui-body>
                       <mui-code wrap id="seed-example"></mui-code>
                       <mui-body size="small">Press Ctrl+Space after the comma to see preferred strengths (${preferences.strengths.join(", ")}). Type any intermediate value, or add a percentage for opacity.</mui-body>
                       <mui-body size="small">For browsers without custom functions, place the cursor in the call and run <mui-code inline>Muibook: Copy CSS colour fallback</mui-code>. Paste the expression over the call.</mui-body>
@@ -311,9 +314,9 @@ class TokensDynamic extends HTMLElement {
                   <mui-body size="small">Mui’s secondary text needs to reach Lc 75 on Elevated 300 in dark mode. Grey 300 falls short. Strength 142 clears the target with less emphasis than Grey 200.</mui-body>
                   <figure id="grey-example" data-brand="mui" data-theme="dark" aria-label="Secondary text on Elevated 300 in Mui dark mode">
                     <mui-v-stack space="var(--space-300)">
-                      ${[["Grey 300", "--grey-300"], ["Strength 142", "--text-color-secondary"], ["Grey 200", "--grey-200"]].map(([label, token]) => `
-                        <mui-h-stack alignx="space-between" aligny="center" space="var(--space-200)" style="color:var(${token})">
-                          <mui-body size="small" style="--text-color:var(${token})">${label}</mui-body>
+                      ${[["Grey 300", "oklch(84.522% 0.0001 271.152)"], ["Strength 142", "var(--text-color-secondary)"], ["Grey 200", "oklch(92.191% 0.0001 271.152)"]].map(([label, token]) => `
+                        <mui-h-stack alignx="space-between" aligny="center" space="var(--space-200)" style="color:${token}">
+                          <mui-body size="small" style="--text-color:${token}">${label}</mui-body>
                           <output></output>
                         </mui-h-stack>`).join("")}
                     </mui-v-stack>
@@ -326,7 +329,7 @@ class TokensDynamic extends HTMLElement {
 
 /* Dark */
 --surface: --colour(var(--grey), 828);</mui-code>
-                  <mui-body size="small">All five themes use strengths from 0 to 1000. Mui also keeps its numbered swatches for compatibility. A name like <mui-code inline>--grey-1200</mui-code> has no direct equivalent on the strength scale.</mui-body>
+                  <mui-body size="small">All five themes use strengths from 0 to 1000. From v28, old swatch names require the optional <mui-code inline>mui-legacy.css</mui-code> import. A name like <mui-code inline>--grey-1200</mui-code> has no direct equivalent on the strength scale.</mui-body>
                   <mui-body size="small">ANA uses <mui-code inline>--colour(var(--cyan), 495)</mui-code> for dark-mode buttons. Starting with cyan keeps the fill vivid while the navy label meets the experimental APCA target of Lc 75.</mui-body>
                   <mui-link href="https://github.com/michaeltrilford/muibook/blob/main/BACKLOG.md#dynamic-colour-tokens">Track the rollout</mui-link>
                   <mui-link href="/semantic-design-tokens">Explore semantic tokens</mui-link>

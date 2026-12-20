@@ -204,12 +204,12 @@ class HomePage extends HTMLElement {
 
       :host([data-brand="jal"][data-theme="light"]) .link-secondary::part(background),
       :host([data-brand="ana"][data-theme="light"]) .link-secondary::part(background) {
-         background: var(--white-opacity-30);
+         background: color-mix(in oklab, var(--mui-overlay-light) 30%, transparent);
       }
 
       :host([data-brand="jal"][data-theme="dark"]) .link-secondary::part(background),
       :host([data-brand="ana"][data-theme="dark"]) .link-secondary::part(background) {
-         background: var(--black-opacity-30);
+         background: color-mix(in oklab, var(--black) 30%, transparent);
       }
 
       /* Brand logo layouts */
@@ -255,44 +255,44 @@ class HomePage extends HTMLElement {
 
       :host([data-brand="jal"][data-theme="light"]) .main-content__grid {
         background-image:
-          linear-gradient(to top, var(--white-opacity-70) 0%, var(--white-opacity-70) 100%),
+          linear-gradient(to top, color-mix(in oklab, var(--mui-overlay-light) 70%, transparent) 0%, color-mix(in oklab, var(--mui-overlay-light) 70%, transparent) 100%),
           url(${Jal});
       }
       :host([data-brand="jal"][data-theme="dark"]) .main-content__grid {
         background-image:
-          linear-gradient(to top, var(--black-opacity-70) 0%, var(--black-opacity-70) 100%),
+          linear-gradient(to top, color-mix(in oklab, var(--black) 70%, transparent) 0%, color-mix(in oklab, var(--black) 70%, transparent) 100%),
           url(${Jal});
       }
       :host([data-brand="ana"][data-theme="light"]) .main-content__grid {
         background-image:
-          linear-gradient(to top, var(--white-opacity-50) 0%, var(--white-opacity-50) 100%),
+          linear-gradient(to top, color-mix(in oklab, var(--mui-overlay-light) 50%, transparent) 0%, color-mix(in oklab, var(--mui-overlay-light) 50%, transparent) 100%),
           url(${AnaLight});
       }
       :host([data-brand="ana"][data-theme="dark"]) .main-content__grid {
         background-image:
-          linear-gradient(to top, var(--black-opacity-80) 0%, var(--black-opacity-80) 100%),
+          linear-gradient(to top, color-mix(in oklab, var(--black) 80%, transparent) 0%, color-mix(in oklab, var(--black) 80%, transparent) 100%),
           url(${AnaNight});
       }
 
       @container home-page (min-width: 720px) {
         :host([data-brand="jal"][data-theme="light"]) .main-content__grid {
           background-image:
-            linear-gradient(to top, var(--white-opacity-80) 0%, var(--white-opacity-0) 40%),
+            linear-gradient(to top, color-mix(in oklab, var(--mui-overlay-light) 80%, transparent) 0%, transparent 40%),
             url(${Jal});
         }
         :host([data-brand="jal"][data-theme="dark"]) .main-content__grid {
           background-image:
-            linear-gradient(to top, var(--black-opacity-90) 0%, var(--black-opacity-0) 40%),
+            linear-gradient(to top, color-mix(in oklab, var(--black) 90%, transparent) 0%, transparent 40%),
             url(${Jal});
         }
         :host([data-brand="ana"][data-theme="light"]) .main-content__grid {
           background-image:
-            linear-gradient(45deg, var(--white-opacity-60) 0%, var(--white-opacity-80) 100%),
+            linear-gradient(45deg, color-mix(in oklab, var(--mui-overlay-light) 60%, transparent) 0%, color-mix(in oklab, var(--mui-overlay-light) 80%, transparent) 100%),
             url(${AnaLight});
         }
         :host([data-brand="ana"][data-theme="dark"]) .main-content__grid {
           background-image:
-            linear-gradient(45deg, var(--black-opacity-50) 0%, var(--black-opacity-0) 100%),
+            linear-gradient(45deg, color-mix(in oklab, var(--black) 50%, transparent) 0%, transparent 100%),
             url(${AnaNight});
         }
       }

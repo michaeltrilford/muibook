@@ -1,110 +1,45 @@
 import "../../local-components/story-token-slat/index.js";
 import { figmaPages } from "../../utils/figma.js";
+
+const feedbackStates = ["neutral", "positive", "info", "warning", "attention"];
+const feedbackRoles = [
+  ["border-color", "color"],
+  ["border", "border"],
+  ["background", "color"],
+  ["icon", "color"],
+  ["text", "text-color"],
+  ["action-background", "color"],
+];
+
+function surfaceStory(surface, title, description) {
+  const cards = [50, 100, 200, 300].reduceRight((inner, level) => {
+    const content = inner.replace(/^/gm, "    ");
+    return /*html*/ `<mui-card surface="${surface}" surface-level="${level}" size="small"${level === 50 ? " concentric" : ""}>
+  <mui-card-body>
+${content}
+  </mui-card-body>
+</mui-card>`;
+  }, '<mui-v-stack height="var(--space-700)"></mui-v-stack>');
+  const code = cards.replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replace(/^ +/gm, spaces => "&nbsp;".repeat(spaces.length)).replaceAll("\n", "<br>");
+
+  return /*html*/ `
+    <story-card title="${title}" description="${description}" canvas-bleed>
+      <div slot="body">${cards}</div>
+      <story-code-block slot="footer" scrollable>${code}</story-code-block>
+    </story-card>`;
+}
+
 class tokensSemantic extends HTMLElement {
   constructor() {
     super();
     const shadowRoot = this.attachShadow({ mode: "open" });
-    const styles = /*css*/ `
-      :host { display: block; }
-
-      .surface {
-        background: var(--surface);
-        box-sizing: border-box;
-        padding: var(--space-400);
-        margin-top: calc(var(--space-400) * -1);
-        margin-bottom: calc(var(--space-400) * -1);
-        margin-left: calc(var(--space-400) * -1);
-        margin-right: calc(var(--space-400) * -1);
-      }
-      .surface-elevated-50,
-      .surface-elevated-100,
-      .surface-elevated-200,
-      .surface-elevated-300,
-      .surface-recessed-50,
-      .surface-recessed-100,
-      .surface-recessed-200,
-      .surface-recessed-300 {
-        padding: var(--space-400);
-        width: 100%;
-        height: 200px;
-        box-sizing: border-box;
-      }
-
-      .surface-elevated-100,
-      .surface-elevated-200,
-      .surface-elevated-300,
-      .surface-recessed-100,
-      .surface-recessed-200,
-      .surface-recessed-300 {
-        height: 100%;
-      }
-
-      .surface-elevated-50,
-      .surface-recessed-50 {
-        border-radius: var(--radius-500);
-      }
-
-      .surface-elevated-100,
-      .surface-recessed-100 {
-        border-radius: var(--radius-400);
-      }
-
-      .surface-elevated-200,
-      .surface-recessed-200 {
-        border-radius: var(--radius-300);
-      }
-
-      .surface-elevated-300,
-      .surface-recessed-300 {
-        border-radius: var(--radius-200);
-      }
-
-      .surface-elevated-100 {
-        background: var(--surface-elevated-100);
-      }
-
-      .surface-elevated-50 {
-        background: var(--surface-elevated-50);
-      }
-
-      .surface-elevated-200 {
-        background: var(--surface-elevated-200);
-      }
-
-      .surface-elevated-300 {
-        background: var(--surface-elevated-300);
-      }
-
-      .surface-recessed-100 {
-        background: var(--surface-recessed-100);
-      }
-
-      .surface-recessed-50 {
-        background: var(--surface-recessed-50);
-      }
-
-      .surface-recessed-200 {
-        background: var(--surface-recessed-200);
-      }
-
-      .surface-recessed-300 {
-        background: var(--surface-recessed-300);
-      }
-
-      .token-item-menu::part(flex-wrap) {
-        flex-wrap: wrap;
-        column-gap: var(--space-300);
-        row-gap: var(--space-100);
-      }
-
-    `;
-
     shadowRoot.innerHTML = /*html*/ `
-      <style>${styles}</style>
+      <style>:host { display: block; }</style>
 
       <story-template 
         title="Semantic"
-        description="Tokens that translate raw values into meaningful, context-aware design decisions, guiding component behavior and visual emphasis."
+        description="Semantic tokens give colours and sizes a purpose. Expand a --colour() expression to see the value your browser resolves. Browsers without CSS functions use the equivalent color-mix() fallback."
         figma="${figmaPages.tokens}"
         github="https://github.com/michaeltrilford/muibook/blob/main/token-build/mui-tokens.css"
       >
@@ -148,131 +83,8 @@ class tokensSemantic extends HTMLElement {
 
           </spec-card>
 
-          <story-card title="Surface: Elevated" description="A standard card uses Elevated 100. Choose 50 for a subtler lift.">
-            <div slot="body">
-              <div class="surface">
-                <div class="surface-elevated-50">
-                  <div class="surface-elevated-100">
-                    <div class="surface-elevated-200">
-                      <div class="surface-elevated-300"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <mui-code slot="footer">
-              <br />
-              <mui-body size="x-small">Learn about <mui-Link size="x-small" href="/semantic-design-tokens">Surface Tokens</mui-link></mui-body>
-              <br />
-              /* =================================== */
-              <br />
-              <br />
-              .surface {
-              <br />
-              &nbsp;&nbsp;background: var(--surface);
-              <br />
-              }
-              <br />
-              <br />
-              .surface-elevated-50 {
-              <br />
-              &nbsp;&nbsp;background: var(--surface-elevated-50);
-              <br />
-              &nbsp;&nbsp;border-radius: var(--radius-500);
-              <br />
-              }
-              <br />
-              <br />
-              .surface-elevated-100 {
-              <br />
-              &nbsp;&nbsp;background: var(--surface-elevated-100);
-              <br />
-              &nbsp;&nbsp;border-radius: var(--radius-400);
-              <br />
-              }
-              <br />
-              <br />
-              .surface-elevated-200 {
-              <br />
-              &nbsp;&nbsp;background: var(--surface-elevated-200);
-              <br />
-              &nbsp;&nbsp;border-radius: var(--radius-300);
-              <br />
-              }
-              <br />
-              <br />
-              .surface-elevated-300 {
-              <br />
-              &nbsp;&nbsp;background: var(--surface-elevated-300);
-              <br />
-              &nbsp;&nbsp;border-radius: var(--radius-200);
-              <br />
-              }
-            </mui-code>
-          </story-card>
-
-          <story-card title="Surface: Recessed" description="Try Recessed 50 inside an Elevated 100 card for a subtle inset.">
-            <div slot="body">
-              <div class="surface">
-                <div class="surface-recessed-50">
-                  <div class="surface-recessed-100">
-                    <div class="surface-recessed-200">
-                      <div class="surface-recessed-300"></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <mui-code slot="footer">
-              <br />
-              <mui-body size="x-small">Learn about <mui-Link size="x-small" href="/semantic-design-tokens">Surface Tokens</mui-link></mui-body>
-              <br />
-              /* =================================== */
-              <br />
-              <br />
-              .surface {
-              <br />
-              &nbsp;&nbsp;background: var(--surface);
-              <br />
-              }
-              <br />
-              <br />
-              .surface-recessed-50 {
-              <br />
-              &nbsp;&nbsp;background: var(--surface-recessed-50);
-              <br />
-              &nbsp;&nbsp;border-radius: var(--radius-500);
-              <br />
-              }
-              <br />
-              <br />
-              .surface-recessed-100 {
-              <br />
-              &nbsp;&nbsp;background: var(--surface-recessed-100);
-              <br />
-              &nbsp;&nbsp;border-radius: var(--radius-400);
-              <br />
-              }
-              <br />
-              <br />
-              .surface-recessed-200 {
-              <br />
-              &nbsp;&nbsp;background: var(--surface-recessed-200);
-              <br />
-              &nbsp;&nbsp;border-radius: var(--radius-300);
-              <br />
-              }
-              <br />
-              <br />
-              .surface-recessed-300 {
-              <br />
-              &nbsp;&nbsp;background: var(--surface-recessed-300);
-              <br />
-              &nbsp;&nbsp;border-radius: var(--radius-200);
-              <br />
-              }
-            </mui-code>
-          </story-card>
+          ${surfaceStory("elevated", "Elevated surfaces", "Each card lifts above its parent, from level 50 on the outside to 300 in the centre.")}
+          ${surfaceStory("recessed", "Recessed surfaces", "Each card sits deeper inside its parent, from level 50 on the outside to 300 in the centre.")}
 
           <spec-card id="text" title="Text">
             <story-token-slat slot="body" token="--text-color" variant="text-color"></story-token-slat>
@@ -327,7 +139,7 @@ class tokensSemantic extends HTMLElement {
            <story-token-slat slot="body" token="--backdrop-overlay" variant="color"></story-token-slat>  
           </spec-card>
 
-          <spec-card id="categorical" title="Categorical" description="Theme-aware category colours for labels, avatars, statuses, and other categorized UI. Component tokens should reference these aliases instead of consuming theme-specific colour steps directly.">
+          <spec-card id="categorical" title="Categorical" description="Use the hue name to follow the theme. Each hue also has a light tone and a dark tone. Both are available in either mode when a label, badge or avatar needs a specific contrast pairing.">
             <story-token-slat slot="body" token="--categorical-purple" variant="color"></story-token-slat>
             <story-token-slat slot="body" token="--categorical-violet" variant="color"></story-token-slat>
             <story-token-slat slot="body" token="--categorical-pink" variant="color"></story-token-slat>
@@ -344,43 +156,10 @@ class tokensSemantic extends HTMLElement {
             <story-token-slat slot="body" token="--categorical-indigo" variant="color"></story-token-slat>
           </spec-card>
 
-          <spec-card id="feedback" title="Feedback" description="User feedback (alerts, messages)">
-            <story-token-slat slot="body" token="--feedback-neutral-border-color" variant="color"></story-token-slat>  
-            <story-token-slat slot="body" token="--feedback-positive-border-color" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-info-border-color" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-warning-border-color" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-attention-border-color" variant="color"></story-token-slat>
-
-            <story-token-slat slot="body" token="--feedback-neutral-border" variant="border"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-positive-border" variant="border"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-info-border" variant="border"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-warning-border" variant="border"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-attention-border" variant="border"></story-token-slat>
-
-            <story-token-slat slot="body" token="--feedback-neutral-background" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-positive-background" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-info-background" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-warning-background" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-attention-background" variant="color"></story-token-slat>
-
-            <story-token-slat slot="body" token="--feedback-neutral-icon" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-positive-icon" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-info-icon" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-warning-icon" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-attention-icon" variant="color"></story-token-slat>
-
-            <story-token-slat slot="body" token="--feedback-neutral-text" variant="text-color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-positive-text" variant="text-color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-info-text" variant="text-color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-warning-text" variant="text-color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-attention-text" variant="text-color"></story-token-slat>
-
-            <story-token-slat slot="body" token="--feedback-neutral-action-background" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-positive-action-background" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-info-action-background" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-warning-action-background" variant="color"></story-token-slat>
-            <story-token-slat slot="body" token="--feedback-attention-action-background" variant="color"></story-token-slat>
-
+          <spec-card id="feedback" title="Feedback" description="Alerts and messages share a base colour for each state. The strength sets the shade for each role.">
+            ${feedbackRoles.flatMap(([role, variant]) => feedbackStates.map(state => /*html*/ `
+              <story-token-slat slot="body" token="--feedback-${state}-${role}" variant="${variant}"></story-token-slat>
+            `)).join("")}
           </spec-card>
 
           <spec-card id="form" title="Form" description="Tokens for form feedback include default styles, message states, and validation indicators.">

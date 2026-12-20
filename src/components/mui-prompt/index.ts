@@ -1247,13 +1247,13 @@ class MuiPrompt extends HTMLElement {
           --prompt-layer-accent-source: ${swapLayout ? "var(--prompt-color-top-mid-source)" : "var(--prompt-color-top-accent-source)"};
           --prompt-spectrum-blend-mode-hover: normal;
           --prompt-spectrum-blend-mode-focus: normal;
-          --prompt-placeholder-color-hover-light: var(--_mui-prompt-placeholder-light);
+          --prompt-placeholder-color-hover-light: var(--mui-prompt-placeholder-light);
           --prompt-placeholder-color-hover-dark: var(--white);
-          --prompt-placeholder-color-focus-light: var(--_mui-prompt-placeholder-light);
+          --prompt-placeholder-color-focus-light: var(--mui-prompt-placeholder-light);
           --prompt-placeholder-color-focus-dark: var(--white);
-          --prompt-focus-border-color: var(--black-opacity-50);
+          --prompt-focus-border-color: color-mix(in oklab, var(--black) 50%, transparent);
           --prompt-surface-filter: drop-shadow(
-            0 var(--stroke-size-100) 0 var(--black-opacity-5)
+            0 var(--stroke-size-100) 0 var(--mui-shadow-soft)
           );
           --prompt-focus-after-opacity: 0.28;
           --prompt-focus-after-opacity-min: 0;
@@ -1279,8 +1279,8 @@ class MuiPrompt extends HTMLElement {
             var(--prompt-focus-border-color) 25%,
             transparent 75%
           );
-          --prompt-ring-shadow-color: var(--black-opacity-0);
-          --prompt-ring-gap-color: var(--_mui-prompt-gap-light);
+          --prompt-ring-shadow-color: transparent;
+          --prompt-ring-gap-color: var(--mui-prompt-gap-light);
           --prompt-border-hover-primary-soft: color-mix(
             in srgb,
             var(--prompt-border-color-hover-primary) 46%,
@@ -1656,8 +1656,8 @@ class MuiPrompt extends HTMLElement {
           left: 0;
           background: linear-gradient(
             90deg,
-            color-mix(in srgb, var(--black-opacity-30) 90%, transparent 10%) 0%,
-            color-mix(in srgb, var(--black-opacity-20) 70%, transparent 30%) 35%,
+            color-mix(in oklab, var(--black) 27%, transparent) 0%,
+            color-mix(in oklab, var(--black) 14%, transparent) 35%,
             transparent 100%
           );
         }
@@ -1665,8 +1665,8 @@ class MuiPrompt extends HTMLElement {
           right: 0;
           background: linear-gradient(
             270deg,
-            color-mix(in srgb, var(--black-opacity-30) 90%, transparent 10%) 0%,
-            color-mix(in srgb, var(--black-opacity-20) 70%, transparent 30%) 35%,
+            color-mix(in oklab, var(--black) 27%, transparent) 0%,
+            color-mix(in oklab, var(--black) 14%, transparent) 35%,
             transparent 100%
           );
         }
@@ -1771,8 +1771,8 @@ class MuiPrompt extends HTMLElement {
         :host-context([theme="dark"]),
         :host-context(.theme-dark) {
           --prompt-focus-surface-opacity: 0.35;
-          --prompt-ring-shadow-color: var(--black-opacity-0);
-          --prompt-ring-gap-color: var(--_mui-prompt-gap-dark);
+          --prompt-ring-shadow-color: transparent;
+          --prompt-ring-gap-color: var(--mui-prompt-gap-dark);
           --prompt-accent-secondary-derived: var(--prompt-accent-secondary);
           --prompt-accent-mid: color-mix(
             in srgb,
@@ -1817,9 +1817,9 @@ class MuiPrompt extends HTMLElement {
             var(--prompt-focus-border-color) 25%,
             transparent 75%
           );
-          --prompt-focus-border-color: var(--white-opacity-50);
+          --prompt-focus-border-color: color-mix(in oklab, var(--mui-overlay-light) 50%, transparent);
           --prompt-surface-filter: drop-shadow(
-            0 var(--stroke-size-100) 0 var(--black-opacity-10)
+            0 var(--stroke-size-100) 0 color-mix(in oklab, var(--black) 10%, transparent)
           );
           --prompt-focus-after-opacity: 0.3;
           --prompt-focus-after-opacity-min: 0;

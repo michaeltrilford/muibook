@@ -53,11 +53,11 @@ class MuiCard extends HTMLElement {
       ${surfaceLevels("elevated")}
       ${surfaceLevels("recessed")}
       :host([surface="elevated"]) {
-        background: var(--_mui-elevated-fill);
+        background: var(--mui-elevated-fill);
         box-shadow: var(--surface-elevated-shadow);
       }
       :host([surface="recessed"]) {
-        background: var(--_mui-recessed-fill);
+        background: var(--mui-recessed-fill);
         box-shadow: var(--surface-recessed-shadow);
       }
       :host([size="none"]) {

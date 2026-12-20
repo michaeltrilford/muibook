@@ -17,19 +17,25 @@ class storyBadge extends HTMLElement {
       storyItems.map((story) => [story.key, { ...story, usage: story.list.join("|||") }]),
     );
 
+    // Keep the custom gradients and the copyable CSS in sync.
+    const lightOrange = "linear-gradient(180deg, color-mix(in oklch, var(--orange) 13%, oklch(96.3908046% 0.05655172 71)), color-mix(in oklch, var(--orange) 22%, oklch(93.38461538% 0.09589744 71)))";
+    const lightBlue = "linear-gradient(180deg, color-mix(in oklch, var(--blue) 16%, oklch(94.42857143% 0.02880952 250.95238095)), color-mix(in oklch, var(--blue) 33%, oklch(86.43283582% 0.07179104 252.46268657)))";
+    const darkOrange = "linear-gradient(180deg, color-mix(in oklch, var(--orange) 22%, oklch(93.38461538% 0.09589744 71)), color-mix(in oklch, var(--orange) 34%, oklch(88.60606061% 0.12969697 71)))";
+    const darkBlue = "linear-gradient(180deg, color-mix(in oklch, var(--blue) 33%, oklch(86.43283582% 0.07179104 252.46268657)), color-mix(in oklch, var(--blue) 39%, oklch(82.50819672% 0.08901639 253.19672131)))";
+
     const styles = /*css*/ `
       :host {
         display: block;
       }
 
       :host([data-theme="light"]) .custom-color-story {
-        --custom-badge-orange: linear-gradient(180deg, var(--orange-200), var(--orange-300));
-        --custom-badge-blue: linear-gradient(180deg, var(--blue-200), var(--blue-300));
+        --custom-badge-orange: ${lightOrange};
+        --custom-badge-blue: ${lightBlue};
       }
 
       :host([data-theme="dark"]) .custom-color-story {
-        --custom-badge-orange: linear-gradient(180deg, var(--orange-300), var(--orange-400));
-        --custom-badge-blue: linear-gradient(180deg, var(--blue-300), var(--blue-400));
+        --custom-badge-orange: ${darkOrange};
+        --custom-badge-blue: ${darkBlue};
       }
     `;
 
@@ -135,13 +141,13 @@ class storyBadge extends HTMLElement {
           </mui-v-stack>
           <story-code-block slot="footer" scrollable>
             [data-theme=&quot;light&quot;] .custom-color-story {<br />
-            &nbsp;&nbsp;--custom-badge-orange: linear-gradient(180deg, var(--orange-200), var(--orange-300));<br />
-            &nbsp;&nbsp;--custom-badge-blue: linear-gradient(180deg, var(--blue-200), var(--blue-300));<br />
+            &nbsp;&nbsp;--custom-badge-orange: ${lightOrange};<br />
+            &nbsp;&nbsp;--custom-badge-blue: ${lightBlue};<br />
             }<br />
             <br />
             [data-theme=&quot;dark&quot;] .custom-color-story {<br />
-            &nbsp;&nbsp;--custom-badge-orange: linear-gradient(180deg, var(--orange-300), var(--orange-400));<br />
-            &nbsp;&nbsp;--custom-badge-blue: linear-gradient(180deg, var(--blue-300), var(--blue-400));<br />
+            &nbsp;&nbsp;--custom-badge-orange: ${darkOrange};<br />
+            &nbsp;&nbsp;--custom-badge-blue: ${darkBlue};<br />
             }<br />
             <br />
             &lt;story-card canvas-background=&quot;var(--surface-elevated-100)&quot;&gt;<br />

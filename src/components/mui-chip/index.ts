@@ -158,7 +158,7 @@ class MuiChip extends HTMLElement {
         max-width: 100%;
         filter: var(
           --chip-filter,
-          drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-20))
+          drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) color-mix(in oklab, var(--black) 20%, transparent))
         );
       }
 

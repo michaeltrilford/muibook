@@ -120,12 +120,12 @@ class StoryPreviewChip extends HTMLElement {
           <mui-preview-chip
             badge="IMG"
             bg-image="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80"
-            image-tint="var(--grey-1200)"
+            image-tint="var(--mui-media-shade)"
             value=""
           ></mui-preview-chip>
         </mui-v-stack>
         <story-code-block slot="footer" scrollable>
-          &lt;mui-preview-chip badge="IMG" bg-image="{url}" image-tint="var(--grey-1200)"&gt;&lt;/mui-preview-chip&gt;
+          &lt;mui-preview-chip badge="IMG" bg-image="{url}" image-tint="color-mix(in oklab, var(--grey) 34.2%, var(--black))"&gt;&lt;/mui-preview-chip&gt;
         </story-code-block>
       </story-card>
 
@@ -194,7 +194,7 @@ class StoryPreviewChip extends HTMLElement {
             clickable
             badge="IMG"
             bg-image="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80"
-            image-tint="var(--grey-1200)"
+            image-tint="var(--mui-media-shade)"
             value=""
           ></mui-preview-chip>
           <mui-dialog id="previewImageDialog" width="640px" content-padding="none">

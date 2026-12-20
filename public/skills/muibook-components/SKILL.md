@@ -9,7 +9,7 @@ description: Lightweight, generated knowledge of current Muibook Web Components,
 
 # Muibook Components
  
-Use this single-file snapshot of Muibook 27.6.0 when the full knowledge MCP is unavailable or unnecessary.
+Use this single-file snapshot of Muibook 28.0.0 when the full knowledge MCP is unavailable or unnecessary.
  
 This skill provides component knowledge. When paired with `redactd-canvas-muibook`, that skill
 owns the Redactd tree contract, validation, browser transport, and paste workflow.
@@ -1217,7 +1217,10 @@ Use only these CSS variables. Always wrap as `var(--name)`.
 - A bordered Card already uses Elevated 100. For depth, use the component's surface attribute. The theme supplies `--surface-elevated-shadow` or `--surface-recessed-shadow`. Try Recessed 50 inside Elevated 100.
 - Text: `--text-color`, `--heading-text-color`, `--text-color-secondary`, `--text-color-info`, `--text-color-positive`, `--text-color-warning`, `--text-color-attention`
 - Border: `--border-color`
-- Use semantic roles in component markup. In theme source, tune a role from a named base such as `--grey`, `--green`, `--blue`, `--orange` or `--red`. Strength runs from white (0) through the base (500) to black (1000). Mui keeps numbered swatches for compatibility only. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
+- Give unrelated roles independent `--colour()` expressions, even when they share a strength. For example, a primary button fill and body text can both use grey at 760. Alias roles only when they should change together, such as a tab icon and its label.
+- Use `--categorical-purple` to follow the theme or `--categorical-purple-light` and `--categorical-purple-dark` for independently tuned tones available in either mode. Use `--avatar-background-purple` for avatar fills. The numbered categorical and avatar aliases were removed in v28, including from legacy CSS.
+- Use semantic roles in component markup. In theme source, tune a role from a named base such as `--grey`, `--green`, `--blue`, `--orange` or `--red`. Strength runs from white (0) through the base (500) to black (1000). In v28, only import `@muibook/components/css/mui-legacy.css` after `mui-brand.css` for existing projects that use numbered base swatches or black and white opacity steps. Old step numbers do not map to strengths. For opacity use the third argument, e.g. `--colour(var(--black), 500, 40%)`. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
+- Use `@muibook/components/css/mui-tokens.css`. It automatically uses native `--colour()` where supported and `color-mix()` elsewhere. No JS or configuration is needed. For custom overrides write the fallback first, then the native rule inside `@supports (color: --colour(red, 500, 50%))`. Only replace the token import with `mui-tokens-native.css` for explicit native-only use. Never load both files.
 - In a theme defining the function, use `--text-color-secondary: --colour(var(--grey), 142)`. For plain CSS use `color-mix(in oklab, var(--grey) 28.4%, var(--white))`. Check both modes and interaction states on actual surfaces. Experimental APCA targets use absolute Lc 75 for regular text and 60 for headings alongside AA checks.
 Do not invent `--color-*` aliases. Do not use raw `#hex` or color names.
 
@@ -1574,11 +1577,7 @@ Base token names:
 --font-size-800, --font-size-900, --font-size-1000, --font-weight-400, --font-weight-500, --font-weight-600
 --font-weight-700, --line-height-10, --line-height-15, --line-height-25, --line-height-50, --line-height-100
 --line-height-200, --line-height-225, --line-height-300, --line-height-400, --line-height-500, --line-height-600
---line-height-700, --line-height-800, --line-height-900, --line-height-1000, --black, --black-opacity-0
---black-opacity-5, --black-opacity-10, --black-opacity-20, --black-opacity-30, --black-opacity-40, --black-opacity-50
---black-opacity-60, --black-opacity-70, --black-opacity-80, --black-opacity-90, --black-opacity-100, --white
---white-opacity-0, --white-opacity-5, --white-opacity-10, --white-opacity-20, --white-opacity-30, --white-opacity-40
---white-opacity-50, --white-opacity-60, --white-opacity-70, --white-opacity-80, --white-opacity-90, --white-opacity-100
+--line-height-700, --line-height-800, --line-height-900, --line-height-1000, --black, --white
 --grey, --red, --orange, --green, --blue, --radius-100
 --radius-150, --radius-200, --radius-300, --radius-400, --radius-500, --radius-600
 --radius-000, --space-100, --space-200, --space-300, --space-400, --space-500
@@ -1587,9 +1586,13 @@ Base token names:
 --stroke-solid, --stroke-outset, --speed-100, --speed-200, --speed-300, --speed-400
 ```
 
-Legacy Mui swatches for existing consumers
+Optional v27 swatches and opacity steps require `@muibook/components/css/mui-legacy.css` after `mui-brand.css`. For new work use semantic roles and named bases.
 
 ```text
+--black-opacity-0, --black-opacity-5, --black-opacity-10, --black-opacity-20, --black-opacity-30, --black-opacity-40
+--black-opacity-50, --black-opacity-60, --black-opacity-70, --black-opacity-80, --black-opacity-90, --black-opacity-100
+--white-opacity-0, --white-opacity-5, --white-opacity-10, --white-opacity-20, --white-opacity-30, --white-opacity-40
+--white-opacity-50, --white-opacity-60, --white-opacity-70, --white-opacity-80, --white-opacity-90, --white-opacity-100
 --grey-50, --grey-100, --grey-200, --grey-300, --grey-400, --grey-500
 --grey-600, --grey-700, --grey-800, --grey-900, --grey-1000, --grey-1100
 --grey-1200, --grey-1300, --grey-1400, --red-100, --red-200, --red-300
@@ -1605,11 +1608,11 @@ Legacy Mui swatches for existing consumers
 Semantic token names:
 
 ```text
---categorical-purple-200, --categorical-purple-800, --categorical-violet-200, --categorical-violet-800, --categorical-pink-200, --categorical-pink-800
---categorical-magenta-200, --categorical-magenta-800, --categorical-red-200, --categorical-red-800, --categorical-orange-200, --categorical-orange-800
---categorical-amber-200, --categorical-amber-800, --categorical-yellow-200, --categorical-yellow-800, --categorical-lime-200, --categorical-lime-800
---categorical-green-200, --categorical-green-800, --categorical-teal-200, --categorical-teal-800, --categorical-cyan-200, --categorical-cyan-800
---categorical-blue-200, --categorical-blue-800, --categorical-indigo-200, --categorical-indigo-800, --feedback-neutral-seed, --feedback-positive-seed
+--categorical-purple-light, --categorical-purple-dark, --categorical-violet-light, --categorical-violet-dark, --categorical-pink-light, --categorical-pink-dark
+--categorical-magenta-light, --categorical-magenta-dark, --categorical-red-light, --categorical-red-dark, --categorical-orange-light, --categorical-orange-dark
+--categorical-amber-light, --categorical-amber-dark, --categorical-yellow-light, --categorical-yellow-dark, --categorical-lime-light, --categorical-lime-dark
+--categorical-green-light, --categorical-green-dark, --categorical-teal-light, --categorical-teal-dark, --categorical-cyan-light, --categorical-cyan-dark
+--categorical-blue-light, --categorical-blue-dark, --categorical-indigo-light, --categorical-indigo-dark, --feedback-neutral-seed, --feedback-positive-seed
 --feedback-info-seed, --feedback-warning-seed, --feedback-attention-seed, --feedback-background-mix, --feedback-background-end, --feedback-action-background-mix
 --feedback-action-background-end, --feedback-text-mix, --feedback-text-end, --feedback-icon-mix, --feedback-icon-end, --feedback-neutral-background
 --feedback-neutral-action-background, --feedback-neutral-text, --feedback-neutral-icon, --feedback-positive-background, --feedback-positive-action-background, --feedback-positive-text
@@ -1631,8 +1634,8 @@ Semantic token names:
 --action-avatar-background-hover, --surface, --surface-elevated-50, --surface-elevated-100, --surface-elevated-200, --surface-elevated-300
 --surface-recessed-50, --surface-recessed-100, --surface-recessed-200, --surface-recessed-300, --shadow-color-thin, --shadow-color-medium
 --shadow-color-thick, --outline-color, --border-color, --text-color, --text-color-info, --text-color-positive
---text-color-warning, --text-color-attention, --text-color-secondary, --heading-text-color, --action-attention-text-color, --form-radius-x-small
---form-radius-small, --form-radius-medium, --action-radius-x-small, --action-radius-small, --action-radius-medium, --form-default-placeholder-color
+--text-color-warning, --text-color-attention, --text-color-secondary, --heading-text-color, --form-default-placeholder-color, --action-attention-text-color
+--form-radius-x-small, --form-radius-small, --form-radius-medium, --action-radius-x-small, --action-radius-small, --action-radius-medium
 --action-attention-text-color-hover, --action-attention-text-color-focus, --form-default-placeholder-color-disabled, --action-primary-border-color, --action-primary-border-color-hover, --action-primary-border-color-focus
 --action-primary-border-color-disabled, --action-primary-text-color-disabled, --action-tertiary-border-color, --action-tertiary-border-color-hover, --action-tertiary-border-color-focus, --action-tertiary-border-color-disabled
 --action-overlay-border-color, --action-overlay-border-color-hover, --action-overlay-border-color-focus, --action-overlay-border-color-disabled, --action-overlay-background, --action-overlay-background-hover

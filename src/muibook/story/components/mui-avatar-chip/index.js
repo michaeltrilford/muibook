@@ -37,7 +37,7 @@ class StoryAvatarChip extends HTMLElement {
         padding: var(--space-500);
         border-radius: var(--radius-400);
         background:
-          linear-gradient(180deg, var(--black-opacity-70), transparent 62%),
+          linear-gradient(180deg, color-mix(in oklab, var(--black) 70%, transparent), transparent 62%),
           url(${MikeAvatar}) center / cover;
         color: var(--white);
       }

@@ -10,6 +10,31 @@ export function refreshTokenValues(rows) {
   for (const [row, value] of values) row.updateValue(value);
 }
 
+function bindCopyButton(detail, token) {
+  const button = detail.querySelector("mui-button");
+  const status = detail.querySelector('[role="status"]');
+  const text = detail.querySelector("mui-body");
+  button.setAttribute("aria-label", `Copy resolved value of ${token}`);
+  let reset;
+  button.addEventListener("click", async () => {
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(text.textContent);
+      copied = true;
+    } catch {
+      // The value remains selectable when clipboard access is blocked.
+    }
+    clearTimeout(reset);
+    button.replaceChildren(document.createElement(copied ? "mui-icon-check" : "mui-icon-warning"));
+    status.textContent = button.title = copied ? "Copied" : "Copy failed";
+    reset = setTimeout(() => {
+      button.replaceChildren(document.createElement("mui-icon-copy"));
+      status.textContent = "";
+      button.title = "Copy value";
+    }, 1500);
+  });
+}
+
 class storyTokenSlat extends HTMLElement {
   static get observedAttributes() {
     return ["token", "variant", "font-size", "line-height", "font-weight"];
@@ -38,20 +63,41 @@ class storyTokenSlat extends HTMLElement {
   }
 
   updateValue(value) {
-    const recipe = colourRecipe(this.getAttribute("token"));
+    const recipe = colourRecipe(this.getAttribute("token"), value);
     if (this.output === value && this.recipe === recipe) return;
     this.output = value;
     this.recipe = recipe;
     this.shadowRoot.querySelectorAll(".token-value").forEach(label => {
       if (!recipe) {
-        label.textContent = value;
+        if (!label.querySelector(":scope > mui-body")) {
+          label.innerHTML = '<mui-body size="x-small"></mui-body>';
+        }
+        label.firstElementChild.textContent = value;
         return;
       }
-      if (!label.querySelector("details")) {
-        label.innerHTML = "<details><summary><code></code></summary><span></span></details>";
+      if (!label.querySelector("mui-accordion-core")) {
+        label.innerHTML = /*html*/ `
+          <mui-accordion-core>
+            <mui-h-stack slot="summary" width="100%" aligny="center" space="var(--space-050)">
+              <mui-icon-right-chevron size="xx-small" color="secondary" aria-hidden="true"></mui-icon-right-chevron>
+              <mui-body size="x-small" truncate></mui-body>
+            </mui-h-stack>
+            <mui-grid slot="detail" col="minmax(0, 1fr) auto" aligny="center" space="var(--space-050)">
+              <mui-body size="x-small" variant="secondary" truncate></mui-body>
+              <mui-button size="x-small" variant="tertiary" icon-only title="Copy value">
+                <mui-icon-copy></mui-icon-copy>
+              </mui-button>
+              <span role="status"></span>
+            </mui-grid>
+          </mui-accordion-core>`;
+        bindCopyButton(label.querySelector('[slot="detail"]'), this.getAttribute("token"));
       }
-      label.querySelector("code").textContent = recipe;
-      label.querySelector("span").textContent = value;
+      const summary = label.querySelector('[slot="summary"] mui-body');
+      summary.textContent = recipe;
+      summary.title = recipe;
+      const detail = label.querySelector('[slot="detail"] mui-body');
+      detail.textContent = value;
+      detail.title = value;
     });
   }
 
@@ -69,13 +115,13 @@ class storyTokenSlat extends HTMLElement {
     const styles = /*css*/ `
       :host {
         display: block;
-        padding: var(--space-400) var(--space-500);
+        padding: var(--space-200) var(--space-500);
         border-top: var(--border-thin);
       }
 
       @media (min-width: 768px) {
         :host {
-          padding: var(--space-400) var(--space-600);
+          padding-inline: var(--space-600);
         }
       }
 
@@ -87,17 +133,19 @@ class storyTokenSlat extends HTMLElement {
         border-bottom: none;
       }
 
-      mui-slat {
-        align-items: start;
-      }
-
-      .token-value { overflow-wrap: anywhere; }
-      summary { cursor: pointer; }
-      details span { display: block; margin-top: var(--space-100); }
+      .token-value, [slot="summary"] { min-width: 0; overflow-wrap: anywhere; }
+      [slot="summary"] { min-height: var(--space-500); }
+      mui-accordion-core[open] [slot="summary"] mui-body::part(content) { white-space: normal; }
+      [slot="detail"] { padding-top: var(--space-050); }
+      [slot="show-below"] mui-v-stack { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+      [slot="show-below"] > mui-h-stack { flex-shrink: 0; }
+      [role="status"] { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+      mui-icon-right-chevron { flex-shrink: 0; transition: transform var(--speed-200) ease; }
+      mui-icon-right-chevron[open] { transform: rotate(90deg); }
 
       .swatch {
-        width: var(--space-700);
-        height: var(--space-700);
+        width: var(--space-600);
+        height: var(--space-600);
         border-radius: var(--radius-100);
       }
 
@@ -128,11 +176,9 @@ class storyTokenSlat extends HTMLElement {
       }
 
       .shadow-preview {
-        width: var(--space-700);
-        height: var(--space-700);
-        background: var(--surface-elevated-100);
-        border: var(--border-thin);
-        border-color: var(--border-color);
+        width: var(--space-600);
+        height: var(--space-600);
+        background: var(--surface-elevated-200);
         border-radius: var(--radius-100);
       }
 
@@ -144,9 +190,6 @@ class storyTokenSlat extends HTMLElement {
       .border-preview,
       .outline-preview { width: var(--space-700); }
 
-      .line-height-preview { }
-
-      mui-grid::part(align-items) { align-items: center; }
     `;
 
     // Create preview element depending on variant
@@ -191,13 +234,13 @@ class storyTokenSlat extends HTMLElement {
         visualPreview = /*html*/ `<div class="radius-preview" style="border-radius: var(${token});"></div>`;
         break;
       case "border-width":
-        visualPreview = /*html*/ `<div class="border-preview" style="border: var(--border-thin); border-width: var(${token});"></div>`;
+        visualPreview = /*html*/ `<div class="border-preview" style="border-top: var(--border-thin); border-top-width: var(${token});"></div>`;
         break;
       case "border-color":
-        visualPreview = /*html*/ `<div class="border-preview" style="border: var(--border-thin); border-color: var(${token});"></div>`;
+        visualPreview = /*html*/ `<div class="border-preview" style="border-top: var(--border-thin); border-top-color: var(${token});"></div>`;
         break;
       case "border":
-        visualPreview = /*html*/ `<div class="border-preview" style="border: var(${token});"></div>`;
+        visualPreview = /*html*/ `<div class="border-preview" style="border-top: var(${token});"></div>`;
         break;
       case "outline-width":
         visualPreview = /*html*/ `<div class="outline-preview" style="outline: var(--outline-thin); outline-width: var(${token});"></div>`;
@@ -212,31 +255,31 @@ class storyTokenSlat extends HTMLElement {
         visualPreview = /*html*/ `<div class="animation-preview" style="--anim-speed: var(${token});"></div>`;
         break;
       case "shadow":
-        visualPreview = /*html*/ `<div class="shadow-preview" style="filter: var(${token});"></div>`;
+        visualPreview = /*html*/ `<div class="shadow-preview" style="${token.endsWith("-filter") ? "filter" : "box-shadow"}: var(${token});"></div>`;
         break;
     }
 
     this.shadowRoot.innerHTML = /*html*/ `
       <style>${styles}</style>
 
-      <mui-responsive breakpoint="767">
-        <mui-slat slot="show-above" style="grid-template-columns: 0.8fr 1.2fr; align-items: center;">
+      <mui-responsive variant="container" breakpoint="680">
+        <mui-slat slot="show-above" col="0.8fr 1.2fr">
           <mui-body slot="start" size="x-small">
             <story-code-snippet>${token}</story-code-snippet>
           </mui-body>
           <div slot="end">
-            <mui-grid col="1fr 1fr">
+            <mui-grid col="1fr minmax(0, 3fr)" aligny="center" space="var(--space-200)">
               ${visualPreview}
-              <mui-body class="token-value" size="x-small"></mui-body>
+              <div class="token-value"></div>
             </mui-grid>
           </div>
         </mui-slat>
 
 
-        <mui-h-stack slot="show-below" space="var(--space-200)" alignX="space-between" alignY="center" >
-          <mui-v-stack space="var(--space-200)">
+        <mui-h-stack slot="show-below" space="var(--space-200)" aligny="center">
+          <mui-v-stack space="var(--space-025)">
             <mui-body size="x-small"><story-code-snippet>${token}</story-code-snippet></mui-body>
-            <mui-body class="token-value" size="x-small"></mui-body>
+            <div class="token-value"></div>
           </mui-v-stack>
           <mui-h-stack>
             ${visualPreview}

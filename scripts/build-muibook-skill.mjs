@@ -48,7 +48,7 @@ const flattenTokens = (value, parts = [], result = {}) => {
 };
 
 const baseTokens = flattenTokens(readJson("token-build/tokens/mui.json"));
-const legacySwatch = /^--(?:grey|green|orange|red|blue)-\d+$/;
+const legacySwatch = /^--(?:grey|green|orange|red|blue|black-opacity|white-opacity)-\d+$/;
 const tokenCss = fs.readFileSync(path.join(root, "public/css/mui-tokens.css"), "utf8");
 const semanticPrefixes = [
   "categorical-",
@@ -247,7 +247,7 @@ Base token names:
 ${wrapList(Object.keys(baseTokens).filter(name => !legacySwatch.test(name)))}
 \`\`\`
 
-Legacy Mui swatches for existing consumers
+Optional v27 swatches and opacity steps require \`@muibook/components/css/mui-legacy.css\` after \`mui-brand.css\`. For new work use semantic roles and named bases.
 
 \`\`\`text
 ${wrapList(Object.keys(baseTokens).filter(name => legacySwatch.test(name)))}

@@ -130,9 +130,9 @@ class StoryVideoThumbnail extends HTMLElement {
         </div>
         <story-code-block slot="footer" scrollable>
           .video-thumbnail {<br />
-          &nbsp;&nbsp;--video-thumbnail-overlay-background-hover: var(--black-opacity-20);<br />
+          &nbsp;&nbsp;--video-thumbnail-overlay-background-hover: color-mix(in oklab, var(--black) 20%, transparent);<br />
           &nbsp;&nbsp;--video-thumbnail-play-opacity-hover: 1;<br />
-          &nbsp;&nbsp;--video-thumbnail-play-background-hover: var(--black-opacity-70);<br />
+          &nbsp;&nbsp;--video-thumbnail-play-background-hover: color-mix(in oklab, var(--black) 70%, transparent);<br />
           }<br />
           <br />
           &lt;mui-video-thumbnail<br />

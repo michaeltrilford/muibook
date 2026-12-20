@@ -24,21 +24,23 @@ Mui stores solid base colours in OKLCH and mixes them in OKLab to define semanti
 | `--black` | `#000000` |
 | `--white` | `#ffffff` |
 
-Black alpha tokens use suffixes 0, 5, 10, 20…100. White alpha tokens use 0, 10, 20…100. The suffix is the opacity percentage.
+Set opacity directly in a colour recipe. For example, `--colour(var(--black), 500, 40%)` uses the base black at 40% opacity. Its plain CSS fallback is `color-mix(in oklab, var(--black) 40%, transparent)`.
 
 #### Dynamic colour strengths
 
 Start with an existing semantic role such as `--text-color-secondary`. To define a theme, choose a named base (`--grey`, `--red`, `--orange`, `--green` or `--blue`) and tune only the role that needs a contrast adjustment. A strength of 0 gives theme white, 500 gives the base and 1000 gives theme black. Intermediate strengths let a label meet its contrast target while keeping it visually quieter than a heading.
 
+Share an alias only when the roles should change together. In Mui light mode, body text and primary button backgrounds both use `--colour(var(--grey), 760)`. Each declares its own strength so changing text contrast leaves the button fill alone. A tab icon can follow its label because they should respond to the same state.
+
 For example, Mui dark mode uses `--text-color-secondary: --colour(var(--grey), 142)`. Against Elevated 300 this measures about Lc −75.6. Grey 300 reaches only −65.9 and Grey 200 reaches −81.2. The sign gives polarity. Compare the magnitude with the target.
 
-Use `--colour()` in Muibook theme source or a stylesheet that defines the function. The package ships equivalent `color-mix()` declarations. For ordinary CSS, the example above becomes `color-mix(in oklab, var(--grey) 28.4%, var(--white))`. Use opaque colours for predictable results across surfaces. For deliberate transparency, measure the composite on the actual backdrop.
+The [default token stylesheet](ReadMe.md#css-usage) uses native `--colour()` automatically where supported. Its fallback for the example above is `color-mix(in oklab, var(--grey) 28.4%, var(--white))`. Both use live base colours. When writing custom overrides, put the fallback first and guard the native declaration with `@supports (color: --colour(red, 500, 50%))`. Reserve `mui-tokens-native.css` for native-only projects or testing. Use opaque colours for predictable results across surfaces. For deliberate transparency, measure the composite on the actual backdrop.
 
 Check the weakest pairing across both modes, surface levels and interaction states. The experimental APCA targets are |Lc| ≥ 75 for regular text and ≥ 60 for headings. Check the rendered font size and weight, and keep WCAG AA checks for text and essential graphics. If mixing towards white washes out an accent, choose another named base, as ANA does with cyan. Keep the change scoped to that role.
 
 #### Legacy grey ramp
 
-Mui retains the original numbered swatches for existing consumers. Their names are compatibility labels. For example, `--grey-1200` falls outside the strength scale. Never copy a step number into a mix without measuring the result. New brand themes only need named bases. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
+From v28 the numbered colour swatches and black and white opacity steps require `@muibook/components/css/mui-legacy.css` after `mui-brand.css`. Omit this optional file for new work. Browser fallback is independent. Their names are compatibility labels. For example, `--grey-1200` falls outside the strength scale. Never copy a step number into a mix without measuring the result. New brand themes only need named bases. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
 
 | Token | Value |
 | --- | --- |
@@ -77,9 +79,11 @@ Each cell maps to `--{colour}-{step}`.
 
 #### Categorical colours
 
-Categorical colours distinguish peers without implying success, warning, or error. Each hue provides `--categorical-{hue}-200`, `--categorical-{hue}-800`, and the theme-aware alias `--categorical-{hue}`. For example, `--categorical-purple` resolves to `--categorical-purple-200` in light mode and `--categorical-purple-800` in dark mode.
+Categorical colours distinguish peers without implying success, warning, or error. Each hue has two independently tuned tones. Both are available in either mode. Their hue and chroma can differ, so deriving one from the other can change the result.
 
-| Hue | Light foundation (`200`) | Dark foundation (`800`) |
+Use `--categorical-purple` for the theme choice. In Mui this selects `--categorical-purple-light` in light mode and `--categorical-purple-dark` in dark mode. When a component needs a specific tone for contrast, start with that tone and tune the role. For example, the dark-mode amber avatar uses `--colour(var(--categorical-amber-dark), 610)`. Use `--avatar-background-amber` in an avatar override.
+
+| Hue | Light tone (`-light`) | Dark tone (`-dark`) |
 | --- | --- | --- |
 | Purple | `oklch(69.998% 0.12881 306.598)` | `oklch(39.825% 0.15525 302.768)` |
 | Violet | `oklch(68.7% 0.11278 294.579)` | `oklch(37.751% 0.1414 289.195)` |
@@ -302,13 +306,13 @@ Trim changes the outside edges only. Keep the card padding and internal line spa
 
 | Component mapping | Light | Dark | Meaning |
 | --- | --- | --- | --- |
-| `--avatar-background-{hue}` | `--categorical-{hue}` → 200 | `--categorical-{hue}` → 800 | Single-fill identity colour |
+| `--avatar-background-{hue}` | Light tone | Dark tone, adjusted for contrast where needed | Single-fill identity colour |
 | Avatar state | Tinted intent colour | Shaded intent colour | Neutral, positive, warning or attention |
 | `--badge-background-neutral` | Grey strength 105 | Grey strength 210 | Low-emphasis metadata |
 | Badge semantic | Tinted intent fill | Tinted intent fill | Black text in both modes |
-| `--badge-background-{hue}` | Tuned categorical 200 tint | Bright categorical 200 with dark text | Categorical metadata remains light |
+| `--badge-background-{hue}` | Tinted light tone | Light tone with dark text | Categorical metadata remains light |
 | `--status-{intent}-*` | Tinted fill with dark text | Shaded fill with light text | Status by intent |
-| `--status-{hue}-*` | Pale 200-derived background, 200 border, 800-derived text | Dark 800-derived background, 200 border/text | Structured categorical state |
+| `--status-{hue}-*` | Light fill and border, dark text | Dark fill, light border and text | Structured categorical state |
 | Alert and Message | Direct Feedback mapping | Direct Feedback mapping | Full contextual feedback |
 
 Avatar is identity, Badge is metadata, and Status is structured state. Do not render them as interchangeable coloured pills.

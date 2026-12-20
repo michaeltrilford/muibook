@@ -31,34 +31,34 @@ html[data-brand="paperclip"] {
 
   --heading-font-family: "Space Mono", monospace;
 
-  --categorical-purple-200: #d9e3f1;
-  --categorical-purple-800: #4b607c;
-  --categorical-violet-200: #d4e0ef;
-  --categorical-violet-800: #475d7a;
-  --categorical-pink-200: #dde6f3;
-  --categorical-pink-800: #516784;
-  --categorical-magenta-200: #d1deee;
-  --categorical-magenta-800: #445976;
-  --categorical-red-200: #d7e1ef;
-  --categorical-red-800: #4d627e;
-  --categorical-orange-200: #dfe7f2;
-  --categorical-orange-800: #556985;
-  --categorical-amber-200: #e5ebf5;
-  --categorical-amber-800: #5d6f89;
-  --categorical-yellow-200: #e8edf6;
-  --categorical-yellow-800: #64748d;
-  --categorical-lime-200: #dce6f1;
-  --categorical-lime-800: #526783;
-  --categorical-green-200: #d4e2ef;
-  --categorical-green-800: #4a617d;
-  --categorical-teal-200: #cee0ee;
-  --categorical-teal-800: #435d78;
-  --categorical-cyan-200: #c8dcea;
-  --categorical-cyan-800: #3f5873;
-  --categorical-blue-200: #d1e0f0;
-  --categorical-blue-800: #44607f;
-  --categorical-indigo-200: #c9d8ea;
-  --categorical-indigo-800: #3d5672;
+  --categorical-purple-light: #d9e3f1;
+  --categorical-purple-dark: #4b607c;
+  --categorical-violet-light: #d4e0ef;
+  --categorical-violet-dark: #475d7a;
+  --categorical-pink-light: #dde6f3;
+  --categorical-pink-dark: #516784;
+  --categorical-magenta-light: #d1deee;
+  --categorical-magenta-dark: #445976;
+  --categorical-red-light: #d7e1ef;
+  --categorical-red-dark: #4d627e;
+  --categorical-orange-light: #dfe7f2;
+  --categorical-orange-dark: #556985;
+  --categorical-amber-light: #e5ebf5;
+  --categorical-amber-dark: #5d6f89;
+  --categorical-yellow-light: #e8edf6;
+  --categorical-yellow-dark: #64748d;
+  --categorical-lime-light: #dce6f1;
+  --categorical-lime-dark: #526783;
+  --categorical-green-light: #d4e2ef;
+  --categorical-green-dark: #4a617d;
+  --categorical-teal-light: #cee0ee;
+  --categorical-teal-dark: #435d78;
+  --categorical-cyan-light: #c8dcea;
+  --categorical-cyan-dark: #3f5873;
+  --categorical-blue-light: #d1e0f0;
+  --categorical-blue-dark: #44607f;
+  --categorical-indigo-light: #c9d8ea;
+  --categorical-indigo-dark: #3d5672;
 }
 
 html[data-brand="paperclip"] mui-avatar {
@@ -120,7 +120,7 @@ html[data-brand="paperclip"][data-theme="light"] {
 
   /* Feedback · strengths run from white (0) through the seed (500) to black (1000). */
   --feedback-background-strength: 0;
-  --feedback-action-background-strength: var(--feedback-background-strength);
+  --feedback-action-background-strength: 45;
   --feedback-text-strength: 500;
   --feedback-icon-strength: 500;
 
@@ -191,8 +191,8 @@ html[data-brand="paperclip"][data-theme="light"] {
   --media-player-seek-time-background: var(--white);
   --media-player-seek-time-border-color: var(--blue);
   --range-input-accent-color: var(--blue);
-  --range-input-bubble-background: var(--media-player-seek-time-background);
-  --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
+  --range-input-bubble-background: --colour(var(--white), 500);
+  --range-input-bubble-border-color: --colour(var(--blue), 500);
   --preview-chip-dismiss-secondary-background: var(--blue);
   --preview-chip-dismiss-secondary-background-hover: --colour(var(--blue), 565);
   --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--blue);
@@ -257,6 +257,9 @@ html[data-brand="paperclip"][data-theme="light"] {
 
   /* Stroke */
   --outline-color: var(--blue);
+  --shadow-thin: 2px 2px 0 --colour(var(--blue), 500);
+  --shadow-medium: 4px 4px 0 --colour(var(--blue), 500);
+  --shadow-thick: 6px 6px 0 --colour(var(--blue), 500);
   --border-color: var(--blue);
 
   /* Text */
@@ -570,6 +573,9 @@ html[data-brand="paperclip"][data-theme="light"] {
   --dropdown-button-background-hover: var(--blue);
 
   --progress-bar-background: var(--blue);
+  --progress-bar-background-positive: --colour(var(--blue), 500);
+  --progress-bar-background-warning: --colour(var(--blue), 500);
+  --progress-bar-background-attention: --colour(var(--blue), 500);
   --progress-track-background: --colour(var(--blue), 56);
   --progress-loading-bar-100: var(--blue);
   --progress-loading-bar-200: --colour(var(--blue), 222);
@@ -655,7 +661,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
 
   /* Feedback · strengths run from white (0) through the seed (500) to black (1000). */
   --feedback-background-strength: 500;
-  --feedback-action-background-strength: var(--feedback-background-strength);
+  --feedback-action-background-strength: 455;
   --feedback-text-strength: 0;
   --feedback-icon-strength: 0;
 
@@ -726,8 +732,8 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --media-player-seek-time-background: var(--blue);
   --media-player-seek-time-border-color: var(--white);
   --range-input-accent-color: var(--white);
-  --range-input-bubble-background: var(--media-player-seek-time-background);
-  --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
+  --range-input-bubble-background: --colour(var(--blue), 500);
+  --range-input-bubble-border-color: --colour(var(--white), 500);
   --preview-chip-dismiss-secondary-background: var(--blue);
   --preview-chip-dismiss-secondary-background-hover: --colour(var(--blue), 565);
   --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--white);
@@ -792,6 +798,9 @@ html[data-brand="paperclip"][data-theme="dark"] {
 
   /* Stroke */
   --outline-color: var(--white);
+  --shadow-thin: 2px 2px 0 --colour(var(--white), 500);
+  --shadow-medium: 4px 4px 0 --colour(var(--white), 500);
+  --shadow-thick: 6px 6px 0 --colour(var(--white), 500);
   --border-color: var(--white);
 
   /* Text */
@@ -1107,6 +1116,9 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --dropdown-button-background-hover: var(--blue);
 
   --progress-bar-background: var(--white);
+  --progress-bar-background-positive: --colour(var(--white), 500);
+  --progress-bar-background-warning: --colour(var(--white), 500);
+  --progress-bar-background-attention: --colour(var(--white), 500);
   --progress-track-background: --colour(var(--blue), 565);
   --progress-loading-bar-100: var(--white);
   --progress-loading-bar-200: --colour(var(--blue), 130);
@@ -1158,9 +1170,6 @@ html[data-brand="paperclip"] {
   --stroke-outset: double;
   --outline-medium: 4px double var(--outline-color);
   --outline-thick: 6px double var(--outline-color);
-  --shadow-thin: 2px 2px 0 var(--text-color);
-  --shadow-medium: 4px 4px 0 var(--text-color);
-  --shadow-thick: 6px 6px 0 var(--text-color);
   --chip-input-background: var(--surface);
   --card-radius: 0;
   --feedback-start-accent-width: 14px;

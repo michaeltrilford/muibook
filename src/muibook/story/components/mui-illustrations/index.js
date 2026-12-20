@@ -34,11 +34,11 @@ class StoryIllustration extends HTMLElement {
       }
 
       .illustration-shell.contrast {
-        background: var(--app-illustration-background-inverse, var(--grey-800));
+        background: var(--app-illustration-background-inverse, color-mix(in oklab, var(--grey) 64.88392501%, var(--black)));
       }
 
       :host([data-theme="dark"]) .illustration-shell.contrast {
-        background: var(--app-illustration-background-inverse, var(--grey-400));
+        background: var(--app-illustration-background-inverse, color-mix(in oklab, var(--grey) 70.18888145%, var(--white)));
       }
 
       .size-grid::part(internal) {
@@ -180,14 +180,14 @@ class StoryIllustration extends HTMLElement {
           <mui-card>
             <mui-card-body inner-space>
               <div class="illustration-shell">
-                <mui-illustration-trash style="--illustration-main-color-default: var(--green-600); --illustration-detail-color-default: color-mix(in srgb, var(--green-600) 35%, transparent);"></mui-illustration-trash>
+                <mui-illustration-trash style="--illustration-main-color-default: color-mix(in oklch, var(--green) 45%, oklch(57.27272727% 0.18363636 145)); --illustration-detail-color-default: color-mix(in srgb, var(--illustration-main-color-default) 35%, transparent);"></mui-illustration-trash>
               </div>
             </mui-card-body>
           </mui-card>
         </mui-grid>
         <story-code-block slot="footer" scrollable>
           &lt;mui-illustration-trash color="var(--mui-brand-500)"&gt;&lt;/mui-illustration-trash&gt;<br />
-          &lt;mui-illustration-trash style="--illustration-main-color-default: var(--green-600);"&gt;&lt;/mui-illustration-trash&gt;
+          &lt;mui-illustration-trash style="--illustration-main-color-default: color-mix(in oklch, var(--green) 45%, oklch(57.27272727% 0.18363636 145));"&gt;&lt;/mui-illustration-trash&gt;
         </story-code-block>
       </story-card>
 

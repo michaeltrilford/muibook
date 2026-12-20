@@ -34,10 +34,10 @@ class StoryContextBar extends HTMLElement {
         enter-submit
         context-mode="icon"
         color-top-start="var(--mui-brand-400)"
-        color-top-mid="var(--blue-500)"
-        color-top-end="var(--green-500)"
-        color-top-accent="var(--orange-500)"
-        style="--prompt-accent-primary: var(--mui-brand-400); --prompt-accent-secondary: var(--blue-500);"
+        color-top-mid="var(--blue)"
+        color-top-end="var(--green)"
+        color-top-accent="var(--orange)"
+        style="--prompt-accent-primary: var(--mui-brand-400); --prompt-accent-secondary: var(--blue);"
       >
         ${
           options.previews

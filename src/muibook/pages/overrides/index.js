@@ -75,7 +75,7 @@ class OverridesPage extends HTMLElement {
                 <mui-heading level="3" size="5">Our position on styling</mui-heading>
                 <mui-list as="ul">
                   <mui-list-item size="medium">Overrides should extend the design system, not break away from it.</mui-list-item>
-                  <mui-list-item size="medium">Use design tokens rather than raw CSS values. E.g. --black-opacity-40 instead of #00000001.</mui-list-item>
+                  <mui-list-item size="medium">Choose a semantic token for the role. For a 40% black overlay, use <mui-code inline>color-mix(in oklab, var(--black) 40%, transparent)</mui-code>.</mui-list-item>
                   <mui-list-item size="medium">Prefer the most specific supported token first, such as a component token before a semantic token.</mui-list-item>
                   <mui-list-item size="medium">Tokens represent micro design decisions that help maintain alignment with the broader system, ensuring consistency.</mui-list-item>
                 </mui-list>

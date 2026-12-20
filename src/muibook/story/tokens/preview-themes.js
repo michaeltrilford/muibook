@@ -1,6 +1,6 @@
 import { fallbackCSS } from "../../css/storefront-colours.js";
 import muiBrand from "../../../../public/css/mui-brand.css?raw";
-import muiTheme from "../../../../public/css/mui-tokens.css?raw";
+import muiTheme from "../../../../token-build/mui-tokens.css?raw";
 import senseiBrand from "../../css/themes/sensei/brand.css?raw";
 import senseiTheme from "../../css/themes/sensei/index.css?raw";
 import jalBrand from "../../css/themes/jal/brand.css?raw";
@@ -34,13 +34,13 @@ const themes = {
   mui: {
     label: "Mui", feedback: "green", actions: ["grey", "grey"],
     alert: [
-      ["green-100", "green-600", "green-900", "grey-900", "green-600"],
-      ["green-800", "green-400", "green-100", "grey-100", "green-200"],
+      ["oklch(96.2% 0.034 145)", "oklch(63% 0.200 145)", "oklch(46% 0.140 145)", "oklch(35.109% 0.00004 271.152)", "oklch(63% 0.200 145)"],
+      ["oklch(52% 0.160 145)", "oklch(84.5% 0.160 145)", "oklch(96.2% 0.034 145)", "oklch(94.047% 0.00009 271.152)", "oklch(92% 0.075 145)"],
     ],
-    badge: [["color-mix(in srgb, var(--green-300) 100%, white 30%)", "grey-900"], ["green-400", "grey-900"]],
+    badge: [["color-mix(in srgb, oklch(88% 0.120 145) 100%, white 30%)", "oklch(35.109% 0.00004 271.152)"], ["oklch(84.5% 0.160 145)", "oklch(35.109% 0.00004 271.152)"]],
     buttons: [
-      ["grey-900", "white", "grey-300", "grey-900", "grey-900"],
-      ["grey-200", "grey-900", "grey-600", "grey-50", "grey-50"],
+      ["oklch(35.109% 0.00004 271.152)", "white", "oklch(84.522% 0.0001 271.152)", "oklch(35.109% 0.00004 271.152)", "oklch(35.109% 0.00004 271.152)"],
+      ["oklch(92.191% 0.0001 271.152)", "oklch(35.109% 0.00004 271.152)", "oklch(51.028% 0.00006 271.152)", "oklch(96.015% 0.00011 271.152)", "oklch(96.015% 0.00011 271.152)"],
     ],
   },
   jal: {
@@ -91,7 +91,7 @@ export function previewTheme(key, component, controls) {
   const aliases = theme[component === "actions" ? "buttons" : component][dark];
   const reference = controls.filter(([, , , token]) => token).map(([, , , token], i) => {
     const alias = aliases[i];
-    return token + ": " + (/^[a-z]+(-\d+)?$/.test(alias) ? "var(--" + alias + ")" : alias) + ";";
+    return token + ": " + (/^[a-z]+$/.test(alias) ? "var(--" + alias + ")" : alias) + ";";
   }).join("\n");
   return { brand, mode, colour, label: theme.label, reference };
 }

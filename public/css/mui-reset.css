@@ -147,7 +147,7 @@ dd {
 
 ::-moz-selection,
 ::selection {
-  background: var(--grey-900);
+  background: color-mix(in oklab, var(--grey) 56.01755086%, var(--black));
   color: var(--white);
   text-shadow: none;
 }

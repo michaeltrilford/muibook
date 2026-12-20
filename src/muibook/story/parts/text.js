@@ -20,14 +20,14 @@ class partsText extends HTMLElement {
             <mui-code slot="footer">
               mui-link::part(color) {
               <br />
-              &nbsp;&nbsp;color: var(--blue-500);
+              &nbsp;&nbsp;color: var(--link-text-color-default);
               <br />
               }
               <br />
               <br />
               mui-link::part(color):hover {
               <br />
-              &nbsp;&nbsp;color: var(--blue-600);
+              &nbsp;&nbsp;color: var(--link-text-color-default-hover);
               <br />
               }
             </mui-code>

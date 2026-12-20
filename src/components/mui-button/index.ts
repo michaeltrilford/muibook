@@ -555,9 +555,8 @@ class MuiButton extends HTMLElement {
       color: var(--alert-text);
     }
 
-    :host([alert-slot]) ::slotted(.mui-icon),
-    :host([alert-slot]):hover ::slotted(.mui-icon),
-    :host([alert-slot]):focus-visible ::slotted(.mui-icon) {
+    /* Keep the icon paired with the alert background through hover and focus. */
+    :host([alert-slot]) button:enabled ::slotted(.mui-icon) {
       fill: var(--alert-icon);
     }
 

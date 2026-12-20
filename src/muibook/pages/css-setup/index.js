@@ -1,4 +1,5 @@
 import resourceStyles from "../../css/resource-page.css?raw";
+import { supportsColour } from "../../css/storefront-colours.js";
 import Image from "../../images/pages/mui-tokens.jpg";
 
 class CssSetup extends HTMLElement {
@@ -123,6 +124,39 @@ class CssSetup extends HTMLElement {
                   <br />
                   &lt;link rel="stylesheet" href="/css/mui-tokens.css" /&gt;
                 </mui-code>
+              </mui-v-stack>
+              <mui-v-stack space="var(--space-300)">
+                <mui-heading level="3" size="5">Automatic colour support</mui-heading>
+                <mui-body size="medium">
+                  Keep <mui-code inline>mui-tokens.css</mui-code>. It uses native <mui-code inline>--colour()</mui-code> where supported and falls back to <mui-code inline>color-mix()</mui-code> automatically. Both respond to changes in the base colours.
+                </mui-body>
+                <mui-body size="medium" weight="bold">${supportsColour()
+                  ? "This browser is using native --colour()."
+                  : "This browser is using the color-mix() fallback."}</mui-body>
+                <mui-body size="medium">
+                  For your own overrides, set a fallback first and guard the function call. Here the dark canvas moves from strength 800 to 810. Check contrast again after changing a surface.
+                </mui-body>
+                <mui-code wrap>html[data-theme="dark"] {<br />
+                  &nbsp;&nbsp;--surface: color-mix(in oklab, var(--grey) 38%, var(--black));<br />
+                  }<br /><br />
+                  @supports (color: --colour(red, 500, 50%)) {<br />
+                  &nbsp;&nbsp;html[data-theme="dark"] {<br />
+                  &nbsp;&nbsp;&nbsp;&nbsp;--surface: --colour(var(--grey), 810);<br />
+                  &nbsp;&nbsp;}<br />}</mui-code>
+                <mui-body size="medium">
+                  To test without the fallback, replace the fourth stylesheet with <mui-code inline>mui-tokens-native.css</mui-code>. This requires CSS <mui-code inline>@function</mui-code> support.
+                </mui-body>
+                <mui-link href="/dynamic-design-tokens">Try colour strengths and check browser support</mui-link>
+              </mui-v-stack>
+              <mui-v-stack space="var(--space-300)">
+                <mui-heading level="3" size="5">Upgrading from v27</mui-heading>
+                <mui-body size="medium">
+                  Import this file after <mui-code inline>mui-brand.css</mui-code> to keep the 55 numbered base swatches and 24 opacity steps. New projects can skip it. Browser fallback works either way.
+                </mui-body>
+                <mui-code wrap>import "@muibook/components/css/mui-legacy.css";</mui-code>
+                <mui-body size="medium">
+                  The old categorical and avatar aliases have been removed. Use <mui-code inline>--categorical-purple</mui-code> for the theme colour or <mui-code inline>--avatar-background-purple</mui-code> for the avatar fill. A swatch number and a colour strength can produce different colours. For opacity, use the third argument, as in <mui-code inline>--colour(var(--black), 500, 40%)</mui-code>.
+                </mui-body>
               </mui-v-stack>
             </mui-v-stack>
           </mui-grid>

@@ -39,18 +39,18 @@ html:is([data-brand="mui"], [data-brand="custom"])[data-theme="light"] {
   --app-nav-accent: var(--black);
   --app-story-snippet-code-bg: var(--mui-brand-300);
   --app-story-snippet-code-text: var(--black);
-  --app-story-banner-gradient-start: var(--black-opacity-10);
-  --app-story-banner-gradient-end: var(--white-opacity-20);
-  --app-story-banner-border-color: var(--black-opacity-40);
+  --app-story-banner-gradient-start: --colour(var(--black), 500, 10%);
+  --app-story-banner-gradient-end: --colour(var(--mui-overlay-light), 500, 20%);
+  --app-story-banner-border-color: --colour(var(--black), 500, 40%);
   --app-story-icon-grid-background: var(--white);
   --app-story-icon-grid-text: var(--text-color);
   --app-story-icon-grid-text-inverted: --colour(var(--grey), 53);
   --app-story-icon-grid-background-inverted: var(--app-story-icon-grid-text);
   /* App Surface */
   --app-container-surface: var(--white);
-  --app-navbar-border-color: var(--black-opacity-20);
+  --app-navbar-border-color: --colour(var(--black), 500, 20%);
   --app-navbar-border: var(--stroke-size-100) solid var(--app-navbar-border-color);
-  --app-navbar-surface-opacity: var(--white-opacity-60);
+  --app-navbar-surface-opacity: --colour(var(--mui-overlay-light), 500, 60%);
   --app-navbar-surface: var(--white);
   --app-navbar-surface-100: color-mix(in srgb, var(--app-navbar-surface) 96%, black);
   --app-navbar-accordion-chevron-hover: var(--surface-elevated-200);
@@ -75,16 +75,16 @@ html:is([data-brand="mui"], [data-brand="custom"])[data-theme="dark"] {
   --app-nav-accent: var(--mui-brand-300);
   --app-story-snippet-code-bg: var(--mui-brand-300);
   --app-story-snippet-code-text: var(--black);
-  --app-story-banner-gradient-start: var(--white-opacity-10);
-  --app-story-banner-gradient-end: var(--black-opacity-20);
-  --app-story-banner-border-color: var(--white-opacity-20);
+  --app-story-banner-gradient-start: --colour(var(--mui-overlay-light), 500, 10%);
+  --app-story-banner-gradient-end: --colour(var(--black), 500, 20%);
+  --app-story-banner-border-color: --colour(var(--mui-overlay-light), 500, 20%);
   --app-story-icon-grid-background: var(--black);
   --app-story-icon-grid-text: var(--heading-text-color);
   --app-story-icon-grid-text-inverted: --colour(var(--grey), 720);
   --app-story-icon-grid-background-inverted: --colour(var(--grey), 105);
   /* App Surface */
   --app-container-surface: var(--surface-elevated-300);
-  --app-navbar-border-color: var(--white-opacity-10);
+  --app-navbar-border-color: --colour(var(--mui-overlay-light), 500, 10%);
   --app-navbar-border: var(--stroke-size-100) solid var(--app-navbar-border-color);
   --app-navbar-surface-opacity: hsla(0, 0%, 13%, 0.8);
   --app-navbar-surface: hsl(0, 0%, 13%);
@@ -207,8 +207,8 @@ html[data-brand="ana"][data-theme="light"] {
   --app-navbar-section-chevron: var(--link-text-color-default);
   --app-muitube-background: var(--surface);
   --app-floating-menu-color: var(--link-text-color-default);
-  --app-floating-menu-background: var(--white-opacity-10);
-  --app-floating-menu-background-hover: var(--white-opacity-20);
+  --app-floating-menu-background: --colour(var(--mui-overlay-light), 500, 10%);
+  --app-floating-menu-background-hover: --colour(var(--mui-overlay-light), 500, 20%);
   --app-story-tab-bar-background: var(--tab-background);
   --app-story-tab-bar-background-active: var(--tab-background-active);
 }
@@ -235,8 +235,8 @@ html[data-brand="ana"][data-theme="dark"] {
   --app-navbar-section-chevron: var(--link-text-color-default);
   --app-muitube-background: var(--surface);
   --app-floating-menu-color: var(--link-text-color-default);
-  --app-floating-menu-background: var(--white-opacity-0);
-  --app-floating-menu-background-hover: var(--black-opacity-10);
+  --app-floating-menu-background: --colour(var(--mui-overlay-light), 500, 0%);
+  --app-floating-menu-background-hover: --colour(var(--black), 500, 10%);
   --app-story-tab-bar-background: var(--tab-background);
   --app-story-tab-bar-background-active: var(--tab-background-active);
 }

@@ -54,10 +54,10 @@ class StoryPrompt extends HTMLElement {
 
             context-mode="icon"
             color-top-start="var(--mui-brand-400)"
-            color-top-mid="var(--blue-500)"
-            color-top-end="var(--green-500)"
-            color-top-accent="var(--orange-500)"
-            style="--prompt-accent-primary: var(--mui-brand-400); --prompt-accent-secondary: var(--blue-500);"
+            color-top-mid="var(--blue)"
+            color-top-end="var(--green)"
+            color-top-accent="var(--orange)"
+            style="--prompt-accent-primary: var(--mui-brand-400); --prompt-accent-secondary: var(--blue);"
           >
             <mui-preview-chip
               slot="preview"
@@ -70,7 +70,7 @@ class StoryPrompt extends HTMLElement {
               slot="preview"
               clickable
               badge="IMG"
-              image-tint="var(--grey-1200)"
+              image-tint="var(--mui-media-shade)"
               bg-image="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80"
               value=""
             ></mui-preview-chip>
@@ -104,10 +104,10 @@ class StoryPrompt extends HTMLElement {
           &nbsp;&nbsp;preview-loading="auto"<br />
           &nbsp;&nbsp;preview-loading-label="Resolving preview"<br />
           &nbsp;&nbsp;color-top-start="var(--mui-brand-400)"<br />
-          &nbsp;&nbsp;color-top-mid="var(--blue-500)"<br />
-          &nbsp;&nbsp;color-top-end="var(--green-500)"<br />
-          &nbsp;&nbsp;color-top-accent="var(--orange-500)"<br />
-          &nbsp;&nbsp;style="--prompt-accent-primary: var(--mui-brand-400); --prompt-accent-secondary: var(--blue-500);"&gt;<br />
+          &nbsp;&nbsp;color-top-mid="var(--blue)"<br />
+          &nbsp;&nbsp;color-top-end="var(--green)"<br />
+          &nbsp;&nbsp;color-top-accent="var(--orange)"<br />
+          &nbsp;&nbsp;style="--prompt-accent-primary: var(--mui-brand-400); --prompt-accent-secondary: var(--blue);"&gt;<br />
           &nbsp;&nbsp;&lt;mui-preview-chip slot="preview" clickable badge="JSON" ...&gt;&lt;/mui-preview-chip&gt;<br />
           &nbsp;&nbsp;&lt;mui-dropdown size=&quot;medium&quot; slot="actions"&gt;&lt;mui-menu&gt;...add...&lt;/mui-menu&gt;&lt;/mui-dropdown&gt;<br />
           &nbsp;&nbsp;&lt;mui-action-toggle slot="actions"&gt;...globe/chip...&lt;/mui-action-toggle&gt;<br />
@@ -665,7 +665,7 @@ class StoryPrompt extends HTMLElement {
               slot="preview"
               clickable
               badge="IMG"
-              image-tint="var(--grey-1200)"
+              image-tint="var(--mui-media-shade)"
               bg-image="https://images.ctfassets.net/i5uwscj4pkk2/2TaRRm351HyujF9mT2w1wH/3958f69e939d20618751742130dc5f06/GuruSuite-Carousel-Composition.png"
               value=""
             ></mui-preview-chip>
@@ -673,7 +673,7 @@ class StoryPrompt extends HTMLElement {
               slot="preview"
               clickable
               badge="IMG"
-              image-tint="var(--grey-1200)"
+              image-tint="var(--mui-media-shade)"
               bg-image="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80"
               value=""
             ></mui-preview-chip>
@@ -681,7 +681,7 @@ class StoryPrompt extends HTMLElement {
               slot="preview"
               clickable
               badge="IMG"
-              image-tint="var(--grey-1200)"
+              image-tint="var(--mui-media-shade)"
               bg-image="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=80"
               value=""
             ></mui-preview-chip>
@@ -689,7 +689,7 @@ class StoryPrompt extends HTMLElement {
               slot="preview"
               clickable
               badge="IMG"
-              image-tint="var(--grey-1200)"
+              image-tint="var(--mui-media-shade)"
               bg-image="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1400&q=80"
               value=""
             ></mui-preview-chip>
@@ -697,7 +697,7 @@ class StoryPrompt extends HTMLElement {
               slot="preview"
               clickable
               badge="IMG"
-              image-tint="var(--grey-1200)"
+              image-tint="var(--mui-media-shade)"
               bg-image="https://images.unsplash.com/photo-1484417894907-623942c8ee29?auto=format&fit=crop&w=1400&q=80"
               value=""
             ></mui-preview-chip>
@@ -705,7 +705,7 @@ class StoryPrompt extends HTMLElement {
               slot="preview"
               clickable
               badge="IMG"
-              image-tint="var(--grey-1200)"
+              image-tint="var(--mui-media-shade)"
               bg-image="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80"
               value=""
             ></mui-preview-chip>
@@ -713,7 +713,7 @@ class StoryPrompt extends HTMLElement {
               slot="preview"
               clickable
               badge="IMG"
-              image-tint="var(--grey-1200)"
+              image-tint="var(--mui-media-shade)"
               bg-image="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80"
               value=""
             ></mui-preview-chip>
@@ -721,7 +721,7 @@ class StoryPrompt extends HTMLElement {
               slot="preview"
               clickable
               badge="IMG"
-              image-tint="var(--grey-1200)"
+              image-tint="var(--mui-media-shade)"
               bg-image="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1400&q=80"
               value=""
             ></mui-preview-chip>
@@ -972,7 +972,7 @@ class StoryPrompt extends HTMLElement {
             <mui-preview-chip
               slot="preview"
               badge="IMG"
-              image-tint="var(--grey-1200)"
+              image-tint="var(--mui-media-shade)"
               bg-image="https://images.ctfassets.net/i5uwscj4pkk2/2TaRRm351HyujF9mT2w1wH/3958f69e939d20618751742130dc5f06/GuruSuite-Carousel-Composition.png"
               value=""
             ></mui-preview-chip>
@@ -1138,7 +1138,7 @@ class StoryPrompt extends HTMLElement {
     const promptErrorCustomBtn = this.shadowRoot.querySelector("#promptErrorCustomBtn");
     const promptErrorResetBtn = this.shadowRoot.querySelector("#promptErrorResetBtn");
 
-    const bindPastePreviews = ({ promptEl, imageTint = "var(--grey-1200)", clickable = true }) => {
+    const bindPastePreviews = ({ promptEl, imageTint = "var(--mui-media-shade)", clickable = true }) => {
       promptEl?.addEventListener("prompt-paste", (event) => {
         const payload = event.detail || {};
         const items = Array.isArray(payload.items) ? payload.items : [];

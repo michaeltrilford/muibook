@@ -1,6 +1,6 @@
 {
   "name": "@muibook/components",
-  "version": "27.6.0",
+  "version": "28.0.0",
   "type": "module",
   "description": "A library of MUI-based design system components.",
   "author": "Michael Trilford",
@@ -1297,7 +1297,9 @@
     "./AGENTS.md": "./AGENTS.md",
     "./DESIGN.md": "./DESIGN.md",
     "./css/mui-brand.css": "./dist/esm/css/mui-brand.css",
+    "./css/mui-legacy.css": "./dist/esm/css/mui-legacy.css",
     "./css/mui-tokens.css": "./dist/esm/css/mui-tokens.css",
+    "./css/mui-tokens-native.css": "./dist/esm/css/mui-tokens-native.css",
     "./css/mui-reset.css": "./dist/esm/css/mui-reset.css",
     "./css/mui-base.css": "./dist/esm/css/mui-base.css",
     "./tokens/js": {
@@ -1355,6 +1357,7 @@
     "@types/node": "22.15.24",
     "colorjs.io": "0.7.1",
     "esbuild": "0.25.5",
+    "postcss": "8.5.3",
     "style-dictionary": "4.4.0",
     "typescript": "5.8.3",
     "vite": "6.3.5"

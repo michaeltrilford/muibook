@@ -59,7 +59,7 @@ class MuiFormSection extends HTMLElement {
         fieldset {
           border: var(--border-thin);
           border-color: var(--border-color);
-          border-radius: var(--_mui-panel-radius, var(--radius-200));
+          border-radius: var(--mui-panel-radius, var(--radius-200));
           padding: var(--space-500);
           background: var(--surface-elevated-100);
           box-sizing: border-box;
@@ -69,11 +69,11 @@ class MuiFormSection extends HTMLElement {
         ${surfaceLevels("elevated")}
         ${surfaceLevels("recessed")}
         :host([surface="elevated"]) fieldset {
-          background: var(--_mui-elevated-fill);
+          background: var(--mui-elevated-fill);
           box-shadow: var(--surface-elevated-shadow);
         }
         :host([surface="recessed"]) fieldset {
-          background: var(--_mui-recessed-fill);
+          background: var(--mui-recessed-fill);
           box-shadow: var(--surface-recessed-shadow);
         }
         :host([surface="elevated"]) fieldset,

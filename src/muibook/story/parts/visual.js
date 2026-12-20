@@ -20,7 +20,7 @@ class partsVisual extends HTMLElement {
             <mui-code slot="footer">
               mui-link::part(background) {
               <br />
-              &nbsp;&nbsp;background: var(--white-opacity-0);
+              &nbsp;&nbsp;background: transparent;
               <br />
               }
               <br />
@@ -38,10 +38,10 @@ class partsVisual extends HTMLElement {
             <mui-code slot="footer">
               mui-link::part(border) {
               <br />
-              &nbsp;&nbsp;border-color: var(--grey-800);
+              &nbsp;&nbsp;border-color: var(--border-color);
               <br />
               <br />
-              &nbsp;&nbsp;border: 4px solid var(--grey-800);
+              &nbsp;&nbsp;border: 4px solid var(--border-color);
               <br />
               }
             </mui-code>
@@ -63,7 +63,7 @@ class partsVisual extends HTMLElement {
             <mui-code slot="footer">
               mui-link::part(box-shadow) {
               <br />
-              &nbsp;&nbsp;box-shadow: 0 2px 0 0 var(--grey-300);
+              &nbsp;&nbsp;box-shadow: 0 2px 0 0 var(--border-color);
               <br />
               }
             </mui-code>

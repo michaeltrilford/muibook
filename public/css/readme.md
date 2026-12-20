@@ -26,9 +26,15 @@
 
 ### Tokens file
 
-- Use `tokens.css` to define light/dark or other theme mappings.
-- Advanced users can add a `token-<name>.css` file to extend semantic tokens
-- For example: New alert colors, without modifying brand primitives.
+Choose one token file after the reset, base and brand stylesheets. Both versions support light and dark themes. Load any custom theme overrides last.
+
+### Upgrading from v27
+
+If your styles still read numbered base swatches or black and white opacity steps, import `@muibook/components/css/mui-legacy.css` after `mui-brand.css`. It restores 55 swatches and 24 opacity steps. Omit it for new projects. The default token file provides browser fallback on its own.
+
+For a theme-aware category, use `--categorical-purple`. Its two tones are `--categorical-purple-light` (formerly 200) and `--categorical-purple-dark` (formerly 800). Both are available in either mode. Change avatar fills through `--avatar-background-purple`.
+
+For new styles, choose semantic tokens. In theme recipes, use a named base at strength 500 for its original colour and the third argument for opacity. For example, `--colour(var(--black), 500, 40%)` has the fallback `color-mix(in oklab, var(--black) 40%, transparent)`.
 
 ### Brand vs Semantic Tokens vs Themes
 
@@ -78,11 +84,11 @@ body {
 body {
   font-size: var(--font-size-100);
   color: var(--text-color);
-  background: var(--color-bg);
+  background: var(--surface);
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--text-color);
   text-decoration: none;
 }
 ```
@@ -97,33 +103,26 @@ a {
 ```css
 html[data-brand="insert-your-brand"] {
   --font-family: system-ui;
-  /* GREY */
-  --grey-800: oklch(38.666% 0.00004 271.152);
-  /* RED */
-  --red-400: oklch(69.42% 0.16807 22.436);
-  /* BLUE */
-  --blue-500: oklch(75.415% 0.12865 244.876);
+  --grey: oklch(62.675% 0.00007 271.152);
+  --red: oklch(62% 0.19 25);
+  --blue: oklch(73% 0.130 245);
 }
 ```
 
-### 4. Semantic & Theme Layer: `mui-tokens.css`
+### 4. Semantic and theme tokens
 
-- Maps semantic purposes to brand primitives.
-- Handles themes (light/dark) without altering brand primitives.
-- Components consume only semantic tokens.
-- **Goal:** Separate brand identity from functional usage.
+Keep `@muibook/components/css/mui-tokens.css` for automatic browser support. Its default dark canvas mixes 40% base grey with 60% black. Browsers that support CSS functions use the equivalent strength of 800. Both respond to changes in the base grey.
 
 ```css
-:where(html) {
-  --color-bg: var(--white);
-  --text-color: var(--grey-900);
-  --text-color-attention: var(--red-400);
-  --surface-elevated: var(--grey-50);
+html[data-theme="dark"] {
+  --surface: color-mix(in oklab, var(--grey) 40%, var(--black));
 }
 
-html[data-theme="dark"] {
-  --color-bg: var(--grey-900);
-  --text-color: var(--grey-50);
-  --text-color-attention: var(--red-200);
+@supports (color: --colour(red, 500, 50%)) {
+  html[data-theme="dark"] {
+    --surface: --colour(var(--grey), 800);
+  }
 }
 ```
+
+Use this pattern for custom overrides and read `var(--surface)` in components. The legacy swatch `--grey-800` is a separate value. For native-only testing, replace the default token import with `@muibook/components/css/mui-tokens-native.css`. This file omits the fallback.

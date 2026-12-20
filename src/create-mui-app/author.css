@@ -4,11 +4,11 @@
 
 html[data-theme="light"] {
   --app-container-surface: var(--white);
-  --logo-color: var(--grey-800);
+  --logo-color: color-mix(in oklab, var(--grey) 64.88392501%, var(--black));
 }
 
 html[data-theme="dark"] {
-  --app-container-surface: var(--grey-1000);
+  --app-container-surface: color-mix(in oklab, var(--grey) 45.47267651%, var(--black));
   --logo-color: #ffeb3b;
 }
 

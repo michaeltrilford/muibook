@@ -3,6 +3,7 @@
 import { checkContrast } from "../src/theme/colour.js";
 import { generateTheme } from "../src/theme/generate.js";
 import { fallbackCSS, supportsColour } from "../src/muibook/css/storefront-colours.js";
+import { colourQuery, colourStylesheet } from "../token-build/colour-stylesheet.js";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -12,7 +13,7 @@ import { pathToFileURL } from "node:url";
 const brands = ["mui", "ana", "jal", "paperclip", "sensei"];
 const files = ["public/css/mui-brand.css",
   ...brands.slice(1).map(brand => `src/muibook/css/themes/${brand}/brand.css`),
-  "src/muibook/css/app.css", "src/muibook/story/tokens/colour-preview.css"];
+  "src/muibook/css/app.css"];
 
 // Resolve the CSS cascade and gamut-map into sRGB without screenshots.
 function sample(brands, componentBrands, legacy) {
@@ -36,26 +37,73 @@ function sample(brands, componentBrands, legacy) {
     if (a !== 255) throw Error(token + " requires a backdrop");
     return [r, g, b];
   }
-  // Compare rendered sRGB values against the solid samples used by native exports.
+  // The compatibility file must work in isolation. Disable it before
+  // checking the package and every storefront theme.
+  const optional = document.getElementById("legacy");
+  const hues = ["purple", "violet", "pink", "magenta", "red", "orange", "amber",
+    "yellow", "lime", "green", "teal", "cyan", "blue", "indigo"];
   for (const [name, original] of Object.entries(legacy)) {
     root.style.setProperty("--reference", original);
-    const actual = rgb(name);
-    const expected = rgb("--reference");
-    if (String(actual) !== String(expected)) throw Error("Legacy mismatch " + name + " " + actual + " vs " + expected);
+    for (const backdrop of [[0, 0, 0], [255, 255, 255]]) {
+      const actual = rgb(name, backdrop);
+      const expected = rgb("--reference", backdrop);
+      if (String(actual) !== String(expected)) throw Error("Legacy mismatch " + name + " " + actual + " vs " + expected);
+    }
   }
   root.style.removeProperty("--reference");
+  const colours = ["grey", "red", "orange", "green", "blue"];
+  for (const name of colours) {
+    const prefix = "--" + name;
+    const steps = Array.from({ length: 10 }, (_, i) => (i + 1) * 100);
+    if (name === "grey") {
+      steps.unshift(50);
+      steps.push(1100, 1200, 1300, 1400);
+    }
+    if (String(rgb(prefix)) !== String(rgb(prefix + "-500"))) throw Error("Invalid Mui seed " + name);
+    const levels = steps.map(step => luminance(rgb(prefix + "-" + step)));
+    if (levels.some((value, i) => i && value >= levels[i - 1])) throw Error("Mui ramp order in " + name);
+  }
+  optional.disabled = true;
   const pairs = [];
   const native = document.getElementById("native");
   const compiled = document.getElementById("compiled");
-  function useNative(enabled) {
-    native.disabled = !enabled;
-    compiled.disabled = enabled;
+  const automatic = document.getElementById("automatic");
+  function useSheet(selected) {
+    for (const sheet of [native, compiled, automatic]) sheet.disabled = sheet !== selected;
+  }
+  useSheet(native);
+  const canRunNative = supportsColour();
+  if (!canRunNative && location.hash === "#native") throw Error("Native --colour unavailable");
+  useSheet(compiled);
+  if (supportsColour()) throw Error("Forced fallback unexpectedly defines --colour()");
+  useSheet(automatic);
+  if (supportsColour() !== canRunNative) throw Error("Automatic stylesheet chose the wrong colour path");
+  const selected = location.hash === "#native" ? native : automatic;
+  // Matching colours can serve unrelated roles. Exercise actual theme
+  // overrides so an indirect alias cannot silently couple them again.
+  function checkIndependentRoles(sources, targets) {
+    const style = getComputedStyle(root);
+    const value = name => style.getPropertyValue("--" + name).trim();
+    const before = targets.map(value);
+    for (const name of sources) root.style.setProperty("--" + name, "#e912ab");
+    const changed = targets.filter((name, i) => !before[i] || value(name) !== before[i]);
+    for (const name of sources) root.style.removeProperty("--" + name);
+    if (changed.length) throw Error([root.dataset.brand, root.dataset.theme, "Unexpected colour dependency", ...changed].join(" "));
   }
   for (const brand of brands) {
     root.dataset.brand = brand;
     for (const theme of ["light", "dark"]) {
       root.dataset.theme = theme;
-      useNative(location.hash === "#native");
+      useSheet(selected);
+      const active = getComputedStyle(root);
+      const leaked = Object.keys(legacy).find(name => active.getPropertyValue(name));
+      if (leaked) throw Error("Unexpected legacy token in " + brand + " " + theme + ": " + leaked);
+      for (const hue of hues) {
+        const key = "--categorical-" + hue;
+        if (String(rgb(key)) !== String(rgb(key + "-" + theme))) {
+          throw Error("Wrong categorical tone for " + [brand, theme, hue]);
+        }
+      }
       for (const bg of ["surface-elevated-100", "progress-track-background"]) {
         pairs.push({ brand, theme, role: "app-contrast-positive", fg: "graphic", bg,
           ink: rgb("--app-contrast-positive"), surface: rgb("--" + bg) });
@@ -69,29 +117,56 @@ function sample(brands, componentBrands, legacy) {
       }
       check("app-story-snippet-code-text", "app-story-snippet-code-bg");
       check("text-color-attention", "app-story-card");
-      useNative(true);
+      useSheet(native);
       const roles = Array.from(native.sheet.cssRules)
         .filter(rule => rule.selectorText && root.matches(rule.selectorText))
         .flatMap(rule => Array.from(rule.style).filter(key => rule.style.getPropertyValue(key).includes("--colour(")));
-      useNative(false);
+      useSheet(compiled);
       const sampleRoles = () => roles.map(key => {
         const value = getComputedStyle(root).getPropertyValue(key).trim();
-        // A Paperclip pattern or compound border is not a standalone colour.
+        // Validate compound declarations separately from standalone colours.
+        if (value.startsWith("drop-shadow(") && CSS.supports("filter", value)) return [];
+        if (CSS.supports("box-shadow", value)) return [];
         if (CSS.supports("background-image", value) || CSS.supports("background", value) && value.includes("gradient(")
             || value.includes("solid") && CSS.supports("border", value)) return [];
         return rgb(key, [255, 255, 255]);
       });
       const fallback = sampleRoles();
-      useNative(true);
-      if (supportsColour()) {
+      function compare(sheet) {
+        useSheet(sheet);
         const actual = sampleRoles();
         actual.forEach((channels, i) => {
           if (channels.length !== fallback[i].length || channels.some((v, c) => Math.abs(v - fallback[i][c]) > 1)) {
-            throw Error("Native/fallback mismatch: " + [brand, theme, roles[i]]);
+            throw Error(sheet.id + "/fallback mismatch: " + [brand, theme, roles[i]]);
           }
         });
-      } else if (location.hash === "#native") throw Error("Native --colour unavailable");
-      useNative(location.hash === "#native");
+      }
+      compare(automatic);
+      if (canRunNative) compare(native);
+      useSheet(selected);
+      checkIndependentRoles(
+        ["text-color", "heading-text-color", "text-color-secondary", "text-color-attention", "text-color-warning",
+          "text-color-positive", "link-text-color-default", "link-text-color-default-hover", "link-text-color-default-focus",
+          "feedback-info-border-color", "feedback-positive-border-color", "feedback-warning-border-color",
+          "feedback-attention-border-color", "form-default-border-color", "form-default-border-color-hover"],
+        ["action-primary-background", "action-primary-background-hover", "action-attention-background",
+          "action-attention-background-hover", "action-secondary-border-color", "action-secondary-border-color-hover",
+          "form-success-border-color-hover", "form-warning-border-color-hover", "form-error-border-color-hover",
+          "switch-track-background", "switch-track-background-checked", "progress-bar-background",
+          "progress-bar-background-positive", "progress-bar-background-warning", "progress-bar-background-attention",
+          "outline-color", "range-input-thumb-color", "range-input-accent-color", "chip-border-color-active",
+          "shadow-thin", "shadow-medium", "shadow-thick"]
+      );
+      checkIndependentRoles(
+        ["action-primary-background", "action-primary-text-color", "media-player-seek-color",
+          "media-player-seek-time-background", "media-player-seek-time-border-color", "progress-track-background",
+          ...["blue", "green", "magenta", "orange", "cyan", "purple"].map(name => "badge-background-" + name)],
+        ["tab-background-active", "tab-text-color-active", "tab-dot-color-active", "range-input-accent-color",
+          "range-input-bubble-background", "range-input-bubble-border-color", "range-input-track-color",
+          ...[1, 2, 3, 4, 5, 6].map(n => "comparison-chart-series-" + n)]
+      );
+      if (brand === "mui") checkIndependentRoles(["surface", "text-color-secondary"],
+        ["action-primary-text-color", "form-default-border-color-hover"]);
       if (componentBrands.includes(brand)) {
         const surfaces = ["surface", ...["elevated", "recessed"].flatMap(type =>
           [50, 100, 200, 300].map(level => "surface-" + type + "-" + level))];
@@ -109,18 +184,6 @@ function sample(brands, componentBrands, legacy) {
             if (String(rgb("--" + name)) !== String(scoped[i])) throw Error("Mui package differs at " + name);
           });
           root.dataset.brand = brand;
-          const colours = ["grey", "red", "orange", "green", "blue"];
-          for (const name of colours) {
-            const prefix = "--" + name;
-            const steps = Array.from({ length: 10 }, (_, i) => (i + 1) * 100);
-            if (name === "grey") {
-              steps.unshift(50);
-              steps.push(1100, 1200, 1300, 1400);
-            }
-            if (String(rgb(prefix)) !== String(rgb(prefix + "-500"))) throw Error("Invalid Mui seed " + name);
-            const levels = steps.map(step => luminance(rgb(prefix + "-" + step)));
-            if (levels.some((value, i) => i && value >= levels[i - 1])) throw Error("Mui ramp order in " + name);
-          }
           for (const surface of surfaces) {
             for (const state of ["", "-hover", "-focus"]) {
               check("action-secondary-border-color" + state, "action-secondary-background" + state, "graphic", surface);
@@ -168,8 +231,7 @@ function sample(brands, componentBrands, legacy) {
             "chip-input-background", "chip-dismiss-action-background"]) {
             check("text-color", bg);
           }
-          for (const name of ["purple", "violet", "pink", "magenta", "red", "orange", "amber", "yellow",
-            "lime", "green", "teal", "cyan", "blue", "indigo"]) {
+          for (const name of hues) {
             check("badge-text-color", "badge-background-" + name);
             check("text-color", "avatar-background-" + name);
           }
@@ -344,14 +406,18 @@ const dir = mkdtempSync(join(tmpdir(), "mui-feedback-"));
 try {
   const css = files.map(file => readFileSync(file, "utf8")).join("\n");
   const primitives = JSON.parse(readFileSync("token-build/tokens/mui.json", "utf8"));
+  const legacyCss = readFileSync("public/css/mui-legacy.css", "utf8");
+  if (/--(?:categorical|avatar)-[a-z]+-\d+\b/.test(legacyCss)) throw Error("Numbered category in legacy CSS");
   const legacy = {};
-  for (const family of ["grey", "red", "orange", "green", "blue"]) {
+  for (const family of ["grey", "red", "orange", "green", "blue", "black-opacity", "white-opacity"]) {
     for (const [step, token] of Object.entries(primitives[family])) legacy[`--${family}-${step}`] = token.value;
   }
   const source = readFileSync("token-build/mui-tokens.css", "utf8");
   const published = readFileSync("public/css/mui-tokens.css", "utf8");
-  if (!published.endsWith(fallbackCSS(source))) throw Error("Run npm run token-build to refresh default CSS");
-  if (/--(?:grey|red|orange|green|blue)-\d+\b/.test(source)) throw Error("Numbered swatch in default theme");
+  const native = readFileSync("public/css/mui-tokens-native.css", "utf8");
+  const definition = readFileSync("src/muibook/story/tokens/colour-preview.css", "utf8");
+  if (!native.endsWith(definition + "\n" + source)) throw Error("Run npm run token-build to refresh native CSS");
+  if (published !== colourStylesheet(source, definition)) throw Error("Run npm run token-build to refresh default CSS");
   const theme = [
     ...brands.slice(1).map(brand => readFileSync(`src/muibook/css/themes/${brand}/index.css`, "utf8")),
     readFileSync("src/muibook/css/app-theme.css", "utf8"),
@@ -363,13 +429,19 @@ try {
       if (numbered) throw Error(brand + " still uses a numbered brand swatch " + numbered[0]);
     }
   }
-  const fallback = published + "\n" + fallbackCSS(theme);
-  if (fallback.includes("--colour(")) throw Error("Uncompiled storefront call");
+  const dependency = [css, source, theme, readFileSync("public/css/mui-reset.css", "utf8")]
+    .join("\n").match(/--(?:grey|red|orange|green|blue|black-opacity|white-opacity|(?:categorical|avatar)-[a-z]+)-\d+\b/);
+  if (dependency) throw Error("Unexpected dependency on mui-legacy.css: " + dependency[0]);
+  const compiledTheme = fallbackCSS(theme);
+  if (compiledTheme.includes("--colour(")) throw Error("Uncompiled storefront call");
+  // Exercise the actual fallback cascade even when Chrome supports CSS functions.
+  const fallback = published.replace(colourQuery, "@supports (color: invalid)") + "\n" + compiledTheme;
+  const automatic = published + "\n" + compiledTheme + "\n" + colourQuery + " {\n" + theme + "\n}";
   const file = join(dir, "check.html");
   const apca = process.argv.includes("--apca");
   const componentBrands = apca || process.argv.includes("--brands") ? brands : process.argv.includes("--sensei") ? ["mui", "sensei"] : ["mui"];
-  writeFileSync(file, `<!doctype html><style>${css}</style><style id="compiled">${fallback}</style><style id="native">${source}\n${theme}</style><body><script>
-document.getElementById("native").disabled = true;${luminance}
+  writeFileSync(file, `<!doctype html><style>${css}</style><style id="legacy">${legacyCss}</style><style id="compiled">${fallback}</style><style id="native">${native}\n${theme}</style><style id="automatic">${automatic}</style><body><script>
+${luminance}
 ${supportsColour}
 window.onerror = message => document.body.textContent = message; (${sample})(${JSON.stringify(brands)}, ${JSON.stringify(componentBrands)}, ${JSON.stringify(legacy)})</script>`);
   const html = execFileSync(process.env.CHROME_BIN || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
