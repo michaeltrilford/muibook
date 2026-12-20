@@ -9,9 +9,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/2NPcL7tA0zGUWFLShr66fS/23d0050dce8c8379afc6deb8e351d049/Progress_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=948-4161&t=0ytskb8cxriEmdz2-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-1020"],
     storybook: ["https://stories.muibook.com/?path=/docs/forms-progress--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-progress/index.ts"],
     website: ["https://muibook.com/progress"],

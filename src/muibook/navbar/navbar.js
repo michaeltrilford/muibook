@@ -1,3 +1,5 @@
+import { templates } from "../story/compositions/templates.js";
+
 class appNavbar extends HTMLElement {
   constructor() {
     super();
@@ -328,6 +330,7 @@ class appNavbar extends HTMLElement {
         <app-navbar-link link="/muitube" title="MuiTube"></app-navbar-link> 
         <app-navbar-link link="/song-page" title="Song Page"></app-navbar-link>
         <app-navbar-link link="/dashboard" title="Dashboard"></app-navbar-link>
+        ${templates.map(({ slug, title }) => `<app-navbar-link link="/${slug}" title="${title}"></app-navbar-link>`).join("")}
       </app-navbar-group>
     `;
 

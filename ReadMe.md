@@ -232,7 +232,11 @@ For editable saved themes, keep the input settings, package version, generated `
 
 ## Style Dictionary
 
-- npm run token-build
+Author semantic and component colours in `token-build/mui-tokens.css`. Start from a named base and tune the strength of an individual role. See [Dynamic colour strengths](DESIGN.md#dynamic-colour-strengths) and the [playground](https://muibook.com/dynamic-design-tokens).
+
+Run `npm run token-build` after editing the source. It expands `--colour()` to `color-mix()` in `public/css/mui-tokens.css`. The brand formatter generates named bases and a separate compatibility section from the original samples in `token-build/tokens/mui.json`. The numbered swatches remain available for existing projects. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
+
+Run `node scripts/check-feedback-colours.mjs --brands --apca` for legacy colour parity, WCAG AA pairings and experimental APCA targets. Add `--native` to measure the source recipes in a browser with CSS functions.
 
 ---
 

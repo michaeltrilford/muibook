@@ -8,9 +8,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/73VtPhD4eobLABsmN0X5KI/9ae64c37c0c6618fa48eff8154058f34/Checkbox_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=634-4686&t=aIjJqBxWOU1t0Jjp-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-885"],
     storybook: ["https://stories.muibook.com/?path=/docs/forms-checkbox--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-checkbox/index.ts"],
     website: ["https://muibook.com/checkbox"],

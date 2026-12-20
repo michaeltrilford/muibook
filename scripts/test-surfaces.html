@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/css/mui-base.css">
 <link rel="stylesheet" href="/css/mui-reset.css">
 <link rel="stylesheet" href="/src/muibook/css/themes/paperclip/brand.css">
-<link rel="stylesheet" href="/src/muibook/css/themes/paperclip/index.css">
+
 <output>Checking…</output>
 <main>
   <mui-card><mui-card-body size="small">Draft</mui-card-body></mui-card>
@@ -21,6 +21,7 @@
   </mui-drawer>
 </main>
 <script type="module">
+  import "../src/muibook/css/storefront-theme.js";
   import "../src/components/mui-card";
   import "../src/components/mui-dialog";
   import "../src/components/mui-form-section";
@@ -246,6 +247,29 @@
     card.removeAttribute("usage");
     await frame();
     check(body.getAttribute("size") === "small" && !body.hasAttribute("inner-space-top") && !card.style.getPropertyValue("--card-grid-rows"), "Card restoration");
+
+    const flushCorners = (top, bottom, description) => {
+      const style = getComputedStyle(body);
+      check(["Left", "Right"].every(side =>
+        (parseFloat(style["borderTop" + side + "Radius"]) > 0) === top &&
+        (parseFloat(style["borderBottom" + side + "Radius"]) > 0) === bottom), description);
+    };
+    body.setAttribute("size", "none");
+    flushCorners(true, true, "Flush body alone rounds all corners");
+    const footer = document.createElement("mui-card-footer");
+    card.append(footer);
+    flushCorners(true, false, "Flush body meets footer squarely");
+    card.prepend(document.createElement("mui-card-header"));
+    flushCorners(false, false, "Flush body between sections has no radius");
+    footer.hidden = true;
+    flushCorners(false, true, "Hidden footer restores lower corners");
+    footer.hidden = false;
+    flushCorners(false, false, "Showing footer restores the flush join");
+    footer.remove();
+    card.firstElementChild.remove();
+    flushCorners(true, true, "Removing adjacent sections restores all corners");
+    body.setAttribute("size", "small");
+    flushCorners(false, false, "Restoring padding removes flush clipping");
 
     const stack = document.createElement("mui-card");
     stack.innerHTML = `<mui-card-body size="small">

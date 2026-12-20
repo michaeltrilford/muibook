@@ -1,3 +1,5 @@
+import { colourRecipe } from "./recipes.js";
+
 const connectedRows = new Set();
 const themeObserver = new MutationObserver(() => refreshTokenValues(connectedRows));
 
@@ -20,7 +22,7 @@ class storyTokenSlat extends HTMLElement {
 
   connectedCallback() {
     if (!connectedRows.size) {
-      themeObserver.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+      themeObserver.observe(document.documentElement, { attributeFilter: ["data-theme", "data-brand"] });
     }
     connectedRows.add(this);
     this.update();
@@ -31,11 +33,25 @@ class storyTokenSlat extends HTMLElement {
     if (!connectedRows.size) themeObserver.disconnect();
   }
 
+  attributeChangedCallback() {
+    if (this.isConnected) this.update();
+  }
+
   updateValue(value) {
-    if (this.output === value) return;
+    const recipe = colourRecipe(this.getAttribute("token"));
+    if (this.output === value && this.recipe === recipe) return;
     this.output = value;
+    this.recipe = recipe;
     this.shadowRoot.querySelectorAll(".token-value").forEach(label => {
-      label.textContent = value;
+      if (!recipe) {
+        label.textContent = value;
+        return;
+      }
+      if (!label.querySelector("details")) {
+        label.innerHTML = "<details><summary><code></code></summary><span></span></details>";
+      }
+      label.querySelector("code").textContent = recipe;
+      label.querySelector("span").textContent = value;
     });
   }
 
@@ -74,6 +90,10 @@ class storyTokenSlat extends HTMLElement {
       mui-slat {
         align-items: start;
       }
+
+      .token-value { overflow-wrap: anywhere; }
+      summary { cursor: pointer; }
+      details span { display: block; margin-top: var(--space-100); }
 
       .swatch {
         width: var(--space-700);

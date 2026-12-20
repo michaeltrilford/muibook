@@ -9,7 +9,7 @@ export const muiDocs: MuiDocs = {
     title: "Comparison Chart",
     description: "Comparison Chart aligns multiple financial time series for performance and forecast analysis.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2907-217"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-comparison-chart/index.ts"],
     website: ["https://muibook.com/comparison-chart"],

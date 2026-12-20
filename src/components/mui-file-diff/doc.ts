@@ -9,7 +9,7 @@ export const muiDocs: MuiDocs = {
     title: "File Diff",
     description: "File Diff represents a single file and its additions/deletions in a change summary.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-369"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-file-diff/index.ts"],
     website: ["https://muibook.com/file-diff"],

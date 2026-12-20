@@ -1,3 +1,4 @@
+import { fallbackCSS } from "../../css/storefront-colours.js";
 import muiBrand from "../../../../public/css/mui-brand.css?raw";
 import muiTheme from "../../../../public/css/mui-tokens.css?raw";
 import senseiBrand from "../../css/themes/sensei/brand.css?raw";
@@ -13,21 +14,21 @@ import paperclipTheme from "../../css/themes/paperclip/index.css?raw";
 export const previewCSS = [
   muiBrand, muiTheme, senseiBrand, senseiTheme, jalBrand, jalTheme,
   anaBrand, anaTheme, paperclipBrand, paperclipTheme,
-].map(css => css.replaceAll("html", "figure[data-brand]")).join("\n");
+].map(css => fallbackCSS(css).replaceAll("html", "figure[data-brand]")).join("\n");
 
-// Original light and dark aliases, in the same order as the colour controls.
+// Snapshot the original swatches in the order of the colour controls.
 // The reference stays independent of changes to the theme's dynamic recipes.
 const themes = {
   sensei: {
     label: "Sensei", feedback: "green", actions: ["green", "green"],
     alert: [
-      ["green-200", "green-700", "green-900", "green-1400", "green-800"],
-      ["green-1000", "green-800", "green-100", "green-200", "green-200"],
+      ["oklch(0.93 0.06 145.02)", "oklch(0.69 0.23 142.56)", "oklch(0.54 0.18 142.51)", "oklch(0.17 0.06 142.49)", "oklch(0.62 0.21 142.53)"],
+      ["oklch(0.47 0.16 142.49)", "oklch(0.62 0.21 142.53)", "oklch(0.97 0.03 145.28)", "oklch(0.93 0.06 145.02)", "oklch(0.93 0.06 145.02)"],
     ],
-    badge: [["green-600", "white"], ["green-400", "green-1400"]],
+    badge: [["oklch(0.77 0.25 142.61)", "white"], ["oklch(0.84 0.14 144.15)", "oklch(0.17 0.06 142.49)"]],
     buttons: [
-      ["green-1100", "white", "green-1000", "green-1300", "green-1100"],
-      ["green-500", "green-1400", "green-400", "green-400", "green-300"],
+      ["oklch(0.38 0.13 142.49)", "white", "oklch(0.47 0.16 142.49)", "oklch(0.24 0.08 142.49)", "oklch(0.38 0.13 142.49)"],
+      ["var(--green)", "oklch(0.17 0.06 142.49)", "oklch(0.84 0.14 144.15)", "oklch(0.84 0.14 144.15)", "oklch(0.88 0.1 144.61)"],
     ],
   },
   mui: {
@@ -45,37 +46,37 @@ const themes = {
   jal: {
     label: "JAL", feedback: "green", actions: ["red", "gold"],
     alert: [
-      ["green-50", "green-500", "green-700", "grey-900", "green-500"],
-      ["green-900", "green-700", "green-100", "grey-200", "green-100"],
+      ["#e8f5e9", "var(--green)", "#388e3c", "#1a1a1a", "var(--green)"],
+      ["#1b4c1d", "#388e3c", "#c8e6c9", "#e0e0e0", "#c8e6c9"],
     ],
-    badge: [["green-700", "white"], ["green-900", "white"]],
+    badge: [["#388e3c", "white"], ["#1b4c1d", "white"]],
     buttons: [
-      ["red-500", "white", "red-300", "red-300", "red-400"],
-      ["gold-300", "black", "gold-200", "gold-200", "gold-200"],
+      ["var(--red)", "white", "#d34856", "#d34856", "#c32c3b"],
+      ["#e6c96d", "black", "#f0dd9f", "#f0dd9f", "#f0dd9f"],
     ],
   },
   ana: {
-    label: "ANA", feedback: "green", actions: ["blue", "blue"],
+    label: "ANA", feedback: "green", actions: ["blue", "cyan"],
     alert: [
-      ["green-50", "green-50", "green-700", "grey-900", "green-600"],
-      ["green-700", "green-700", "green-100", "grey-100", "green-100"],
+      ["#e8f5e9", "#e8f5e9", "#2e7d32", "#141414", "#388e3c"],
+      ["#2e7d32", "#2e7d32", "#c8e6c9", "#f0f0f0", "#c8e6c9"],
     ],
-    badge: [["green-500", "white"], ["green-700", "white"]],
+    badge: [["var(--green)", "white"], ["#2e7d32", "white"]],
     buttons: [
-      ["blue-500", "white", "blue-500", "blue-500", "blue-500"],
-      ["blue-400", "white", "blue-200", "blue-200", "blue-100"],
+      ["#005bac", "white", "#005bac", "#005bac", "#005bac"],
+      ["#1d81e5", "white", "#91bdf0", "#91bdf0", "#c6dbf6"],
     ],
   },
   paperclip: {
     label: "Paperclip", feedback: "blue", actions: ["blue", "blue"],
     alert: [
-      ["white", "blue-500", "blue-500", "blue-500", "blue-500"],
-      ["blue-500", "white", "white", "white", "white"],
+      ["white", "var(--blue)", "var(--blue)", "var(--blue)", "var(--blue)"],
+      ["var(--blue)", "white", "white", "white", "white"],
     ],
-    badge: [["color-mix(in srgb, var(--blue-500) 90%, var(--blue-500) 10%)", "white"], ["white", "blue-500"]],
+    badge: [["var(--blue)", "white"], ["white", "var(--blue)"]],
     buttons: [
-      ["blue-500", "white", "blue-500", "blue-500", "blue-500"],
-      ["white", "blue-500", "white", "white", "white"],
+      ["var(--blue)", "white", "var(--blue)", "var(--blue)", "var(--blue)"],
+      ["white", "var(--blue)", "white", "white", "white"],
     ],
   },
 };
@@ -90,7 +91,7 @@ export function previewTheme(key, component, controls) {
   const aliases = theme[component === "actions" ? "buttons" : component][dark];
   const reference = controls.filter(([, , , token]) => token).map(([, , , token], i) => {
     const alias = aliases[i];
-    return token + ": " + (alias.startsWith("color-mix") ? alias : "var(--" + alias + ")") + ";";
+    return token + ": " + (/^[a-z]+(-\d+)?$/.test(alias) ? "var(--" + alias + ")" : alias) + ";";
   }).join("\n");
   return { brand, mode, colour, label: theme.label, reference };
 }

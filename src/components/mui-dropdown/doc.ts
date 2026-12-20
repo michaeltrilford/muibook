@@ -13,9 +13,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/18QqPc8T5r5WXHiKAxhrCz/69e6bb23e3b9875b574d6f49966e6e73/Dropdown_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=1059-12740&t=BwezUSymTClm00wJ-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-399"],
     storybook: ["https://stories.muibook.com/?path=/docs/actions-dropdown--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-dropdown/index.ts"],
     website: ["https://muibook.com/dropdown"],

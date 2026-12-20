@@ -6,7 +6,7 @@ export const muiDocs: MuiDocs = {
     description: "The Date Picker combines the Calendar and Time Picker into a dropdown input.",
 
     hero: [],
-    figma: [],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-936"],
     storybook: [],
     github: ["https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-date-picker"],
     website: ["https://muibook.com/date-picker"],

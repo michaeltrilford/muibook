@@ -10,7 +10,7 @@ export const muiDocs: MuiDocs = {
     description:
       "Work log provides a compact expandable work summary for agent responses.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-359"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-work-log/index.ts"],
     website: ["https://muibook.com/work-log"],

@@ -9,9 +9,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/55yS6ecrFIoh0pA08R98VB/07a93872e746c5723b7b4b21f0a9d56a/Carousel_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=958-8697&t=0ytskb8cxriEmdz2-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2907-162"],
     storybook: ["https://stories.muibook.com/?path=/docs/visuals-carousel--docs"],
     github: ["https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-carousel"],
     website: ["https://muibook.com/carousel"],

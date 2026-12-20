@@ -9,7 +9,7 @@ export const muiDocs: MuiDocs = {
     title: "Financial Bar Chart",
     description: "Financial Bar Chart presents periodic financial or economic values as a time-based histogram.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2907-202"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-financial-bar-chart/index.ts"],
     website: ["https://muibook.com/financial-bar-chart"],

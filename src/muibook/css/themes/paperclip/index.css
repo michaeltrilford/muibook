@@ -86,7 +86,7 @@ html[data-brand="paperclip"] mui-avatar[size="large"] {
 /* ==================================================================================================== */
 html[data-brand="paperclip"][data-theme="light"] {
   --chip-background-menu: var(--white);
-  --work-log-shimmer-color-primary: var(--blue-1000);
+  --work-log-shimmer-color-primary: --colour(var(--blue), 826);
   --work-log-shimmer-color-secondary: var(--blue);
 
   --paperclip-standalone-background: var(--blue);
@@ -163,13 +163,13 @@ html[data-brand="paperclip"][data-theme="light"] {
   --action-tertiary-text-color-focus: var(--blue);
   --action-tertiary-text-color-disabled: var(--blue);
 
-  --action-overlay-border-color: color-mix(in srgb, var(--blue-100) 30%, transparent);
-  --action-overlay-border-color-hover: color-mix(in srgb, var(--blue-100) 40%, transparent);
-  --action-overlay-border-color-focus: color-mix(in srgb, var(--blue-100) 40%, transparent);
-  --action-overlay-background: color-mix(in srgb, var(--blue) 70%, transparent);
-  --action-overlay-background-hover: color-mix(in srgb, var(--blue) 80%, transparent);
-  --action-overlay-background-focus: color-mix(in srgb, var(--blue) 80%, transparent);
-  --action-overlay-background-disabled: color-mix(in srgb, var(--blue-400) 40%, transparent);
+  --action-overlay-border-color: --colour(var(--blue), 56, 30%);
+  --action-overlay-border-color-hover: --colour(var(--blue), 56, 40%);
+  --action-overlay-border-color-focus: --colour(var(--blue), 56, 40%);
+  --action-overlay-background: --colour(var(--blue), 500, 70%);
+  --action-overlay-background-hover: --colour(var(--blue), 500, 80%);
+  --action-overlay-background-focus: --colour(var(--blue), 500, 80%);
+  --action-overlay-background-disabled: --colour(var(--blue), 361, 40%);
 
   --action-attention-background: var(--blue);
   --action-attention-background-hover: var(--white);
@@ -186,7 +186,7 @@ html[data-brand="paperclip"][data-theme="light"] {
   /* Surface */
   --surface: var(--white);
   --code-text-color: var(--blue);
-  --code-background: var(--blue-100);
+  --code-background: --colour(var(--blue), 56);
   --media-player-seek-color: var(--blue);
   --media-player-seek-time-background: var(--white);
   --media-player-seek-time-border-color: var(--blue);
@@ -194,29 +194,29 @@ html[data-brand="paperclip"][data-theme="light"] {
   --range-input-bubble-background: var(--media-player-seek-time-background);
   --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
   --preview-chip-dismiss-secondary-background: var(--blue);
-  --preview-chip-dismiss-secondary-background-hover: var(--blue-600);
+  --preview-chip-dismiss-secondary-background-hover: --colour(var(--blue), 565);
   --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--blue);
-  --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--blue-600);
+  --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) --colour(var(--blue), 565);
 
   /* Charts */
   --financial-chart-background: var(--white);
   --financial-chart-border-color: var(--blue);
   --financial-chart-text-color: var(--blue);
   --financial-chart-text-color-secondary: var(--blue);
-  --financial-chart-grid-color: color-mix(in srgb, var(--blue) 10%, transparent);
-  --financial-chart-crosshair-color: color-mix(in srgb, var(--blue) 50%, transparent);
+  --financial-chart-grid-color: --colour(var(--blue), 500, 10%);
+  --financial-chart-crosshair-color: --colour(var(--blue), 500, 50%);
   --financial-chart-positive-color: var(--blue);
   --financial-chart-negative-color: var(--blue);
   --financial-chart-series-color: var(--blue);
-  --financial-chart-area-top-color: color-mix(in srgb, var(--blue) 38%, transparent);
-  --financial-chart-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
-  --financial-chart-positive-area-top-color: color-mix(in srgb, var(--blue) 38%, transparent);
-  --financial-chart-positive-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
-  --financial-chart-negative-area-top-color: color-mix(in srgb, var(--blue) 38%, transparent);
-  --financial-chart-negative-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
-  --financial-chart-volume-positive-color: color-mix(in srgb, var(--blue) 45%, transparent);
-  --financial-chart-volume-negative-color: color-mix(in srgb, var(--blue) 45%, transparent);
-  --financial-chart-action-background-hover: var(--blue-100);
+  --financial-chart-area-top-color: --colour(var(--blue), 500, 38%);
+  --financial-chart-area-bottom-color: --colour(var(--blue), 500, 2%);
+  --financial-chart-positive-area-top-color: --colour(var(--blue), 500, 38%);
+  --financial-chart-positive-area-bottom-color: --colour(var(--blue), 500, 2%);
+  --financial-chart-negative-area-top-color: --colour(var(--blue), 500, 38%);
+  --financial-chart-negative-area-bottom-color: --colour(var(--blue), 500, 2%);
+  --financial-chart-volume-positive-color: --colour(var(--blue), 500, 45%);
+  --financial-chart-volume-negative-color: --colour(var(--blue), 500, 45%);
+  --financial-chart-action-background-hover: --colour(var(--blue), 56);
   --financial-chart-action-background-active: var(--blue);
   --financial-chart-action-text-color-active: var(--white);
 
@@ -225,18 +225,18 @@ html[data-brand="paperclip"][data-theme="light"] {
   --market-sparkline-positive-color: var(--blue);
   --market-sparkline-negative-color: var(--blue);
   --market-sparkline-neutral-color: var(--blue);
-  --market-sparkline-positive-area-top-color: color-mix(in srgb, var(--blue) 32%, transparent);
-  --market-sparkline-positive-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
-  --market-sparkline-negative-area-top-color: color-mix(in srgb, var(--blue) 32%, transparent);
-  --market-sparkline-negative-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
-  --market-sparkline-neutral-area-top-color: color-mix(in srgb, var(--blue) 32%, transparent);
-  --market-sparkline-neutral-area-bottom-color: color-mix(in srgb, var(--blue) 2%, transparent);
+  --market-sparkline-positive-area-top-color: --colour(var(--blue), 500, 32%);
+  --market-sparkline-positive-area-bottom-color: --colour(var(--blue), 500, 2%);
+  --market-sparkline-negative-area-top-color: --colour(var(--blue), 500, 32%);
+  --market-sparkline-negative-area-bottom-color: --colour(var(--blue), 500, 2%);
+  --market-sparkline-neutral-area-top-color: --colour(var(--blue), 500, 32%);
+  --market-sparkline-neutral-area-bottom-color: --colour(var(--blue), 500, 2%);
 
   --financial-bar-chart-background: var(--white);
   --financial-bar-chart-text-color: var(--blue);
   --financial-bar-chart-border-color: var(--blue);
-  --financial-bar-chart-grid-color: color-mix(in srgb, var(--blue) 10%, transparent);
-  --financial-bar-chart-crosshair-color: color-mix(in srgb, var(--blue) 50%, transparent);
+  --financial-bar-chart-grid-color: --colour(var(--blue), 500, 10%);
+  --financial-bar-chart-crosshair-color: --colour(var(--blue), 500, 50%);
   --financial-bar-chart-neutral-color: var(--blue);
   --financial-bar-chart-positive-color: var(--blue);
   --financial-bar-chart-negative-color: var(--blue);
@@ -245,8 +245,8 @@ html[data-brand="paperclip"][data-theme="light"] {
   --comparison-chart-background: var(--white);
   --comparison-chart-text-color: var(--blue);
   --comparison-chart-border-color: var(--blue);
-  --comparison-chart-grid-color: color-mix(in srgb, var(--blue) 10%, transparent);
-  --comparison-chart-crosshair-color: color-mix(in srgb, var(--blue) 50%, transparent);
+  --comparison-chart-grid-color: --colour(var(--blue), 500, 10%);
+  --comparison-chart-crosshair-color: --colour(var(--blue), 500, 50%);
   --comparison-chart-reference-color: var(--blue);
   --comparison-chart-series-1: var(--blue);
   --comparison-chart-series-2: var(--blue);
@@ -299,14 +299,14 @@ html[data-brand="paperclip"][data-theme="light"] {
   --radio-background-disabled: var(--blue);
   --radio-border-color-disabled: var(--blue);
   --radio-dot-color-checked-disabled: var(--blue);
-  --addon-background: var(--blue-100);
+  --addon-background: --colour(var(--blue), 56);
 
   --badge-text-color: var(--white);
   --badge-background-neutral: var(--blue);
   --badge-background-positive: var(--blue);
   --badge-background-warning: var(--blue);
   --badge-background-attention: var(--blue);
-  --badge-background-overlay: color-mix(in srgb, var(--blue-600) 70%, transparent);
+  --badge-background-overlay: --colour(var(--blue), 565, 70%);
   --badge-background-grey: var(--paperclip-standalone-background);
   --badge-background-purple: var(--paperclip-standalone-background);
   --badge-background-violet: var(--paperclip-standalone-background);
@@ -334,15 +334,15 @@ html[data-brand="paperclip"][data-theme="light"] {
   --tab-background-active-surface: var(--white);
   --tab-icon-active: var(--blue);
   --tab-text-color-active: var(--blue);
-  --tab-shadow-active-color: color-mix(in srgb, var(--blue) 10%, transparent);
+  --tab-shadow-active-color: --colour(var(--blue), 500, 10%);
   --tab-shadow-active: none;
   --tab-dot-color: var(--white);
   --tab-dot-color-active: var(--blue);
 
   --slat-background: var(--white);
-  --slat-background-hover: var(--blue-100);
+  --slat-background-hover: --colour(var(--blue), 56);
   --slat-card-background: var(--white);
-  --slat-card-background-hover: var(--blue-100);
+  --slat-card-background-hover: --colour(var(--blue), 56);
   --slat-avatar-background: var(--blue);
   --slat-avatar-background-hover: var(--blue);
   --slat-card-avatar-background: var(--blue);
@@ -467,8 +467,8 @@ html[data-brand="paperclip"][data-theme="light"] {
     var(--paperclip-avatar-base);
 
   --avatar-background-neutral: var(--paperclip-avatar-pattern-pink);
-  --avatar-text-color: var(--blue-100);
-  --avatar-icon-color: var(--blue-100);
+  --avatar-text-color: --colour(var(--blue), 56);
+  --avatar-icon-color: --colour(var(--blue), 56);
   --avatar-background-positive: var(--paperclip-avatar-pattern-positive);
   --avatar-background-warning: var(--paperclip-avatar-pattern-warning);
   --avatar-background-attention: var(--paperclip-avatar-pattern-attention);
@@ -550,29 +550,29 @@ html[data-brand="paperclip"][data-theme="light"] {
   --chip-background-hover: var(--white);
   --chip-background-focus: var(--white);
   --chip-background-active: var(--white);
-  --chip-border-color: var(--blue-400);
+  --chip-border-color: --colour(var(--blue), 361);
   --chip-border-color-hover: var(--blue);
   --chip-border-color-focus: var(--blue);
   --chip-border-color-active: var(--blue);
-  --chip-text-color: var(--blue-400);
+  --chip-text-color: --colour(var(--blue), 361);
   --chip-text-color-focus: var(--blue);
   --chip-text-color-hover: var(--blue);
   --chip-text-color-active: var(--blue);
   --chip-icon-fill: var(--blue);
   --chip-filter: none;
-  --chip-dismiss-action-background: var(--blue-100);
-  --chip-dismiss-action-background-hover: color-mix(in srgb, var(--blue-100) 0%, transparent);
+  --chip-dismiss-action-background: --colour(var(--blue), 56);
+  --chip-dismiss-action-background-hover: transparent;
   --chip-dismiss-action-filter: none;
 
   --menu-background: var(--white);
   --menu-border-color: var(--blue);
-  --menu-shadow-color: color-mix(in srgb, var(--blue) 10%, transparent);
+  --menu-shadow-color: --colour(var(--blue), 500, 10%);
   --dropdown-button-background-hover: var(--blue);
 
   --progress-bar-background: var(--blue);
-  --progress-track-background: var(--blue-100);
+  --progress-track-background: --colour(var(--blue), 56);
   --progress-loading-bar-100: var(--blue);
-  --progress-loading-bar-200: var(--blue-300);
+  --progress-loading-bar-200: --colour(var(--blue), 222);
   --progress-syncing-bar-background: var(--blue);
 
   --stepper-color: var(--blue);
@@ -594,20 +594,40 @@ html[data-brand="paperclip"][data-theme="light"] {
   --video-thumbnail-card-hover-background: var(--white);
   --video-thumbnail-card-hover-edge-width: var(--stroke-size-100);
   --video-thumbnail-card-hover-edge-color-token: var(--blue);
+
+  /* Component colours that would otherwise inherit fixed Mui swatches. */
+  --prompt-color-top-start: var(--blue);
+  --prompt-color-top-mid: var(--blue);
+  --prompt-color-top-end: var(--green);
+  --prompt-color-top-accent: var(--orange);
+  --prompt-ring-primary: var(--green);
+  --prompt-ring-secondary: var(--orange);
+  --prompt-ring-tertiary: var(--blue);
+  --prompt-accent-secondary: var(--blue);
+  --prompt-border-color-focus: var(--blue);
+  --prompt-spectrum-end: var(--blue);
+  --media-player-audio-controls-peek-background: --colour(var(--grey), 720);
+  --shadow-color-thin: --colour(var(--grey), 207);
+  --shadow-color-medium: --colour(var(--grey), 207);
+  --shadow-color-thick: --colour(var(--grey), 351);
+  --chip-background-disabled: --colour(var(--grey), 53);
+  --chip-dismiss-action-background-disabled: --colour(var(--grey), 105);
+  --menu-section-header: --colour(var(--grey), 593);
+  --chip-text-color-disabled: --colour(var(--grey), 351);
 }
 
 /* ==================================================================================================== */
 /* 3. DARK MODE                                                                                         */
 /* ==================================================================================================== */
 html[data-brand="paperclip"][data-theme="dark"] {
-  --chip-background-menu: var(--blue-600);
-  --work-log-shimmer-color-primary: var(--blue-100);
-  --work-log-shimmer-color-secondary: var(--blue-300);
+  --chip-background-menu: --colour(var(--blue), 565);
+  --work-log-shimmer-color-primary: --colour(var(--blue), 56);
+  --work-log-shimmer-color-secondary: --colour(var(--blue), 222);
 
   --paperclip-standalone-background: var(--blue);
   --paperclip-standalone-border-color: var(--white);
   --paperclip-standalone-text-color: var(--white);
-  --paperclip-standalone-avatar-background: linear-gradient(180deg, var(--blue-700), var(--blue-700));
+  --paperclip-standalone-avatar-background: linear-gradient(180deg, --colour(var(--blue), 630), --colour(var(--blue), 630));
 
   /* Form */
   --form-default-text-color: var(--white);
@@ -678,13 +698,13 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --action-tertiary-text-color-focus: var(--white);
   --action-tertiary-text-color-disabled: var(--white);
 
-  --action-overlay-border-color: color-mix(in srgb, var(--blue-100) 30%, transparent);
-  --action-overlay-border-color-hover: color-mix(in srgb, var(--blue-100) 40%, transparent);
-  --action-overlay-border-color-focus: color-mix(in srgb, var(--blue-100) 40%, transparent);
-  --action-overlay-background: color-mix(in srgb, var(--blue) 70%, transparent);
-  --action-overlay-background-hover: color-mix(in srgb, var(--blue) 80%, transparent);
-  --action-overlay-background-focus: color-mix(in srgb, var(--blue) 80%, transparent);
-  --action-overlay-background-disabled: color-mix(in srgb, var(--blue-400) 40%, transparent);
+  --action-overlay-border-color: --colour(var(--blue), 56, 30%);
+  --action-overlay-border-color-hover: --colour(var(--blue), 56, 40%);
+  --action-overlay-border-color-focus: --colour(var(--blue), 56, 40%);
+  --action-overlay-background: --colour(var(--blue), 500, 70%);
+  --action-overlay-background-hover: --colour(var(--blue), 500, 80%);
+  --action-overlay-background-focus: --colour(var(--blue), 500, 80%);
+  --action-overlay-background-disabled: --colour(var(--blue), 361, 40%);
 
   --action-attention-background: var(--white);
   --action-attention-background-hover: var(--blue);
@@ -701,7 +721,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
   /* Surface */
   --surface: var(--blue);
   --code-text-color: var(--white);
-  --code-background: var(--blue-600);
+  --code-background: --colour(var(--blue), 565);
   --media-player-seek-color: var(--white);
   --media-player-seek-time-background: var(--blue);
   --media-player-seek-time-border-color: var(--white);
@@ -709,7 +729,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --range-input-bubble-background: var(--media-player-seek-time-background);
   --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
   --preview-chip-dismiss-secondary-background: var(--blue);
-  --preview-chip-dismiss-secondary-background-hover: var(--blue-600);
+  --preview-chip-dismiss-secondary-background-hover: --colour(var(--blue), 565);
   --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--white);
   --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--white);
 
@@ -731,7 +751,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --financial-chart-negative-area-bottom-color: color-mix(in srgb, var(--white) 3%, transparent);
   --financial-chart-volume-positive-color: color-mix(in srgb, var(--white) 50%, transparent);
   --financial-chart-volume-negative-color: color-mix(in srgb, var(--white) 50%, transparent);
-  --financial-chart-action-background-hover: var(--blue-600);
+  --financial-chart-action-background-hover: --colour(var(--blue), 565);
   --financial-chart-action-background-active: var(--white);
   --financial-chart-action-text-color-active: var(--blue);
 
@@ -814,7 +834,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --radio-background-disabled: var(--blue);
   --radio-border-color-disabled: var(--white);
   --radio-dot-color-checked-disabled: var(--white);
-  --addon-background: var(--blue-600);
+  --addon-background: --colour(var(--blue), 565);
 
   --badge-text-color: var(--blue);
   --badge-background-neutral: var(--white);
@@ -849,15 +869,15 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --tab-background-active-surface: var(--blue);
   --tab-icon-active: var(--white);
   --tab-text-color-active: var(--white);
-  --tab-shadow-active-color: color-mix(in srgb, var(--blue) 40%, transparent);
+  --tab-shadow-active-color: --colour(var(--blue), 500, 40%);
   --tab-shadow-active: none;
   --tab-dot-color: var(--blue);
   --tab-dot-color-active: var(--white);
 
   --slat-background: var(--blue);
-  --slat-background-hover: var(--blue-600);
+  --slat-background-hover: --colour(var(--blue), 565);
   --slat-card-background: var(--blue);
-  --slat-card-background-hover: var(--blue-600);
+  --slat-card-background-hover: --colour(var(--blue), 565);
   --slat-avatar-background: var(--blue);
   --slat-avatar-background-hover: var(--blue);
   --slat-card-avatar-background: var(--blue);
@@ -867,17 +887,17 @@ html[data-brand="paperclip"][data-theme="dark"] {
     radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--white) 22%, transparent) 0.8px, transparent 1px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-alt:
     repeating-linear-gradient(135deg, color-mix(in srgb, var(--white) 14%, transparent) 0 2px, transparent 2px 6px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-warning:
     repeating-linear-gradient(90deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 5px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-attention:
     repeating-linear-gradient(45deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 5px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
@@ -885,12 +905,12 @@ html[data-brand="paperclip"][data-theme="dark"] {
     repeating-linear-gradient(-45deg, color-mix(in srgb, var(--white) 10%, transparent) 0 1px, transparent 1px 5px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-purple:
     repeating-linear-gradient(0deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 6px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-violet:
     repeating-linear-gradient(0deg, color-mix(in srgb, var(--white) 10%, transparent) 0 1px, transparent 1px 5px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
@@ -898,7 +918,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
     repeating-linear-gradient(90deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 5px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-pink:
     radial-gradient(
         circle at 50% 50%,
@@ -908,12 +928,12 @@ html[data-brand="paperclip"][data-theme="dark"] {
       )
       50% 50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-magenta:
     repeating-linear-gradient(45deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 6px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-red:
     conic-gradient(
         from 90deg,
@@ -924,17 +944,17 @@ html[data-brand="paperclip"][data-theme="dark"] {
       )
       50% 50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-orange:
     repeating-linear-gradient(90deg, color-mix(in srgb, var(--white) 14%, transparent) 0 2px, transparent 2px 7px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-amber:
     repeating-linear-gradient(0deg, color-mix(in srgb, var(--white) 14%, transparent) 0 2px, transparent 2px 7px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-yellow:
     repeating-linear-gradient(45deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 4px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
@@ -942,7 +962,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
     repeating-linear-gradient(135deg, color-mix(in srgb, var(--white) 10%, transparent) 0 1px, transparent 1px 4px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-lime:
     repeating-linear-gradient(90deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 5px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
@@ -950,7 +970,7 @@ html[data-brand="paperclip"][data-theme="dark"] {
     repeating-linear-gradient(0deg, color-mix(in srgb, var(--white) 10%, transparent) 0 1px, transparent 1px 5px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-green:
     repeating-linear-gradient(135deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 5px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
@@ -958,12 +978,12 @@ html[data-brand="paperclip"][data-theme="dark"] {
     repeating-linear-gradient(90deg, color-mix(in srgb, var(--white) 10%, transparent) 0 1px, transparent 1px 6px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-teal:
     repeating-linear-gradient(120deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 6px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-cyan:
     repeating-linear-gradient(90deg, color-mix(in srgb, var(--white) 10%, transparent) 0 1px, transparent 1px 4px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
@@ -971,21 +991,21 @@ html[data-brand="paperclip"][data-theme="dark"] {
     repeating-linear-gradient(0deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 4px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-blue:
     repeating-linear-gradient(30deg, color-mix(in srgb, var(--white) 14%, transparent) 0 2px, transparent 2px 7px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
   --paperclip-avatar-pattern-dark-indigo:
     repeating-linear-gradient(150deg, color-mix(in srgb, var(--white) 14%, transparent) 0 1px, transparent 1px 5px) 50%
       50% / var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4))
       var(--paperclip-avatar-pattern-size, calc(var(--avatar-medium) / 4)),
-    var(--blue-700);
+    --colour(var(--blue), 630);
 
   --avatar-background-neutral: var(--paperclip-avatar-pattern-dark-pink);
-  --avatar-text-color: var(--blue-100);
-  --avatar-icon-color: var(--blue-100);
+  --avatar-text-color: --colour(var(--blue), 56);
+  --avatar-icon-color: --colour(var(--blue), 56);
   --avatar-background-positive: var(--paperclip-avatar-pattern-dark-alt);
   --avatar-background-warning: var(--paperclip-avatar-pattern-dark-warning);
   --avatar-background-attention: var(--paperclip-avatar-pattern-dark-attention);
@@ -1067,29 +1087,29 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --chip-background-hover: var(--blue);
   --chip-background-focus: var(--blue);
   --chip-background-active: var(--blue);
-  --chip-border-color: var(--blue-300);
+  --chip-border-color: --colour(var(--blue), 222);
   --chip-border-color-hover: var(--white);
   --chip-border-color-focus: var(--white);
   --chip-border-color-active: var(--white);
-  --chip-text-color: var(--blue-200);
+  --chip-text-color: --colour(var(--blue), 130);
   --chip-text-color-focus: var(--white);
   --chip-text-color-hover: var(--white);
   --chip-text-color-active: var(--white);
-  --chip-icon-fill: var(--blue-300);
+  --chip-icon-fill: --colour(var(--blue), 222);
   --chip-filter: none;
-  --chip-dismiss-action-background: var(--blue-700);
-  --chip-dismiss-action-background-hover: color-mix(in srgb, var(--blue-700) 0%, transparent);
+  --chip-dismiss-action-background: --colour(var(--blue), 630);
+  --chip-dismiss-action-background-hover: transparent;
   --chip-dismiss-action-filter: none;
 
   --menu-background: var(--blue);
   --menu-border-color: var(--white);
-  --menu-shadow-color: color-mix(in srgb, var(--blue) 30%, transparent);
+  --menu-shadow-color: --colour(var(--blue), 500, 30%);
   --dropdown-button-background-hover: var(--blue);
 
   --progress-bar-background: var(--white);
-  --progress-track-background: var(--blue-600);
+  --progress-track-background: --colour(var(--blue), 565);
   --progress-loading-bar-100: var(--white);
-  --progress-loading-bar-200: var(--blue-200);
+  --progress-loading-bar-200: --colour(var(--blue), 130);
   --progress-syncing-bar-background: var(--white);
 
   --stepper-color: var(--white);
@@ -1102,8 +1122,8 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --stepper-warning-color: var(--white);
   --stepper-error-color: var(--white);
 
-  --drawer-resize-rail-background: var(--blue-700);
-  --drawer-resize-rail-inner-background: var(--blue-300);
+  --drawer-resize-rail-background: --colour(var(--blue), 630);
+  --drawer-resize-rail-inner-background: --colour(var(--blue), 222);
 
   --illustration-main-color-inverted: var(--blue);
   --illustration-main-color-default: var(--white);
@@ -1111,6 +1131,22 @@ html[data-brand="paperclip"][data-theme="dark"] {
   --video-thumbnail-card-hover-background: var(--blue);
   --video-thumbnail-card-hover-edge-width: var(--stroke-size-100);
   --video-thumbnail-card-hover-edge-color-token: var(--white);
+
+  /* Component colours that would otherwise inherit fixed Mui swatches. */
+  --prompt-color-top-start: var(--blue);
+  --prompt-color-top-mid: var(--blue);
+  --prompt-color-top-end: var(--green);
+  --prompt-color-top-accent: var(--orange);
+  --prompt-ring-primary: var(--green);
+  --prompt-ring-secondary: var(--orange);
+  --prompt-ring-tertiary: var(--blue);
+  --prompt-accent-secondary: color-mix(in srgb, var(--prompt-accent-primary) 64%, --colour(var(--grey), 829) 36%);
+  --prompt-border-color-focus: --colour(var(--blue), 222);
+  --prompt-spectrum-end: --colour(var(--blue), 222);
+  --chip-background-disabled: --colour(var(--grey), 676);
+  --chip-dismiss-action-background-disabled: --colour(var(--grey), 720);
+  --menu-section-header: --colour(var(--grey), 351);
+  --chip-text-color-disabled: --colour(var(--grey), 351);
 }
 
 /* ==================================================================================================== */

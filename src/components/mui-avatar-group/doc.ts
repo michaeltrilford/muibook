@@ -6,7 +6,7 @@ export const muiDocs: MuiDocs = {
     description: "Avatar Group stacks multiple avatars to represent a team, collaborators, or participants.",
 
     hero: [],
-    figma: [],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2907-119"],
     storybook: [],
     github: ["https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-avatar-group"],
     website: ["https://muibook.com/avatar-group"],

@@ -7,6 +7,7 @@
   "grey": { "value": "#7e7e7e" },
   "blue": { "value": "#00146e" },
   "sky": { "value": "#00aff0" },
+  "cyan": { "value": "#00e0ff" },
   "mist": { "value": "#ccd4ea" },
   "navy": { "value": "#08162d" },
   "green": { "value": "#4caf50" },

@@ -7,7 +7,7 @@ export const muiDocs: MuiDocs = {
       "Renders file-type icons from the pinned vscode-icons set for code, document, and asset previews.",
 
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2907-148"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-file-icon/index.ts"],
     website: ["https://muibook.com/file-icon"],

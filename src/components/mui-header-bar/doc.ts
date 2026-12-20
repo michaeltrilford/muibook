@@ -10,6 +10,7 @@ export const muiDocs: MuiDocs = {
     description:
       "A standalone Web Component for top application shell and workspace headers with drawer-aligned side columns, token-bound heights, surface variants, and optional resize rails.",
     guides: ["https://guides.muibook.com/header-bar"],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-1155"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-header-bar/index.ts"],
     storybook: ["https://stories.muibook.com/?path=/docs/layout-header-bar--docs"],
     website: ["https://muibook.com/header-bar"],

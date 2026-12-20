@@ -10,7 +10,7 @@ export const muiDocs: MuiDocs = {
     description:
       "Model Viewer renders interactive 3D models and enables AR experiences directly in the browser. It progressively enhances native Apple Quick Look (USDZ) and native visionOS model tags with cross-browser support powered by Google's model-viewer custom element.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-631"],
     storybook: ["https://stories.muibook.com/?path=/docs/media-model-viewer--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-model-viewer/index.ts"],
     website: ["https://muibook.com/model-viewer"],

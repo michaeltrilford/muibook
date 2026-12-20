@@ -9,9 +9,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/5C5SvkEWzifnvzlV9nUjQ1/e3c8e9bce595cda87bc357d76b99bbb8/Grid_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=1059-12709&t=BwezUSymTClm00wJ-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-1145"],
     storybook: ["https://stories.muibook.com/?path=/docs/layout-grid--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-grid/index.ts"],
     website: ["https://muibook.com/grid"],

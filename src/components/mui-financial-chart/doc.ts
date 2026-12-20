@@ -5,7 +5,7 @@ export const muiDocs: MuiDocs = {
     title: "Financial Chart",
     description: "Financial Chart presents interactive OHLCV market data as candlesticks or an area series.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2907-188"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-financial-chart/index.ts"],
     website: ["https://muibook.com/financial-chart"],

@@ -1,5 +1,5 @@
 {
-  "source": ["token-build/tokens/paperclip.json", "token-build/tokens/paperclip-legacy.json"],
+  "source": ["token-build/tokens/paperclip.json"],
   "platforms": {
     "css": {
       "transformGroup": "css",

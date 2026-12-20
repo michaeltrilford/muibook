@@ -17,7 +17,7 @@ Base tokens are raw values without usage meaning. Semantic and component layers 
 
 ### Colour
 
-Mui uses OKLCH for perceptually consistent ramps. Lower-numbered steps are lighter; higher-numbered steps are darker.
+Mui stores solid base colours in OKLCH and mixes them in OKLab to define semantic roles.
 
 | Token | Value |
 | --- | --- |
@@ -26,15 +26,23 @@ Mui uses OKLCH for perceptually consistent ramps. Lower-numbered steps are light
 
 Black alpha tokens use suffixes 0, 5, 10, 20…100. White alpha tokens use 0, 10, 20…100. The suffix is the opacity percentage.
 
-#### Dynamic colours (experimental)
+#### Dynamic colour strengths
 
-Reuse semantic tokens first. For projects that define the Muibook CSS function, use `--colour(var(--blue), 137, 7%)` in a semantic token. Prefer strengths from `dynamic-colours.json` (0, 50, then 100 through 1000 in steps of 100) and opacity in 10% steps. Use intermediate values for contrast or precise matching. Strength 500 is the base. Opacity defaults to 100%. Keep exact brand swatches when required. Avoid generating a new ramp for every base. Verify rendered contrast in both modes. If the function is unavailable, use existing tokens or supported CSS.
+Start with an existing semantic role such as `--text-color-secondary`. To define a theme, choose a named base (`--grey`, `--red`, `--orange`, `--green` or `--blue`) and tune only the role that needs a contrast adjustment. A strength of 0 gives theme white, 500 gives the base and 1000 gives theme black. Intermediate strengths let a label meet its contrast target while keeping it visually quieter than a heading.
 
-#### Grey
+For example, Mui dark mode uses `--text-color-secondary: --colour(var(--grey), 142)`. Against Elevated 300 this measures about Lc −75.6. Grey 300 reaches only −65.9 and Grey 200 reaches −81.2. The sign gives polarity. Compare the magnitude with the target.
+
+Use `--colour()` in Muibook theme source or a stylesheet that defines the function. The package ships equivalent `color-mix()` declarations. For ordinary CSS, the example above becomes `color-mix(in oklab, var(--grey) 28.4%, var(--white))`. Use opaque colours for predictable results across surfaces. For deliberate transparency, measure the composite on the actual backdrop.
+
+Check the weakest pairing across both modes, surface levels and interaction states. The experimental APCA targets are |Lc| ≥ 75 for regular text and ≥ 60 for headings. Check the rendered font size and weight, and keep WCAG AA checks for text and essential graphics. If mixing towards white washes out an accent, choose another named base, as ANA does with cyan. Keep the change scoped to that role.
+
+#### Legacy grey ramp
+
+Mui retains the original numbered swatches for existing consumers. Their names are compatibility labels. For example, `--grey-1200` falls outside the strength scale. Never copy a step number into a mix without measuring the result. New brand themes only need named bases. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
 
 | Token | Value |
 | --- | --- |
-| `--grey-50` | `oklch(97.015% 0.00011 271.152)` |
+| `--grey-50` | `oklch(96.015% 0.00011 271.152)` |
 | `--grey-100` | `oklch(94.047% 0.00009 271.152)` |
 | `--grey-200` | `oklch(92.191% 0.0001 271.152)` |
 | `--grey-300` | `oklch(84.522% 0.0001 271.152)` |
@@ -42,15 +50,15 @@ Reuse semantic tokens first. For projects that define the Muibook CSS function, 
 | `--grey-500` | `oklch(62.675% 0.00007 271.152)` |
 | `--grey-600` | `oklch(51.028% 0.00006 271.152)` |
 | `--grey-700` | `oklch(44.953% 0.00005 271.152)` |
-| `--grey-800` | `oklch(38.666% 0.00004 271.152)` |
-| `--grey-900` | `oklch(32.109% 0.00004 271.152)` |
+| `--grey-800` | `oklch(40.666% 0.00004 271.152)` |
+| `--grey-900` | `oklch(35.109% 0.00004 271.152)` |
 | `--grey-1000` | `oklch(28.5% 0.00003 271.152)` |
 | `--grey-1100` | `oklch(25.197% 0.00003 271.152)` |
 | `--grey-1200` | `oklch(21.4% 0.00002 271.152)` |
 | `--grey-1300` | `oklch(17.764% 0.00002 271.152)` |
 | `--grey-1400` | `oklch(11.492% 0.00001 271.152)` |
 
-#### Feedback ramps
+#### Legacy feedback ramps
 
 Each cell maps to `--{colour}-{step}`.
 
@@ -174,17 +182,17 @@ Semantic tokens assign meaning and resolve raw foundations differently in light 
 
 ### Text
 
-| Semantic token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `--text-color` | `--grey-900` | `--grey-200` | Body, label, and UI text |
-| `--heading-text-color` | `--grey-1000` | `--grey-50` | Headings |
-| `--text-color-secondary` | `--grey-500` | `--grey-400` | Secondary supporting text |
-| `--text-color-info` | `--blue-600` | `--blue-400` | Information |
-| `--text-color-positive` | `--green-600` | `--green-400` | Positive confirmation |
-| `--text-color-warning` | `--orange-600` | `--orange-400` | Warning |
-| `--text-color-attention` | `--red-600` | `--red-400` | Content requiring attention |
+These are the default Mui strengths. Use the semantic name in components.
 
-Body colour variants change meaning, not size or weight.
+| Semantic token | Base | Light | Dark |
+| --- | --- | --- | --- |
+| `--text-color` | Grey | 760 | 90 |
+| `--heading-text-color` | Grey | 805 | 40 |
+| `--text-color-secondary` | Grey | 735 | 142 |
+| `--text-color-info` | Blue | 775 | 199 |
+| `--text-color-positive` | Green | 775 | 188 |
+| `--text-color-warning` | Orange | 788 | 230 |
+| `--text-color-attention` | Red | 735 | 130 |
 
 ### Surface
 
@@ -217,8 +225,8 @@ A scrolling Header Bar follows its nearest vertical scroll container or the page
 
 | Token | Construction | Use |
 | --- | --- | --- |
-| `--border-color` | black 20% / white 20% | Theme-aware separation |
-| `--outline-color` | `--blue-500` / `--blue-300` | Focus-visible signal |
+| `--border-color` | Grey strengths 525 / 500 | Theme-aware separation |
+| `--outline-color` | `--feedback-info-border-color` | Focus-visible signal |
 | `--border-thin` | 1px solid border colour | Default separation |
 | `--border-thick` | 2px solid border colour | Strong separation |
 | `--outline-medium` | 3px outset outline colour | Default prominent focus |
@@ -232,27 +240,17 @@ Prefer surface contrast and borders before shadow.
 
 Alert and Message accept `start-accent="solid"` or `start-accent="pattern"` before the icon. The variant supplies the ink and pattern. Keep status information in the text. Omit the attribute to inherit the theme pattern width (`--feedback-start-accent-width`, normally 0px, 14px in Paperclip). Explicit `none` suppresses it. Alert keeps its status icon and offers `layout="stacked"` for a separate label line. Message keeps its heading and optional custom icon.
 
-The value order below is background / border / text.
-
-| Intent | Light | Dark |
-| --- | --- | --- |
-| Neutral (`--feedback-neutral-*`) | white / black 20% / grey 900 | grey 800 / white 20% / grey 100 |
-| Positive (`--feedback-positive-*`) | green 100 / 600 / 900 | green 800 / 400 / 100 |
-| Info (`--feedback-info-*`) | blue 100 / 600 / 900 | blue 800 / 400 / 100 |
-| Warning (`--feedback-warning-*`) | orange 100 / 600 / 900 | orange 800 / 400 / 100 |
-| Attention (`--feedback-attention-*`) | red 100 / 600 / 900 | red 800 / 400 / 100 |
-
-Icons use step 600 in light mode and 200 in dark mode; neutral uses grey 600/200.
+Neutral, positive, info, warning and attention map to grey, green, blue, orange and red. The default background, action background, label and icon strengths are 80, 145, 770 and 680 in light mode and 840, 790, 125 and 215 in dark mode. Check border contrast independently.
 
 ### Action
 
-| Variant | Light | Dark | Use |
-| --- | --- | --- | --- |
-| Primary (`--action-primary-*`) | grey 900 background, white text | grey 200 background, grey 900 text | Main action |
-| Secondary (`--action-secondary-*`) | transparent, grey 800 border, grey 900 text | transparent, grey 200 border, grey 100 text | Alternate action |
-| Tertiary (`--action-tertiary-*`) | transparent, grey 900 text | transparent, grey 100 text | Low emphasis |
-| Overlay (`--action-overlay-*`) | black 60% background, white text | same fixed overlay | Controls over media |
-| Attention (`--action-attention-*`) | red 500 background, white text | red 600 background, white text | Destructive or urgent action |
+| Variant | Default mapping | Use |
+| --- | --- | --- |
+| Primary | Text colour fill with white or page-coloured text | Primary action |
+| Secondary | Text colour with the form border | Alternate action |
+| Tertiary | Text colour on a transparent fill | Low emphasis |
+| Overlay | Black at 60% with white text | Controls over media |
+| Attention | Attention border colour with white or black text | Destructive or urgent action |
 
 ### Form
 
@@ -305,11 +303,11 @@ Trim changes the outside edges only. Keep the card padding and internal line spa
 | Component mapping | Light | Dark | Meaning |
 | --- | --- | --- | --- |
 | `--avatar-background-{hue}` | `--categorical-{hue}` → 200 | `--categorical-{hue}` → 800 | Single-fill identity colour |
-| Avatar state | Grey/green/orange/red 200 | Grey/green/orange/red 900 | Neutral/positive/warning/attention fill |
-| `--badge-background-neutral` | Grey 200 | Grey 400 | Low-emphasis metadata |
-| Badge semantic | Lightened green/orange/red 300 | Bright green/orange/red 400 | Semantic metadata |
+| Avatar state | Tinted intent colour | Shaded intent colour | Neutral, positive, warning or attention |
+| `--badge-background-neutral` | Grey strength 105 | Grey strength 210 | Low-emphasis metadata |
+| Badge semantic | Tinted intent fill | Tinted intent fill | Black text in both modes |
 | `--badge-background-{hue}` | Tuned categorical 200 tint | Bright categorical 200 with dark text | Categorical metadata remains light |
-| `--status-{intent}-*` | 100 background, 500 border, 1000 text | 900 background, 300 border, 100 text; warning uses orange 1000 | Structured semantic state |
+| `--status-{intent}-*` | Tinted fill with dark text | Shaded fill with light text | Status by intent |
 | `--status-{hue}-*` | Pale 200-derived background, 200 border, 800-derived text | Dark 800-derived background, 200 border/text | Structured categorical state |
 | Alert and Message | Direct Feedback mapping | Direct Feedback mapping | Full contextual feedback |
 
@@ -319,13 +317,13 @@ Avatar is identity, Badge is metadata, and Status is structured state. Do not re
 
 | Component mapping | Light | Dark | Meaning |
 | --- | --- | --- | --- |
-| `--input-background` | White; disabled grey 100 | Grey 900; disabled grey 800 | Field surface |
-| `--checkbox-*` | White; checked grey 900 with grey 200 icon | Grey 900; checked grey 200 with grey 900 icon | Neutral multiple selection |
-| `--radio-*` | White; checked grey 900 | Grey 900; checked grey 200 | Neutral single selection |
-| `--switch-*` | Grey 300 track, green 500 checked, white thumb | Grey 600 track, green 500 checked, black thumb | Binary off/on state |
-| `--link-text-color-default*` | Grey 900; hover/focus 1000 | Grey 200; hover/focus 100 | Inline action |
-| `--tab-*` | Grey 200 inactive, white active, dark active text | Grey 1100 inactive, grey 700 active, white text | Selected navigation |
-| `--chip-*` | White, grey 200–300 borders, dark active edge | Grey 800, grey 600–700 borders, pale active edge | Interactive compact object |
+| `--input-background` | Elevated 100 | Elevated 100 | Field surface |
+| `--checkbox-*` | Checked grey strength 720 | Checked grey strength 105 | Multiple selection |
+| `--radio-*` | Dot strength 720 | Dot strength 105 | Single selection |
+| `--switch-*` | Form border track, white thumb | Form border track, black thumb | Checked track uses positive feedback |
+| `--link-text-color-default*` | Body text, heading on hover and focus | Same roles | Inline action |
+| `--tab-*` | Recessed 100 track, primary active fill | Same roles | Selected navigation |
+| `--chip-*` | White | Grey strength 676 | Interactive compact object |
 | `--addon-background` | Grey 100 | Grey 1000 | Attached control surface |
 
 Shared action heights are 22px, 28px, 36px, 44px, and 56px for xx-small through large. Buttons and links use Action variants; tabs and compact controls reuse the same dimensions and focus language where appropriate.
@@ -336,8 +334,8 @@ Shared action heights are 22px, 28px, 36px, 44px, and 56px for xx-small through 
 | --- | --- | --- | --- |
 | Card and Accordion | Elevated Surface and Border | Same semantic roles | Structured content group |
 | `--dialog-background / --drawer-background` | White | Grey 800 | Highest overlay surface |
-| `--dropdown-*` | Grey 100, black-alpha border/shadow, white hover | Grey 1000, black-alpha border/shadow, grey 900 hover | Floating menu |
-| `--carousel-background` | White | Grey 700 | Carousel frame |
+| `--dropdown-*` | Light menu surface | Dark menu surface | Floating menu |
+| `--carousel-background` | Elevated 100 | Elevated 100 | Carousel frame |
 | `--slat-*` | Translucent white/elevated surfaces | Black-alpha/elevated surfaces | Row and card treatments |
 | `--slide-frame-*` | Elevated 100 and semantic border | Same semantic roles | Presentation frame |
 | `--code-background` | Elevated 200 | Elevated 200 | Code field |
@@ -348,8 +346,8 @@ Shared action heights are 22px, 28px, 36px, 44px, and 56px for xx-small through 
 
 | Component mapping | Light | Dark | Meaning |
 | --- | --- | --- | --- |
-| `--progress-*` | Blue 600 bar, grey 200 track | Blue 500 bar, grey 700 track | Progress |
-| `--stepper-*` | Grey 700 active, white inactive; orange 700 warning | White active, black inactive; orange/red 300 warning/error | Ordered progress |
+| `--progress-*` | Info border on Recessed 300 | Same roles | Progress |
+| `--stepper-*` | Light stepper roles | Dark stepper roles | Step progress and feedback |
 | `--range-input-*` | Light Media Player roles | Dark Media Player roles | Range interaction |
 | `--media-player-*` | Theme Surface and Text | Dark theme Surface and Text | Plain media controls |
 | `--media-player-dark-*` | Fixed black/white overlays | Same fixed values | Controls over imagery/video |
@@ -423,7 +421,7 @@ On Figma component pages, keep the main component set focused on its public prop
 | Inset Content | Show the authored compositions side by side. X-small has search above the file actions. Small has an Add tag input below. Medium has search above and a Date Picker below. Large has a Chip Input above and a Time Picker below. The shared public prop is `inset`. |
 | Grouped Content | Compare the same workspace actions, heading, Rule and Link with and without inset. Size sets the default content padding to 2, 4, 6 or 8 px from x-small through large. Block and inline overrides apply to the actions region. Populated top and bottom regions have their own separators. |
 
-The base Menu surface uses `--menu-background`, which resolves to `--grey-50` in Light and `--grey-900` in Dark. Inspect a slotted control separately if its surface looks different. In a compact Menu, align the leading edge of the field value, chip label or search icon with the action text. Test the actual labels from the story. A dismissible **Design** chip needs to grow when its text changes, with enough space for its remove button. The compact Date and Time fields keep their trailing icons aligned at the opposite edge.
+The base Menu surface uses `--menu-background`, which resolves to grey strength 53 in light mode and 720 in dark mode. Inspect a slotted control separately if its surface looks different. In a compact Menu, align the leading edge of the field value, chip label or search icon with the action text. Test the actual labels from the story. A dismissible **Design** chip needs to grow when its text changes, with enough space for its remove button. The compact Date and Time fields keep their trailing icons aligned at the opposite edge.
 
 ### Figma composition workflow
 

@@ -6,7 +6,7 @@ export const muiDocs: MuiDocs = {
     description: "The Time component allows users to select a specific time of day.",
 
     hero: [],
-    figma: [],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-947"],
     storybook: [],
     github: ["https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-time"],
     website: ["https://muibook.com/time"],

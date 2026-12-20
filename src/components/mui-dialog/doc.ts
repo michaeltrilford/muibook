@@ -13,9 +13,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/4jrr9tVVDi9Kz8lhaxWToe/8169a3e57f30572fbf6dd504f360fedd/Dialog_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=780-4948&t=KhmyUmaNDWKTGtrH-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-769"],
     storybook: ["https://stories.muibook.com/?path=/docs/overlays-dialog--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-dialog/index.ts"],
     website: ["https://muibook.com/dialog"],

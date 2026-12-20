@@ -9,7 +9,7 @@ export const muiDocs: MuiDocs = {
     title: "Menu",
     description: "Menu provides a reusable visual surface for dropdown and anchored overlay content.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-410"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-menu/index.ts"],
     website: ["https://muibook.com/menu"],

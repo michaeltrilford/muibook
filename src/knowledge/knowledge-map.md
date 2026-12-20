@@ -4,6 +4,8 @@ Use this map as the front door for the Muibook knowledge bundle. The bundle is s
 
 ## Brand themes
 
+For colour decisions see [Dynamic colour strengths](DESIGN.md#dynamic-colour-strengths) and the [interactive comparison](https://muibook.com/dynamic-design-tokens). Prefer named bases for new mappings. Keep numbered Mui swatches for compatibility.
+
 For a brand brief, call `generate_theme` to create both modes. Use `generate_colour`, `check_contrast` and `suggest_colour` for individual pairings. See the brand workflow in `mcp-instructions.md` and the interactive builder at `/theme-builder`.
 
 ## System Parts

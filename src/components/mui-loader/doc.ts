@@ -7,9 +7,7 @@ export const muiDocs: MuiDocs = {
       "The Loader component applies smooth, built-in transitions during page loads, content updates, or skeleton placeholders to maintain a seamless, polished experience.",
 
     hero: [""],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=1059-12710&t=BwezUSymTClm00wJ-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-708"],
     storybook: ["https://stories.muibook.com/?path=/docs/loading-loader--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-loader/index.ts"],
     website: ["https://muibook.com/loader"],

@@ -1,5 +1,6 @@
 import StyleDictionary from "style-dictionary";
-import { readFileSync } from "fs";
+import { fallbackCSS } from "../src/muibook/css/storefront-colours.js";
+import { readFileSync, writeFileSync } from "fs";
 import { sizeTransform } from "./transforms/size.js";
 import { colorTransform } from "./transforms/color.js";
 import { iosSwiftFormat } from "./formats/ios-swift.js";
@@ -43,7 +44,7 @@ console.log("🚀 Building all brand tokens...\n");
 let successCount = 0;
 let failCount = 0;
 
-brands.forEach((brand) => {
+for (const brand of brands) {
   const configPath = `./token-build/${brand}.json`;
 
   try {
@@ -64,7 +65,13 @@ brands.forEach((brand) => {
     const sd = new StyleDictionary(config);
 
     // Build all platforms
-    sd.buildAllPlatforms();
+    await sd.buildAllPlatforms();
+    if (brand === "mui") {
+      const source = readFileSync("token-build/mui-tokens.css", "utf8");
+      const css = fallbackCSS(source);
+      if (css.includes("--colour(")) throw Error("Unsupported dynamic colour recipe in mui-tokens.css");
+      writeFileSync("public/css/mui-tokens.css", "/* Generated from token-build/mui-tokens.css by npm run token-build. */\n" + css);
+    }
 
     console.log(`✅ ${brand} complete\n`);
     successCount++;
@@ -73,7 +80,7 @@ brands.forEach((brand) => {
     console.error(error.stack);
     failCount++;
   }
-});
+}
 
 console.log("━".repeat(50));
 console.log(`📊 Build Summary: ${successCount} succeeded, ${failCount} failed`);

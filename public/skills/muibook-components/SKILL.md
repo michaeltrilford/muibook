@@ -9,7 +9,7 @@ description: Lightweight, generated knowledge of current Muibook Web Components,
 
 # Muibook Components
  
-Use this single-file snapshot of Muibook 27.5.0 when the full knowledge MCP is unavailable or unnecessary.
+Use this single-file snapshot of Muibook 27.6.0 when the full knowledge MCP is unavailable or unnecessary.
  
 This skill provides component knowledge. When paired with `redactd-canvas-muibook`, that skill
 owns the Redactd tree contract, validation, browser transport, and paste workflow.
@@ -1217,7 +1217,8 @@ Use only these CSS variables. Always wrap as `var(--name)`.
 - A bordered Card already uses Elevated 100. For depth, use the component's surface attribute. The theme supplies `--surface-elevated-shadow` or `--surface-recessed-shadow`. Try Recessed 50 inside Elevated 100.
 - Text: `--text-color`, `--heading-text-color`, `--text-color-secondary`, `--text-color-info`, `--text-color-positive`, `--text-color-warning`, `--text-color-attention`
 - Border: `--border-color`
-- Foundations if needed: `--grey-50` to `--grey-1400`; `--red`|`--orange`|`--green`|`--blue-100` to `1000`
+- Use semantic roles in component markup. In theme source, tune a role from a named base such as `--grey`, `--green`, `--blue`, `--orange` or `--red`. Strength runs from white (0) through the base (500) to black (1000). Mui keeps numbered swatches for compatibility only. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
+- In a theme defining the function, use `--text-color-secondary: --colour(var(--grey), 142)`. For plain CSS use `color-mix(in oklab, var(--grey) 28.4%, var(--white))`. Check both modes and interaction states on actual surfaces. Experimental APCA targets use absolute Lc 75 for regular text and 60 for headings alongside AA checks.
 Do not invent `--color-*` aliases. Do not use raw `#hex` or color names.
 
 ## Typography
@@ -1578,6 +1579,17 @@ Base token names:
 --black-opacity-60, --black-opacity-70, --black-opacity-80, --black-opacity-90, --black-opacity-100, --white
 --white-opacity-0, --white-opacity-5, --white-opacity-10, --white-opacity-20, --white-opacity-30, --white-opacity-40
 --white-opacity-50, --white-opacity-60, --white-opacity-70, --white-opacity-80, --white-opacity-90, --white-opacity-100
+--grey, --red, --orange, --green, --blue, --radius-100
+--radius-150, --radius-200, --radius-300, --radius-400, --radius-500, --radius-600
+--radius-000, --space-100, --space-200, --space-300, --space-400, --space-500
+--space-600, --space-700, --space-800, --space-000, --space-025, --space-050
+--stroke-size-100, --stroke-size-200, --stroke-size-300, --stroke-size-400, --stroke-size-500, --stroke-size-050
+--stroke-solid, --stroke-outset, --speed-100, --speed-200, --speed-300, --speed-400
+```
+
+Legacy Mui swatches for existing consumers
+
+```text
 --grey-50, --grey-100, --grey-200, --grey-300, --grey-400, --grey-500
 --grey-600, --grey-700, --grey-800, --grey-900, --grey-1000, --grey-1100
 --grey-1200, --grey-1300, --grey-1400, --red-100, --red-200, --red-300
@@ -1587,12 +1599,7 @@ Base token names:
 --green-200, --green-300, --green-400, --green-500, --green-600, --green-700
 --green-800, --green-900, --green-1000, --blue-100, --blue-200, --blue-300
 --blue-400, --blue-500, --blue-600, --blue-700, --blue-800, --blue-900
---blue-1000, --radius-100, --radius-150, --radius-200, --radius-300, --radius-400
---radius-500, --radius-600, --radius-000, --space-100, --space-200, --space-300
---space-400, --space-500, --space-600, --space-700, --space-800, --space-000
---space-025, --space-050, --stroke-size-100, --stroke-size-200, --stroke-size-300, --stroke-size-400
---stroke-size-500, --stroke-size-050, --stroke-solid, --stroke-outset, --speed-100, --speed-200
---speed-300, --speed-400
+--blue-1000
 ```
 
 Semantic token names:

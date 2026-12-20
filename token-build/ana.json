@@ -1,5 +1,5 @@
 {
-  "source": ["token-build/tokens/ana.json", "token-build/tokens/ana-legacy.json"],
+  "source": ["token-build/tokens/ana.json"],
   "platforms": {
     "css": {
       "transformGroup": "css",

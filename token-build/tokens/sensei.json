@@ -36,5 +36,6 @@
   "grey": { "value": "oklch(0.54 0 0)" },
   "red": { "value": "oklch(0.54 0.15 19.0)" },
   "orange": { "value": "oklch(0.8 0.17 73.0)" },
+  "forest": { "value": "oklch(0.13 0.04 142.49)" },
   "green": { "value": "oklch(0.8 0.22 143.21)" }
 }

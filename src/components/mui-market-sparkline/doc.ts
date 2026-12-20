@@ -9,7 +9,7 @@ export const muiDocs: MuiDocs = {
     title: "Market Sparkline",
     description: "Market Sparkline presents a compact financial or economic trend inside composed Muibook interfaces.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2907-232"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-market-sparkline/index.ts"],
     website: ["https://muibook.com/market-sparkline"],

@@ -1,3 +1,4 @@
+import { figmaPages } from "../../../utils/figma.js";
 class Onboarding extends HTMLElement {
   constructor() {
     super();
@@ -24,6 +25,7 @@ class Onboarding extends HTMLElement {
 
       <story-template
         title="Onboarding"
+        figma="${figmaPages.onboarding}"
         description="Creating compositions provide the Design System a view of how the system is working and where it needs flexibility."
         github="https://github.com/michaeltrilford/muibook/blob/main/src/muibook/story/compositions/onboarding/index.js"
         storybook="https://stories.muibook.com/?path=/docs/compositions-onboarding--docs"

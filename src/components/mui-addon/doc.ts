@@ -8,9 +8,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/3GH67kZLZAjADf3kTIoSV3/82a1ab87bc13b25e6dc1e81c81f69532/AddOn_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=948-4065&t=rIU93UcpsUxOVNN9-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-1000"],
     storybook: ["https://stories.muibook.com/?path=/docs/forms-add-on--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-addon/index.ts"],
     website: ["https://muibook.com/addon"],

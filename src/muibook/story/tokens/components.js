@@ -1,3 +1,5 @@
+import "../../local-components/story-token-slat/index.js";
+import { figmaPages } from "../../utils/figma.js";
 class tokensComponents extends HTMLElement {
   constructor() {
     super();
@@ -24,8 +26,8 @@ class tokensComponents extends HTMLElement {
       <story-template
         title="Components"
         description="Tokens that map brand and semantic decisions to UI components, applying consistent, themed styling across components and their states."
-        figma="https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-527&t=fSFYVey9aCoE5oQa-1"
-        github="https://github.com/michaeltrilford/muibook/blob/main/public/css/mui-tokens.css"
+        figma="${figmaPages.tokens}"
+        github="https://github.com/michaeltrilford/muibook/blob/main/token-build/mui-tokens.css"
       >
 
           <story-quicklinks

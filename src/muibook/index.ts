@@ -1,12 +1,8 @@
 import "./css/app.css";
 import "./css/themes/jal/brand.css";
-import "./css/themes/jal/index.css";
 import "./css/themes/ana/brand.css";
-import "./css/themes/ana/index.css";
 import "./css/themes/sensei/brand.css";
-import "./css/themes/sensei/index.css";
 import "./css/themes/paperclip/brand.css";
-import "./css/themes/paperclip/index.css";
 import "./css/storefront-theme.js";
 
 // Utils
@@ -138,7 +134,6 @@ import "./local-components/story-metadata-empty";
 import "./local-components/story-part-slat";
 import "./local-components/story-quicklinks";
 import "./local-components/story-template";
-import "./local-components/story-token-slat";
 import "./local-components/story-token-types";
 import "./local-components/story-types";
 import "./story/components/mui-header-bar";

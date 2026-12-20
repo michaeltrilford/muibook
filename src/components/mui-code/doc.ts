@@ -9,9 +9,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/6loI4Zrxcf1Y6Tqvu7omoX/a40620b1ff78420b547d02498163f306/Code_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=1069-15814&t=BwezUSymTClm00wJ-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-1062"],
     storybook: ["https://stories.muibook.com/?path=/docs/content-code--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-code/index.ts"],
     website: ["https://muibook.com/code"],

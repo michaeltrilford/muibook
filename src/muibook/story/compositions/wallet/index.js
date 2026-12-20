@@ -1,3 +1,4 @@
+import { figmaPages } from "../../../utils/figma.js";
 import Snow from "../../../images/mesh/snowy-mint.png";
 import Visa from "../../../images/networks/visa-black.svg";
 import Mui from "../../../images/mui/mui.svg";
@@ -400,6 +401,7 @@ class compWallet extends HTMLElement {
 
       <story-template
         title="Wallet"
+        figma="${figmaPages.wallet}"
         description="Creating compositions provide the Design System a view of how the system is working and where it needs flexibility."
         github="https://github.com/michaeltrilford/muibook/blob/main/src/muibook/story/compositions/wallet/index.js"
         storybook="https://stories.muibook.com/?path=/docs/compositions-wallet--docs"

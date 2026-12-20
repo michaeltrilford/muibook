@@ -9,6 +9,7 @@ export const muiDocs: MuiDocs = {
       description: "Use slot='description' for rich supporting guidance, or slot='before' and slot='after' for companion previews, typography samples, badges, and action triggers.",
       list: ["description", "before", "after"],
     },
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-853"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-color-input/index.ts"],
     website: ["https://muibook.com/color-input"],
     usage: {

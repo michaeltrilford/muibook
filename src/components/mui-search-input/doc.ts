@@ -11,7 +11,7 @@ export const muiDocs: MuiDocs = {
       "A composed search control for filtering local views, revealing into toolbar space when paired with adjacent controls.",
 
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-915"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-search-input/index.ts"],
     website: ["https://muibook.com/search-input"],

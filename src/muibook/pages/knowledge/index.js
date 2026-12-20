@@ -1,3 +1,4 @@
+import { figmaPages } from "../../utils/figma.js";
 import resourceStyles from "../../css/resource-page.css?raw";
 
 class KnowledgePage extends HTMLElement {
@@ -41,6 +42,7 @@ class KnowledgePage extends HTMLElement {
 
       <story-template
         title="Knowledge"
+        figma="${figmaPages.knowledge}"
         github="https://github.com/michaeltrilford/muibook/tree/main/src/knowledge"
         x-large
       >

@@ -1,4 +1,5 @@
 import { getCurrentRoutePath, normalizeLegacyHashRoute } from "../utils/routes.js";
+import { templates } from "../story/compositions/templates.js";
 
 export class AppContainer extends HTMLElement {
   constructor() {
@@ -179,6 +180,7 @@ export class AppContainer extends HTMLElement {
       "/muitube": "comp-mui-tube",
       "/song-page": "comp-song-page",
       "/dashboard": "comp-dashboard",
+      ...Object.fromEntries(templates.map(({ slug }) => [`/${slug}`, `comp-${slug}`])),
     };
 
     // ✨ NEW CHECK ✨
@@ -235,6 +237,13 @@ export class AppContainer extends HTMLElement {
       "comp-mui-tube": () => import("../story/compositions/muitube/index.js"),
       "comp-song-page": () => import("../story/compositions/song-page/index.js"),
       "comp-dashboard": () => import("../story/compositions/dashboard/index.js"),
+      ...Object.fromEntries(templates.map((template) => [`comp-${template.slug}`, async () => {
+        const [{ registerTemplate }, { default: setup }] = await Promise.all([
+          import("../story/compositions/template.js"),
+          template.load(),
+        ]);
+        registerTemplate(template, setup);
+      }])),
 
       "story-stepper": () => import("../story/components/mui-stepper"),
       "story-button": () => import("../story/components/mui-button"),

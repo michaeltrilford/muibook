@@ -1,3 +1,4 @@
+import { figmaPages } from "../../utils/figma.js";
 import mui from "../../../../public/css/mui-brand.css?raw";
 import ana from "../../css/themes/ana/brand.css?raw";
 import jal from "../../css/themes/jal/brand.css?raw";
@@ -87,8 +88,8 @@ class tokensBrand extends HTMLElement {
       <story-template
         title="Brand"
         description="Explore the selected brand’s colours, typography, spacing and sizes. Switch brands to compare their foundations."
-        figma="https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-527&t=fSFYVey9aCoE5oQa-1"
-        github="https://github.com/michaeltrilford/muibook/blob/main/public/css/mui-tokens.css"
+        figma="${figmaPages.tokens}"
+        github="https://github.com/michaeltrilford/muibook/blob/main/public/css/mui-brand.css"
       >
 
           <story-quicklinks
@@ -243,13 +244,19 @@ class tokensBrand extends HTMLElement {
     const { colours, ramps } = next;
     const container = this.shadowRoot.getElementById("colors");
     const expanded = new Set([...container.querySelectorAll("mui-accordion-core[open]")].map(el => el.dataset.family));
+    const legacy = [...ramps].filter(([family]) => brand === "mui" && !family.endsWith("-opacity"));
+    const other = [...ramps].filter(([family]) => brand !== "mui" || family.endsWith("-opacity"));
     container.innerHTML = `
-      <spec-card title="${names[brand]} colours" description="These are the base colours defined by this brand. Explore the numbered swatches below or try generating colours in Dynamic tokens.">
+      <spec-card title="${names[brand]} base colours" description="Start with a base colour. Tune its strength for each role, then check the contrast on the surfaces where it appears.">
         ${rows(colours, "body")}
         <mui-link slot="footer" size="small" href="/dynamic-design-tokens">Explore dynamic tokens</mui-link>
       </spec-card>
-      ${ramps.size ? `<spec-card title="Colour ramps" description="Expand a family to see its original token names and values.">
-        ${Array.from(ramps, ([family, tokens]) => `
+      ${[
+        [other, brand === "custom" ? "Colour ramps" : "Opacity", brand === "custom" ? "Swatches supplied by this theme." : "Black and white overlays let the surface underneath show through."],
+        [legacy, "Legacy colour ramps", "Existing designs can keep these swatches. Changing a numbered step only affects styles that reference it. Use a named base or a semantic token to customise the theme."],
+      ].filter(([families]) => families.length).map(([families, title, description]) => `
+      <spec-card title="${title}" description="${description}">
+        ${families.map(([family, tokens]) => `
           <mui-accordion-core slot="body" data-family="${family}" ${expanded.has(family) ? "open" : ""}>
             <mui-card-header slot="summary">
               <mui-h-stack alignY="center" space="var(--space-400)">
@@ -262,7 +269,7 @@ class tokensBrand extends HTMLElement {
             </mui-card-header>
             <div slot="detail">${expanded.has(family) ? rows(tokens) : ""}</div>
           </mui-accordion-core>`).join("")}
-      </spec-card>` : ""}
+      </spec-card>`).join("")}
     `;
     container.querySelectorAll("mui-accordion-core").forEach(accordion => {
       this.rampObserver.observe(accordion, { attributeFilter: ["open"] });

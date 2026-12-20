@@ -134,6 +134,10 @@ class MuiRadio extends HTMLElement {
           gap: var(--space-200);
           cursor: pointer;
         }
+        label, mui-body {
+          flex: 1 1 auto;
+          min-width: 0;
+        }
         :host([disabled]) label {
           cursor: not-allowed;
         }
@@ -143,6 +147,7 @@ class MuiRadio extends HTMLElement {
 
         input[type="radio"] {
           all: unset;
+          flex-shrink: 0;
           width: var(--radio-size);
           height: var(--radio-size);
           border: var(--border-thin);

@@ -7,7 +7,7 @@ export const muiDocs: MuiDocs = {
       "Progress Ring displays circular determinate progress with optional generated center text. It belongs to the Progress family and is best for compact progress summaries in dashboards, cards, tables, and responsive layouts.",
 
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-1030"],
     storybook: ["https://stories.muibook.com/?path=/docs/forms-progress-ring--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-progress-ring/index.ts"],
     website: ["https://muibook.com/progress"],

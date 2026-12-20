@@ -6,7 +6,7 @@ export const muiDocs: MuiDocs = {
     description: "The Calendar allows users to view and select dates.",
 
     hero: [],
-    figma: [],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-969"],
     storybook: [],
     github: ["https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-calendar"],
     website: ["https://muibook.com/calendar"],

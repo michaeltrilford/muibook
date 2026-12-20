@@ -6,7 +6,7 @@ export const muiDocs: MuiDocs = {
     description: "Action Toggle switches between compact prompt actions and expanded active content inside Prompt.",
 
     hero: [""],
-    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2117-17601&t=P2Vr2JDCBlI425XD-1"],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-348"],
     storybook: ["https://stories.muibook.com/?path=/docs/ai-llm-action-toggle--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-action-toggle/index.ts"],
     website: ["https://muibook.com/action-toggle"],

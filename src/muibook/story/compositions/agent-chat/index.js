@@ -1,3 +1,4 @@
+import { figmaPages } from "../../../utils/figma.js";
 import { compositionStories } from "../../../../knowledge/compositions";
 
 class CompAgentChat extends HTMLElement {
@@ -163,6 +164,7 @@ class CompAgentChat extends HTMLElement {
 
       <story-template
         title="${compositionDoc.title}"
+        figma="${figmaPages.agentChat}"
         description="${compositionDoc.description}"
         github="${compositionDoc.github}"
         storybook="${compositionDoc.storybook}"

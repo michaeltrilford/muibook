@@ -1,0 +1,1683 @@
+/* ==================== */
+/*   __  __ _   _ ___   */
+/*  |  \/  | | | |_ _|  */
+/*  | |\/| | | | || |   */
+/*  | |  | | |_| || |   */
+/*  |_|  |_|\___/|___|  */
+/*                      */
+/*   michael.ui.system  */
+/* ==================== */
+
+/* ==================================================================================================== */
+/* 1. BRAND PRIMITIVES  ------> ./mui-brand.css                                                         */
+/* ==================================================================================================== */
+:where(html) {
+  /* Internal component colours shared across modes. */
+  --_mui-prompt-placeholder-light: --colour(var(--grey), 829);
+  --_mui-prompt-gap-light: --colour(var(--grey), 207);
+  --_mui-prompt-gap-dark: --colour(var(--grey), 593);
+  --_mui-smart-card-start: --colour(var(--grey), 105);
+  --_mui-smart-card-inverted-start: --colour(var(--grey), 720);
+  --_mui-media-tint: --colour(var(--grey), 53);
+  --_mui-media-shade: --colour(var(--grey), 829);
+
+  /* Categorical Colors */
+  --categorical-purple-200: oklch(69.998% 0.12881 306.598);
+  --categorical-purple-800: oklch(39.825% 0.15525 302.768);
+  --categorical-violet-200: oklch(68.7% 0.11278 294.579);
+  --categorical-violet-800: oklch(37.751% 0.1414 289.195);
+  --categorical-pink-200: oklch(75% 0.12171 349.037);
+  --categorical-pink-800: oklch(49.567% 0.17587 355.522);
+  --categorical-magenta-200: oklch(73.607% 0.1553 324.203);
+  --categorical-magenta-800: oklch(46.026% 0.18151 324.267);
+  --categorical-red-200: oklch(69.219% 0.13185 21.008);
+  --categorical-red-800: oklch(43.588% 0.15193 26.224);
+  --categorical-orange-200: oklch(78.978% 0.10803 55.747);
+  --categorical-orange-800: oklch(51.737% 0.12922 49.443);
+  --categorical-amber-200: oklch(88.238% 0.11573 91.663);
+  --categorical-amber-800: oklch(65.465% 0.13065 86.837);
+  --categorical-yellow-200: oklch(92.328% 0.116 104.198);
+  --categorical-yellow-800: oklch(72.736% 0.14925 103.38);
+  --categorical-lime-200: oklch(84.773% 0.11998 130.068);
+  --categorical-lime-800: oklch(57.802% 0.13829 132.375);
+  --categorical-green-200: oklch(82.146% 0.10519 154.481);
+  --categorical-green-800: oklch(55.196% 0.1248 150.768);
+  --categorical-teal-200: oklch(83.949% 0.08537 182.617);
+  --categorical-teal-800: oklch(57.358% 0.092 179.632);
+  --categorical-cyan-200: oklch(81.649% 0.07802 211.528);
+  --categorical-cyan-800: oklch(54.656% 0.08505 214.39);
+  --categorical-blue-200: oklch(74.949% 0.09578 248.783);
+  --categorical-blue-800: oklch(45.925% 0.11981 252.499);
+  --categorical-indigo-200: oklch(69.039% 0.10593 274.775);
+  --categorical-indigo-800: oklch(38.197% 0.13614 269.807);
+
+  /* Avatar colour aliases */
+  --avatar-purple-200: var(--categorical-purple-200);
+  --avatar-purple-800: var(--categorical-purple-800);
+  --avatar-violet-200: var(--categorical-violet-200);
+  --avatar-violet-800: var(--categorical-violet-800);
+  --avatar-pink-200: var(--categorical-pink-200);
+  --avatar-pink-800: var(--categorical-pink-800);
+  --avatar-magenta-200: var(--categorical-magenta-200);
+  --avatar-magenta-800: var(--categorical-magenta-800);
+  --avatar-red-200: var(--categorical-red-200);
+  --avatar-red-800: var(--categorical-red-800);
+  --avatar-orange-200: var(--categorical-orange-200);
+  --avatar-orange-800: var(--categorical-orange-800);
+  --avatar-amber-200: var(--categorical-amber-200);
+  --avatar-amber-800: var(--categorical-amber-800);
+  --avatar-yellow-200: var(--categorical-yellow-200);
+  --avatar-yellow-800: var(--categorical-yellow-800);
+  --avatar-lime-200: var(--categorical-lime-200);
+  --avatar-lime-800: var(--categorical-lime-800);
+  --avatar-green-200: var(--categorical-green-200);
+  --avatar-green-800: var(--categorical-green-800);
+  --avatar-teal-200: var(--categorical-teal-200);
+  --avatar-teal-800: var(--categorical-teal-800);
+  --avatar-cyan-200: var(--categorical-cyan-200);
+  --avatar-cyan-800: var(--categorical-cyan-800);
+  --avatar-blue-200: var(--categorical-blue-200);
+  --avatar-blue-800: var(--categorical-blue-800);
+  --avatar-indigo-200: var(--categorical-indigo-200);
+  --avatar-indigo-800: var(--categorical-indigo-800);
+
+  /* Slide Frame - Foundation */
+  --slide-frame-padding-small: var(--space-300);
+  --slide-frame-padding-medium: var(--space-500);
+  --slide-frame-padding-large: var(--space-700);
+  --slide-frame-gap: var(--space-400);
+  --slide-frame-radius: var(--radius-300);
+  --slide-frame-shadow: var(--shadow-medium);
+}
+
+/* Named brand colours drive the shared feedback roles. */
+html[data-theme] {
+  --feedback-neutral-seed: var(--grey);
+  --feedback-positive-seed: var(--green);
+  --feedback-info-seed: var(--blue);
+  --feedback-warning-seed: var(--orange);
+  --feedback-attention-seed: var(--red);
+
+  /* Integer strengths 0–1000. The seed peaks at 500 and fades to either endpoint. */
+  --feedback-background-mix: clamp(0%, min(var(--feedback-background-strength), 1000 - var(--feedback-background-strength)) * 0.2%, 100%);
+  --feedback-background-end: color-mix(in oklab, var(--white), var(--black) clamp(0%, (var(--feedback-background-strength) - 500) * 100%, 100%));
+  --feedback-action-background-mix: clamp(0%, min(var(--feedback-action-background-strength), 1000 - var(--feedback-action-background-strength)) * 0.2%, 100%);
+  --feedback-action-background-end: color-mix(in oklab, var(--white), var(--black) clamp(0%, (var(--feedback-action-background-strength) - 500) * 100%, 100%));
+  --feedback-text-mix: clamp(0%, min(var(--feedback-text-strength), 1000 - var(--feedback-text-strength)) * 0.2%, 100%);
+  --feedback-text-end: color-mix(in oklab, var(--white), var(--black) clamp(0%, (var(--feedback-text-strength) - 500) * 100%, 100%));
+  --feedback-icon-mix: clamp(0%, min(var(--feedback-icon-strength), 1000 - var(--feedback-icon-strength)) * 0.2%, 100%);
+  --feedback-icon-end: color-mix(in oklab, var(--white), var(--black) clamp(0%, (var(--feedback-icon-strength) - 500) * 100%, 100%));
+
+  --feedback-neutral-background: color-mix(in oklab, var(--feedback-neutral-seed) var(--feedback-background-mix), var(--feedback-background-end));
+  --feedback-neutral-action-background: color-mix(in oklab, var(--feedback-neutral-seed) var(--feedback-action-background-mix), var(--feedback-action-background-end));
+  --feedback-neutral-text: color-mix(in oklab, var(--feedback-neutral-seed) var(--feedback-text-mix), var(--feedback-text-end));
+  --feedback-neutral-icon: color-mix(in oklab, var(--feedback-neutral-seed) var(--feedback-icon-mix), var(--feedback-icon-end));
+
+  --feedback-positive-background: color-mix(in oklab, var(--feedback-positive-seed) var(--feedback-background-mix), var(--feedback-background-end));
+  --feedback-positive-action-background: color-mix(in oklab, var(--feedback-positive-seed) var(--feedback-action-background-mix), var(--feedback-action-background-end));
+  --feedback-positive-text: color-mix(in oklab, var(--feedback-positive-seed) var(--feedback-text-mix), var(--feedback-text-end));
+  --feedback-positive-icon: color-mix(in oklab, var(--feedback-positive-seed) var(--feedback-icon-mix), var(--feedback-icon-end));
+
+  --feedback-info-background: color-mix(in oklab, var(--feedback-info-seed) var(--feedback-background-mix), var(--feedback-background-end));
+  --feedback-info-action-background: color-mix(in oklab, var(--feedback-info-seed) var(--feedback-action-background-mix), var(--feedback-action-background-end));
+  --feedback-info-text: color-mix(in oklab, var(--feedback-info-seed) var(--feedback-text-mix), var(--feedback-text-end));
+  --feedback-info-icon: color-mix(in oklab, var(--feedback-info-seed) var(--feedback-icon-mix), var(--feedback-icon-end));
+
+  --feedback-warning-background: color-mix(in oklab, var(--feedback-warning-seed) var(--feedback-background-mix), var(--feedback-background-end));
+  --feedback-warning-action-background: color-mix(in oklab, var(--feedback-warning-seed) var(--feedback-action-background-mix), var(--feedback-action-background-end));
+  --feedback-warning-text: color-mix(in oklab, var(--feedback-warning-seed) var(--feedback-text-mix), var(--feedback-text-end));
+  --feedback-warning-icon: color-mix(in oklab, var(--feedback-warning-seed) var(--feedback-icon-mix), var(--feedback-icon-end));
+
+  --feedback-attention-background: color-mix(in oklab, var(--feedback-attention-seed) var(--feedback-background-mix), var(--feedback-background-end));
+  --feedback-attention-action-background: color-mix(in oklab, var(--feedback-attention-seed) var(--feedback-action-background-mix), var(--feedback-action-background-end));
+  --feedback-attention-text: color-mix(in oklab, var(--feedback-attention-seed) var(--feedback-text-mix), var(--feedback-text-end));
+  --feedback-attention-icon: color-mix(in oklab, var(--feedback-attention-seed) var(--feedback-icon-mix), var(--feedback-icon-end));
+}
+
+/* ==================================================================================================== */
+/* 2. LIGHT MODE                                                                                        */
+/* ==================================================================================================== */
+html[data-theme="light"] {
+  --surface-edge-light: rgb(255 255 255 / 48%);
+  --surface-lift-color: rgb(0 0 0 / 14%);
+  --surface-inset-color: rgb(0 0 0 / 12%);
+  /* Categorical */
+  --categorical-purple: var(--categorical-purple-200);
+  --categorical-violet: var(--categorical-violet-200);
+  --categorical-pink: var(--categorical-pink-200);
+  --categorical-magenta: var(--categorical-magenta-200);
+  --categorical-red: var(--categorical-red-200);
+  --categorical-orange: var(--categorical-orange-200);
+  --categorical-amber: var(--categorical-amber-200);
+  --categorical-yellow: var(--categorical-yellow-200);
+  --categorical-lime: var(--categorical-lime-200);
+  --categorical-green: var(--categorical-green-200);
+  --categorical-teal: var(--categorical-teal-200);
+  --categorical-cyan: var(--categorical-cyan-200);
+  --categorical-blue: var(--categorical-blue-200);
+  --categorical-indigo: var(--categorical-indigo-200);
+
+  /* Form */
+  --form-default-text-color: --colour(var(--grey), 720);
+  --form-success-text-color: --colour(var(--green), 593);
+  --form-warning-text-color: --colour(var(--orange), 590);
+  --form-error-text-color: --colour(var(--red), 629);
+  --form-default-text-color-hover: --colour(var(--grey), 676);
+  --form-success-text-color-hover: --colour(var(--green), 629);
+  --form-warning-text-color-hover: --colour(var(--orange), 635);
+  --form-error-text-color-hover: --colour(var(--red), 677);
+  --form-default-border-color: --colour(var(--grey), 207);
+  --form-success-border-color: --colour(var(--green), 550);
+  --form-warning-border-color: --colour(var(--orange), 551);
+  --form-error-border-color: --colour(var(--red), 581);
+  --form-default-border-color-hover: --colour(var(--grey), 351);
+  --form-success-border-color-hover: --colour(var(--green), 593);
+  --form-warning-border-color-hover: --colour(var(--orange), 590);
+  --form-error-border-color-hover: --colour(var(--red), 629);
+  --form-default-placeholder-color-hover: --colour(var(--grey), 641);
+  --form-default-placeholder-color-focus: --colour(var(--grey), 641);
+
+  /* Feedback · strengths run from white (0) through the seed (500) to black (1000). */
+  --feedback-background-strength: 80;
+  --feedback-action-background-strength: 145;
+  --feedback-text-strength: 770;
+  --feedback-icon-strength: 680;
+
+  /* Borders also supply the progress indicator palette. */
+  --feedback-neutral-border-opacity: 20%;
+  --feedback-neutral-border-color: color-mix(in oklab, var(--black) var(--feedback-neutral-border-opacity), transparent);
+  --feedback-positive-border-color: --colour(var(--green), 550);
+  --feedback-info-border-color: --colour(var(--blue), 541);
+  --feedback-warning-border-color: --colour(var(--orange), 551);
+  --feedback-attention-border-color: --colour(var(--red), 581);
+
+  /* Action - Primary (Button & Link) */
+  --action-primary-background: --colour(var(--grey), 720);
+  --action-primary-background-hover: --colour(var(--grey), 773);
+  --action-primary-background-focus: --colour(var(--grey), 773);
+  --action-primary-background-disabled: --colour(var(--grey), 105);
+  --action-primary-text-color: var(--white);
+  --action-primary-text-color-hover: var(--white);
+  --action-primary-text-color-focus: var(--white);
+
+  /* Action - Secondary (Button & Link) */
+  --action-secondary-border-color: --colour(var(--grey), 207);
+  --action-secondary-border-color-hover: --colour(var(--grey), 207);
+  --action-secondary-border-color-focus: --colour(var(--grey), 207);
+  --action-secondary-border-color-disabled: --colour(var(--grey), 351);
+  --action-secondary-background: var(--white-opacity-0);
+  --action-secondary-background-hover: var(--black-opacity-5);
+  --action-secondary-background-focus: var(--black-opacity-5);
+  --action-secondary-background-disabled: --colour(var(--grey), 105);
+  --action-secondary-text-color: --colour(var(--grey), 720);
+  --action-secondary-text-color-hover: --colour(var(--grey), 773);
+  --action-secondary-text-color-focus: --colour(var(--grey), 773);
+  --action-secondary-text-color-disabled: --colour(var(--grey), 351);
+
+  /* Action - Tertiary (Button & Link) */
+  --action-tertiary-background: var(--white-opacity-0);
+  --action-tertiary-background-hover: var(--black-opacity-5);
+  --action-tertiary-background-focus: var(--black-opacity-5);
+  --action-tertiary-background-disabled: --colour(var(--grey), 53);
+  --action-tertiary-text-color: --colour(var(--grey), 720);
+  --action-tertiary-text-color-hover: --colour(var(--grey), 773);
+  --action-tertiary-text-color-focus: --colour(var(--grey), 773);
+  --action-tertiary-text-color-disabled: --colour(var(--grey), 351);
+
+  /* Action - Attention (Button & Link) */
+  --action-attention-background: var(--red);
+  --action-attention-background-hover: --colour(var(--red), 581);
+  --action-attention-background-focus: --colour(var(--red), 581);
+  --action-attention-background-disabled: --colour(var(--red), 26);
+
+  /* Action - Avatar (Button & Link) */
+  --action-avatar-background: --colour(var(--grey), 105);
+  --action-avatar-background-hover: --colour(var(--grey), 207);
+
+  /* Surface */
+  --surface: --colour(var(--grey), 53);
+  --surface-elevated-50: color-mix(in oklch, --colour(var(--grey), 53) 50%, var(--white));
+  --surface-elevated-100: var(--white);
+  --surface-elevated-200: --colour(var(--grey), 53);
+  --surface-elevated-300: --colour(var(--grey), 105);
+  --surface-recessed-50: color-mix(in oklch, --colour(var(--grey), 53) 50%, --colour(var(--grey), 207));
+  --surface-recessed-100: --colour(var(--grey), 207);
+  --surface-recessed-200: --colour(var(--grey), 351);
+  --surface-recessed-300: var(--grey);
+
+  /* Prompt */
+  --prompt-color-top-start: var(--blue);
+  --prompt-color-top-mid: var(--blue);
+  --prompt-color-top-end: var(--green);
+  --prompt-color-top-accent: var(--orange);
+  --prompt-ring-primary: var(--green);
+  --prompt-ring-secondary: var(--orange);
+  --prompt-ring-tertiary: var(--blue);
+  --prompt-action-radius: var(--chip-radius-small, 9999px);
+  --prompt-accent-primary: var(--prompt-spectrum-start);
+  --prompt-accent-secondary: var(--blue);
+  --prompt-border-color-hover-primary: var(--prompt-accent-primary);
+  --prompt-border-color-hover-secondary: var(--prompt-accent-secondary);
+  --prompt-hover-border-pulse-speed: var(--speed-500);
+  --prompt-hover-sweep-speed: var(--speed-500);
+  --prompt-placeholder-color: var(--form-default-placeholder-color);
+  --preview-chip-background: var(--white-opacity-10);
+  --preview-chip-accent-mix-100: 10%;
+  --preview-chip-accent-mix-200: 8%;
+  --preview-chip-accent-mix-300: 6%;
+  --preview-chip-accent-mix-400: 8%;
+  --preview-chip-accent-mix-500: 4%;
+  --preview-chip-dismiss-secondary-background: --colour(var(--grey), 53);
+  --preview-chip-dismiss-secondary-background-hover: --colour(var(--grey), 105);
+  --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--black-opacity-20);
+  --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--black-opacity-30);
+  --preview-chip-top-shade-start: var(--white-opacity-20);
+  --prompt-border-color-focus: var(--blue);
+  --prompt-hover-glow-color: var(--mui-brand-400);
+  --prompt-focus-ring-color: var(--mui-brand-400);
+  --prompt-focus-glow-color: var(--mui-brand-400);
+  --prompt-spectrum-start: var(--mui-brand-400);
+  --prompt-spectrum-end: var(--blue);
+  --prompt-surface-filter: drop-shadow(0 var(--stroke-size-100) 0 var(--black-opacity-5));
+
+  /* Media Player */
+  --media-player-seek-color: --colour(var(--grey), 829);
+  --media-player-seek-time-background: var(--surface-elevated-100);
+  --media-player-seek-time-border-color: var(--border-color);
+  --media-player-range-track-color: var(--black-opacity-20);
+  --media-player-range-preview-color: var(--black-opacity-40);
+  --media-player-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 var(--black-opacity-30);
+  --media-player-audio-controls-peek-background: --colour(var(--grey), 720);
+  --media-player-audio-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 var(--white-opacity-30);
+  --media-player-meta-text-shadow: none;
+  --media-player-dark-overlay-controls-background: var(--black-opacity-80);
+  --media-player-waveform-color: var(--black-opacity-50);
+  --media-player-waveform-mirror-color: var(--black-opacity-30);
+  --media-player-waveform-active-color: var(--media-player-range-color);
+  --media-player-waveform-active-mirror-color: var(--black-opacity-40);
+  --media-player-waveform-current-color: var(--black-opacity-80);
+  --media-player-waveform-current-mirror-color: var(--black-opacity-40);
+
+  /* Skeleton */
+  --skeleton-highlight: var(--white-opacity-70);
+
+  /* Shadow */
+  --shadow-color-thin: --colour(var(--grey), 207);
+  --shadow-color-medium: --colour(var(--grey), 207);
+  --shadow-color-thick: --colour(var(--grey), 351);
+
+  /* Stroke */
+  --outline-color: var(--blue);
+  --border-color: var(--black-opacity-20);
+
+  /* Text */
+  --text-color: --colour(var(--grey), 720);
+  --text-color-info: --colour(var(--blue), 541);
+  --text-color-positive: --colour(var(--green), 550);
+  --text-color-warning: --colour(var(--orange), 551);
+  --text-color-attention: --colour(var(--red), 581);
+  --text-color-secondary: --colour(var(--grey), 593);
+
+  /* ================================================================================================== */
+  /* Components                                                                                         */
+  /* ================================================================================================== */
+  /* Switch */
+  --switch-track-background: --colour(var(--grey), 207);
+  --switch-thumb-bg: var(--white);
+
+  /* Icon */
+  --icon-color-default: var(--black);
+  --icon-color-inverted: var(--white);
+  --file-icon-filter: brightness(0.8) contrast(1);
+  --illustration-shadow-color-default: var(--black-opacity-20);
+  --illustration-shadow-color-inverted: var(--white-opacity-20);
+
+  /* Badge */
+  --badge-background-neutral: --colour(var(--grey), 105);
+  --badge-background-positive: color-mix(in srgb, --colour(var(--green), 200) 100%, white 30%);
+  --badge-background-warning: color-mix(in srgb, --colour(var(--orange), 227) 100%, white 30%);
+  --badge-background-attention: color-mix(in srgb, --colour(var(--red), 237) 100%, white 30%);
+  --badge-background-grey: --colour(var(--grey), 105);
+  --badge-background-purple: color-mix(in srgb, var(--categorical-purple-200) 100%, white 60%);
+  --badge-background-violet: color-mix(in srgb, var(--categorical-violet-200) 100%, white 60%);
+  --badge-background-pink: color-mix(in srgb, var(--categorical-pink-200) 100%, white 20%);
+  --badge-background-magenta: color-mix(in srgb, var(--categorical-magenta-200) 100%, white 20%);
+  --badge-background-red: color-mix(in srgb, var(--categorical-red-200) 100%, white 40%);
+  --badge-background-orange: color-mix(in srgb, var(--categorical-orange-200) 100%, white 20%);
+  --badge-background-amber: color-mix(in srgb, var(--categorical-amber-200) 92%, white 0%);
+  --badge-background-yellow: color-mix(in srgb, var(--categorical-yellow-200) 88%, white 0%);
+  --badge-background-lime: color-mix(in srgb, var(--categorical-lime-200) 100%, black 0%);
+  --badge-background-green: color-mix(in srgb, var(--categorical-green-200) 100%, black 0%);
+  --badge-background-teal: color-mix(in srgb, var(--categorical-teal-200) 100%, black 0%);
+  --badge-background-cyan: color-mix(in srgb, var(--categorical-cyan-200) 100%, black 0%);
+  --badge-background-blue: color-mix(in srgb, var(--categorical-blue-200) 100%, white 40%);
+  --badge-background-indigo: color-mix(in srgb, var(--categorical-indigo-200) 100%, white 40%);
+  --badge-text-color-overlay: var(--white);
+
+  /* Heading */
+  --heading-text-color: --colour(var(--grey), 773);
+
+  /* Link */
+  --link-text-color-default: --colour(var(--grey), 720);
+  --link-text-color-default-hover: --colour(var(--grey), 773);
+  --link-text-color-default-focus: --colour(var(--grey), 773);
+  --link-text-color-default-disabled: --colour(var(--grey), 676);
+
+  /* Input */
+  --input-background: var(--white);
+  --input-background-disabled: --colour(var(--grey), 53);
+
+  /* Checkbox */
+  --checkbox-background: var(--white);
+  --checkbox-background-checked: --colour(var(--grey), 720);
+  --checkbox-icon-color-checked: --colour(var(--grey), 105);
+  --checkbox-background-disabled: --colour(var(--grey), 53);
+  --checkbox-background-checked-disabled: --colour(var(--grey), 676);
+  --checkbox-icon-color-checked-disabled: --colour(var(--grey), 53);
+
+  /* Radio */
+  --radio-background: var(--white);
+  --radio-border-color-checked: --colour(var(--grey), 720);
+  --radio-dot-color-checked: --colour(var(--grey), 720);
+  --radio-background-disabled: --colour(var(--grey), 53);
+  --radio-border-color-disabled: --colour(var(--grey), 207);
+
+  /* Addon */
+  --addon-background: --colour(var(--grey), 53);
+
+  /* Tabs */
+  --tab-icon: --colour(var(--grey), 720);
+  --tab-text-color: --colour(var(--grey), 720);
+  --tab-icon-active: var(--black);
+  --tab-text-color-active: var(--black);
+  --tab-shadow-active-color: var(--black-opacity-5);
+  --tab-dot-color: --colour(var(--grey), 207);
+  --tab-dot-color-active: --colour(var(--grey), 720);
+
+  /* Avatar */
+  --avatar-background-neutral: --colour(var(--grey), 105);
+  --avatar-background-positive: --colour(var(--green), 133);
+  --avatar-background-warning: --colour(var(--orange), 136);
+  --avatar-background-attention: --colour(var(--red), 66);
+
+  /* Status */
+  --status-positive-background: --colour(var(--green), 63);
+  --status-positive-border-color: var(--green);
+  --status-positive-text-color: --colour(var(--green), 700);
+  --status-info-background: --colour(var(--blue), 81);
+  --status-info-border-color: var(--blue);
+  --status-info-text-color: --colour(var(--blue), 671);
+  --status-warning-background: --colour(var(--orange), 45);
+  --status-warning-border-color: var(--orange);
+  --status-warning-text-color: --colour(var(--orange), 712);
+  --status-attention-background: --colour(var(--red), 26);
+  --status-attention-border-color: var(--red);
+  --status-attention-text-color: --colour(var(--red), 774);
+  --status-grey-background: color-mix(in srgb, --colour(var(--grey), 105) 72%, white 28%);
+  --status-grey-border-color: --colour(var(--grey), 351);
+  --status-grey-text-color: color-mix(in srgb, --colour(var(--grey), 773) 72%, black 28%);
+  --status-purple-background: color-mix(in srgb, var(--categorical-purple-200) 60%, white 95%);
+  --status-purple-border-color: color-mix(in srgb, var(--categorical-purple-200) 78%, black 12%);
+  --status-purple-text-color: color-mix(in srgb, var(--categorical-purple-800) 72%, black 28%);
+  --status-violet-background: color-mix(in srgb, var(--categorical-violet-200) 60%, white 95%);
+  --status-violet-border-color: color-mix(in srgb, var(--categorical-violet-200) 78%, black 12%);
+  --status-violet-text-color: color-mix(in srgb, var(--categorical-violet-800) 72%, black 28%);
+  --status-pink-background: color-mix(in srgb, var(--categorical-pink-200) 60%, white 95%);
+  --status-pink-border-color: color-mix(in srgb, var(--categorical-pink-200) 78%, black 12%);
+  --status-pink-text-color: color-mix(in srgb, var(--categorical-pink-800) 72%, black 28%);
+  --status-magenta-background: color-mix(in srgb, var(--categorical-magenta-200) 60%, white 95%);
+  --status-magenta-border-color: color-mix(in srgb, var(--categorical-magenta-200) 78%, black 12%);
+  --status-magenta-text-color: color-mix(in srgb, var(--categorical-magenta-800) 72%, black 28%);
+  --status-red-background: color-mix(in srgb, var(--categorical-red-200) 60%, white 95%);
+  --status-red-border-color: color-mix(in srgb, var(--categorical-red-200) 78%, black 12%);
+  --status-red-text-color: color-mix(in srgb, var(--categorical-red-800) 72%, black 28%);
+  --status-orange-background: color-mix(in srgb, var(--categorical-orange-200) 60%, white 95%);
+  --status-orange-border-color: color-mix(in srgb, var(--categorical-orange-200) 78%, black 12%);
+  --status-orange-text-color: color-mix(in srgb, var(--categorical-orange-800) 72%, black 28%);
+  --status-amber-background: color-mix(in srgb, var(--categorical-amber-200) 60%, white 95%);
+  --status-amber-border-color: color-mix(in srgb, var(--categorical-amber-200) 78%, black 24%);
+  --status-amber-text-color: color-mix(in srgb, var(--categorical-amber-800) 72%, black 28%);
+  --status-yellow-background: color-mix(in srgb, var(--categorical-yellow-200) 60%, white 95%);
+  --status-yellow-border-color: color-mix(in srgb, var(--categorical-yellow-200) 84%, black 33%);
+  --status-yellow-text-color: color-mix(in srgb, var(--categorical-yellow-800) 62%, black 38%);
+  --status-lime-background: color-mix(in srgb, var(--categorical-lime-200) 60%, white 95%);
+  --status-lime-border-color: color-mix(in srgb, var(--categorical-lime-200) 78%, black 22%);
+  --status-lime-text-color: color-mix(in srgb, var(--categorical-lime-800) 72%, black 28%);
+  --status-green-background: color-mix(in srgb, var(--categorical-green-200) 60%, white 95%);
+  --status-green-border-color: color-mix(in srgb, var(--categorical-green-200) 78%, black 24%);
+  --status-green-text-color: color-mix(in srgb, var(--categorical-green-800) 72%, black 28%);
+  --status-teal-background: color-mix(in srgb, var(--categorical-teal-200) 60%, white 95%);
+  --status-teal-border-color: color-mix(in srgb, var(--categorical-teal-200) 78%, black 20%);
+  --status-teal-text-color: color-mix(in srgb, var(--categorical-teal-800) 72%, black 28%);
+  --status-cyan-background: color-mix(in srgb, var(--categorical-cyan-200) 60%, white 95%);
+  --status-cyan-border-color: color-mix(in srgb, var(--categorical-cyan-200) 78%, black 18%);
+  --status-cyan-text-color: color-mix(in srgb, var(--categorical-cyan-800) 72%, black 28%);
+  --status-blue-background: color-mix(in srgb, var(--categorical-blue-200) 60%, white 95%);
+  --status-blue-border-color: color-mix(in srgb, var(--categorical-blue-200) 78%, black 12%);
+  --status-blue-text-color: color-mix(in srgb, var(--categorical-blue-800) 72%, black 28%);
+  --status-indigo-background: color-mix(in srgb, var(--categorical-indigo-200) 60%, white 95%);
+  --status-indigo-border-color: color-mix(in srgb, var(--categorical-indigo-200) 78%, black 12%);
+  --status-indigo-text-color: color-mix(in srgb, var(--categorical-indigo-800) 72%, black 28%);
+
+  /* Chip */
+  --chip-background-menu: var(--white);
+  --chip-background: var(--white);
+  --chip-background-hover: var(--white);
+  --chip-background-focus: var(--white);
+  --chip-background-active: var(--white);
+  --chip-background-disabled: --colour(var(--grey), 53);
+  --chip-border-color: --colour(var(--grey), 105);
+  --chip-border-color-hover: --colour(var(--grey), 207);
+  --chip-border-color-focus: --colour(var(--grey), 207);
+  --chip-border-color-active: --colour(var(--grey), 773);
+  --chip-text-color-active: --colour(var(--grey), 773);
+  --chip-icon-fill: var(--black);
+  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-5));
+  --chip-dismiss-action-background: --colour(var(--grey), 80);
+  --chip-dismiss-action-background-hover: var(--black-opacity-0);
+  --chip-dismiss-action-background-disabled: --colour(var(--grey), 105);
+
+  /* Dropdown */
+  --menu-background: --colour(var(--grey), 53);
+  --menu-border-color: var(--black-opacity-20);
+  --menu-shadow-color: var(--black-opacity-10);
+  --menu-section-header: --colour(var(--grey), 593);
+  --dropdown-button-background-hover: var(--white);
+
+  /* Work Log */
+  --work-log-shimmer-color-primary: --colour(var(--grey), 799);
+  --work-log-shimmer-color-secondary: --colour(var(--grey), 351);
+
+  /* Progress */
+  --progress-bar-background: --colour(var(--blue), 541);
+  --progress-track-background: --colour(var(--grey), 105);
+  --progress-loading-bar-100: --colour(var(--grey), 105);
+  --progress-loading-bar-200: --colour(var(--grey), 207);
+
+  /* Range Input */
+  --range-input-thumb-color: var(--black);
+
+  /* Financial Chart */
+  --financial-chart-border-color: var(--border-color);
+  --financial-chart-text-color: var(--text-color);
+  --financial-chart-text-color-secondary: var(--text-color-secondary);
+  --financial-chart-grid-color: var(--black-opacity-10);
+  --financial-chart-crosshair-color: var(--black-opacity-50);
+  --financial-chart-positive-color: --colour(var(--green), 550);
+  --financial-chart-negative-color: --colour(var(--red), 581);
+  --financial-chart-series-color: --colour(var(--grey), 593);
+  --financial-chart-area-top-color: --colour(var(--grey), 593, 38%);
+  --financial-chart-area-bottom-color: --colour(var(--grey), 593, 2%);
+  --financial-chart-positive-area-top-color: --colour(var(--green), 550, 38%);
+  --financial-chart-positive-area-bottom-color: --colour(var(--green), 550, 2%);
+  --financial-chart-negative-area-top-color: --colour(var(--red), 581, 38%);
+  --financial-chart-negative-area-bottom-color: --colour(var(--red), 581, 2%);
+  --financial-chart-volume-positive-color: --colour(var(--green), 550, 45%);
+  --financial-chart-volume-negative-color: --colour(var(--red), 581, 45%);
+  --financial-chart-action-background-hover: var(--action-tertiary-background-hover);
+  --financial-chart-action-background-active: var(--action-primary-background);
+  --financial-chart-action-text-color-active: var(--action-primary-text-color);
+
+  /* Market Sparkline */
+  --market-sparkline-text-color: var(--text-color-secondary);
+  --market-sparkline-positive-color: --colour(var(--green), 550);
+  --market-sparkline-negative-color: --colour(var(--red), 581);
+  --market-sparkline-neutral-color: --colour(var(--grey), 593);
+  --market-sparkline-positive-area-top-color: --colour(var(--green), 550, 32%);
+  --market-sparkline-positive-area-bottom-color: --colour(var(--green), 550, 2%);
+  --market-sparkline-negative-area-top-color: --colour(var(--red), 581, 32%);
+  --market-sparkline-negative-area-bottom-color: --colour(var(--red), 581, 2%);
+  --market-sparkline-neutral-area-top-color: --colour(var(--grey), 593, 32%);
+  --market-sparkline-neutral-area-bottom-color: --colour(var(--grey), 593, 2%);
+
+  /* Financial Bar Chart */
+  --financial-bar-chart-text-color: var(--text-color-secondary);
+  --financial-bar-chart-border-color: var(--border-color);
+  --financial-bar-chart-grid-color: var(--black-opacity-10);
+  --financial-bar-chart-crosshair-color: var(--black-opacity-50);
+  --financial-bar-chart-neutral-color: --colour(var(--grey), 593);
+  --financial-bar-chart-positive-color: --colour(var(--green), 550);
+  --financial-bar-chart-negative-color: --colour(var(--red), 581);
+  --financial-bar-chart-baseline-color: var(--border-color);
+
+  /* Comparison Chart */
+  --comparison-chart-text-color: var(--text-color-secondary);
+  --comparison-chart-border-color: var(--border-color);
+  --comparison-chart-grid-color: var(--black-opacity-10);
+  --comparison-chart-crosshair-color: var(--black-opacity-50);
+  --comparison-chart-reference-color: var(--border-color);
+  --comparison-chart-series-1: var(--badge-background-blue);
+  --comparison-chart-series-2: var(--badge-background-green);
+  --comparison-chart-series-3: var(--badge-background-magenta);
+  --comparison-chart-series-4: var(--badge-background-orange);
+  --comparison-chart-series-5: var(--badge-background-cyan);
+  --comparison-chart-series-6: var(--badge-background-purple);
+
+  /* Stepper */
+  --stepper-color: --colour(var(--grey), 641);
+  --stepper-background-inactive: var(--white);
+  --stepper-icon-color: var(--white);
+  --stepper-warning-color: --colour(var(--orange), 590);
+  --stepper-error-color: var(--text-color-attention);
+  --stepper-disabled-opacity: 0.75;
+
+  /* Drawer */
+  --drawer-resize-rail-threshold-indicator: var(--black);
+}
+
+/* ==================================================================================================== */
+/* 3. DARK MODE                                                                                         */
+/* ==================================================================================================== */
+html[data-theme="dark"] {
+  --surface-edge-light: rgb(255 255 255 / 9%);
+  --surface-lift-color: rgb(0 0 0 / 32%);
+  --surface-inset-color: rgb(0 0 0 / 42%);
+  /* Categorical */
+  --categorical-purple: var(--categorical-purple-800);
+  --categorical-violet: var(--categorical-violet-800);
+  --categorical-pink: var(--categorical-pink-800);
+  --categorical-magenta: var(--categorical-magenta-800);
+  --categorical-red: var(--categorical-red-800);
+  --categorical-orange: var(--categorical-orange-800);
+  --categorical-amber: var(--categorical-amber-800);
+  --categorical-yellow: var(--categorical-yellow-800);
+  --categorical-lime: var(--categorical-lime-800);
+  --categorical-green: var(--categorical-green-800);
+  --categorical-teal: var(--categorical-teal-800);
+  --categorical-cyan: var(--categorical-cyan-800);
+  --categorical-blue: var(--categorical-blue-800);
+  --categorical-indigo: var(--categorical-indigo-800);
+
+  /* Form */
+  --form-default-text-color: --colour(var(--grey), 105);
+  --form-success-text-color: --colour(var(--green), 258);
+  --form-warning-text-color: --colour(var(--orange), 341);
+  --form-error-text-color: --colour(var(--red), 368);
+  --form-default-text-color-hover: --colour(var(--grey), 53);
+  --form-success-text-color-hover: --colour(var(--green), 200);
+  --form-warning-text-color-hover: --colour(var(--orange), 227);
+  --form-error-text-color-hover: --colour(var(--red), 237);
+  --form-default-border-color: --colour(var(--grey), 593);
+  --form-success-border-color: --colour(var(--green), 258);
+  --form-warning-border-color: --colour(var(--orange), 341);
+  --form-error-border-color: --colour(var(--red), 368);
+  --form-default-border-color-hover: var(--grey);
+  --form-success-border-color-hover: --colour(var(--green), 200);
+  --form-warning-border-color-hover: --colour(var(--orange), 227);
+  --form-error-border-color-hover: --colour(var(--red), 237);
+  --form-default-placeholder-color-hover: --colour(var(--grey), 351);
+  --form-default-placeholder-color-focus: --colour(var(--grey), 351);
+
+  /* Feedback · strengths run from white (0) through the seed (500) to black (1000). */
+  --feedback-background-strength: 840;
+  --feedback-action-background-strength: 790;
+  --feedback-text-strength: 125;
+  --feedback-icon-strength: 215;
+
+  /* Borders also supply the progress indicator palette. */
+  --feedback-neutral-border-opacity: 20%;
+  --feedback-neutral-border-color: color-mix(in oklab, var(--white) var(--feedback-neutral-border-opacity), transparent);
+  --feedback-positive-border-color: --colour(var(--green), 258);
+  --feedback-info-border-color: --colour(var(--blue), 393);
+  --feedback-warning-border-color: --colour(var(--orange), 341);
+  --feedback-attention-border-color: --colour(var(--red), 368);
+
+  /* Action - Primary (Button & Link) */
+  --action-primary-background: --colour(var(--grey), 105);
+  --action-primary-background-hover: --colour(var(--grey), 53);
+  --action-primary-background-focus: --colour(var(--grey), 53);
+  --action-primary-background-disabled: --colour(var(--grey), 676);
+  --action-primary-text-color: --colour(var(--grey), 720);
+  --action-primary-text-color-hover: --colour(var(--grey), 720);
+  --action-primary-text-color-focus: --colour(var(--grey), 720);
+
+  /* Action - Secondary (Button & Link) */
+  --action-secondary-border-color: --colour(var(--grey), 593);
+  --action-secondary-border-color-hover: --colour(var(--grey), 593);
+  --action-secondary-border-color-focus: --colour(var(--grey), 593);
+  --action-secondary-border-color-disabled: --colour(var(--grey), 593);
+  --action-secondary-background: var(--black-opacity-0);
+  --action-secondary-background-hover: var(--white-opacity-5);
+  --action-secondary-background-focus: var(--white-opacity-5);
+  --action-secondary-background-disabled: --colour(var(--grey), 720);
+  --action-secondary-text-color: --colour(var(--grey), 53);
+  --action-secondary-text-color-hover: --colour(var(--grey), 53);
+  --action-secondary-text-color-focus: --colour(var(--grey), 53);
+  --action-secondary-text-color-disabled: --colour(var(--grey), 593);
+
+  /* Action - Tertiary (Button & Link) */
+  --action-tertiary-background: var(--black-opacity-0);
+  --action-tertiary-background-hover: var(--white-opacity-5);
+  --action-tertiary-background-focus: var(--white-opacity-5);
+  --action-tertiary-background-disabled: --colour(var(--grey), 720);
+  --action-tertiary-text-color: --colour(var(--grey), 53);
+  --action-tertiary-text-color-hover: --colour(var(--grey), 53);
+  --action-tertiary-text-color-focus: --colour(var(--grey), 53);
+  --action-tertiary-text-color-disabled: --colour(var(--grey), 593);
+
+  /* Action - Attention (Button & Link) */
+  --action-attention-background: --colour(var(--red), 581);
+  --action-attention-background-hover: --colour(var(--red), 629);
+  --action-attention-background-focus: --colour(var(--red), 629);
+  --action-attention-background-disabled: --colour(var(--red), 726);
+
+  /* Action - Avatar (Button & Link) */
+  --action-avatar-background: --colour(var(--grey), 773);
+  --action-avatar-background-hover: --colour(var(--grey), 799);
+
+  /* Surface */
+  --surface: --colour(var(--grey), 720);
+  --surface-elevated-50: color-mix(in oklch, --colour(var(--grey), 720) 50%, --colour(var(--grey), 676));
+  --surface-elevated-100: --colour(var(--grey), 676);
+  --surface-elevated-200: --colour(var(--grey), 720);
+  --surface-elevated-300: --colour(var(--grey), 773);
+  --surface-recessed-50: color-mix(in oklch, --colour(var(--grey), 720) 50%, --colour(var(--grey), 829));
+  --surface-recessed-100: --colour(var(--grey), 829);
+  --surface-recessed-200: --colour(var(--grey), 858);
+  --surface-recessed-300: --colour(var(--grey), 908);
+
+  /* Prompt */
+  --prompt-color-top-start: var(--blue);
+  --prompt-color-top-mid: var(--blue);
+  --prompt-color-top-end: var(--green);
+  --prompt-color-top-accent: var(--orange);
+  --prompt-ring-primary: var(--green);
+  --prompt-ring-secondary: var(--orange);
+  --prompt-ring-tertiary: var(--blue);
+  --prompt-action-radius: var(--chip-radius-small, 9999px);
+  --prompt-accent-primary: var(--prompt-spectrum-start);
+  --prompt-accent-secondary: color-mix(in srgb, var(--prompt-accent-primary) 64%, --colour(var(--grey), 829) 36%);
+  --prompt-border-color-hover-primary: var(--prompt-accent-primary);
+  --prompt-border-color-hover-secondary: var(--prompt-accent-secondary);
+  --prompt-hover-border-pulse-speed: var(--speed-500);
+  --prompt-hover-sweep-speed: var(--speed-500);
+  --prompt-placeholder-color: var(--form-default-placeholder-color);
+  --preview-chip-background: var(--black-opacity-10);
+  --preview-chip-accent-mix-100: 14%;
+  --preview-chip-accent-mix-200: 10%;
+  --preview-chip-accent-mix-300: 8%;
+  --preview-chip-accent-mix-400: 12%;
+  --preview-chip-accent-mix-500: 6%;
+  --preview-chip-dismiss-secondary-background: var(--surface-recessed-100);
+  --preview-chip-dismiss-secondary-background-hover: var(--surface-recessed-200);
+  --preview-chip-dismiss-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--white-opacity-30);
+  --preview-chip-dismiss-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--white-opacity-50);
+  --preview-chip-top-shade-start: var(--black-opacity-0);
+  --prompt-border-color-focus: --colour(var(--blue), 333);
+  --prompt-hover-glow-color: var(--mui-brand-300);
+  --prompt-focus-ring-color: var(--mui-brand-300);
+  --prompt-focus-glow-color: var(--mui-brand-300);
+  --prompt-spectrum-start: var(--mui-brand-300);
+  --prompt-spectrum-end: --colour(var(--blue), 333);
+  --prompt-surface-filter: drop-shadow(0 var(--stroke-size-100) 0 var(--black-opacity-10));
+
+  /* Media Player */
+  --media-player-seek-color: var(--white);
+  --media-player-seek-time-background: var(--surface-recessed-100);
+  --media-player-seek-time-border-color: var(--white-opacity-20);
+  --media-player-range-track-color: var(--white-opacity-20);
+  --media-player-range-preview-color: var(--white-opacity-50);
+  --media-player-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 var(--white-opacity-30);
+  --media-player-audio-controls-peek-background: var(--white);
+  --media-player-audio-controls-peek-shadow: 0 var(--stroke-size-100) 0 0 var(--black-opacity-30);
+  --media-player-meta-text-shadow: 0 var(--stroke-size-100) var(--stroke-size-300) var(--black-opacity-30);
+  --media-player-dark-overlay-controls-background: var(--black-opacity-90);
+  --media-player-waveform-color: var(--white-opacity-50);
+  --media-player-waveform-mirror-color: var(--white-opacity-30);
+  --media-player-waveform-active-color: var(--white);
+  --media-player-waveform-active-mirror-color: var(--white-opacity-60);
+  --media-player-waveform-current-color: var(--white-opacity-80);
+  --media-player-waveform-current-mirror-color: var(--white-opacity-40);
+
+  /* Skeleton */
+  --skeleton-highlight: var(--white-opacity-30);
+
+  /* Shadow */
+  --shadow-color-thin: var(--black-opacity-20);
+  --shadow-color-medium: var(--black-opacity-20);
+  --shadow-color-thick: var(--black-opacity-30);
+
+  /* Stroke */
+  --outline-color: --colour(var(--blue), 333);
+  --border-color: var(--white-opacity-20);
+
+  /* Text */
+  --text-color: --colour(var(--grey), 80);
+  --text-color-info: --colour(var(--blue), 393);
+  --text-color-positive: --colour(var(--green), 258);
+  --text-color-warning: --colour(var(--orange), 341);
+  --text-color-attention: --colour(var(--red), 368);
+  --text-color-secondary: --colour(var(--grey), 207);
+
+  /* ================================================================================================== */
+  /* Components                                                                                         */
+  /* ================================================================================================== */
+  /* Switch */
+  --switch-track-background: --colour(var(--grey), 593);
+  --switch-thumb-bg: var(--black);
+
+  /* Icon */
+  --icon-color-default: var(--white);
+  --icon-color-inverted: var(--black);
+  --file-icon-filter: brightness(2) contrast(2);
+  --illustration-shadow-color-default: var(--black-opacity-30);
+  --illustration-shadow-color-inverted: var(--black-opacity-20);
+
+  /* Badge */
+  --badge-background-neutral: --colour(var(--grey), 351);
+  --badge-background-positive: --colour(var(--green), 258);
+  --badge-background-warning: color-mix(in srgb, --colour(var(--orange), 341) 100%, white 25%);
+  --badge-background-attention: color-mix(in srgb, --colour(var(--red), 368) 100%, white 25%);
+  --badge-background-grey: --colour(var(--grey), 351);
+  --badge-background-purple: color-mix(in srgb, var(--categorical-purple-200) 100%, white 0%);
+  --badge-background-violet: color-mix(in srgb, var(--categorical-violet-200) 100%, white 0%);
+  --badge-background-pink: color-mix(in srgb, var(--categorical-pink-200) 100%, white 0%);
+  --badge-background-magenta: color-mix(in srgb, var(--categorical-magenta-200) 100%, white 0%);
+  --badge-background-red: color-mix(in srgb, var(--categorical-red-200) 100%, white 0%);
+  --badge-background-orange: color-mix(in srgb, var(--categorical-orange-200) 100%, white 0%);
+  --badge-background-amber: color-mix(in srgb, var(--categorical-amber-200) 100%, white 0%);
+  --badge-background-yellow: color-mix(in srgb, var(--categorical-yellow-200) 100%, white 0%);
+  --badge-background-lime: color-mix(in srgb, var(--categorical-lime-200) 100%, white 0%);
+  --badge-background-green: color-mix(in srgb, var(--categorical-green-200) 100%, white 0%);
+  --badge-background-teal: color-mix(in srgb, var(--categorical-teal-200) 100%, white 0%);
+  --badge-background-cyan: color-mix(in srgb, var(--categorical-cyan-200) 100%, white 0%);
+  --badge-background-blue: color-mix(in srgb, var(--categorical-blue-200) 100%, white 0%);
+  --badge-background-indigo: color-mix(in srgb, var(--categorical-indigo-200) 100%, white 0%);
+  --badge-text-color-overlay: --colour(var(--grey), 207);
+
+  /* Heading */
+  --heading-text-color: --colour(var(--grey), 53);
+
+  /* Link */
+  --link-text-color-default: --colour(var(--grey), 105);
+  --link-text-color-default-hover: --colour(var(--grey), 53);
+  --link-text-color-default-focus: --colour(var(--grey), 53);
+  --link-text-color-default-disabled: --colour(var(--grey), 593);
+
+  /* Input */
+  --input-background: --colour(var(--grey), 720);
+  --input-background-disabled: --colour(var(--grey), 676);
+
+  /* Checkbox */
+  --checkbox-background: --colour(var(--grey), 720);
+  --checkbox-background-checked: --colour(var(--grey), 105);
+  --checkbox-icon-color-checked: --colour(var(--grey), 720);
+  --checkbox-background-disabled: --colour(var(--grey), 676);
+  --checkbox-background-checked-disabled: var(--grey);
+  --checkbox-icon-color-checked-disabled: --colour(var(--grey), 720);
+
+  /* Radio */
+  --radio-background: --colour(var(--grey), 720);
+  --radio-border-color-checked: --colour(var(--grey), 105);
+  --radio-dot-color-checked: --colour(var(--grey), 105);
+  --radio-background-disabled: --colour(var(--grey), 676);
+  --radio-border-color-disabled: --colour(var(--grey), 593);
+
+  /* Addon */
+  --addon-background: --colour(var(--grey), 773);
+
+  /* Tabs */
+  --tab-icon: --colour(var(--grey), 351);
+  --tab-text-color: --colour(var(--grey), 351);
+  --tab-icon-active: var(--white);
+  --tab-text-color-active: var(--white);
+  --tab-shadow-active-color: var(--black-opacity-10);
+  --tab-dot-color: --colour(var(--grey), 720);
+  --tab-dot-color-active: --colour(var(--grey), 351);
+
+  /* Avatar */
+  --avatar-background-neutral: --colour(var(--grey), 773);
+  --avatar-background-positive: --colour(var(--green), 671);
+  --avatar-background-warning: --colour(var(--orange), 673);
+  --avatar-background-attention: --colour(var(--red), 726);
+
+  /* Status */
+  --status-positive-background: --colour(var(--green), 671);
+  --status-positive-border-color: --colour(var(--green), 200);
+  --status-positive-text-color: --colour(var(--green), 63);
+  --status-info-background: --colour(var(--blue), 644);
+  --status-info-border-color: --colour(var(--blue), 333);
+  --status-info-text-color: --colour(var(--blue), 81);
+  --status-warning-background: --colour(var(--orange), 712);
+  --status-warning-border-color: --colour(var(--orange), 227);
+  --status-warning-text-color: --colour(var(--orange), 45);
+  --status-attention-background: --colour(var(--red), 726);
+  --status-attention-border-color: --colour(var(--red), 237);
+  --status-attention-text-color: --colour(var(--red), 26);
+  --status-grey-background: color-mix(in srgb, --colour(var(--grey), 676) 86%, black 14%);
+  --status-grey-border-color: var(--grey);
+  --status-grey-text-color: color-mix(in srgb, var(--grey) 72%, white 85%);
+  --status-purple-background: var(--categorical-purple-800);
+  --status-purple-border-color: var(--categorical-purple-200);
+  --status-purple-text-color: color-mix(in srgb, var(--categorical-purple-200) 78%, white 75%);
+  --status-violet-background: var(--categorical-violet-800);
+  --status-violet-border-color: var(--categorical-violet-200);
+  --status-violet-text-color: color-mix(in srgb, var(--categorical-violet-200) 78%, white 75%);
+  --status-pink-background: color-mix(in srgb, var(--categorical-pink-800) 86%, black 14%);
+  --status-pink-border-color: var(--categorical-pink-200);
+  --status-pink-text-color: color-mix(in srgb, var(--categorical-pink-200) 80%, white 74%);
+  --status-magenta-background: var(--categorical-magenta-800);
+  --status-magenta-border-color: var(--categorical-magenta-200);
+  --status-magenta-text-color: color-mix(in srgb, var(--categorical-magenta-200) 70%, white 78%);
+  --status-red-background: color-mix(in srgb, var(--categorical-red-800) 78%, black 22%);
+  --status-red-border-color: var(--categorical-red-200);
+  --status-red-text-color: color-mix(in srgb, var(--categorical-red-200) 82%, white 78%);
+  --status-orange-background: color-mix(in srgb, var(--categorical-orange-800) 68%, black 32%);
+  --status-orange-border-color: color-mix(in srgb, var(--categorical-orange-200) 40%, white 22%);
+  --status-orange-text-color: color-mix(in srgb, var(--categorical-orange-200) 84%, white 45%);
+  --status-amber-background: color-mix(in srgb, var(--categorical-amber-800) 58%, black 42%);
+  --status-amber-border-color: color-mix(in srgb, var(--categorical-amber-200) 40%, white 22%);
+  --status-amber-text-color: color-mix(in srgb, var(--categorical-amber-200) 82%, white 18%);
+  --status-yellow-background: color-mix(in srgb, var(--categorical-yellow-800) 50%, black 50%);
+  --status-yellow-border-color: color-mix(in srgb, var(--categorical-yellow-200) 40%, white 22%);
+  --status-yellow-text-color: color-mix(in srgb, var(--categorical-yellow-200) 82%, white 18%);
+  --status-lime-background: color-mix(in srgb, var(--categorical-lime-800) 72%, black 28%);
+  --status-lime-border-color: var(--categorical-lime-200);
+  --status-lime-text-color: color-mix(in srgb, var(--categorical-lime-200) 80%, white 65%);
+  --status-green-background: color-mix(in srgb, var(--categorical-green-800) 74%, black 26%);
+  --status-green-border-color: var(--categorical-green-200);
+  --status-green-text-color: color-mix(in srgb, var(--categorical-green-200) 80%, white 68%);
+  --status-teal-background: color-mix(in srgb, var(--categorical-teal-800) 72%, black 28%);
+  --status-teal-border-color: color-mix(in srgb, var(--categorical-teal-200) 40%, white 22%);
+  --status-teal-text-color: color-mix(in srgb, var(--categorical-teal-200) 80%, white 60%);
+  --status-cyan-background: color-mix(in srgb, var(--categorical-cyan-800) 72%, black 28%);
+  --status-cyan-border-color: var(--categorical-cyan-200);
+  --status-cyan-text-color: color-mix(in srgb, var(--categorical-cyan-200) 80%, white 60%);
+  --status-blue-background: color-mix(in srgb, var(--categorical-blue-800) 86%, black 14%);
+  --status-blue-border-color: var(--categorical-blue-200);
+  --status-blue-text-color: color-mix(in srgb, var(--categorical-blue-200) 78%, white 62%);
+  --status-indigo-background: var(--categorical-indigo-800);
+  --status-indigo-border-color: var(--categorical-indigo-200);
+  --status-indigo-text-color: color-mix(in srgb, var(--categorical-indigo-200) 78%, white 82%);
+
+  /* Chip */
+  --chip-background-menu: --colour(var(--grey), 676);
+  --chip-background: --colour(var(--grey), 676);
+  --chip-background-hover: --colour(var(--grey), 676);
+  --chip-background-focus: --colour(var(--grey), 676);
+  --chip-background-active: --colour(var(--grey), 676);
+  --chip-background-disabled: --colour(var(--grey), 676);
+  --chip-border-color: --colour(var(--grey), 593);
+  --chip-border-color-hover: --colour(var(--grey), 641);
+  --chip-border-color-focus: --colour(var(--grey), 641);
+  --chip-border-color-active: --colour(var(--grey), 53);
+  --chip-text-color-active: --colour(var(--grey), 53);
+  --chip-icon-fill: var(--white);
+  --chip-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-20));
+  --chip-dismiss-action-background: --colour(var(--grey), 641);
+  --chip-dismiss-action-background-hover: var(--white-opacity-0);
+  --chip-dismiss-action-background-disabled: --colour(var(--grey), 720);
+
+  /* Dropdown */
+  --menu-background: --colour(var(--grey), 720);
+  --menu-border-color: var(--white-opacity-20);
+  --menu-shadow-color: var(--black-opacity-20);
+  --menu-section-header: --colour(var(--grey), 351);
+  --dropdown-button-background-hover: --colour(var(--grey), 720);
+
+  /* Progress */
+  --progress-bar-background: var(--blue);
+  --progress-track-background: --colour(var(--grey), 641);
+  --progress-loading-bar-100: --colour(var(--grey), 720);
+  --progress-loading-bar-200: --colour(var(--grey), 773);
+
+  /* Range Input */
+  --range-input-thumb-color: var(--white);
+
+  /* Financial Chart */
+  --financial-chart-border-color: var(--border-color);
+  --financial-chart-text-color: var(--text-color);
+  --financial-chart-text-color-secondary: var(--text-color-secondary);
+  --financial-chart-grid-color: var(--white-opacity-10);
+  --financial-chart-crosshair-color: var(--white-opacity-50);
+  --financial-chart-positive-color: --colour(var(--green), 258);
+  --financial-chart-negative-color: --colour(var(--red), 368);
+  --financial-chart-series-color: --colour(var(--grey), 207);
+  --financial-chart-area-top-color: --colour(var(--grey), 207, 42%);
+  --financial-chart-area-bottom-color: --colour(var(--grey), 207, 3%);
+  --financial-chart-positive-area-top-color: --colour(var(--green), 258, 42%);
+  --financial-chart-positive-area-bottom-color: --colour(var(--green), 258, 3%);
+  --financial-chart-negative-area-top-color: --colour(var(--red), 368, 42%);
+  --financial-chart-negative-area-bottom-color: --colour(var(--red), 368, 3%);
+  --financial-chart-volume-positive-color: --colour(var(--green), 258, 50%);
+  --financial-chart-volume-negative-color: --colour(var(--red), 368, 50%);
+  --financial-chart-action-background-hover: var(--action-tertiary-background-hover);
+  --financial-chart-action-background-active: var(--action-primary-background);
+  --financial-chart-action-text-color-active: var(--action-primary-text-color);
+
+  /* Market Sparkline */
+  --market-sparkline-text-color: var(--text-color-secondary);
+  --market-sparkline-positive-color: --colour(var(--green), 258);
+  --market-sparkline-negative-color: --colour(var(--red), 368);
+  --market-sparkline-neutral-color: --colour(var(--grey), 207);
+  --market-sparkline-positive-area-top-color: --colour(var(--green), 258, 36%);
+  --market-sparkline-positive-area-bottom-color: --colour(var(--green), 258, 3%);
+  --market-sparkline-negative-area-top-color: --colour(var(--red), 368, 36%);
+  --market-sparkline-negative-area-bottom-color: --colour(var(--red), 368, 3%);
+  --market-sparkline-neutral-area-top-color: --colour(var(--grey), 207, 36%);
+  --market-sparkline-neutral-area-bottom-color: --colour(var(--grey), 207, 3%);
+
+  /* Financial Bar Chart */
+  --financial-bar-chart-text-color: var(--text-color-secondary);
+  --financial-bar-chart-border-color: var(--border-color);
+  --financial-bar-chart-grid-color: var(--white-opacity-10);
+  --financial-bar-chart-crosshair-color: var(--white-opacity-50);
+  --financial-bar-chart-neutral-color: --colour(var(--grey), 207);
+  --financial-bar-chart-positive-color: --colour(var(--green), 258);
+  --financial-bar-chart-negative-color: --colour(var(--red), 368);
+  --financial-bar-chart-baseline-color: var(--border-color);
+
+  /* Comparison Chart */
+  --comparison-chart-text-color: var(--text-color-secondary);
+  --comparison-chart-border-color: var(--border-color);
+  --comparison-chart-grid-color: var(--white-opacity-10);
+  --comparison-chart-crosshair-color: var(--white-opacity-50);
+  --comparison-chart-reference-color: var(--border-color);
+  --comparison-chart-series-1: var(--badge-background-blue);
+  --comparison-chart-series-2: var(--badge-background-green);
+  --comparison-chart-series-3: var(--badge-background-magenta);
+  --comparison-chart-series-4: var(--badge-background-orange);
+  --comparison-chart-series-5: var(--badge-background-cyan);
+  --comparison-chart-series-6: var(--badge-background-purple);
+
+  /* Stepper */
+  --stepper-color: var(--white);
+  --stepper-background-inactive: var(--black);
+  --stepper-icon-color: --colour(var(--grey), 799);
+  --stepper-warning-color: --colour(var(--orange), 227);
+  --stepper-error-color: --colour(var(--red), 237);
+  --stepper-disabled-opacity: 0.8;
+
+  /* Drawer */
+  --drawer-resize-rail-threshold-indicator: var(--white);
+
+  /* Work Log */
+  --work-log-shimmer-color-primary: var(--white);
+  --work-log-shimmer-color-secondary: var(--grey);
+}
+
+/* Default Mui. The shared mappings above also support partial brand themes.
+   Tune a role against its weakest surface before changing a base colour. */
+html:where(:not([data-brand]), [data-brand="mui"])[data-theme="light"] {
+  /* Leave room above the page for four lifts, ending in white. */
+  --surface: --colour(var(--grey), 80);
+  --surface-elevated-50: --colour(var(--grey), 60);
+  --surface-elevated-100: --colour(var(--grey), 40);
+  --surface-elevated-200: --colour(var(--grey), 20);
+  --surface-elevated-300: var(--white);
+  --surface-recessed-50: --colour(var(--grey), 96);
+  --surface-recessed-100: --colour(var(--grey), 112);
+  --surface-recessed-200: --colour(var(--grey), 128);
+  --surface-recessed-300: --colour(var(--grey), 144);
+
+  /* Recessed 300 is the limiting background for dark ink. */
+  --heading-text-color: --colour(var(--grey), 805);
+  --text-color: --colour(var(--grey), 760);
+  --text-color-secondary: --colour(var(--grey), 735);
+  --text-color-info: --colour(var(--feedback-info-seed), 775);
+  --text-color-positive: --colour(var(--feedback-positive-seed), 775);
+  --text-color-warning: --colour(var(--feedback-warning-seed), 788);
+  --text-color-attention: --colour(var(--feedback-attention-seed), 735);
+
+  --badge-background-attention: --colour(var(--red), 185);
+
+  --feedback-neutral-border-opacity: 50%;
+  --feedback-positive-border-color: --colour(var(--feedback-positive-seed), 630);
+  --feedback-info-border-color: --colour(var(--feedback-info-seed), 640);
+  --feedback-warning-border-color: --colour(var(--feedback-warning-seed), 660);
+  --feedback-attention-border-color: --colour(var(--feedback-attention-seed), 560);
+
+  --border-color: --colour(var(--grey), 525);
+  --form-default-border-color: --colour(var(--grey), 570);
+  --chip-input-background: var(--surface-recessed-200);
+  --badge-background-amber: var(--categorical-amber-200);
+  --badge-background-yellow: var(--categorical-yellow-200);
+}
+
+html:where(:not([data-brand]), [data-brand="mui"])[data-theme="dark"] {
+  --surface: --colour(var(--grey), 800);
+  --surface-elevated-50: --colour(var(--grey), 776);
+  --surface-elevated-100: --colour(var(--grey), 752);
+  --surface-elevated-200: --colour(var(--grey), 728);
+  --surface-elevated-300: --colour(var(--grey), 704);
+  --surface-recessed-50: --colour(var(--grey), 824);
+  --surface-recessed-100: --colour(var(--grey), 848);
+  --surface-recessed-200: --colour(var(--grey), 872);
+  --surface-recessed-300: --colour(var(--grey), 896);
+
+  /* Elevated 300 is the limiting background for light ink. */
+  --heading-text-color: --colour(var(--grey), 40);
+  --text-color: --colour(var(--grey), 90);
+  --text-color-secondary: --colour(var(--grey), 142);
+  --text-color-info: --colour(var(--feedback-info-seed), 199);
+  --text-color-positive: --colour(var(--feedback-positive-seed), 188);
+  --text-color-warning: --colour(var(--feedback-warning-seed), 230);
+  --text-color-attention: --colour(var(--feedback-attention-seed), 130);
+
+  --badge-background-neutral: --colour(var(--grey), 210);
+  --badge-background-positive: --colour(var(--green), 275);
+  --badge-background-warning: --colour(var(--orange), 325);
+  --badge-background-attention: --colour(var(--red), 185);
+
+  --feedback-neutral-border-opacity: 45%;
+  --feedback-positive-border-color: --colour(var(--feedback-positive-seed), 425);
+  --feedback-info-border-color: var(--feedback-info-seed);
+  --feedback-warning-border-color: var(--feedback-warning-seed);
+  --feedback-attention-border-color: --colour(var(--feedback-attention-seed), 360);
+
+  --action-primary-text-color: var(--surface);
+  --action-attention-text-color: var(--black);
+  --border-color: var(--grey);
+  --form-default-border-color: --colour(var(--grey), 390);
+  --chip-input-background: var(--surface-elevated-300);
+  --badge-text-color-overlay: var(--white);
+  --avatar-background-amber: --colour(var(--categorical-amber-800), 610);
+  --avatar-background-yellow: --colour(var(--categorical-yellow-800), 650);
+  --avatar-background-lime: --colour(var(--categorical-lime-800), 570);
+  --avatar-background-green: --colour(var(--categorical-green-800), 570);
+  --avatar-background-teal: --colour(var(--categorical-teal-800), 570);
+  --avatar-background-cyan: --colour(var(--categorical-cyan-800), 570);
+}
+
+html:where(:not([data-brand]), [data-brand="mui"])[data-theme] {
+  /* Keep default form controls and actions aligned at each size. */
+  --form-radius-x-small: var(--radius-150);
+  --form-radius-small: var(--radius-200);
+  --form-radius-medium: var(--_mui-medium-radius);
+  --action-radius-x-small: var(--form-radius-x-small);
+  --action-radius-small: var(--form-radius-small);
+  --action-radius-medium: var(--form-radius-medium);
+
+  --outline-color: var(--feedback-info-border-color);
+  --link-text-color-default: var(--text-color);
+  --link-text-color-default-hover: var(--heading-text-color);
+  --link-text-color-default-focus: var(--heading-text-color);
+
+  --input-background: var(--surface-elevated-100);
+  --form-default-text-color: var(--text-color);
+  --form-default-text-color-hover: var(--heading-text-color);
+  --form-default-placeholder-color: var(--text-color-secondary);
+  --form-default-placeholder-color-hover: var(--text-color-secondary);
+  --form-default-placeholder-color-focus: var(--text-color-secondary);
+  --form-default-border-color-hover: var(--text-color-secondary);
+  --form-success-border-color: var(--feedback-positive-border-color);
+  --form-warning-border-color: var(--feedback-warning-border-color);
+  --form-error-border-color: var(--feedback-attention-border-color);
+  --form-success-border-color-hover: var(--text-color-positive);
+  --form-warning-border-color-hover: var(--text-color-warning);
+  --form-error-border-color-hover: var(--text-color-attention);
+  --form-success-text-color: var(--text-color-positive);
+  --form-warning-text-color: var(--text-color-warning);
+  --form-error-text-color: var(--text-color-attention);
+  --form-success-text-color-hover: var(--form-success-text-color);
+  --form-warning-text-color-hover: var(--form-warning-text-color);
+  --form-error-text-color-hover: var(--form-error-text-color);
+
+  --action-primary-background: var(--text-color);
+  --action-primary-background-hover: var(--heading-text-color);
+  --action-attention-background: var(--feedback-attention-border-color);
+  --action-attention-background-hover: var(--text-color-attention);
+  --action-primary-background-focus: var(--action-primary-background-hover);
+  --action-primary-text-color-hover: var(--action-primary-text-color);
+  --action-primary-text-color-focus: var(--action-primary-text-color);
+  --action-attention-background-focus: var(--action-attention-background-hover);
+  --action-attention-text-color-hover: var(--action-attention-text-color);
+  --action-attention-text-color-focus: var(--action-attention-text-color);
+  --action-secondary-text-color: var(--text-color);
+  --action-secondary-text-color-hover: var(--heading-text-color);
+  --action-secondary-text-color-focus: var(--heading-text-color);
+  --action-tertiary-text-color: var(--text-color);
+  --action-tertiary-text-color-hover: var(--heading-text-color);
+  --action-tertiary-text-color-focus: var(--heading-text-color);
+  --action-secondary-border-color: var(--form-default-border-color);
+  --action-secondary-border-color-hover: var(--form-default-border-color-hover);
+  --action-secondary-border-color-focus: var(--form-default-border-color-hover);
+
+  --tab-background: var(--surface-recessed-100);
+  --tab-background-surface: var(--tab-background);
+  --tab-background-active: var(--action-primary-background);
+  --tab-background-active-surface: var(--tab-background-active);
+  --tab-text-color: var(--text-color);
+  --tab-icon: var(--tab-text-color);
+  --tab-text-color-active: var(--action-primary-text-color);
+  --tab-icon-active: var(--tab-text-color-active);
+  --tab-dot-color-active: var(--action-primary-background);
+  --switch-track-background: var(--form-default-border-color);
+  --switch-track-background-checked: var(--feedback-positive-border-color);
+  --progress-track-background: var(--surface-recessed-300);
+  --progress-bar-background: var(--feedback-info-border-color);
+  --badge-text-color: var(--black);
+}
+
+/* ==================================================================================================== */
+/* 4. SET THE FOUNDATION                                                                                */
+/* ==================================================================================================== */
+:where(html) {
+  /* Header */
+  --header-min-height-x-small: 6.1rem;
+  --header-min-height-small: 6.9rem;
+  --header-min-height-medium: 7.7rem;
+  --header-min-height-large: 7.7rem;
+  --header-min-height: var(--header-min-height-medium);
+
+  /* Tabs */
+  --tab-border-color: var(--surface-recessed-50);
+  --tab-border-color-surface: var(--black-opacity-5);
+  --tab-border-color-active-inset: var(--tab-background-surface);
+  --tab-background: var(--surface-recessed-50);
+  --tab-background-surface: var(--surface);
+  --tab-background-active: var(--surface);
+  --tab-background-active-surface: var(--surface-elevated-100);
+
+  /* Carousel */
+  --carousel-background: var(--surface-elevated-100);
+
+  /* Dialog */
+  --dialog-background: var(--surface-elevated-100);
+
+  /* Drawer */
+  --drawer-background: var(--surface-elevated-100);
+  --drawer-resize-rail-background: var(--border-color);
+  --drawer-resize-rail-inner-background: var(--surface-elevated-100);
+
+  /* Charts */
+  --financial-chart-background: var(--surface-elevated-100);
+  --market-sparkline-background: var(--surface-elevated-100);
+  --financial-bar-chart-background: var(--surface-elevated-100);
+  --comparison-chart-background: var(--surface-elevated-100);
+
+  /* Dropdown */
+  --dropdown-offset: var(--space-200);
+  --menu-min-width: 15rem;
+  --menu-width: max-content;
+
+  /* Financial Chart */
+  --financial-chart-border: var(--stroke-size-100) var(--stroke-solid) var(--financial-chart-border-color);
+  --financial-bar-chart-border: var(--stroke-size-100) var(--stroke-solid) var(--financial-bar-chart-border-color);
+  --comparison-chart-border: var(--stroke-size-100) var(--stroke-solid) var(--comparison-chart-border-color);
+
+  /* Form */
+  --form-default-placeholder-color: var(--grey);
+  --form-default-placeholder-color-disabled: var(--grey);
+
+  /* Action - Primary (Button & Link) */
+  --action-primary-border-color: var(--black-opacity-0);
+  --action-primary-border-color-hover: var(--black-opacity-0);
+  --action-primary-border-color-focus: var(--black-opacity-0);
+  --action-primary-border-color-disabled: var(--black-opacity-0);
+  --action-primary-text-color-disabled: --colour(var(--grey), 351);
+
+  /* Action - Tertiary (Button & Link) */
+  --action-tertiary-border-color: var(--black-opacity-0);
+  --action-tertiary-border-color-hover: var(--black-opacity-0);
+  --action-tertiary-border-color-focus: var(--black-opacity-0);
+  --action-tertiary-border-color-disabled: var(--black-opacity-0);
+
+  /* Action - Overlay (Button & Link) */
+  --action-overlay-border-color: var(--white-opacity-30);
+  --action-overlay-border-color-hover: var(--white-opacity-30);
+  --action-overlay-border-color-focus: var(--white-opacity-30);
+  --action-overlay-border-color-disabled: var(--white-opacity-20);
+  --action-overlay-background: var(--black-opacity-60);
+  --action-overlay-background-hover: var(--black-opacity-70);
+  --action-overlay-background-focus: var(--black-opacity-70);
+  --action-overlay-background-disabled: var(--black-opacity-40);
+  --action-overlay-text-color: var(--white);
+  --action-overlay-text-color-hover: var(--white);
+  --action-overlay-text-color-focus: var(--white);
+  --action-overlay-text-color-disabled: var(--white-opacity-40);
+
+  /* Action - Attention (Button & Link) */
+  --action-attention-border-color: var(--black-opacity-0);
+  --action-attention-border-color-hover: var(--black-opacity-0);
+  --action-attention-border-color-focus: var(--black-opacity-0);
+  --action-attention-border-color-disabled: var(--black-opacity-0);
+  --action-attention-text-color: var(--white);
+  --action-attention-text-color-hover: var(--white);
+  --action-attention-text-color-focus: var(--white);
+  --action-attention-text-color-disabled: --colour(var(--red), 237);
+
+  /* Code */
+  --code-background: var(--surface-elevated-100);
+  --code-background-surface: var(--surface-elevated-200);
+
+  /* Prompt */
+  --prompt-focus-surface-background: var(--surface-elevated-100);
+
+  /* Backdrop */
+  --backdrop-overlay: var(--black-opacity-70);
+
+  /* Switch */
+  --switch-track-background-checked: var(--green);
+  --switch-icon: var(--icon-color-default);
+
+  /* Illustration */
+  --illustration-main-color-default: var(--icon-color-default);
+  --illustration-main-color-inverted: var(--icon-color-inverted);
+  --illustration-size-x-small: 6.4rem;
+  --illustration-size-small: 8rem;
+  --illustration-size-medium: 9.6rem;
+  --illustration-size-large: 11.2rem;
+  --illustration-size-x-large: 12.8rem;
+
+  /* Badge */
+  --badge-text-color: --colour(var(--grey), 720);
+  --badge-background-overlay: var(--black-opacity-60);
+  --badge-border-overlay: var(--stroke-size-100) var(--stroke-solid) var(--white-opacity-30);
+
+  /* Avatar */
+  --avatar-background-purple: var(--categorical-purple);
+  --avatar-background-violet: var(--categorical-violet);
+  --avatar-background-pink: var(--categorical-pink);
+  --avatar-background-magenta: var(--categorical-magenta);
+  --avatar-background-red: var(--categorical-red);
+  --avatar-background-orange: var(--categorical-orange);
+  --avatar-background-amber: var(--categorical-amber);
+  --avatar-background-yellow: var(--categorical-yellow);
+  --avatar-background-lime: var(--categorical-lime);
+  --avatar-background-green: var(--categorical-green);
+  --avatar-background-teal: var(--categorical-teal);
+  --avatar-background-cyan: var(--categorical-cyan);
+  --avatar-background-blue: var(--categorical-blue);
+  --avatar-background-indigo: var(--categorical-indigo);
+
+  /* Radio */
+  --radio-border-color: var(--form-default-border-color);
+  --radio-border-color-hover: var(--form-default-border-color-hover);
+  --radio-dot-color-checked-disabled: var(--grey);
+
+  /* Tab */
+  --tab-shadow-active: 0 0 var(--stroke-size-400) var(--stroke-size-400) var(--tab-shadow-active-color);
+  --tabs-ghost-box-shadow: none;
+
+  /* Slat */
+  --slat-background: var(--surface);
+  --slat-background-hover: var(--surface-elevated-100);
+  --slat-card-background: var(--surface-elevated-100);
+  --slat-card-background-hover: var(--surface-elevated-200);
+  --slat-avatar-background: var(--surface-elevated-100);
+  --slat-avatar-background-hover: var(--surface-elevated-200);
+  --slat-card-avatar-background: var(--surface-elevated-200);
+  --slat-card-avatar-background-hover: var(--surface-elevated-100);
+
+  /* Chip */
+  --chip-text-color-disabled: --colour(var(--grey), 351);
+  --chip-dismiss-action-filter: drop-shadow(0 var(--stroke-size-100) var(--stroke-size-200) var(--black-opacity-0));
+
+  /* Progress */
+  --progress-bar-background-positive: var(--feedback-positive-border-color);
+  --progress-bar-background-warning: var(--feedback-warning-border-color);
+  --progress-bar-background-attention: var(--feedback-attention-border-color);
+  --progress-syncing-bar-background: var(--progress-bar-background);
+
+  /* Stepper */
+  --stepper-background-active: var(--stepper-color);
+  --stepper-border-color: var(--stepper-color);
+  --stepper-text-color-active: var(--stepper-color);
+  --stepper-success-color: var(--stepper-color);
+  --stepper-disabled-color: var(--text-color-secondary);
+
+  /* Dialog */
+  --dialog-border: none;
+
+  /* Prompt */
+  --preview-chip-code-background: var(--code-background);
+  --preview-chip-top-shade-height: calc(var(--space-600) + var(--space-100));
+  --preview-chip-top-shade-end: var(--black-opacity-0);
+  --preview-chip-top-shade-start-overlay: var(--black-opacity-50);
+  --preview-chip-top-shade-end-overlay: var(--black-opacity-0);
+  --prompt-border-color-hover: var(--form-default-border-color-hover);
+  --prompt-hover-ring-color: var(--outline-color);
+  --prompt-spectrum-mid: var(--outline-color);
+  --prompt-accent-primary: var(--prompt-spectrum-start);
+  --prompt-accent-secondary: var(--prompt-spectrum-end);
+  --prompt-hover-sweep-speed: 1400ms;
+  --prompt-focus-pulse-speed: 1400ms;
+  --prompt-placeholder-color: var(--form-default-placeholder-color);
+  --prompt-placeholder-color-hover: var(--form-default-placeholder-color-hover);
+  --prompt-placeholder-color-focus: var(--form-default-placeholder-color-focus);
+
+  /* Slide Frame */
+  --slide-frame-background: var(--surface-elevated-100);
+  --slide-frame-border-color: var(--border-color);
+  --slide-frame-background-present: var(--slide-frame-background);
+
+  /* Media Player */
+  --media-player-range-color: var(--media-player-seek-color);
+  --media-player-range-thumb-color: var(--media-player-seek-color);
+  --media-player-control-background: var(--surface-elevated-200);
+  --media-player-control-color: var(--text-color);
+  --media-player-center-action-background: var(--surface-elevated-200);
+  --media-player-center-action-overlay-background: var(--black-opacity-80);
+  --media-player-center-action-overlay-background-hover: var(--black-opacity-90);
+  --media-player-controls-peek-background: var(--white);
+  --media-player-frame-shadow: var(--shadow-medium);
+  --media-player-video-shadow: var(--shadow-thick);
+  --media-player-artwork-shadow: var(--shadow-medium);
+  --media-player-thumbnail-shadow: var(--shadow-thin);
+  --media-player-dark-thumbnail-border: var(--stroke-size-100) var(--stroke-solid) var(--white-opacity-40);
+  --media-player-dark-thumbnail-shadow: 0 var(--space-050) var(--space-100) var(--black-opacity-30);
+  --media-player-meta-icon-shadow: var(--shadow-thin);
+  --media-player-range-thumb-shadow: var(--shadow-thin);
+  --media-player-surface-overlay-start: var(--surface-elevated-100);
+  --media-player-surface-overlay-end: var(--surface-elevated-200);
+  --media-player-dark-background: var(--black);
+  --media-player-dark-control-color: var(--white);
+  --media-player-dark-range-color: var(--white);
+  --media-player-dark-range-thumb-color: var(--white);
+  --media-player-dark-range-track-color: var(--white-opacity-30);
+  --media-player-dark-range-thumb-shadow: 0 var(--space-050) var(--space-100) var(--black-opacity-40);
+  --media-player-dark-control-background-hover: var(--white-opacity-10);
+  --media-player-dark-overlay-background: var(--black-opacity-50);
+
+  /* Range Input */
+  --range-input-accent-color: var(--media-player-seek-color);
+  --range-input-track-color: var(--black-opacity-20);
+  --range-input-bubble-background: var(--media-player-seek-time-background);
+  --range-input-bubble-border-color: var(--media-player-seek-time-border-color);
+  --range-input-track-height: var(--space-100);
+  --range-input-track-radius: var(--radius-500);
+  --range-input-thumb-size: var(--space-400);
+
+  /* Skeleton */
+  --skeleton-background: var(--surface-elevated-100);
+  --skeleton-radius: var(--radius-200);
+  --skeleton-animation-speed: 2000ms;
+  --skeleton-gap: var(--space-200);
+
+  /* Feedback accents use the variant icon colour as their ink. */
+  --feedback-start-accent-width: 0px;
+  --feedback-neutral-pattern: repeating-linear-gradient(0deg, currentColor 0 1px, transparent 1px 5px);
+  --feedback-positive-pattern: repeating-linear-gradient(135deg, currentColor 0 2px, transparent 2px 6px);
+  --feedback-info-pattern: radial-gradient(currentColor 1px, transparent 1.2px) 0 0 / 6px 6px;
+  --feedback-warning-pattern: repeating-linear-gradient(90deg, transparent 0 2px, currentColor 2px 4px);
+  --feedback-attention-pattern:
+    repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 5px);
+
+  /* Feedback - Border (Alerts & Messages) */
+  --feedback-neutral-border: var(--stroke-size-200) var(--stroke-solid) var(--feedback-neutral-border-color);
+  --feedback-positive-border: var(--stroke-size-200) var(--stroke-solid) var(--feedback-positive-border-color);
+  --feedback-info-border: var(--stroke-size-200) var(--stroke-solid) var(--feedback-info-border-color);
+  --feedback-warning-border: var(--stroke-size-200) var(--stroke-solid) var(--feedback-warning-border-color);
+  --feedback-attention-border: var(--stroke-size-200) var(--stroke-solid) var(--feedback-attention-border-color);
+
+  /* Action (Button & Link) */
+  --action-primary-border: var(--stroke-size-100) var(--stroke-solid) var(--action-primary-border-color);
+  --action-primary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--action-primary-border-color-hover);
+  --action-primary-border-focus: var(--stroke-size-100) var(--stroke-solid) var(--action-primary-border-color-focus);
+  --action-primary-border-disabled: var(--stroke-size-100) var(--stroke-solid)
+    var(--action-primary-border-color-disabled);
+  --action-secondary-border: var(--stroke-size-100) var(--stroke-solid) var(--action-secondary-border-color);
+  --action-secondary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--action-secondary-border-color-hover);
+  --action-secondary-border-focus: var(--stroke-size-100) var(--stroke-solid) var(--action-secondary-border-color-focus);
+  --action-secondary-border-disabled: var(--stroke-size-100) var(--stroke-solid)
+    var(--action-secondary-border-color-disabled);
+  --action-tertiary-border: var(--stroke-size-100) var(--stroke-solid) var(--action-tertiary-border-color);
+  --action-tertiary-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--action-tertiary-border-color-hover);
+  --action-tertiary-border-focus: var(--stroke-size-100) var(--stroke-solid) var(--action-tertiary-border-color-focus);
+  --action-tertiary-border-disabled: var(--stroke-size-100) var(--stroke-solid)
+    var(--action-tertiary-border-color-disabled);
+  --action-overlay-border: var(--stroke-size-100) var(--stroke-solid) var(--action-overlay-border-color);
+  --action-overlay-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--action-overlay-border-color-hover);
+  --action-overlay-border-focus: var(--stroke-size-100) var(--stroke-solid) var(--action-overlay-border-color-focus);
+  --action-overlay-border-disabled: var(--stroke-size-100) var(--stroke-solid)
+    var(--action-overlay-border-color-disabled);
+  --action-attention-border: var(--stroke-size-100) var(--stroke-solid) var(--action-attention-border-color);
+  --action-attention-border-hover: var(--stroke-size-100) var(--stroke-solid) var(--action-attention-border-color-hover);
+  --action-attention-border-focus: var(--stroke-size-100) var(--stroke-solid) var(--action-attention-border-color-focus);
+  --action-attention-border-disabled: var(--stroke-size-100) var(--stroke-solid)
+    var(--action-attention-border-color-disabled);
+  --action-font-size: var(--text-font-size);
+  --action-line-height: var(--text-line-height);
+  --action-font-weight: var(--font-weight-medium);
+
+  /* SIZE: XSMALL */
+  --action-size-xx-small: calc(var(--action-size-x-small) - var(--space-100));
+  --action-size-x-small: 2.8rem;
+  --action-radius-x-small: var(--radius-100);
+  --action-padding-block-x-small: var(--space-050);
+  --action-padding-inline-x-small: var(--space-200);
+  --action-padding-x-small: var(--action-padding-block-x-small) var(--action-padding-inline-x-small);
+  --action-before-slot-padding-x-small: var(--space-100);
+  --action-after-slot-padding-x-small: var(--space-100);
+  --action-icon-only-size-x-small: var(--action-size-x-small);
+
+  /* SIZE: SMALL */
+  --action-size-small: 3.6rem;
+  --action-radius-small: var(--radius-100);
+  --action-padding-block-small: calc(var(--space-100) - (var(--stroke-size-100) / 2));
+  --action-padding-inline-small: var(--space-300);
+  --action-padding-small: var(--action-padding-block-small) var(--action-padding-inline-small);
+  --action-before-slot-padding-small: var(--space-200);
+  --action-after-slot-padding-small: var(--space-200);
+  --action-icon-only-size-small: var(--action-size-small);
+
+  /* SIZE: MEDIUM: DEFAULT */
+  --action-size-medium: 4.4rem;
+  --action-radius-medium: var(--radius-200);
+  --action-padding-block: var(--space-200);
+  --action-padding-inline: calc(var(--space-300) + var(--space-100));
+  --action-padding: var(--action-padding-block) var(--action-padding-inline);
+  --action-before-slot-padding: var(--space-300);
+  --action-after-slot-padding: var(--space-300);
+  --action-icon-only-padding: var(--space-000);
+  --action-icon-only-size: var(--action-size-medium);
+  --action-icon-only-size-medium: var(--action-size-medium);
+
+  /* SIZE: LARGE */
+  --action-size-large: 5.6rem;
+  --action-radius-large: var(--radius-300);
+  --action-padding-block-large: var(--space-200);
+  --action-padding-inline-large: var(--space-500);
+  --action-padding-large: var(--action-padding-block-large) var(--action-padding-inline-large);
+  --action-before-slot-padding-large: var(--space-400);
+  --action-after-slot-padding-large: var(--space-400);
+  --action-icon-only-size-large: var(--action-size-large);
+  --row-action-xxs: var(--action-size-xx-small);
+  --row-action-xs: var(--action-size-x-small);
+  --row-action-s: var(--action-size-small);
+  --row-action-m: var(--action-size-medium);
+  --row-action-l: var(--action-size-large);
+
+  /* Text */
+  --text-line-height-xxs: var(--line-height-25);
+  --text-line-height-xs: var(--line-height-25);
+  --text-line-height-s: var(--line-height-50);
+  --text-line-height-m: var(--line-height-100);
+  --text-line-height-l: var(--line-height-225);
+  --text-font-size-xxs: var(--font-size-15);
+  --text-font-size-xs: var(--font-size-25);
+  --text-font-size-s: var(--font-size-50);
+  --text-font-size-m: var(--font-size-100);
+  --text-font-size-l: var(--font-size-200);
+  --text-font-size: var(--text-font-size-m);
+  --text-line-height: var(--text-line-height-m);
+
+  /* Font-Weight */
+  --font-weight-regular: var(--font-weight-400);
+  --font-weight-medium: var(--font-weight-500);
+  --font-weight-semi-bold: var(--font-weight-600);
+  --font-weight-bold: var(--font-weight-700);
+
+  /* Border */
+  --border-thin: var(--stroke-size-100) var(--stroke-solid) var(--border-color);
+  --border-thick: var(--stroke-size-200) var(--stroke-solid) var(--border-color);
+
+  /* Shadow */
+  --shadow-thin: 0 var(--space-050) var(--space-100) var(--shadow-color-thin);
+  --shadow-medium: 0 var(--space-100) var(--space-200) var(--shadow-color-medium);
+  --shadow-thick: 0 var(--space-500) var(--space-700) var(--shadow-color-thick);
+
+  /* Outline */
+  --outline-thin: var(--stroke-size-100) var(--stroke-outset) var(--outline-color);
+  --outline-medium: var(--stroke-size-300) var(--stroke-outset) var(--outline-color);
+  --outline-thick: var(--stroke-size-400) var(--stroke-outset) var(--outline-color);
+
+  /* ================================================================================================== */
+  /* Components                                                                                         */
+  /* ================================================================================================== */
+
+  /* Switch */
+  --switch-offset: 1px;
+  --switch-thumb-size: 3.6rem;
+  --switch-width: calc(var(--switch-height) * 1.6);
+  --switch-height: calc(var(--switch-thumb-size) + (var(--switch-offset) * 2));
+
+  /* Surface depth */
+  --surface-elevated-shadow: inset 0 1px var(--surface-edge-light), 0 3px 6px var(--surface-lift-color);
+  --surface-recessed-shadow: inset 0 2px 5px var(--surface-inset-color), 0 1px var(--surface-edge-light);
+
+  /* Card */
+  --card-radius: var(--radius-300);
+
+  /* Badge */
+  --badge-radius: var(--radius-300);
+  --badge-font-weight: var(--font-weight-bold);
+
+  /* Heading */
+  --heading-font-weight: var(--font-weight-bold);
+  --heading-font-size-100: var(--font-size-600);
+  --heading-font-size-200: var(--font-size-500);
+  --heading-font-size-300: var(--font-size-400);
+  --heading-font-size-400: var(--font-size-300);
+  --heading-font-size-500: var(--font-size-200);
+  --heading-font-size-600: var(--font-size-100);
+  --heading-line-height-100: var(--line-height-600);
+  --heading-line-height-200: var(--line-height-500);
+  --heading-line-height-300: var(--line-height-400);
+  --heading-line-height-400: var(--line-height-300);
+  --heading-line-height-500: var(--line-height-200);
+  --heading-line-height-600: var(--line-height-100);
+
+  /* Alert */
+  --alert-accent-width: 14px;
+  --alert-radius: var(--radius-100);
+  --alert-padding-large: var(--space-400);
+  --alert-padding-medium: var(--space-300);
+  --alert-padding-small: var(--space-200);
+  --alert-gap-horizontal-mobile: var(--space-300);
+  --alert-gap-horizontal-desktop: var(--space-100);
+
+  /* Messages */
+  --message-accent-width: 14px;
+  --message-radius: var(--radius-150);
+  --message-padding: var(--space-400);
+  --message-gap-horizontal: var(--space-300);
+  --message-gap-vertical: var(--space-100);
+
+  /* Progress */
+  --progress-radius: var(--space-300);
+  --progress-syncing-width: 30%;
+  --progress-pending-stripe-size: 1rem;
+
+  /* Stepper */
+  --stepper-dot-size: var(--action-size-x-small);
+  --stepper-dot-size-small: calc(var(--stepper-dot-size) - var(--space-050));
+  --stepper-dot-size-x-small: calc(var(--stepper-dot-size-small) - var(--space-050));
+
+  /* Tab */
+  --tab-radius: var(--radius-200);
+  --tab-font-size: var(--text-font-size-m);
+  --tab-line-height: var(--text-line-height-m);
+  --tab-font-weight: var(--font-weight-medium);
+  --tab-padding: var(--space-200) calc(var(--space-300) + var(--space-100));
+  --tab-before-slot-padding: var(--space-300);
+  --tab-after-slot-padding: var(--space-300);
+  --tab-min-height: 4.4rem;
+  --tab-gap: var(--space-100);
+  --tab-gap-x-small: var(--space-050);
+  --tab-gap-small: var(--space-100);
+  --tab-gap-large: var(--space-200);
+  --tab-font-size-x-small: var(--text-font-size-xs);
+  --tab-line-height-x-small: var(--text-line-height-xs);
+  --tab-font-weight-x-small: var(--font-weight-semi-bold);
+  --tab-padding-x-small: var(--space-050) var(--space-200);
+  --tab-before-slot-padding-x-small: var(--space-100);
+  --tab-after-slot-padding-x-small: var(--space-100);
+  --tab-min-height-x-small: 2.8rem;
+  --tab-font-size-small: var(--text-font-size-s);
+  --tab-line-height-small: var(--text-line-height-s);
+  --tab-padding-small: calc(var(--space-100) - (var(--stroke-size-100) / 2)) var(--space-300);
+  --tab-before-slot-padding-small: var(--space-200);
+  --tab-after-slot-padding-small: var(--space-200);
+  --tab-min-height-small: 3.6rem;
+  --tab-font-size-large: var(--text-font-size-l);
+  --tab-line-height-large: var(--text-line-height-l);
+  --tab-padding-large: var(--space-300) var(--space-500);
+  --tab-before-slot-padding-large: var(--space-400);
+  --tab-after-slot-padding-large: var(--space-400);
+  --tab-min-height-large: 5.2rem;
+  --tab-edge-padding-extra: var(--space-050);
+  --tab-edge-padding-extra-x-small: var(--space-025);
+  --tab-edge-padding-extra-small: var(--space-050);
+  --tab-edge-padding-extra-large: var(--space-100);
+  --tab-badge-offset: var(--space-025);
+  --tab-badge-offset-large: var(--space-050);
+  --tab-dot-size: 1rem;
+  --tab-dot-gap: var(--space-100);
+
+  /* Carousel */
+  --carousel-radius: var(--radius-300);
+  --carousel-tab-position: var(--space-400);
+  --carousel-tab-offset: calc(4.4rem + var(--carousel-tab-position)); /* Tab Height */
+
+  /* Slat [Action] */
+  --slat-radius: var(--radius-200);
+
+  /* Checkbox */
+  --checkbox-radius: var(--radius-100);
+  --checkbox-size: calc(var(--space-500) - var(--stroke-size-500));
+
+  /* Radio */
+  --radio-size: calc(var(--space-500) - 2px);
+
+  /* Chip */
+  --chip-input-background: var(--form-default-border-color);
+  --chip-radius: var(--chip-radius-medium);
+  --chip-radius-x-small: var(--radius-300);
+  --chip-radius-small: var(--radius-400);
+  --chip-radius-medium: var(--radius-500);
+  --chip-radius-large: var(--radius-600);
+  --chip-height-x-small: 2.6rem;
+  --chip-height-small: 3.4rem;
+  --chip-height-medium: 4.2rem;
+  --chip-height-large: 5.4rem;
+  --chip-padding-x-small: 0 calc(var(--space-200) + var(--space-025));
+  --chip-padding-small: var(--space-050) var(--space-300);
+  --chip-padding-medium: var(--space-100) calc(var(--space-300) + var(--space-050));
+  --chip-padding-large: var(--space-200) calc(var(--space-400) + var(--space-100));
+  --chip-gap-x-small: var(--space-100);
+  --chip-gap-small: var(--space-200);
+  --chip-gap-medium: var(--space-200);
+  --chip-gap-large: var(--space-300);
+
+  /* Form */
+  --form-radius-x-small: var(--radius-100);
+  --form-radius-small: var(--radius-100);
+  --form-radius-medium: var(--radius-200);
+  --form-radius-large: var(--radius-300);
+
+  /* Dropdown */
+  --menu-radius: var(--radius-100);
+
+  /* Dialog */
+  --dialog-radius: var(--radius-150);
+
+  /* Avatar */
+  --avatar-xxx-small: 1.8rem; /* 18px */
+  --avatar-xx-small: var(--space-500); /* 24px */
+  --avatar-x-small: calc(var(--space-500) + var(--space-200)); /* 32px */
+  --avatar-small: calc(var(--space-600) + var(--space-025)); /* 38px */
+  --avatar-medium: var(--space-700); /* 48px */
+  --avatar-large: calc(var(--space-700) + var(--space-200)); /* 56px */
+}
+
+/* Default Mui corners. Other brands keep their own component mappings. */
+:where(html:not([data-brand]), html[data-brand="mui"]) {
+  --_mui-medium-radius: calc((var(--radius-200) + var(--radius-300)) / 2);
+  --_mui-panel-radius: var(--radius-300);
+  --alert-radius: var(--_mui-medium-radius);
+  --message-radius: var(--_mui-medium-radius);
+  --dialog-radius: var(--_mui-panel-radius);
+}

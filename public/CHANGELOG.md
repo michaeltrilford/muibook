@@ -1,8 +1,36 @@
 ## Header [Start]
 
-## v27.5.0
+## v27.6.0
 
 _Status: Upcoming_
+
+## Header [End]
+
+### Added
+
+- The default Mui theme now derives [semantic colours](https://muibook.com/semantic-design-tokens) from named bases. Adjust a single role between swatches to meet its contrast target without changing the rest of the palette. The theme source uses `--colour()` and the package ships standard CSS `color-mix()`.
+- [Dynamic tokens](https://muibook.com/dynamic-design-tokens) shows how strength 142 keeps secondary text readable on dark surfaces. Expand an expression on the semantic or [component token](https://muibook.com/components-design-tokens) page to inspect its resolved CSS.
+
+### Fixed & Improved
+
+- The default theme passes all 64 experimental APCA text targets and 1,516 AA colour checks across light and dark modes.
+- Financial charts, comparison charts and market sparklines now convert browser-resolved OKLab colours to sRGB for the chart renderer.
+- Flush [Card](https://muibook.com/card) bodies round only the exposed outer corners. [Calendar](https://muibook.com/calendar) keeps all seven day columns aligned in narrow layouts.
+- [Radio](https://muibook.com/radio) labels fill the available row and the control stays round when text wraps. The [Record Store](https://muibook.com/record-store) example uses this to align ticket prices.
+
+### Theme migration
+
+- All 55 [numbered swatches](https://muibook.com/brand-design-tokens) retain their previous sRGB values. If you override a swatch such as `--grey-300`, only styles that reference it directly will change. Override `--text-color-secondary` for that role or `--grey` for the whole neutral palette, then recheck contrast.
+
+---
+
+## Header [Start]
+
+## v27.5.0
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/27.5.0)
 
 ## Header [End]
 

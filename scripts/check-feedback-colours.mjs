@@ -1,4 +1,7 @@
 // Run with node scripts/check-feedback-colours.mjs --brands to extend the default Mui checks to all brands. Set CHROME_BIN outside macOS.
+// Add --native to measure native --colour() and --apca to check all brands against the builder's experimental text targets.
+import { checkContrast } from "../src/theme/colour.js";
+import { generateTheme } from "../src/theme/generate.js";
 import { fallbackCSS, supportsColour } from "../src/muibook/css/storefront-colours.js";
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -7,12 +10,12 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 
 const brands = ["mui", "ana", "jal", "paperclip", "sensei"];
-const files = ["public/css/mui-brand.css", "public/css/mui-tokens.css",
-  ...brands.slice(1).flatMap(brand => ["brand", "index"].map(name => `src/muibook/css/themes/${brand}/${name}.css`)),
+const files = ["public/css/mui-brand.css",
+  ...brands.slice(1).map(brand => `src/muibook/css/themes/${brand}/brand.css`),
   "src/muibook/css/app.css", "src/muibook/story/tokens/colour-preview.css"];
 
 // Resolve the CSS cascade and gamut-map into sRGB without screenshots.
-function sample(brands, componentBrands) {
+function sample(brands, componentBrands, legacy) {
   const canvas = document.createElement("canvas");
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const root = document.documentElement;
@@ -33,11 +36,26 @@ function sample(brands, componentBrands) {
     if (a !== 255) throw Error(token + " requires a backdrop");
     return [r, g, b];
   }
+  // Compare rendered sRGB values against the solid samples used by native exports.
+  for (const [name, original] of Object.entries(legacy)) {
+    root.style.setProperty("--reference", original);
+    const actual = rgb(name);
+    const expected = rgb("--reference");
+    if (String(actual) !== String(expected)) throw Error("Legacy mismatch " + name + " " + actual + " vs " + expected);
+  }
+  root.style.removeProperty("--reference");
   const pairs = [];
+  const native = document.getElementById("native");
+  const compiled = document.getElementById("compiled");
+  function useNative(enabled) {
+    native.disabled = !enabled;
+    compiled.disabled = enabled;
+  }
   for (const brand of brands) {
     root.dataset.brand = brand;
     for (const theme of ["light", "dark"]) {
       root.dataset.theme = theme;
+      useNative(location.hash === "#native");
       for (const bg of ["surface-elevated-100", "progress-track-background"]) {
         pairs.push({ brand, theme, role: "app-contrast-positive", fg: "graphic", bg,
           ink: rgb("--app-contrast-positive"), surface: rgb("--" + bg) });
@@ -51,24 +69,29 @@ function sample(brands, componentBrands) {
       }
       check("app-story-snippet-code-text", "app-story-snippet-code-bg");
       check("text-color-attention", "app-story-card");
-      const native = document.getElementById("native");
-      native.disabled = false;
+      useNative(true);
       const roles = Array.from(native.sheet.cssRules)
         .filter(rule => rule.selectorText && root.matches(rule.selectorText))
         .flatMap(rule => Array.from(rule.style).filter(key => rule.style.getPropertyValue(key).includes("--colour(")));
-      native.disabled = true;
-      const sampleRoles = () => roles.map(key => rgb(key, [255, 255, 255]));
+      useNative(false);
+      const sampleRoles = () => roles.map(key => {
+        const value = getComputedStyle(root).getPropertyValue(key).trim();
+        // A Paperclip pattern or compound border is not a standalone colour.
+        if (CSS.supports("background-image", value) || CSS.supports("background", value) && value.includes("gradient(")
+            || value.includes("solid") && CSS.supports("border", value)) return [];
+        return rgb(key, [255, 255, 255]);
+      });
       const fallback = sampleRoles();
-      native.disabled = false;
+      useNative(true);
       if (supportsColour()) {
         const actual = sampleRoles();
         actual.forEach((channels, i) => {
-          if (channels.some((v, c) => Math.abs(v - fallback[i][c]) > 1)) {
+          if (channels.length !== fallback[i].length || channels.some((v, c) => Math.abs(v - fallback[i][c]) > 1)) {
             throw Error("Native/fallback mismatch: " + [brand, theme, roles[i]]);
           }
         });
       } else if (location.hash === "#native") throw Error("Native --colour unavailable");
-      native.disabled = true;
+      useNative(location.hash === "#native");
       if (componentBrands.includes(brand)) {
         const surfaces = ["surface", ...["elevated", "recessed"].flatMap(type =>
           [50, 100, 200, 300].map(level => "surface-" + type + "-" + level))];
@@ -278,18 +301,77 @@ function luminance(rgb) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
+// Use the builder's role list and thresholds. Only the actual browser samples
+// supply colours. Each role must meet its target on its weakest background.
+function checkBrandApca(pairs) {
+  const targets = generateTheme({ colour: "#635bff", contrast: "APCA" }).apcaChecks;
+  const hex = rgb => "#" + rgb.map(channel => channel.toString(16).padStart(2, "0")).join("");
+  for (const brand of brands) {
+    const samples = pairs.filter(pair => pair.brand === brand && pair.fg === "text");
+    // Message copy shares the regular text colour on both feedback fills.
+    for (const mode of ["light", "dark"]) {
+      const body = samples.find(row => row.theme === mode && row.role === "text-color" && row.bg === "surface");
+      for (const row of samples.filter(row => row.theme === mode && ["background", "action-background"].includes(row.bg))) {
+        samples.push({ ...body, surface: row.surface, bg: "feedback-" + row.role + "-" + row.bg });
+      }
+    }
+    let passed = 0;
+    for (const { mode, token, target } of targets) {
+      const candidates = samples.filter(({ theme, role, bg }) => {
+        if (mode !== theme) return false;
+        if (token.startsWith("feedback-")) return token === "feedback-" + role + "-text";
+        if (token !== role) return false;
+        if (token === "badge-text-color") return /^badge-background-(neutral|positive|warning|attention)$/.test(bg);
+        if (/^(heading-text|text-color|link-text)/.test(token)) return /^(surface|feedback-)/.test(bg);
+        return true;
+      });
+      if (!candidates.length) throw Error("Missing APCA sample " + [brand, mode, token]);
+      const readings = candidates.map(({ ink, surface, bg, backdrop }) => ({
+        bg, backdrop, lc: checkContrast({ foreground: hex(ink), background: hex(surface) }).lc,
+      }));
+      const weakest = readings.reduce((a, b) => Math.abs(a.lc) < Math.abs(b.lc) ? a : b);
+      if (Math.abs(weakest.lc) >= target) passed++;
+      else {
+        console.error("APCA", { brand, mode, token, target, ...weakest });
+        process.exitCode = 1;
+      }
+    }
+    if (!process.argv.includes("--json")) console.log(brand, "experimental APCA", passed + "/" + targets.length);
+  }
+}
+
 const dir = mkdtempSync(join(tmpdir(), "mui-feedback-"));
 try {
   const css = files.map(file => readFileSync(file, "utf8")).join("\n");
-  const theme = readFileSync("src/muibook/css/app-theme.css", "utf8");
-  const fallback = fallbackCSS(theme);
+  const primitives = JSON.parse(readFileSync("token-build/tokens/mui.json", "utf8"));
+  const legacy = {};
+  for (const family of ["grey", "red", "orange", "green", "blue"]) {
+    for (const [step, token] of Object.entries(primitives[family])) legacy[`--${family}-${step}`] = token.value;
+  }
+  const source = readFileSync("token-build/mui-tokens.css", "utf8");
+  const published = readFileSync("public/css/mui-tokens.css", "utf8");
+  if (!published.endsWith(fallbackCSS(source))) throw Error("Run npm run token-build to refresh default CSS");
+  if (/--(?:grey|red|orange|green|blue)-\d+\b/.test(source)) throw Error("Numbered swatch in default theme");
+  const theme = [
+    ...brands.slice(1).map(brand => readFileSync(`src/muibook/css/themes/${brand}/index.css`, "utf8")),
+    readFileSync("src/muibook/css/app-theme.css", "utf8"),
+  ].join("\n");
+  for (const brand of brands.slice(1)) {
+    for (const name of ["brand", "index"]) {
+      const source = readFileSync(`src/muibook/css/themes/${brand}/${name}.css`, "utf8");
+      const numbered = source.match(/--(?:grey|red|green|blue|orange|yellow|gold|cyan|sky|navy|mist|forest)-\d+\b/);
+      if (numbered) throw Error(brand + " still uses a numbered brand swatch " + numbered[0]);
+    }
+  }
+  const fallback = published + "\n" + fallbackCSS(theme);
   if (fallback.includes("--colour(")) throw Error("Uncompiled storefront call");
   const file = join(dir, "check.html");
-  const componentBrands = process.argv.includes("--brands") ? brands : process.argv.includes("--sensei") ? ["mui", "sensei"] : ["mui"];
-  writeFileSync(file, `<!doctype html><style>${css}\n${fallback}</style><style id="native">${theme}</style><body><script>
+  const apca = process.argv.includes("--apca");
+  const componentBrands = apca || process.argv.includes("--brands") ? brands : process.argv.includes("--sensei") ? ["mui", "sensei"] : ["mui"];
+  writeFileSync(file, `<!doctype html><style>${css}</style><style id="compiled">${fallback}</style><style id="native">${source}\n${theme}</style><body><script>
 document.getElementById("native").disabled = true;${luminance}
 ${supportsColour}
-window.onerror = message => document.body.textContent = message; (${sample})(${JSON.stringify(brands)}, ${JSON.stringify(componentBrands)})</script>`);
+window.onerror = message => document.body.textContent = message; (${sample})(${JSON.stringify(brands)}, ${JSON.stringify(componentBrands)}, ${JSON.stringify(legacy)})</script>`);
   const html = execFileSync(process.env.CHROME_BIN || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     ["--headless", "--disable-background-networking", "--user-data-dir=" + dir, "--dump-dom", pathToFileURL(file).href + (process.argv.includes("--native") ? "#native" : "")],
     { encoding: "utf8", maxBuffer: 4e6, timeout: 30000 });
@@ -304,6 +386,7 @@ window.onerror = message => document.body.textContent = message; (${sample})(${J
       process.exitCode = 1;
     }
   }
+  if (apca) checkBrandApca(pairs);
   if (process.argv.includes("--json")) console.log(JSON.stringify(pairs));
   else for (const fg of new Set(pairs.map(pair => pair.fg))) {
     const rows = pairs.filter(pair => pair.fg === fg);

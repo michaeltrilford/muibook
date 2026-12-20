@@ -1,3 +1,4 @@
+import { figmaPages } from "../../../utils/figma.js";
 const createTrend = ({ start, drift, volatility, seed, count = 30 }) => {
   const data = [];
   const startTime = Date.UTC(2026, 5, 1);
@@ -50,6 +51,14 @@ class CompDashboard extends HTMLElement {
         grid-template-columns: minmax(0, 1.55fr) minmax(26rem, 1fr);
       }
 
+      .metric-grid {
+        --market-sparkline-background: var(--surface-recessed-50);
+      }
+
+      #revenueChart {
+        --financial-bar-chart-background: var(--surface-recessed-50);
+      }
+
       .metric-value {
         white-space: nowrap;
       }
@@ -90,6 +99,7 @@ class CompDashboard extends HTMLElement {
 
       <story-template
         title="Dashboard"
+        figma="${figmaPages.dashboard}"
         description="A revenue operations dashboard composition translated from a structured design artifact into reusable Mui components."
         github="https://github.com/michaeltrilford/muibook/blob/main/src/muibook/story/compositions/dashboard/index.js"
         storybook="https://stories.muibook.com/?path=/docs/compositions-dashboard--docs"
@@ -98,6 +108,7 @@ class CompDashboard extends HTMLElement {
           id="revenue-operations-dashboard"
           noheader
           composition
+          canvas-background="var(--surface)"
         >
           <div slot="body" class="canvas">
             <mui-v-stack class="dashboard" space="var(--space-500)" alignx="stretch">
@@ -114,8 +125,8 @@ class CompDashboard extends HTMLElement {
 
               <mui-v-stack space="var(--space-300)" alignx="stretch">
                 <mui-grid class="metric-grid" col="repeat(4, minmax(0, 1fr))" space="var(--space-300)" alignx="stretch">
-                <mui-card>
-                  <mui-card-body size="none">
+                <mui-card surface="recessed" surface-level="50" size="none">
+                  <mui-card-body>
                     <mui-market-sparkline id="revenueTrend" label="Monthly revenue trend" height="5rem" attribution="none">
                       <mui-v-stack slot="header" space="var(--space-000)" style="padding: var(--space-400);">
                         <mui-body size="small">Monthly revenue</mui-body>
@@ -127,8 +138,8 @@ class CompDashboard extends HTMLElement {
                     </mui-market-sparkline>
                   </mui-card-body>
                 </mui-card>
-                <mui-card>
-                  <mui-card-body size="none">
+                <mui-card surface="recessed" surface-level="50" size="none">
+                  <mui-card-body>
                     <mui-market-sparkline id="accountTrend" label="Active account trend" height="5rem" attribution="none">
                       <mui-v-stack slot="header" space="var(--space-000)" style="padding: var(--space-400);">
                         <mui-body size="small">Active accounts</mui-body>
@@ -140,8 +151,8 @@ class CompDashboard extends HTMLElement {
                     </mui-market-sparkline>
                   </mui-card-body>
                 </mui-card>
-                <mui-card>
-                  <mui-card-body size="none">
+                <mui-card surface="recessed" surface-level="50" size="none">
+                  <mui-card-body>
                     <mui-market-sparkline id="conversionTrend" label="Trial conversion trend" height="5rem" attribution="none">
                       <mui-v-stack slot="header" space="var(--space-000)" style="padding: var(--space-400);">
                         <mui-body size="small">Trial conversion</mui-body>
@@ -153,8 +164,8 @@ class CompDashboard extends HTMLElement {
                     </mui-market-sparkline>
                   </mui-card-body>
                 </mui-card>
-                <mui-card>
-                  <mui-card-body size="none">
+                <mui-card surface="recessed" surface-level="50" size="none">
+                  <mui-card-body>
                     <mui-market-sparkline id="uptimeTrend" label="Platform uptime trend" height="5rem" trend="neutral" attribution="none">
                       <mui-v-stack slot="header" space="var(--space-000)" style="padding: var(--space-400);">
                         <mui-body size="small">Platform uptime</mui-body>
@@ -169,7 +180,7 @@ class CompDashboard extends HTMLElement {
                 </mui-grid>
 
                 <mui-grid class="main-grid" col="minmax(0, 1.55fr) minmax(26rem, 1fr)" space="var(--space-300)" alignx="stretch">
-                <mui-card>
+                <mui-card surface="elevated">
                   <mui-card-header>
                     <mui-h-stack space="var(--space-200)" alignx="space-between" aligny="center" wrap>
                       <mui-v-stack space="var(--space-000)">
@@ -190,7 +201,7 @@ class CompDashboard extends HTMLElement {
                   </mui-card-body>
                 </mui-card>
 
-                <mui-card>
+                <mui-card surface="elevated">
                   <mui-card-header>
                     <mui-heading size="3" level="2">Priority tasks</mui-heading>
                     <mui-body size="small" variant="secondary">Items requiring owner review today.</mui-body>
@@ -226,25 +237,29 @@ class CompDashboard extends HTMLElement {
                 </mui-card>
                 </mui-grid>
 
-                <mui-card>
-                  <mui-card-header>
-                    <mui-h-stack alignx="space-between" aligny="center">
-                      <mui-v-stack space="var(--space-000)">
-                        <mui-heading size="3" level="2">Monthly recurring revenue</mui-heading>
-                        <mui-body size="small" variant="secondary">Actual revenue across the last 12 months.</mui-body>
-                      </mui-v-stack>
-                      <mui-badge size="small" variant="positive">+12.8% YoY</mui-badge>
-                    </mui-h-stack>
-                  </mui-card-header>
+                <mui-card surface="elevated" size="small" concentric>
                   <mui-card-body>
-                    <mui-financial-bar-chart id="revenueChart" label="Monthly recurring revenue" value-format="currency" currency="USD" height="22rem" attribution="none" interactive>
-                      <mui-link slot="footer" size="x-small" variant="tertiary" href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts by TradingView</mui-link>
-                    </mui-financial-bar-chart>
+                    <mui-card surface="recessed" surface-level="50" size="small">
+                      <mui-card-header>
+                        <mui-h-stack alignx="space-between" aligny="center">
+                          <mui-v-stack space="var(--space-000)">
+                            <mui-heading size="3" level="2">Monthly recurring revenue</mui-heading>
+                            <mui-body size="small" variant="secondary">Actual revenue across the last 12 months.</mui-body>
+                          </mui-v-stack>
+                          <mui-badge size="small" variant="positive">+12.8% YoY</mui-badge>
+                        </mui-h-stack>
+                      </mui-card-header>
+                      <mui-card-body>
+                        <mui-financial-bar-chart id="revenueChart" label="Monthly recurring revenue" value-format="currency" currency="USD" height="22rem" attribution="none" interactive>
+                          <mui-link slot="footer" size="x-small" variant="tertiary" href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts by TradingView</mui-link>
+                        </mui-financial-bar-chart>
+                      </mui-card-body>
+                    </mui-card>
                   </mui-card-body>
                 </mui-card>
 
                 <mui-responsive breakpoint="767">
-                <mui-card class="activity-table" slot="show-above">
+                <mui-card surface="elevated" class="activity-table" slot="show-above">
                   <mui-card-header>
                     <mui-h-stack alignx="space-between" aligny="center">
                       <mui-v-stack space="var(--space-000)">
@@ -283,7 +298,7 @@ class CompDashboard extends HTMLElement {
                   </mui-card-body>
                 </mui-card>
 
-                <mui-card slot="show-below">
+                <mui-card surface="elevated" slot="show-below">
                   <mui-card-header>
                     <mui-heading size="3" level="2">Recent account activity</mui-heading>
                     <mui-body size="small" variant="secondary">Latest billing and onboarding events.</mui-body>

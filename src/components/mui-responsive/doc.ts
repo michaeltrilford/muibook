@@ -12,9 +12,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/4UgRd1YdJAAZTThk4U97qE/8a322a53f71dc8b288385b5dd16b3469/Responsive_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=1059-12704&t=BwezUSymTClm00wJ-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-1166"],
     storybook: ["https://stories.muibook.com/?path=/docs/layout-responsive--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-responsive/index.ts"],
     website: ["https://muibook.com/responsive"],

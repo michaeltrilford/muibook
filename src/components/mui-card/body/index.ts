@@ -235,7 +235,17 @@ class MuiCardBody extends HTMLElement {
           --card-slat-inline-space: var(--space-400);
           --card-slat-offset: var(--space-000);
           overflow: hidden;
-          border-radius: calc(var(--card-radius) - 1px);
+        }
+
+        /* Only clip the outer edges. Story cards keep an empty footer hidden. */
+        :host([size="none"]:nth-child(1 of :not([hidden]))) {
+          border-top-left-radius: calc(var(--card-radius) - 1px);
+          border-top-right-radius: calc(var(--card-radius) - 1px);
+        }
+
+        :host([size="none"]:nth-last-child(1 of :not([hidden]))) {
+          border-bottom-left-radius: calc(var(--card-radius) - 1px);
+          border-bottom-right-radius: calc(var(--card-radius) - 1px);
         }
 
         :host([size="none"][inner-space]),

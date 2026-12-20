@@ -10,7 +10,7 @@ export const muiDocs: MuiDocs = {
     description:
       "Avatar Chip composes an avatar with compact primary and secondary identity text for creator, author, or profile references.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2907-134"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-avatar-chip/index.ts"],
     website: ["https://muibook.com/avatar-chip"],

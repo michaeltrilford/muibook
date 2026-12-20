@@ -12,9 +12,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/1iLh5CQqFjulW1v1LqDuDd/5a429cd1616a087644a8460f4182ba35/Drawer_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=958-8626&t=sYltPCmy96M6DX5X-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-780"],
     guides: ["https://guides.muibook.com/drawer"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-drawer/index.ts"],
     storybook: ["https://stories.muibook.com/?path=/docs/overlays-drawer--docs"],

@@ -37,6 +37,7 @@ const components = (manifest.modules ?? [])
 
 const flattenTokens = (value, parts = [], result = {}) => {
   if (value && typeof value === "object" && "value" in value) {
+    if (value.baseColour) result[`--${parts[0]}`] = value.value;
     result[`--${parts.join("-")}`] = value.value;
     return result;
   }
@@ -47,6 +48,7 @@ const flattenTokens = (value, parts = [], result = {}) => {
 };
 
 const baseTokens = flattenTokens(readJson("token-build/tokens/mui.json"));
+const legacySwatch = /^--(?:grey|green|orange|red|blue)-\d+$/;
 const tokenCss = fs.readFileSync(path.join(root, "public/css/mui-tokens.css"), "utf8");
 const semanticPrefixes = [
   "categorical-",
@@ -242,7 +244,13 @@ ${componentReference}
 Base token names:
 
 \`\`\`text
-${wrapList(Object.keys(baseTokens))}
+${wrapList(Object.keys(baseTokens).filter(name => !legacySwatch.test(name)))}
+\`\`\`
+
+Legacy Mui swatches for existing consumers
+
+\`\`\`text
+${wrapList(Object.keys(baseTokens).filter(name => legacySwatch.test(name)))}
 \`\`\`
 
 Semantic token names:

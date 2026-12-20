@@ -155,6 +155,7 @@ html[data-brand="jal"][data-theme="light"] {
 
 html[data-brand="jal"][data-theme="dark"] {
   --app-logo-color: var(--action-primary-background);
+  --app-home-logo-color: --colour(var(--gold), 675);
   --app-heading-color: var(--heading-text-color);
   --app-nav-accent: var(--link-text-color-default);
   --app-story-snippet-code-bg: var(--action-primary-background);

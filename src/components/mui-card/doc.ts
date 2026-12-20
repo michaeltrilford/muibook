@@ -8,7 +8,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/4OGlOuYuQxCTFMuIpxKK6q/e78445c43ea2f0c9934d277a2e0932a5/Card_-_Home_Image.png",
     ],
-    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-861&t=fSFYVey9aCoE5oQa-1"],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-1125"],
     storybook: ["https://stories.muibook.com/?path=/docs/layout-card--docs"],
     github: ["https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-card"],
     website: ["https://muibook.com/card"],

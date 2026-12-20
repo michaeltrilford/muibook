@@ -6,7 +6,7 @@ export const muiDocs: MuiDocs = {
     description: "The Time Picker allows users to enter a time via an input field and interactive popover.",
 
     hero: [],
-    figma: [],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-958"],
     storybook: [],
     github: ["https://github.com/michaeltrilford/muibook/tree/main/src/components/mui-time-picker"],
     website: ["https://muibook.com/time-picker"],

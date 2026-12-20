@@ -1,10 +1,11 @@
+import { figmaPages } from "../../utils/figma.js";
 import "../../images/mui/mui-logo";
 import "../../images/mui/ana-logo";
 import "../../images/mui/jal-logo";
 import "../../images/mui/sensei-logo";
 import "../../images/mui/paperclip-punks-logo";
 import { previewCSS } from "../../story/tokens/preview-themes.js";
-import colourFunction from "../../story/tokens/colour-preview.css?raw";
+import { fallbackCSS } from "../../css/storefront-colours.js";
 import styles from "./showcase.css?inline";
 import printStyles from "./paperclip.css?inline";
 import { printProof } from "./paperclip.js";
@@ -27,9 +28,9 @@ class BrandShowcase extends HTMLElement {
   connectedCallback() {
     const root = this.shadowRoot;
     root.innerHTML = `
-      <style>${colourFunction}\n${previewCSS}\n${styles}\n${printStyles}</style>
+      <style>${previewCSS}\n${fallbackCSS(styles)}\n${printStyles}</style>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aleo:wght@400;700&family=Archivo:wght@400;700;900&family=Montserrat:wght@700&family=Noto+Sans+JP:wght@400;700&family=Space+Mono:wght@400;700&display=swap">
-      <story-template title="Brand showcase" description="Five ways to use Muibook. Pick a brand and try its components in light or dark mode." x-large>
+      <story-template title="Brand showcase" description="Five ways to use Muibook. Pick a brand and try its components in light or dark mode." figma="${figmaPages.themes}" x-large>
         <section class="gallery">
           <nav aria-label="Brand previews">
             <mui-grid col="repeat(var(--brands), minmax(0,1fr))" space="clamp(6px,1.2cqw,20px)">

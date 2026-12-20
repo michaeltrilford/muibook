@@ -7,9 +7,7 @@ export const muiDocs: MuiDocs = {
       "Avatar components are used to represent users or entities visually, often through images, initials, or icons.",
 
     hero: ["https://images.ctfassets.net/i5uwscj4pkk2/2Qj1aPRsHVZZs6eF8XO6XC/54dd3c04d5a0ac379050cfa6f45d9732/Avatar_-_Home_Image.png"],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=1498-15366&t=2P2nhh7B70fl6xQ4-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2907-104"],
     storybook: ["https://stories.muibook.com/?path=/docs/visuals-avatar--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-avatar/index.ts"],
     website: ["https://muibook.com/avatar"],

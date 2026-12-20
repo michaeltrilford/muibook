@@ -1,3 +1,4 @@
+import { figmaPages } from "../../utils/figma.js";
 import { contrastGuidance, reviewPrompt } from "./theme-review.js";
 import { applyBrand, savedBrand } from "../../local-components/theme/brand.js";
 import { defaultRadius, expressions, generateTheme, radiusPresets, themeCSS } from "../../../theme/generate.js";
@@ -103,6 +104,7 @@ class BrandBuilder extends HTMLElement {
       <style id="generated"></style>
       <story-template
         title="Theme builder"
+        figma="${figmaPages.themes}"
         description="Build and preview light and dark themes from your brand colours."
         github="https://github.com/michaeltrilford/muibook/blob/main/src/theme/generate.js"
       >

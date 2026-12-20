@@ -8,9 +8,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/1MLQoDYuXhKOBDZQRZtBH7/6cd51d6b04fb62f1e04b0383c38d4cce/Rule_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=1059-12617&t=BwezUSymTClm00wJ-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-1176"],
     storybook: ["https://stories.muibook.com/?path=/docs/layout-rule--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-rule/index.ts"],
     website: ["https://muibook.com/rule"],

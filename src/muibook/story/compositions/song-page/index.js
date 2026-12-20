@@ -1,3 +1,4 @@
+import { figmaPages } from "../../../utils/figma.js";
 import MikeAvatar from "../../../images/mui/avatar-mike.jpg";
 
 const audioArtworkLightSrc = new URL("../../../audio/artwork-light.png", import.meta.url).href;
@@ -14,10 +15,6 @@ class SongPage extends HTMLElement {
       :host {
         display: block;
       }
-
-      mui-card-body {
-        padding: var(--space-400) var(--space-500);
-      }
     `;
 
     this.shadowRoot.innerHTML = /*html*/ `
@@ -25,6 +22,7 @@ class SongPage extends HTMLElement {
 
       <story-template
         title="Song Page"
+        figma="${figmaPages.songPage}"
         description="A page composition that combines Avatar Chip, Dropdown, and Media Player into a single music detail view."
         github="https://github.com/michaeltrilford/muibook/blob/main/src/muibook/story/compositions/song-page/index.js"
         storybook="https://stories.muibook.com/?path=/docs/compositions-song-page--docs">
@@ -74,24 +72,24 @@ class SongPage extends HTMLElement {
 
               <mui-responsive breakpoint="1200">
                 <mui-grid col="1fr 1fr 1fr" slot="show-above" alignx="stretch" aligny="stretch" space="var(--space-500)" width="100%">
-                  <mui-card>
-                    <mui-card-body size="none">
+                  <mui-card surface="recessed" surface-level="50" size="small">
+                    <mui-card-body>
                       <mui-v-stack space="var(--space-000)">
                         <mui-body size="large" weight="bold">Released</mui-body>
                         <mui-body size="large" variant="secondary">June 2026</mui-body>
                       </mui-v-stack>
                     </mui-card-body>
                   </mui-card>
-                  <mui-card>
-                    <mui-card-body size="none">
+                  <mui-card surface="recessed" surface-level="50" size="small">
+                    <mui-card-body>
                       <mui-v-stack space="var(--space-000)">
                         <mui-body size="large" weight="bold">Format</mui-body>
                         <mui-body size="large" variant="secondary">Single · 2:47</mui-body>
                       </mui-v-stack>
                     </mui-card-body>
                   </mui-card>
-                  <mui-card>
-                    <mui-card-body size="none">
+                  <mui-card surface="recessed" surface-level="50" size="small">
+                    <mui-card-body>
                       <mui-v-stack space="var(--space-000)">
                         <mui-body size="large" weight="bold">Mood</mui-body>
                         <mui-body size="large" variant="secondary">Ambient electronic</mui-body>
@@ -101,24 +99,24 @@ class SongPage extends HTMLElement {
                 </mui-grid>
 
                 <mui-grid col="1fr" slot="show-below" alignx="stretch" space="var(--space-400)">
-                  <mui-card>
-                    <mui-card-body size="none">
+                  <mui-card surface="recessed" surface-level="50" size="small">
+                    <mui-card-body>
                       <mui-v-stack space="var(--space-000)">
                         <mui-body size="large" weight="bold">Released</mui-body>
                         <mui-body size="large" variant="secondary">June 2026</mui-body>
                       </mui-v-stack>
                     </mui-card-body>
                   </mui-card>
-                  <mui-card>
-                    <mui-card-body size="none">
+                  <mui-card surface="recessed" surface-level="50" size="small">
+                    <mui-card-body>
                       <mui-v-stack space="var(--space-000)">
                         <mui-body size="large" weight="bold">Format</mui-body>
                         <mui-body size="large" variant="secondary">Single · 2:47</mui-body>
                       </mui-v-stack>
                     </mui-card-body>
                   </mui-card>
-                  <mui-card>
-                    <mui-card-body size="none">
+                  <mui-card surface="recessed" surface-level="50" size="small">
+                    <mui-card-body>
                       <mui-v-stack space="var(--space-000)">
                         <mui-body size="large" weight="bold">Mood</mui-body>
                         <mui-body size="large" variant="secondary">Ambient electronic</mui-body>

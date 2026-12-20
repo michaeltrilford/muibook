@@ -8,9 +8,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/1rEfpEQEyCvvmkfC4qKrvb/b27ffb14d215b37bb98707c87ed2838c/FileUpload_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=948-4068&t=0ytskb8cxriEmdz2-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-990"],
     storybook: ["https://stories.muibook.com/?path=/docs/forms-file-upload--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-file-upload/index.ts"],
     website: ["https://muibook.com/file-upload"],

@@ -13,9 +13,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/3JzAEFqBR55IEwk43VcckJ/d305b9c79372eb4444d746283603e297/Chip_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=646-5183&t=75XKzlBGMRDDu3oC-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-389"],
     storybook: ["https://stories.muibook.com/?path=/docs/actions-chip--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-chip/index.ts"],
     website: ["https://muibook.com/chip"],

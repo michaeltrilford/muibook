@@ -6,7 +6,7 @@ export const muiDocs: MuiDocs = {
     description:
       "Result bar provides a compact card/slat shell for agent outputs and generated artefact actions.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-338"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-result-bar/index.ts"],
     website: ["https://muibook.com/result"],

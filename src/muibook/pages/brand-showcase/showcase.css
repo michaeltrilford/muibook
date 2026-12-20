@@ -66,8 +66,8 @@ figure * { box-sizing:border-box; min-width:0; }
   padding-top:var(--space-400);
 }
 figure[data-brand="mui"] output { min-height:24px; overflow-wrap:anywhere; }
-figure[data-brand="jal"][data-theme="dark"] { --crane:var(--gold-300); }
-figure[data-brand="jal"] { --crane:var(--red-400); }
+figure[data-brand="jal"][data-theme="dark"] { --crane:--colour(var(--gold), 268); }
+figure[data-brand="jal"] { --crane:--colour(var(--red), 453); }
 .ticket, .stub { background:var(--surface-elevated-100); --ticket-padding:clamp(20px,4cqw,60px); padding:var(--ticket-padding); }
 .ticket { border-top:7px solid var(--crane); border-right:2px dashed var(--border-color); }
 .ticket jal-logo { width:44px; }
@@ -102,8 +102,8 @@ figure[data-brand="ana"] { padding:0; overflow:hidden; }
 .guide mui-heading { --heading-font-weight:400; --heading-font-size-100:clamp(42px,5cqw,84px); }
 .lesson mui-heading { --heading-font-size-100:clamp(32px,4cqw,68px); }
 .lesson sensei-logo { width:min(46%,220px); }
-.lesson svg { width:100%; color:var(--green-1100); }
-[data-theme="dark"] .lesson svg { color:var(--green-400); }
+.lesson svg { width:100%; color:--colour(var(--green), 868); }
+[data-theme="dark"] .lesson svg { color:--colour(var(--green), 389); }
 .flash { text-align:center; }
 .flash mui-heading {
   --heading-font-size-100:clamp(96px,11cqw,160px);

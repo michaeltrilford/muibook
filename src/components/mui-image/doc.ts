@@ -13,9 +13,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/14eozXMPlzipgAfqaIR2Py/4e211990a30b4a08549deccfd30c71a9/Image_-_Home_Image.png",
     ],
-    figma: [
-      "https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=948-4194&t=0ytskb8cxriEmdz2-1",
-    ],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-610"],
     storybook: ["https://stories.muibook.com/?path=/docs/media-image--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-image/index.ts"],
     website: ["https://muibook.com/image"],

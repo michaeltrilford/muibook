@@ -170,7 +170,7 @@ class HomePage extends HTMLElement {
 
       @container home-page (min-width: 720px) {
         :host([data-brand="jal"][data-theme="dark"]) .logo-wrapper {
-          --app-logo-color: var(--gold-900);
+          --app-logo-color: var(--app-home-logo-color);
         }
 
         .logo-wrapper { grid-column: 7 / 13; }

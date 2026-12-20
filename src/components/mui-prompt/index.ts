@@ -1247,9 +1247,9 @@ class MuiPrompt extends HTMLElement {
           --prompt-layer-accent-source: ${swapLayout ? "var(--prompt-color-top-mid-source)" : "var(--prompt-color-top-accent-source)"};
           --prompt-spectrum-blend-mode-hover: normal;
           --prompt-spectrum-blend-mode-focus: normal;
-          --prompt-placeholder-color-hover-light: var(--grey-1200);
+          --prompt-placeholder-color-hover-light: var(--_mui-prompt-placeholder-light);
           --prompt-placeholder-color-hover-dark: var(--white);
-          --prompt-placeholder-color-focus-light: var(--grey-1200);
+          --prompt-placeholder-color-focus-light: var(--_mui-prompt-placeholder-light);
           --prompt-placeholder-color-focus-dark: var(--white);
           --prompt-focus-border-color: var(--black-opacity-50);
           --prompt-surface-filter: drop-shadow(
@@ -1280,7 +1280,7 @@ class MuiPrompt extends HTMLElement {
             transparent 75%
           );
           --prompt-ring-shadow-color: var(--black-opacity-0);
-          --prompt-ring-gap-color: var(--grey-300);
+          --prompt-ring-gap-color: var(--_mui-prompt-gap-light);
           --prompt-border-hover-primary-soft: color-mix(
             in srgb,
             var(--prompt-border-color-hover-primary) 46%,
@@ -1772,7 +1772,7 @@ class MuiPrompt extends HTMLElement {
         :host-context(.theme-dark) {
           --prompt-focus-surface-opacity: 0.35;
           --prompt-ring-shadow-color: var(--black-opacity-0);
-          --prompt-ring-gap-color: var(--grey-600);
+          --prompt-ring-gap-color: var(--_mui-prompt-gap-dark);
           --prompt-accent-secondary-derived: var(--prompt-accent-secondary);
           --prompt-accent-mid: color-mix(
             in srgb,

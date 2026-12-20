@@ -1,5 +1,5 @@
 {
-  "source": ["token-build/tokens/jal.json", "token-build/tokens/jal-legacy.json"],
+  "source": ["token-build/tokens/jal.json"],
   "platforms": {
     "css": {
       "transformGroup": "css",

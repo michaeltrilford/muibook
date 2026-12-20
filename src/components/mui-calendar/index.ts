@@ -133,6 +133,7 @@ class MuiCalendar extends HTMLElement {
       <style>
         :host {
           display: inline-block;
+          min-width: 0;
           font-family: inherit;
           --calendar-width: 28rem;
           --calendar-day-size: 3.6rem;
@@ -157,6 +158,7 @@ class MuiCalendar extends HTMLElement {
         }
         .month {
           width: var(--calendar-width);
+          min-width: 0;
         }
         .month-header {
           display: flex;
@@ -172,21 +174,21 @@ class MuiCalendar extends HTMLElement {
         }
         .grid {
           display: grid;
-          grid-template-columns: repeat(7, 1fr);
+          grid-template-columns: repeat(7, minmax(0, 1fr));
           gap: var(--space-050);
           justify-items: center;
         }
         .weekday {
           font-size: var(--text-font-size-xs);
           font-weight: var(--font-weight-medium);
-          width: var(--calendar-day-size);
+          width: min(100%, var(--calendar-day-size));
           height: var(--calendar-day-size);
           display: flex;
           align-items: center;
           justify-content: center;
         }
         .day {
-          width: var(--calendar-day-size);
+          width: min(100%, var(--calendar-day-size));
           height: var(--calendar-day-size);
           --action-size-small: var(--calendar-day-size);
           --action-padding-small: 0;

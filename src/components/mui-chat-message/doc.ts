@@ -10,7 +10,7 @@ export const muiDocs: MuiDocs = {
     description:
       "Chat Message provides a consistent conversation row shell with optional avatar and message content slots.",
     hero: [""],
-    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2117-17601&t=P2Vr2JDCBlI425XD-1"],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-317"],
     storybook: ["https://stories.muibook.com/?path=/docs/ai-llm-chat-message--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-chat-message/index.ts"],
     website: ["https://muibook.com/chat-message"],

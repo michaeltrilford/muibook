@@ -1,3 +1,4 @@
+import { figmaPages } from "../../utils/figma.js";
 import resourceStyles from "../../css/resource-page.css?raw";
 import Image from "../../images/pages/brand-theme.jpg";
 
@@ -56,6 +57,7 @@ class MultiBrandTheme extends HTMLElement {
 
       <story-template 
         title="Multi-Brand"
+        figma="${figmaPages.themes}"
         github="https://github.com/michaeltrilford/muibook/blob/main/public/css/mui-tokens.css"
         x-large
       >
@@ -106,7 +108,7 @@ class MultiBrandTheme extends HTMLElement {
 
               <mui-v-stack space="var(--space-300)">
                 <mui-heading level="3" size="5">Brand &amp; Themes</mui-heading>
-                <mui-body size="medium"><strong>Brand primitives</strong> Define core tokens like colors, fonts, and spacing, which is the foundation for every component.</mui-body>
+                <mui-body size="medium">Start with a named base like <mui-code inline>--grey</mui-code>. Adjust one role at a time to meet its contrast target without shifting the whole palette. <mui-link href="/dynamic-design-tokens">Compare colour strengths</mui-link></mui-body>
                 <mui-body size="medium"><strong>Light mode:</strong> Apply your brand tokens to a light theme. Test for accessibility and visual consistency.</mui-body>
                 <mui-body size="medium"><strong>Dark mode:</strong> Use high-contrast tokens to adapt your brand for dark environments.</mui-body>
                 <mui-body size="medium"><strong>Set the foundation:</strong> Link light and dark themes to a shared base to ensure a consistent experience.</mui-body>

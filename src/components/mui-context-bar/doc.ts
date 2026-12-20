@@ -9,7 +9,7 @@ export const muiDocs: MuiDocs = {
     title: "Context Bar",
     description: "Context Bar provides a compact, slottable context row for prompt composers.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-307"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-context-bar/index.ts"],
     website: ["https://muibook.com/context-bar"],

@@ -1,3 +1,4 @@
+import { toSrgb } from "../../utils/chart-colour";
 import {
   AreaSeries,
   BaselineSeries,
@@ -383,47 +384,14 @@ class MuiMarketSparkline extends HTMLElement {
 
   private resolveColor(name: string) {
     const rawColor = getComputedStyle(this).getPropertyValue(name).trim();
-    if (!rawColor.includes("color-mix(")) return this.toSrgb(rawColor);
+    if (!rawColor.includes("color-mix(")) return toSrgb(rawColor);
     const probe = document.createElement("span");
     probe.style.color = rawColor;
     probe.style.display = "none";
     this.shadowRoot?.appendChild(probe);
     const color = getComputedStyle(probe).color;
     probe.remove();
-    return this.toSrgb(color);
-  }
-
-  private toSrgb(color: string) {
-    const srgb = color.match(/^color\(srgb\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)(?:\s*\/\s*([\d.]+))?\)$/);
-    if (srgb) {
-      const [, red, green, blue, alpha = "1"] = srgb;
-      return `rgba(${Number(red) * 255}, ${Number(green) * 255}, ${Number(blue) * 255}, ${alpha})`;
-    }
-    const oklch = color.match(/^oklch\(([\d.]+)(%)?\s+([\d.]+)\s+([\d.-]+)(?:\s*\/\s*([\d.]+))?\)$/);
-    if (!oklch) return color;
-    const lightness = Number(oklch[1]) / (oklch[2] ? 100 : 1);
-    const chroma = Number(oklch[3]);
-    const hue = (Number(oklch[4]) * Math.PI) / 180;
-    const alpha = Number(oklch[5] || 1);
-    const labA = chroma * Math.cos(hue);
-    const labB = chroma * Math.sin(hue);
-    const lRoot = lightness + 0.3963377774 * labA + 0.2158037573 * labB;
-    const mRoot = lightness - 0.1055613458 * labA - 0.0638541728 * labB;
-    const sRoot = lightness - 0.0894841775 * labA - 1.291485548 * labB;
-    const l = lRoot ** 3;
-    const m = mRoot ** 3;
-    const s = sRoot ** 3;
-    const linear = [
-      4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
-      -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
-      -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
-    ];
-    const channel = (value: number) => {
-      const encoded = value <= 0.0031308 ? 12.92 * value : 1.055 * value ** (1 / 2.4) - 0.055;
-      return Math.round(Math.min(1, Math.max(0, encoded)) * 255);
-    };
-    const [red, green, blue] = linear.map(channel);
-    return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
+    return toSrgb(color);
   }
 
   private chartTime(value: number | string): Time {

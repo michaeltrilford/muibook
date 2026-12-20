@@ -10,7 +10,7 @@ export const muiDocs: MuiDocs = {
     description: "A multiline text input for longer-form content such as notes, comments, and descriptions.",
 
     hero: [""],
-    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System"],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-864"],
     storybook: ["https://stories.muibook.com/?path=/docs/forms-textarea--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-textarea/index.ts"],
     website: ["https://muibook.com/textarea"],

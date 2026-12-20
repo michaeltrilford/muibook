@@ -1,3 +1,4 @@
+import { figmaPages } from "../../../utils/figma.js";
 import MuiVideoDark from "../../../images/muitube/mui-video-dark.png";
 import SenseiVideoDark from "../../../images/muitube/sensei-video-dark.png";
 import JalVideoDark from "../../../images/muitube/jal-video-dark.png";
@@ -554,6 +555,7 @@ class compMuiTube extends HTMLElement {
 
       <story-template
         title="MuiTube"
+        figma="${figmaPages.muiTube}"
         description="
           A composition demonstrating how to build a YouTube-like experience using components from the Design System, arranged in a way that effectively supports real content.
         "

@@ -6,7 +6,7 @@ export const muiDocs: MuiDocs = {
     description: "Example of actions that are present at the top of a page or card footer use.",
 
     hero: [""],
-    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=930-9942&t=P2Vr2JDCBlI425XD-1"],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-378"],
     storybook: ["https://stories.muibook.com/?path=/docs/actions-button--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-button-group/index.ts"],
     website: ["https://muibook.com/button"],

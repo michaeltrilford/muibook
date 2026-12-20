@@ -359,8 +359,8 @@ class StoryActionToggle extends HTMLElement {
           accessibilityPrompt.style.removeProperty("--prompt-accent-secondary");
         } else {
           accessibilityPrompt.setAttribute("color-layout", "swap");
-          accessibilityPrompt.style.setProperty("--prompt-accent-primary", "var(--yellow-500)");
-          accessibilityPrompt.style.setProperty("--prompt-accent-secondary", "var(--blue-500)");
+          accessibilityPrompt.style.setProperty("--prompt-accent-primary", "var(--yellow, var(--orange))");
+          accessibilityPrompt.style.setProperty("--prompt-accent-secondary", "var(--blue)");
         }
         if (accessibilityActionLabel) {
           accessibilityActionLabel.innerHTML = `Contrast ${high ? "Default" : "High"}<mui-icon-down-chevron slot="after" size="x-small"></mui-icon-down-chevron>`;

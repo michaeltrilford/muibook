@@ -13,7 +13,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/20zrQqKqJ17evXhkPwlDhq/e7ce6604a49aef64f2c4056d16ea1d97/Button_-_Home_Image.png",
     ],
-    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-570&t=fSFYVey9aCoE5oQa-1"],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-378"],
     storybook: ["https://stories.muibook.com/?path=/docs/actions-button--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-button/index.ts"],
     website: ["https://muibook.com/button"],

@@ -1,3 +1,5 @@
+import "../../local-components/story-token-slat/index.js";
+import { figmaPages } from "../../utils/figma.js";
 class tokensSemantic extends HTMLElement {
   constructor() {
     super();
@@ -103,15 +105,15 @@ class tokensSemantic extends HTMLElement {
       <story-template 
         title="Semantic"
         description="Tokens that translate raw values into meaningful, context-aware design decisions, guiding component behavior and visual emphasis."
-        figma="https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-527&t=fSFYVey9aCoE5oQa-1"
-        github="https://github.com/michaeltrilford/muibook/blob/main/public/css/mui-tokens.css"
+        figma="${figmaPages.tokens}"
+        github="https://github.com/michaeltrilford/muibook/blob/main/token-build/mui-tokens.css"
       >
 
         <story-quicklinks
           slot="message"
           heading="Quicklinks"
-          limit="12"
-          links="surface::Surface|||text::Text|||font-weight::Font Weight|||border::Border|||shadow::Shadow|||outline::Outline|||backdrop::Backdrop|||categorical::Categorical|||dynamic-colours::Dynamic colours|||feedback::Feedback|||form::Form|||action::Action"
+          limit="11"
+          links="surface::Surface|||text::Text|||font-weight::Font Weight|||border::Border|||shadow::Shadow|||outline::Outline|||backdrop::Backdrop|||categorical::Categorical|||feedback::Feedback|||form::Form|||action::Action"
         ></story-quicklinks>
 
           <spec-card id="surface" title="Surface" description="Start with the page or canvas. Choose 50 for subtle separation, 100 for a standard panel or inset, 200 for stronger separation and 300 for the strongest. Each level changes the fill. The surface treatment adds the shadow.">
@@ -340,10 +342,6 @@ class tokensSemantic extends HTMLElement {
             <story-token-slat slot="body" token="--categorical-cyan" variant="color"></story-token-slat>
             <story-token-slat slot="body" token="--categorical-blue" variant="color"></story-token-slat>
             <story-token-slat slot="body" token="--categorical-indigo" variant="color"></story-token-slat>
-          </spec-card>
-
-          <spec-card id="dynamic-colours" title="Dynamic colours" description="Feedback tokens derive backgrounds, text and icons from a small set of brand colours.">
-            <mui-link slot="body" href="/dynamic-design-tokens">Try the dynamic token preview</mui-link>
           </spec-card>
 
           <spec-card id="feedback" title="Feedback" description="User feedback (alerts, messages)">

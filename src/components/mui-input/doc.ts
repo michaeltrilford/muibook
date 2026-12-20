@@ -10,7 +10,7 @@ export const muiDocs: MuiDocs = {
     description: "An input component for capturing user text, styled for consistency across your UI.",
 
     hero: [""],
-    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-795&t=GMqx21isUVAMpLJp-1"],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-843"],
     storybook: ["https://stories.muibook.com/?path=/docs/forms-input--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-input/index.ts"],
     website: ["https://muibook.com/input"],

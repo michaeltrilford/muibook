@@ -51,6 +51,18 @@ brand primitive -> semantic/theme role -> component token -> local component var
 
 Do not use base colors directly in component overrides unless you are building or mapping a brand/theme layer. Normal component styling should consume semantic or component variables so light and dark mode keep their intended meaning.
 
+## Dynamic colour strengths
+
+Start with an existing semantic role such as `--text-color-secondary`. To define a theme, choose a named base (`--grey`, `--red`, `--orange`, `--green` or `--blue`) and tune only the role that needs a contrast adjustment. A strength of 0 gives theme white, 500 gives the base and 1000 gives theme black. Intermediate strengths let a label meet its contrast target while keeping it visually quieter than a heading.
+
+For example, Mui dark mode uses `--text-color-secondary: --colour(var(--grey), 142)`. Against Elevated 300 this measures about Lc −75.6. Grey 300 reaches only −65.9 and Grey 200 reaches −81.2. The sign gives polarity. Compare the magnitude with the target.
+
+Use `--colour()` in Muibook theme source or a stylesheet that defines the function. The package ships equivalent `color-mix()` declarations. For ordinary CSS, the example above becomes `color-mix(in oklab, var(--grey) 28.4%, var(--white))`. Use opaque colours for predictable results across surfaces. For deliberate transparency, measure the composite on the actual backdrop.
+
+Check the weakest pairing across both modes, surface levels and interaction states. The experimental APCA targets are |Lc| ≥ 75 for regular text and ≥ 60 for headings. Check the rendered font size and weight, and keep WCAG AA checks for text and essential graphics. If mixing towards white washes out an accent, choose another named base, as ANA does with cyan. Keep the change scoped to that role.
+
+Mui retains the original numbered swatches for existing consumers. Their names are compatibility labels. For example, `--grey-1200` falls outside the strength scale. Never copy a step number into a mix without measuring the result. New brand themes only need named bases. Overriding a numbered swatch only affects direct consumers. To retheme a role, override its semantic token or change the named base and recheck contrast.
+
 ## Base Theme Structure
 
 The default theme is built into four specific layers within the CSS foundation (e.g., `mui-tokens.css`). This structure must be maintained to ensure proper cascade:

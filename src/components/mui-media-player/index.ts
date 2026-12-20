@@ -1713,8 +1713,8 @@ class MuiMediaPlayer extends HTMLElement {
           background: linear-gradient(
             180deg,
             transparent 0%,
-            color-mix(in srgb, var(--media-player-surface-overlay-end) 72%, var(--grey-50) 28%) 50%,
-            color-mix(in srgb, var(--media-player-surface-overlay-end) 62%, var(--grey-50) 38%) 100%
+            color-mix(in srgb, var(--media-player-surface-overlay-end) 72%, var(--_mui-media-tint) 28%) 50%,
+            color-mix(in srgb, var(--media-player-surface-overlay-end) 62%, var(--_mui-media-tint) 38%) 100%
           );
         }
         :host-context(html[data-theme="dark"])
@@ -1723,8 +1723,8 @@ class MuiMediaPlayer extends HTMLElement {
           background: linear-gradient(
             180deg,
             transparent 0%,
-            color-mix(in srgb, var(--media-player-surface-overlay-end) 72%, var(--grey-1200) 28%) 50%,
-            color-mix(in srgb, var(--media-player-surface-overlay-end) 62%, var(--grey-1200) 38%) 100%
+            color-mix(in srgb, var(--media-player-surface-overlay-end) 72%, var(--_mui-media-shade) 28%) 50%,
+            color-mix(in srgb, var(--media-player-surface-overlay-end) 62%, var(--_mui-media-shade) 38%) 100%
           );
         }
         .video-frame.custom-controls .controls,
@@ -1926,7 +1926,7 @@ class MuiMediaPlayer extends HTMLElement {
           background: color-mix(
             in srgb,
             var(--media-player-center-action-background) 82%,
-            var(--grey-1200) 18%
+            var(--_mui-media-shade) 18%
           );
         }
         .audio-frame.custom-controls .center-play {

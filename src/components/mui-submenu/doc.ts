@@ -5,7 +5,7 @@ export const muiDocs: MuiDocs = {
     title: "Submenu",
     description: "Submenu reveals a portalled, viewport-aware nested Menu from a parent Menu action.",
     hero: [""],
-    figma: [""],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-421"],
     storybook: [""],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-submenu/index.ts"],
     website: ["https://muibook.com/submenu"],

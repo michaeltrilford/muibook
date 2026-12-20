@@ -13,7 +13,7 @@ export const muiDocs: MuiDocs = {
     hero: [
       "https://images.ctfassets.net/i5uwscj4pkk2/7bK1593sNzW75ZoqBupCRj/0420d8ef12472208403efa48d2fe98d6/Link_-_Home_Image.png",
     ],
-    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=3-663&t=fSFYVey9aCoE5oQa-1"],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-432"],
     storybook: ["https://stories.muibook.com/?path=/docs/actions-link--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-link/index.ts"],
     website: ["https://muibook.com/link"],

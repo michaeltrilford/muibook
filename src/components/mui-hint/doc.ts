@@ -9,7 +9,7 @@ export const muiDocs: MuiDocs = {
     title: "Hint",
     description: "Hint provides a trigger + floating tooltip pattern for contextual help.",
     hero: [""],
-    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2133-17739&t=P2Vr2JDCBlI425XD-1"],
+    figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-791"],
     storybook: ["https://stories.muibook.com/?path=/docs/forms-hint--docs"],
     github: ["https://github.com/michaeltrilford/muibook/blob/main/src/components/mui-hint/index.ts"],
     website: ["https://muibook.com/hint"],
