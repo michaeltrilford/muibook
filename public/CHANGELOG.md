@@ -1,6 +1,6 @@
 ## Header [Start]
 
-## v28.1.0
+## v28.2.0
 
 _Status: Upcoming_
 
@@ -10,6 +10,26 @@ _Status: Upcoming_
 
 - [Button](https://muibook.com/button) supports flat, raised, gloss and glass finishes. Glass defaults to AAA contrast with an optional AA target. Stacked Reveal buttons use a solid pocketed surface while folded.
 - [Reveal](https://muibook.com/reveal) opens slotted content beside a trigger with fade, slide and curved fan styles.
+
+### Fixed & Improved
+
+- The [Button](https://muibook.com/button) playground centres the finish previews on narrow screens and keeps them clear of the Reveal pocket.
+- Illustrations outside the icon grid now omit an invalid SVG transform.
+
+---
+
+## Header [Start]
+
+## v28.1.0
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.1.0)
+
+## Header [End]
+
+### Added
+
 - [Rule](https://muibook.com/rule) supports `pattern="dashed"` and `pattern="dotted"` in both directions. The default remains solid.
 - Expanded [Illustrations](https://muibook.com/illustrations) to 96 designs across 24 groups. Filter the gallery by group to compare related illustrations. Each supports five sizes, default and inverted colours, and optional particle motion.
 
