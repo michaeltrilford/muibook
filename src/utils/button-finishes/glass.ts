@@ -1,6 +1,5 @@
 import type { Rgb } from "./liquid-glass/engine";
 
-type GlassHost = HTMLElement & { readonly contrast: "aa" | "aaa" };
 export type GlassController = { update(): void; dispose(): void };
 export type Material = { tint: Rgb; min: number; max: number };
 
@@ -30,10 +29,11 @@ function rgb(values: number[], alpha = 1) {
 // worst possible background (white behind light ink, black behind dark ink).
 function backing({ tint, min, max }: Material) {
   const end = min > 0 ? 1 : 0;
-  // First increase opacity, then take the tint towards the safer extreme.
-  for (let i = 0; i <= 30; i++) {
-    const opacity = Math.min(0.96, 0.36 + i * 0.03);
-    const mix = Math.max(0, (i - 20) / 10);
+  // Shift the pigment towards white or black as the tint thickens. Keeping
+  // the original pigment until 96% opacity made neutral glass look solid.
+  for (let i = 0; i <= 32; i++) {
+    const opacity = 0.36 + i * 0.02;
+    const mix = Math.max(0, (opacity - 0.64) / 0.36);
     const face = tint.map((c) => c + (end - c) * mix);
     const y = luminance(face.map((c) => c * opacity + (1 - end) * (1 - opacity)));
     if (y >= min && y <= max) return rgb(face, opacity);
@@ -41,12 +41,12 @@ function backing({ tint, min, max }: Material) {
   return end ? "white" : "black";
 }
 
-function material(host: GlassHost, button: HTMLButtonElement): Material {
-  const style = getComputedStyle(button, "::before");
+function material(host: HTMLElement, target: HTMLElement): Material {
+  const style = getComputedStyle(target, "::before");
   const tint = resolve(style.borderTopColor);
   let foreground = resolve(style.color);
   let ink = luminance(foreground);
-  const aaa = host.contrast === "aaa";
+  const aaa = host.getAttribute("contrast")?.toLowerCase() !== "aa";
   // Use the stricter text target for icons in AAA mode. Allow for 8-bit rounding.
   const ratio = (aaa ? 7 : host.hasAttribute("icon-only") ? 3 : 4.5) + 0.2;
   const light = ink > Math.sqrt(0.05 * 1.05) - 0.05;
@@ -59,32 +59,35 @@ function material(host: GlassHost, button: HTMLButtonElement): Material {
     min: light ? 0 : (ink + 0.05) * ratio - 0.05,
     max: light ? (ink + 0.05) / ratio - 0.05 : 1,
   };
-  button.style.setProperty("--glass-ink", rgb(foreground));
-  button.style.setProperty("--glass-face", backing(limits));
+  target.style.setProperty("--glass-ink", rgb(foreground));
+  target.style.setProperty("--glass-face", backing(limits));
   return limits;
 }
 
 export function mountGlass(
-  host: GlassHost,
-  button: HTMLButtonElement,
+  host: HTMLElement,
+  target: HTMLElement,
   backdrop: HTMLCanvasElement | null,
 ): GlassController {
   let lens: GlassController | undefined;
   let disposed = false;
-  let current = material(host, button);
+  let current = material(host, target);
   const update = () => {
     if (disposed) return;
-    current = material(host, button);
+    current = material(host, target);
     lens?.update();
   };
   const observer = new MutationObserver(update);
-  observer.observe(host.ownerDocument.documentElement, {
-    attributes: true,
-    attributeFilter: ["data-theme", "data-brand"],
-  });
+  // Canvas and editor themes can change independently. Watch the local
+  // scope as well as the document without observing unrelated subtrees.
+  const root = host.ownerDocument.documentElement;
+  const scope = host.closest("[data-theme], [data-brand]");
+  const options = { attributes: true, attributeFilter: ["data-theme", "data-brand"] };
+  observer.observe(root, options);
+  if (scope && scope !== root) observer.observe(scope, options);
   if (backdrop) {
     void import("./lens").then(({ mountLens }) => {
-      if (!disposed) lens = mountLens(host, button, backdrop, () => current);
+      if (!disposed) lens = mountLens(host, target, backdrop, () => current);
     });
   }
   return {
@@ -93,8 +96,8 @@ export function mountGlass(
       disposed = true;
       observer.disconnect();
       lens?.dispose();
-      button.style.removeProperty("--glass-ink");
-      button.style.removeProperty("--glass-face");
+      target.style.removeProperty("--glass-ink");
+      target.style.removeProperty("--glass-face");
     },
   };
 }

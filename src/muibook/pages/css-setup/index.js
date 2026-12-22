@@ -93,6 +93,28 @@ class CssSetup extends HTMLElement {
                 </mui-body>
               </mui-v-stack>
 
+              <mui-v-stack space="var(--space-300)">
+                <mui-heading level="3" size="5">Global utilities</mui-heading>
+                <mui-body size="medium">
+                  The base stylesheet includes opt-in attributes for plain HTML. Choose flat, raised, gloss or glass for the finish. Use a radius token number for corners and space token numbers for padding and gap.
+                </mui-body>
+                <mui-code wrap>
+                  &lt;div data-mui-finish="glass" data-mui-radius="200" data-mui-padding="300" data-mui-gap="100" style="display: flex"&gt;<br />
+                  &nbsp;&nbsp;&lt;span&gt;Page&lt;/span&gt; &lt;span&gt;1 of 3&lt;/span&gt;<br />
+                  &lt;/div&gt;
+                </mui-code>
+                <mui-body size="medium">
+                  Gap works on flex and grid layouts. For a horizontal or vertical stack, use its space and finish attributes.
+                </mui-body>
+                <mui-code wrap>
+                  &lt;mui-h-stack finish="glass" contrast="aaa" space="var(--space-200)" padding="var(--space-300)"&gt;<br />
+                  &nbsp;&nbsp;...<br />
+                  &lt;/mui-h-stack&gt;
+                </mui-code>
+                <mui-body size="medium">
+                  Glass follows the nearest data-theme and targets 7:1 for inherited text. For a 4.5:1 target, set <mui-code inline>data-mui-contrast="aa"</mui-code> on HTML or <mui-code inline>contrast="aa"</mui-code> on a stack. Check custom text and icon colours separately.
+                </mui-body>
+              </mui-v-stack>
             </mui-v-stack>
 
             <mui-v-stack space="var(--space-600)">

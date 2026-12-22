@@ -2,6 +2,9 @@ export const muiApi = {
   "mui-h-stack": {
     description: "Arranges slotted content horizontally with token-based spacing and alignment controls.",
     attributes: [
+      { name: "finish", type: { text: '"flat" | "raised" | "gloss" | "glass"' }, description: "Optional surface behind the whole stack. Omit to leave the stack transparent." },
+      { name: "glass-depth", type: { text: '"raised" | "inset"' }, default: "raised", description: "Glass casts a shadow below the stack by default. Choose inset for a recessed edge." },
+      { name: "contrast", type: { text: '"aa" | "aaa"' }, default: "aaa", description: "Glass targets 7:1 for inherited text, or 4.5:1 with aa. Check custom foregrounds independently." },
       { name: "space", type: { text: "string" }, default: "var(--space-500)", description: "Gap between children. Accepts any valid CSS gap value or design token." },
       { name: "padding", type: { text: "string" }, default: "var(--space-000)", description: "Padding applied inside the stack. Accepts any valid CSS padding value or design token." },
       { name: "alignx", type: { text: "string" }, default: "flex-start", description: "Horizontal alignment of children, mapped to flex `justify-content`." },
@@ -21,6 +24,9 @@ export const muiApi = {
   "mui-v-stack": {
     description: "Arranges slotted content vertically with token-based spacing and alignment controls.",
     attributes: [
+      { name: "finish", type: { text: '"flat" | "raised" | "gloss" | "glass"' }, description: "Optional surface behind the whole stack. Omit to leave the stack transparent." },
+      { name: "glass-depth", type: { text: '"raised" | "inset"' }, default: "raised", description: "Glass casts a shadow below the stack by default. Choose inset for a recessed edge." },
+      { name: "contrast", type: { text: '"aa" | "aaa"' }, default: "aaa", description: "Glass targets 7:1 for inherited text, or 4.5:1 with aa. Check custom foregrounds independently." },
       { name: "space", type: { text: "string" }, default: "var(--space-500)", description: "Gap between children. Accepts any valid CSS gap value or design token." },
       { name: "padding", type: { text: "string" }, default: "var(--space-000)", description: "Padding applied inside the stack. Accepts any valid CSS padding value or design token." },
       { name: "alignx", type: { text: "string" }, default: "normal", description: "Horizontal alignment of children, mapped to grid `justify-items`." },

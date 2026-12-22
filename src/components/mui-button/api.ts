@@ -46,6 +46,12 @@ export const muiApi = {
         description: "Surface treatment, independent of variant. Closed stacked Reveal actions use an opaque pocketed surface until opened. Unstyled, avatar-only and video content retain their own surfaces.",
       },
       {
+        name: "glass-depth",
+        type: { text: '"raised" | "inset"' },
+        default: "raised",
+        description: "Glass casts a shadow below the button by default. Choose inset for a recessed edge.",
+      },
+      {
         name: "contrast",
         type: { text: '"aa" | "aaa"' },
         default: "aaa",

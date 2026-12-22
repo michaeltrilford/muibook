@@ -1,0 +1,64 @@
+/* Shared by the global utility and the two stack shadow roots. No positioning,
+   clipping or pseudo-elements, so the host keeps its layout and focus ring. */
+:host([finish="flat"]),
+[data-mui-finish="flat"] {
+  background: var(--surface-elevated-100);
+  color: var(--text-color);
+}
+
+:host([finish="raised"]),
+[data-mui-finish="raised"] {
+  color: var(--text-color);
+  background: linear-gradient(#fff2, transparent 52%, #0001), var(--surface-elevated-100);
+  box-shadow: inset 0 1px 1px #fff8, inset 0 -2px 3px #0002,
+    0 3px 0 color-mix(in srgb, var(--surface-elevated-100), black 38%), 0 8px 12px -4px #0005;
+}
+
+:host([finish="gloss"]),
+[data-mui-finish="gloss"] {
+  color: var(--text-color);
+  background:
+    radial-gradient(ellipse 36% 6% at 50% 6%, #fffd, transparent),
+    radial-gradient(ellipse 73% 70% at 50% -19%, #fffc, #fff3 97%, transparent 100%),
+    linear-gradient(transparent 45%, #0002 55%, #fff2 93%, #fff5),
+    var(--surface-elevated-100);
+  box-shadow: inset 0 1px 2px #fffc, inset 0 -3px 5px #0003,
+    inset 0 0 0 1px #fff6, 0 4px 9px -2px #0005;
+}
+
+:host([finish="glass"]),
+[data-mui-finish="glass"] {
+  --mui-glass-face: var(--mui-glass-aaa);
+  color: var(--mui-glass-ink);
+  background: var(--mui-glass-face);
+  -webkit-backdrop-filter: blur(2px) saturate(165%);
+  backdrop-filter: blur(2px) saturate(165%);
+  box-shadow: inset 0 1px 0 #fffd, inset 0 3px 4px -2px #fff8, inset 0 -4px 5px -3px #24204652,
+    0 0 0 1px #1410241a, 0 3px 7px -2px #14102447;
+  /* Keep unfilled controls legible without retinting filled buttons. */
+  --action-tertiary-text-color: var(--mui-glass-ink);
+  --action-tertiary-text-color-hover: var(--mui-glass-ink);
+  --action-tertiary-text-color-focus: var(--mui-glass-ink);
+  --action-tertiary-background-hover: var(--mui-glass-highlight);
+  --action-tertiary-background-focus: var(--mui-glass-highlight);
+}
+:host([finish="glass"][contrast="aa" i]),
+[data-mui-finish="glass"][data-mui-contrast="aa" i] {
+  --mui-glass-face: var(--mui-glass-aa);
+}
+
+:host([finish="glass"][glass-depth="inset"]),
+[data-mui-finish="glass"][data-mui-glass-depth="inset"] {
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 22%), inset 0 -1px 1px #fffa;
+}
+
+@media (forced-colors: active) {
+  :host(:is([finish="glass"], [finish="gloss"], [finish="raised"], [finish="flat"])),
+  :is([data-mui-finish="glass"], [data-mui-finish="gloss"], [data-mui-finish="raised"], [data-mui-finish="flat"]) {
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

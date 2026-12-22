@@ -1,9 +1,10 @@
+import { GlassStack, stackFinishes } from "../glass-stack";
 import { getPartMap } from "../../../utils/part-map";
 
 /* Mui H Stack */
-class MuiHStack extends HTMLElement {
+class MuiHStack extends GlassStack {
   static get observedAttributes() {
-    return ["space", "aligny", "alignx", "padding", "height", "width", "viewport", "fill", "wrap"];
+    return ["finish", "contrast", "glass-depth", "space", "aligny", "alignx", "padding", "height", "width", "viewport", "fill", "wrap"];
   }
 
   private space: string;
@@ -22,6 +23,7 @@ class MuiHStack extends HTMLElement {
     this.wrap = `nowrap`;
 
     this.styles = /*css*/ `
+      ${stackFinishes}
       :host {
         display: block;
         height: var(--stack-height, auto);
@@ -53,6 +55,7 @@ class MuiHStack extends HTMLElement {
   async connectedCallback() {
     if (!this.shadowRoot) return;
     await this.waitForPartMap();
+    if (!this.isConnected) return;
     this.syncDimensions();
 
     const partMap = getPartMap("spacing", "layout", "visual");
@@ -70,10 +73,12 @@ class MuiHStack extends HTMLElement {
         ">
       </slot>
     `;
+    this.refreshGlass();
   }
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     if (oldValue === newValue) return;
+    if (name === "finish" || name === "contrast" || name === "glass-depth") return this.refreshGlass();
 
     if (name === "height" || name === "width" || name === "viewport" || name === "fill") {
       this.syncDimensions();

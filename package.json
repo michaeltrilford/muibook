@@ -1722,6 +1722,7 @@
     "dist/esm/agent",
     "dist/esm/knowledge",
     "dist/esm/css",
+    "dist/esm/public/css",
     "dist/esm/tokens",
     "dist/esm/vendor",
     "dist/types/index.d.ts",

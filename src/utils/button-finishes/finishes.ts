@@ -1,8 +1,20 @@
 // Keep flat actions on their existing variant, stroke and state rules.
 const styled =
   ':host(:is([finish="raised"],[finish="gloss"],[finish="glass"]):not([variant="unstyled"],[has-video],[avatar-only],.mui-reveal-pocketed))';
-const glass =
-  ':host([finish="glass"]:not([variant="unstyled"],[has-video],[avatar-only],.mui-reveal-pocketed))';
+const glassSelector =
+  '[finish="glass"]:not([variant="unstyled"],[has-video],[avatar-only],.mui-reveal-pocketed)';
+const glass = `:host(${glassSelector})`;
+
+export const glassRim = /* css */ `
+  box-sizing: border-box;
+  padding: min(.12em, 2px);
+  background:
+    radial-gradient(ellipse 55% 45% at var(--glass-reflection) 0%, #ffff, transparent 90%),
+    radial-gradient(ellipse 55% 36% at 76% 103%, #fff5, transparent 95%),
+    linear-gradient(135deg, #fff9, #fff1 32%, #16112830 58%, #fff6);
+  mask: linear-gradient(black 0 0) content-box, linear-gradient(black 0 0);
+  mask-composite: exclude;
+`;
 
 export const finishStyles = /* css */ `
   ${styled} button:enabled {
@@ -57,25 +69,44 @@ export const finishStyles = /* css */ `
 
   ${glass} button:enabled {
     color: var(--glass-ink, white);
-    background: var(--glass-face, rgb(0 0 0 / .72));
-    -webkit-backdrop-filter: blur(7px) saturate(145%);
-    backdrop-filter: blur(7px) saturate(145%);
   }
   ${glass} button:enabled ::slotted(.mui-icon) { fill: var(--glass-ink, white); }
   ${glass} button:enabled::before {
     /* Resolve theme colours in the local cascade for the contrast calculation. */
     color: var(--ink);
     border-color: var(--face);
-    /* Keep specular highlights out of the label, even at xx-small. */
-    box-shadow: inset 0 0 0 1px #fff8, inset 0 1px 0 #fff6, 0 4px 10px #0003;
   }
-  ${glass} button:enabled:hover::before { box-shadow: inset 0 0 0 1px #fffc, inset 0 1px 0 #fffa, 0 6px 12px #0004; }
-  ${glass} button:enabled.glass-ready {
-    background: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+
+  /* DOM glass has a continuous contrast-safe tint. Keep specular light in
+     a narrow rim so compact actions don't develop a cloudy halo. */
+  @media not (forced-colors: active) {
+    ${glass} button:enabled:not(.glass-ready) {
+      --glass-reflection: 22%;
+      background: var(--glass-face, rgb(0 0 0 / .75));
+      -webkit-backdrop-filter: blur(2px) saturate(165%);
+      backdrop-filter: blur(2px) saturate(165%);
+      box-shadow: inset 0 1px 0 #fffd, inset 0 3px 4px -2px #fff8, inset 0 -4px 5px -3px #24204652,
+        0 0 0 1px #1410241a, 0 3px 7px -2px #14102447;
+    }
+    ${glass} button:enabled:not(.glass-ready):is(:hover,:focus-visible) {
+      --glass-reflection: 60%;
+      box-shadow: inset 0 1px 0 #fffd, inset 0 -1px 0 #0002,
+        0 0 0 1px #14102426, 0 4px 8px -3px #1410244d;
+    }
+    ${glass} button:enabled:not(.glass-ready):active {
+      --glass-reflection: 80%;
+      box-shadow: inset 0 1px 1px #0003, 0 0 0 1px #14102426;
+    }
+    :host(${glassSelector}[glass-depth="inset"]) button:enabled:not(.glass-ready) {
+      box-shadow: inset 0 2px 5px rgb(0 0 0 / 22%), inset 0 -1px 1px #fffa;
+    }
+    @supports (mask-composite: exclude) {
+      :host(${glassSelector}:not([glass-depth="inset"])) button:enabled:not(.glass-ready)::before {
+        ${glassRim}
+      }
+    }
+    ${glass} button:enabled.glass-ready { background: transparent; }
   }
-  ${glass} button:enabled.glass-ready::before { box-shadow: none; }
   canvas.lens { position: absolute; pointer-events: none; z-index: -1; }
   button:not(.glass-ready) canvas.lens, button:disabled canvas.lens { display: none; }
 

@@ -19,6 +19,7 @@ class MuiButton extends HTMLElement {
       "variant",
       "finish",
       "contrast",
+      "glass-depth",
       "stroke",
       "stroke-ring-size",
       "focus-ring",
@@ -1305,7 +1306,7 @@ class MuiButton extends HTMLElement {
   }
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
-    if (oldValue !== newValue && (name === "finish" || name === "contrast" || name === "variant" || name === "disabled")) {
+    if (oldValue !== newValue && (name === "finish" || name === "contrast" || name === "glass-depth" || name === "variant" || name === "disabled")) {
       this.refreshGlass();
     }
     if (name === "aria-label" || name === "aria-expanded" || name === "aria-keyshortcuts") {

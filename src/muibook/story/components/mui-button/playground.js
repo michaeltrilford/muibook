@@ -49,11 +49,12 @@ class FinishPlayground extends HTMLElement {
             </mui-reveal>
           </div>
           <footer>
-            <mui-h-stack width="auto" height="auto" aligny="center" space="var(--space-300)">
+            <div class="settings">
               ${picker("variant", "Variant", ["Primary", "Secondary", "Overlay"])}
               ${picker("scene", "Backdrop", scenes(this.artwork))}
-              ${picker("contrast", "Glass", ["AAA", "AA"])}
-            </mui-h-stack>
+              ${picker("contrast", "Contrast", ["AAA", "AA"])}
+              ${picker("depth", "Glass depth", ["Raised", "Inset"])}
+            </div>
             <div class="hint">
               <strong aria-live="polite"></strong>
               <mui-body size="small" variant="secondary">Choose a finish, then open the pocket to swap icons.</mui-body>
@@ -81,6 +82,10 @@ class FinishPlayground extends HTMLElement {
     });
     this.glass = root.querySelector('.samples [finish="glass"]');
     for (const button of [this.glass, ...this.actions]) button.glassBackdrop = this.backdrop;
+    root.getElementById("depth").addEventListener("change", e => {
+      for (const button of [this.glass, ...this.actions]) button.setAttribute("glass-depth", e.currentTarget.value);
+      this.queueReading();
+    });
     root.getElementById("contrast").addEventListener("change", e => {
       for (const button of [this.glass, ...this.actions]) button.contrast = e.currentTarget.value;
       this.queueReading();

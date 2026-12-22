@@ -48,6 +48,41 @@ html[data-theme="dark"] {
 
 Check contrast on the new surface. To test native functions alone, replace the token import with `@muibook/components/css/mui-tokens-native.css`. This optional file requires CSS `@function` support and omits the fallback. Load only one token file.
 
+#### Surface finishes and global utilities
+
+The standard CSS imports above include these opt-in utilities. Use one finish on a stack or a custom element. Omit the finish to keep the existing background.
+
+```html
+<mui-h-stack finish="glass" contrast="aaa" space="var(--space-200)" data-mui-radius="200">
+  <mui-button variant="tertiary">Page</mui-button>
+  <mui-button variant="tertiary">Add page</mui-button>
+</mui-h-stack>
+
+<section data-mui-finish="glass" data-mui-contrast="aa" data-mui-radius="300" data-mui-padding="400">
+  Project details
+</section>
+```
+
+| Utility | Accepted values |
+| --- | --- |
+| `finish` on either stack or `data-mui-finish` on HTML | `flat`, `raised`, `gloss`, `glass` |
+| `glass-depth` on a button or either stack, or `data-mui-glass-depth` on HTML | `raised` (default) or `inset` for glass in any theme |
+| `contrast` on either stack or `data-mui-contrast` on HTML | `aaa` (default) or `aa` for glass |
+| `data-mui-radius` | `000`, `100`, `150`, `200`, `300`, `400`, `500`, `600` |
+| `data-mui-padding` and `data-mui-gap` | `000`, `025`, `050`, `100`, `200`, `300`, `400`, `500`, `600`, `700`, `800` |
+
+Gap applies to the element’s existing flex or grid layout. Use the stack’s `space` attribute for its slotted children. Glass follows the nearest `data-theme` and targets 7:1 or 4.5:1 for inherited text over a variable backdrop. Check independently styled content, including custom icon fills and selection colours, in each state.
+
+For WebGL refraction, supply the visible same-origin canvas to a glass button or stack. One lens covers the whole stack. Slotted controls stay interactive.
+
+```js
+const group = document.querySelector('mui-h-stack[finish="glass"]');
+group.glassBackdrop = document.querySelector("canvas");
+group.refreshGlass(); // Call after repainting the backdrop or moving the group.
+```
+
+Set `glassBackdrop` to `null` to return to native backdrop blur. Plain HTML utilities use the CSS treatment. WebGL can sample the canvas pixels only, so use native blur over HTML content.
+
 #### Upgrading to 28.0.0
 
 The four standard imports work unchanged for components and semantic tokens. If your own CSS still reads a numbered grey, red, orange, green or blue swatch or a black or white opacity step, add this import immediately after `mui-brand.css` and before your overrides.

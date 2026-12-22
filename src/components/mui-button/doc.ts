@@ -169,6 +169,7 @@ export const muiDocs: MuiDocs = {
           "title": "Finishes",
           "description": "Choose a surface independently of the action variant. Flat preserves the original button. Raised adds depth, gloss adds a highlight and glass lets the backdrop show through.",
           "list": [
+            "Glass looks raised in every theme. Set glass-depth='inset' for a recessed edge.",
             "Glass adjusts its tint to target AAA text contrast (7:1) by default. Muibook also uses 7:1 for icon-only actions. Choose contrast='aa' for a more transparent finish targeting 4.5:1 for labels and 3:1 for icon-only actions.",
             "The playground reports the lowest contrast between the label colour and the canvas pixels behind the label and icon. A pass covers only this sample. With CSS blur the playground cannot measure the background, so check the rendered button in your app.",
             "For refraction over a same-origin canvas, set button.glassBackdrop to the canvas and call button.refreshGlass() after repainting it. Ordinary page content uses native backdrop blur with a protective tint.",

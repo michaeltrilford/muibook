@@ -1,3 +1,5 @@
+@import "./mui-finishes.css";
+
 /* ==================== */
 /*   __  __ _   _ ___   */
 /*  |  \/  | | | |_ _|  */
@@ -135,3 +137,52 @@ button[type="submit"] {
   background: color-mix(in srgb, var(--border-color) 75%, transparent);
   background-clip: padding-box;
 }
+
+/* Glass uses a bounded neutral tint over unknown backgrounds. Keep the
+   contrast pair together when a section has its own light or dark theme. */
+:where(:root, [data-theme="light"]) {
+  --mui-glass-ink: #161616;
+  --mui-glass-aaa: rgb(255 255 255 / .66);
+  --mui-glass-aa: rgb(255 255 255 / .54);
+  --mui-glass-highlight: rgb(255 255 255 / .6);
+}
+:where([data-theme="dark"]) {
+  --mui-glass-ink: #fff;
+  --mui-glass-aaa: rgb(17 17 17 / .72);
+  --mui-glass-aa: rgb(17 17 17 / .59);
+  --mui-glass-highlight: rgb(0 0 0 / .22);
+}
+
+/* Optional token utilities. Leave display and sizing to the element. */
+[data-mui-radius="000"] { border-radius: var(--radius-000); }
+[data-mui-radius="100"] { border-radius: var(--radius-100); }
+[data-mui-radius="150"] { border-radius: var(--radius-150); }
+[data-mui-radius="200"] { border-radius: var(--radius-200); }
+[data-mui-radius="300"] { border-radius: var(--radius-300); }
+[data-mui-radius="400"] { border-radius: var(--radius-400); }
+[data-mui-radius="500"] { border-radius: var(--radius-500); }
+[data-mui-radius="600"] { border-radius: var(--radius-600); }
+
+[data-mui-padding="000"] { padding: var(--space-000); }
+[data-mui-padding="025"] { padding: var(--space-025); }
+[data-mui-padding="050"] { padding: var(--space-050); }
+[data-mui-padding="100"] { padding: var(--space-100); }
+[data-mui-padding="200"] { padding: var(--space-200); }
+[data-mui-padding="300"] { padding: var(--space-300); }
+[data-mui-padding="400"] { padding: var(--space-400); }
+[data-mui-padding="500"] { padding: var(--space-500); }
+[data-mui-padding="600"] { padding: var(--space-600); }
+[data-mui-padding="700"] { padding: var(--space-700); }
+[data-mui-padding="800"] { padding: var(--space-800); }
+
+[data-mui-gap="000"] { gap: var(--space-000); }
+[data-mui-gap="025"] { gap: var(--space-025); }
+[data-mui-gap="050"] { gap: var(--space-050); }
+[data-mui-gap="100"] { gap: var(--space-100); }
+[data-mui-gap="200"] { gap: var(--space-200); }
+[data-mui-gap="300"] { gap: var(--space-300); }
+[data-mui-gap="400"] { gap: var(--space-400); }
+[data-mui-gap="500"] { gap: var(--space-500); }
+[data-mui-gap="600"] { gap: var(--space-600); }
+[data-mui-gap="700"] { gap: var(--space-700); }
+[data-mui-gap="800"] { gap: var(--space-800); }

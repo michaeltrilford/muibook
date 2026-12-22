@@ -12,7 +12,12 @@ footer, aside, .label {
   justify-content: space-between;
   gap: 12px;
 }
-mui-select { width: 132px; }
+.settings {
+  display: grid;
+  grid-template-columns: 132px 132px 94px 112px;
+  gap: var(--space-300);
+}
+.settings mui-select { min-width: 0; width: 100%; }
 section {
   background: var(--surface-elevated-100);
   border: 1px solid var(--border-color);
@@ -123,20 +128,16 @@ a:hover { text-decoration: underline; }
 @container (max-width: 380px) {
   /* Keep the centred stack clear of the pocket on short screens. */
   .scene { min-height: 464px; }
-  mui-select { width: 116px; }
   .label { font-size: 14px; gap: 6px; }
 }
-#contrast { width: 86px; }
-@container (max-width: 840px) {
+@container (max-width: 960px) {
   footer { flex-direction: column; gap: 14px; }
   .hint { text-align: center; }
 }
-@container (max-width: 450px) {
-  footer mui-select { width: clamp(85px, 27cqi, 116px); }
-  #contrast { width: 74px; }
+@container (max-width: 540px) {
+  .settings { grid-template-columns: repeat(2, minmax(0, 1fr)); width: min(100%, 300px); }
 }
 @container (max-width: 340px) {
-  footer mui-h-stack { width: 100%; overflow-x: auto; }
   aside { flex-wrap: wrap; }
   .samples { width: 50%; }
 }

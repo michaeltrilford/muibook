@@ -197,6 +197,8 @@ export type GlassLens = {
     /** × fresnel glow on the lit side [1], × inner shading [1], × top reflection [1], × warm caustic [1]. */
     fresnel?: number
     inner?: number
+    /** Muibook raised glass. Light the crown and shade the underside before contrast correction. */
+    dome?: number
     reflection?: number
     caustic?: number
     /** × what the rim of clear glass mirrors of its surroundings [1] (see `reflection` above; 0 = nothing). */
@@ -1000,7 +1002,7 @@ uniform vec4 uDrops[4];
 uniform float uDropCount;
 uniform vec4 uBlob;
 uniform vec2 uBlobShape, uBlobNeck, uBlobFade;
-uniform float uRim, uCaustic, uInner, uTopRefl, uTopBase, uRimWidth, uFresnel;
+uniform float uDome, uRim, uCaustic, uInner, uTopRefl, uTopBase, uRimWidth, uFresnel;
 uniform float uShadow, uShadowSoft, uShadowOffset, uShadowFlush;
 uniform float uLightMix, uEdgeClear;
 uniform vec3 uSurface, uColor, uBorder;
@@ -1694,6 +1696,20 @@ void main() {
 
   // Caustic: warm light gathering inside the bottom edge.
   glass += vec3(1.0, 0.92, 0.86) * smoothstep(0.72, 0.98, depth) * down * uCaustic * lit;
+
+  // Muibook: wrap a soft overhead reflection around the lens. The lower
+  // bevel rolls into shade before the thin reflected line at the silhouette.
+  if (uDome > 0.0) {
+    float roll = 1.0 - smoothstep(0.0, bevel, -dist);
+    float key = max(0.0, dot(dir, normalize(vec2(-0.42, -1.0))));
+    float crown = 1.0 - smoothstep(-1.0, 0.22, ny + nx * 0.12);
+    float glint = exp(-pow(abs(dist / uCssPx + 1.45) / 1.05, 2.0));
+    float shade = (0.065 + 0.105 * roll) * smoothstep(0.02, 1.0, ny);
+    shade += roll * (0.045 + 0.035 * right) * (1.0 - key);
+    glass *= 1.0 - vec3(1.0, 0.94, 0.78) * shade * uDome * lit;
+    float shine = 0.52 * crown + key * key * (0.24 * roll + 0.36 * glint);
+    glass = mix(glass, vec3(1.0), clamp(shine * uDome * lit, 0.0, 1.0));
+  }
 
   // Bordered body (outline buttons): a flat line just inside the edge.
   glass = mix(glass, lineColor, smoothstep(-lineWidth - aa, -lineWidth + aa, dist) * lineAlpha);
@@ -2954,6 +2970,7 @@ function createEngine(): GlassEngine | null {
     const k = m.tune ?? {}
     set('uRim', 0.55 * m.strength * (k.rim ?? 1))
     set('uCaustic', 0.08 * m.strength * (k.caustic ?? 1))
+    set('uDome', clamp(k.dome ?? 0) * m.strength)
     set('uInner', 0.1 * m.strength * (k.inner ?? 1))
     set('uTopRefl', 0.3 * m.strength * (k.reflection ?? 1))
     set('uTopBase', 0.02 * m.strength * (k.reflection ?? 1))

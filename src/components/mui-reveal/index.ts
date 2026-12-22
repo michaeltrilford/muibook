@@ -261,9 +261,15 @@ export class MuiReveal extends HTMLElement {
     else this.setAttribute("trigger-gap", String(value));
   }
 
-  private get activation() {
+  get activation() {
     const mode = this.getAttribute("activation");
     return mode === "hover" || mode === "manual" ? mode : "click";
+  }
+
+  // React 19 assigns DOM properties when present, including activation.
+  set activation(value: "click" | "hover" | "manual" | null) {
+    if (value == null) this.removeAttribute("activation");
+    else this.setAttribute("activation", value);
   }
 
   connectedCallback() {

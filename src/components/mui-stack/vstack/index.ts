@@ -1,8 +1,9 @@
+import { GlassStack, stackFinishes } from "../glass-stack";
 import { getPartMap } from "../../../utils/part-map";
 
-class MuiVStack extends HTMLElement {
+class MuiVStack extends GlassStack {
   static get observedAttributes() {
-    return ["space", "alignx", "aligny", "padding", "height", "width", "viewport", "fill"];
+    return ["finish", "contrast", "glass-depth", "space", "alignx", "aligny", "padding", "height", "width", "viewport", "fill"];
   }
 
   private space: string;
@@ -19,6 +20,7 @@ class MuiVStack extends HTMLElement {
     this.alignY = `normal`; // align-items
 
     this.styles = /*css*/ `
+      ${stackFinishes}
       :host {
         display: block;
         height: var(--stack-height, auto);
@@ -49,6 +51,7 @@ class MuiVStack extends HTMLElement {
   async connectedCallback() {
     if (!this.shadowRoot) return;
     await this.waitForPartMap();
+    if (!this.isConnected) return;
     this.syncDimensions();
 
     const partMap = getPartMap("spacing", "layout", "visual");
@@ -65,10 +68,12 @@ class MuiVStack extends HTMLElement {
         ">
       </slot>
     `;
+    this.refreshGlass();
   }
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     if (oldValue === newValue) return;
+    if (name === "finish" || name === "contrast" || name === "glass-depth") return this.refreshGlass();
 
     if (name === "height" || name === "width" || name === "viewport" || name === "fill") {
       this.syncDimensions();

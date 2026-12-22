@@ -215,6 +215,9 @@ declare global {
       };
 
       "mui-v-stack": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        finish?: "flat" | "raised" | "gloss" | "glass";
+        contrast?: "aa" | "aaa";
+        "glass-depth"?: "raised" | "inset";
         space?: string;
         padding?: string;
         alignX?: "start" | "center" | "end" | "normal" | string;
@@ -229,6 +232,9 @@ declare global {
       };
 
       "mui-h-stack": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        finish?: "flat" | "raised" | "gloss" | "glass";
+        contrast?: "aa" | "aaa";
+        "glass-depth"?: "raised" | "inset";
         space?: string;
         padding?: string;
         alignX?: "start" | "center" | "end" | "normal" | string;
@@ -304,6 +310,7 @@ declare global {
         slot?: string;
         finish?: "flat" | "raised" | "gloss" | "glass";
         contrast?: "aa" | "aaa";
+        "glass-depth"?: "raised" | "inset";
         variant?: "primary" | "secondary" | "tertiary" | "attention" | string;
         class?: string;
         part?: string;
