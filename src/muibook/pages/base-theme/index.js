@@ -70,6 +70,13 @@ class BaseTheme extends HTMLElement {
               </mui-v-stack>
 
               <mui-v-stack space="var(--space-300)">
+                <mui-heading level="3" size="5">Accessibility by design</mui-heading>
+                <mui-body size="medium">People should be able to read a label and see which control has keyboard focus as the background changes. If a visual effect gets in the way, reduce it or choose a solid surface.</mui-body>
+                <mui-body size="medium">For example, the <mui-link href="/button">Glass button</mui-link> adjusts its tint to keep the label readable. It targets 7:1 text contrast by default. Check your own content against the lightest and darkest backgrounds in both modes, including hover, focus and pressed states.</mui-body>
+                <mui-body size="medium">A contrast result describes the content and state you measured. It cannot establish WCAG conformance for a whole page.</mui-body>
+              </mui-v-stack>
+
+              <mui-v-stack space="var(--space-300)">
                 <mui-heading level="3" size="5">Theme Configuration</mui-heading>
                 <mui-body>
                  Set the default theme (“light” or “dark”) using the HTML attribute, and optionally add UI and logic to switch between them.

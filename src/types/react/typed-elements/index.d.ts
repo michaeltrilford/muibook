@@ -302,6 +302,8 @@ declare global {
       // ACTIONS
       "mui-button": React.DetailedHTMLProps<React.ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement> & {
         slot?: string;
+        finish?: "flat" | "raised" | "gloss" | "glass";
+        contrast?: "aa" | "aaa";
         variant?: "primary" | "secondary" | "tertiary" | "attention" | string;
         class?: string;
         part?: string;

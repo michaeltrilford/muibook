@@ -49,6 +49,7 @@ export default defineConfig({
         "components/mui-button-group": path.resolve(__dirname, "src/components/mui-button-group"),
         // DROPDOWN
         "components/mui-dropdown": path.resolve(__dirname, "src/components/mui-dropdown"),
+        "components/mui-reveal": path.resolve(__dirname, "src/components/mui-reveal"),
         // CARD
         "components/mui-card": path.resolve(__dirname, "src/components/mui-card"),
         "components/mui-card/card": path.resolve(__dirname, "src/components/mui-card/card"),

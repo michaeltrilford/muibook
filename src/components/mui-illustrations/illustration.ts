@@ -152,7 +152,7 @@ export abstract class MuiIllustration extends HTMLElement {
         <path
           fill="var(--illustration-main-color)"
           fill-rule="${this.wide ? "evenodd" : "nonzero"}"
-          transform="${this.iconGrid ? "translate(12 11) scale(2)" : "none"}"
+          ${this.iconGrid ? 'transform="translate(12 11) scale(2)"' : ""}
           d="${this.subjectPath}"
         ></path>
         <g class="particles" aria-hidden="true">

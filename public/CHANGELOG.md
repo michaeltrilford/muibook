@@ -8,6 +8,8 @@ _Status: Upcoming_
 
 ### Added
 
+- [Button](https://muibook.com/button) supports flat, raised, gloss and glass finishes. Glass defaults to AAA contrast with an optional AA target. Stacked Reveal buttons use a solid pocketed surface while folded.
+- [Reveal](https://muibook.com/reveal) opens slotted content beside a trigger with fade, slide and curved fan styles.
 - [Rule](https://muibook.com/rule) supports `pattern="dashed"` and `pattern="dotted"` in both directions. The default remains solid.
 - Expanded [Illustrations](https://muibook.com/illustrations) to 96 designs across 24 groups. Filter the gallery by group to compare related illustrations. Each supports five sizes, default and inverted colours, and optional particle motion.
 

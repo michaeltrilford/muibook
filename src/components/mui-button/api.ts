@@ -40,6 +40,18 @@ export const muiApi = {
           "Visual emphasis and intent of the action. Unstyled removes action chrome, sizing, padding, and typography so structured slotted content such as Card owns the presentation.",
       },
       {
+        name: "finish",
+        type: { text: '"flat" | "raised" | "gloss" | "glass"' },
+        default: "flat",
+        description: "Surface treatment, independent of variant. Closed stacked Reveal actions use an opaque pocketed surface until opened. Unstyled, avatar-only and video content retain their own surfaces.",
+      },
+      {
+        name: "contrast",
+        type: { text: '"aa" | "aaa"' },
+        default: "aaa",
+        description: "Glass defaults to a 7:1 target for labels and icons. Choose aa to target 4.5:1 for labels and 3:1 for icon-only actions.",
+      },
+      {
         name: "stroke",
         type: { text: '"border" | "ring"' },
         default: "border",

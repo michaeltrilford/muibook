@@ -216,6 +216,7 @@ class appNavbar extends HTMLElement {
           <app-navbar-link link="/button" title="Button"></app-navbar-link>
           <app-navbar-link link="/chip" title="Chip"></app-navbar-link>
           <app-navbar-link link="/dropdown" title="Dropdown"></app-navbar-link>
+          <app-navbar-link link="/reveal" title="Reveal"></app-navbar-link>
           <app-navbar-link link="/menu" title="Menu"></app-navbar-link>
           <app-navbar-link link="/submenu" title="Submenu"></app-navbar-link>
           <app-navbar-link link="/link" title="Link"></app-navbar-link>

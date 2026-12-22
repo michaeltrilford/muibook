@@ -1,0 +1,14 @@
+body { display: grid; place-items: center; min-height: 100dvh; }
+main { width: min(1180px, 94vw); padding: 24px 0; }
+header, h1 { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+header { margin: 0 4px 20px; }
+h1 { margin: 0; font-size: 20px; letter-spacing: -.04em; }
+h1 svg { width: 28px; }
+.divider { font-weight: 400; opacity: .35; }
+#brand { width: 144px; }
+@media (max-width: 690px) {
+  h1 span { display: none; }
+  h1 { font-size: 16px; gap: 6px; }
+  #brand { width: 112px; }
+}
+@media (max-width: 380px) { h1 svg { display: none; } }

@@ -1,0 +1,170 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  color: var(--text-color);
+  font: 600 1.3rem var(--font-family);
+  --accent: var(--action-primary-background);
+  --ink: color-mix(in srgb, var(--black) 80%, var(--accent));
+  --pop: color-mix(in srgb, var(--feedback-warning-seed) 62%, white);
+  --blush: color-mix(in srgb, var(--feedback-attention-seed) 65%, white);
+  --paint: color-mix(in srgb, var(--accent) 46%, white);
+  --item: clamp(36px, 7cqi, 56px);
+  --gap: clamp(7px, 1.4cqi, 12px);
+  --preview: clamp(100px, 31cqi, 220px);
+}
+section {
+  isolation: isolate;
+  position: relative;
+  border-radius: var(--radius-400);
+  border: 1px solid var(--border-color);
+  background: var(--surface-elevated-100);
+}
+.bar, .tools { padding: var(--space-400); }
+.bar { border-bottom: 1px solid var(--border-color); }
+mui-select { width: 15rem; }
+mui-tab-bar { width: 19rem; }
+.controls {
+  min-width: 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  padding-block: var(--space-100);
+  scrollbar-width: thin;
+}
+.controls > mui-h-stack { flex: none; }
+mui-range-input { width: clamp(56px, 22cqi - 86px, 116px); }
+output { min-width: 3.2rem; font-size: var(--text-font-size-xs); font-variant-numeric: tabular-nums; }
+.stage {
+  --centre: calc(50% - 44px);
+  position: relative;
+  height: calc(8 * var(--item) + 7 * var(--gap) + 82px);
+  overflow: hidden;
+  border-radius: 0 0 var(--radius-400) var(--radius-400);
+  background:
+    radial-gradient(color-mix(in srgb, var(--text-color) 13%, transparent) 1px, transparent 1px) center / 22px 22px,
+    radial-gradient(ellipse at 50% var(--centre), color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface-recessed-100));
+}
+.tools {
+  position: absolute;
+  inset: auto 112px 0 0;
+}
+button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: var(--radius-200);
+  cursor: pointer;
+}
+button:focus-visible { outline: 2px solid var(--outline-color); outline-offset: 2px; }
+figure {
+  position: absolute;
+  top: var(--centre);
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  text-align: center;
+}
+figcaption { margin-top: var(--space-400); font-size: clamp(1.6rem, 3cqi, 2.2rem); letter-spacing: -.03em; }
+.preview {
+  position: relative;
+  margin: auto;
+  width: var(--preview);
+  height: var(--preview);
+  perspective: 640px;
+  --illustration-size-large: var(--preview);
+}
+.object {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 10px 9px rgb(0 0 0 / 22%));
+}
+svg { display: block; width: 100%; height: 100%; overflow: visible; }
+:host(:not([data-source="buttons"])) #finish { display: none; }
+mui-button.object { --action-size-large: var(--preview); }
+mui-button.object > .mui-icon { width: 54%; height: 54%; }
+mui-reveal:not([open]) mui-button[slot="content"] > .mui-icon {
+  translate: 0 calc(var(--item) * -.14);
+}
+mui-reveal {
+  position: absolute;
+  bottom: 22px;
+  right: 24px;
+  --reveal-gap: var(--gap);
+  --reveal-stack-inset: calc(var(--item) * .68 * (.5 - var(--peek, .6)));
+  clip-path: inset(-100vh -90px 5px -100vw);
+}
+mui-reveal::part(tray) { bottom: 5px; }
+[slot="trigger"] { width: 72px; height: 44px; }
+[slot="trigger"]:focus-visible { outline-offset: -5px; }
+[slot="trigger"]::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 4px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: inset 0 2px 3px var(--black), 0 -2px 5px rgb(0 0 0 / 15%);
+}
+[slot="content"] {
+  width: var(--item);
+  height: var(--item);
+  --illustration-size-medium: var(--item);
+  --action-size-large: var(--item);
+  filter: drop-shadow(0 4px 3px rgb(0 0 0 / 20%));
+}
+:is([data-motif="star"],[data-motif="pencil"],[data-motif="tape"]) { --paint: var(--pop); }
+:is([data-motif="tea"],[data-motif="notes"]) { --paint: color-mix(in srgb, var(--feedback-positive-seed) 50%, white); }
+[data-motif="cherry"] { --paint: color-mix(in srgb, var(--blush) 72%, white); }
+.shine { opacity: 0; }
+:host([animate]) .preview:hover .shine { opacity: .8; }
+mui-reveal[open] [slot="content"]:is(:hover,:focus-within) { z-index: 10; }
+:host(:not([animate])) [slot="content"], :host(:not([animate])) mui-reveal::part(tray) { transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  :host([animate]) .object { transition: transform 140ms ease-out, filter 160ms; }
+  :host([animate]) .preview:is(:hover,:focus-within) .object {
+    transform: rotateX(var(--tip, 6deg)) rotateY(var(--turn, -10deg)) scale(1.07);
+    filter: drop-shadow(0 17px 13px rgb(0 0 0 / 28%));
+  }
+  :host([animate]) .playing .object { animation: land 620ms cubic-bezier(.22,.7,.32,1); }
+  :host([animate]) [slot="content"] > * { transition: transform 150ms ease-out, translate 180ms ease-out; }
+  :host([animate]) mui-reveal[open] [slot="content"]:is(:hover,:focus-within) > * { transform: scale(1.12); }
+  :host([ripple]) .playing::before, :host([ripple]) .playing::after,
+  :host([ripple]) mui-reveal[open]::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--outline-color);
+    animation: ripple 730ms ease-out both;
+  }
+  :host([ripple]) .playing::after { animation-delay: 120ms; border-width: 1px; }
+  :host([ripple]) mui-reveal[open]::before { inset: auto 0 0; height: 10px; }
+}
+@keyframes land {
+  0% { translate: 0 -9%; rotate: 0 1 -.25 48deg; }
+  55% { translate: 0; rotate: 0deg; scale: .94; }
+  78% { scale: 1.035; rotate: y 6deg; }
+  100% { rotate: 0deg; scale: 1; }
+}
+@keyframes ripple {
+  from { transform: scale(.62); opacity: .75; }
+  to { transform: scale(1.6); opacity: 0; }
+}
+@container (max-width: 630px) {
+  .tools { position: static; border-top: 1px solid var(--border-color); }
+  .stage { --centre: 50%; }
+  mui-reveal { right: 10px; bottom: 16px; }
+  .stage { border-radius: 0; }
+}
+@container (max-width: 410px) {
+  .bar, .tools { padding: var(--space-300); }
+  mui-select, mui-tab-bar { width: 100%; }
+}

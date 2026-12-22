@@ -1,3 +1,4 @@
+import "./playground";
 import { createStoryMeta, getComponentDocs } from "../../../utils/story-data";
 import MikeAvatar from "../../../images/mui/avatar-mike.jpg";
 
@@ -74,6 +75,16 @@ class storyButton extends HTMLElement {
 
         <story-api-types tag="mui-button-group" title="Button Group"></story-api-types>
       </mui-v-stack>
+
+      <story-card id="finishes" title="${storyMeta.finishes.title}" description="${storyMeta.finishes.description}" usage="${storyMeta.finishes.usage}">
+        <finish-playground slot="body"></finish-playground>
+        <story-code-block slot="footer" scrollable>
+          &lt;mui-button finish="raised"&gt;Raised&lt;/mui-button&gt;<br />
+          &lt;mui-button finish="gloss"&gt;Gloss&lt;/mui-button&gt;<br />
+          &lt;mui-button finish="glass"&gt;Glass&lt;/mui-button&gt;<br />
+          &lt;mui-button finish="glass" contrast="aa"&gt;Glass AA&lt;/mui-button&gt;
+        </story-code-block>
+      </story-card>
 
       <story-card id="form-submissions" title="${storyMeta["form-submissions"].title}" description="${storyMeta["form-submissions"].description}" usage="${storyMeta["form-submissions"].usage}">
         <mui-button variant="primary" slot="body">Sign up</mui-button>

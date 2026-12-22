@@ -48,6 +48,7 @@ export const muiDocs: MuiDocs = {
 
     accessibility: {
       designerList: [
+        "Check Glass on the lightest and darkest backgrounds in light and dark modes. If the label or focus ring gets lost, choose a solid surface.",
         "Never put tooltips on disabled buttons as Tooltips can't be reached on all devices or by some assitive technologies.",
         "Provide accessible labels for buttons.",
         "For icon-only buttons, ensure an aria-label is provided to describe the action, as screen readers cannot interpret icons alone.",
@@ -55,6 +56,7 @@ export const muiDocs: MuiDocs = {
         "Use appropriate ARIA roles and properties.",
       ],
       engineerList: [
+        "Check Glass in its resting, hover, keyboard focus and pressed states in light and dark modes. Verify custom slot content and the focus indicator separately.",
         "Never put tooltips on disabled buttons as Tooltips can't be reached on all devices or by some assitive technologies.",
         "Provide accessible labels for buttons.",
         "For icon-only buttons, ensure an aria-label is provided to describe the action, as screen readers cannot interpret icons alone.",
@@ -162,6 +164,17 @@ export const muiDocs: MuiDocs = {
 
     stories: {
       items: [
+        {
+          "key": "finishes",
+          "title": "Finishes",
+          "description": "Choose a surface independently of the action variant. Flat preserves the original button. Raised adds depth, gloss adds a highlight and glass lets the backdrop show through.",
+          "list": [
+            "Glass adjusts its tint to target AAA text contrast (7:1) by default. Muibook also uses 7:1 for icon-only actions. Choose contrast='aa' for a more transparent finish targeting 4.5:1 for labels and 3:1 for icon-only actions.",
+            "The playground reports the lowest contrast between the label colour and the canvas pixels behind the label and icon. A pass covers only this sample. With CSS blur the playground cannot measure the background, so check the rendered button in your app.",
+            "For refraction over a same-origin canvas, set button.glassBackdrop to the canvas and call button.refreshGlass() after repainting it. Ordinary page content uses native backdrop blur with a protective tint.",
+            "A button in a stacked Reveal pocket stays solid and borderless until opened."
+          ]
+        },
         {
           "key": "form-submissions",
           "title": "Form submissions",

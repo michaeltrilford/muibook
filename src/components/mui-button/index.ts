@@ -1,4 +1,6 @@
 import { getPartMap } from "../../utils/part-map";
+import { finishStyles } from "../../utils/button-finishes/finishes";
+import type { GlassController } from "../../utils/button-finishes/glass";
 
 /* Mui Button */
 class MuiButton extends HTMLElement {
@@ -15,6 +17,8 @@ class MuiButton extends HTMLElement {
       "disabled",
       "pending",
       "variant",
+      "finish",
+      "contrast",
       "stroke",
       "stroke-ring-size",
       "focus-ring",
@@ -25,6 +29,58 @@ class MuiButton extends HTMLElement {
       "gap",
       "align",
     ];
+  }
+
+  get finish() {
+    const value = this.getAttribute("finish");
+    return value === "glass" || value === "raised" || value === "gloss" ? value : "flat";
+  }
+  set finish(value: "flat" | "raised" | "gloss" | "glass") {
+    this.setAttribute("finish", value);
+  }
+
+  get contrast() {
+    return this.getAttribute("contrast")?.toLowerCase() === "aa" ? "aa" : "aaa";
+  }
+  set contrast(value: "aa" | "aaa") {
+    this.setAttribute("contrast", value);
+  }
+
+  private glass?: GlassController;
+  private backdrop: HTMLCanvasElement | null = null;
+  get glassBackdrop() { return this.backdrop; }
+  set glassBackdrop(value: HTMLCanvasElement | null) {
+    if (this.backdrop !== value) this.stopGlass();
+    this.backdrop = value;
+    this.refreshGlass();
+  }
+
+  private canUseGlass() {
+    return this.isConnected && this.finish === "glass" &&
+      !this.matches('[disabled],[variant="unstyled"],[has-video],[avatar-only],.mui-reveal-pocketed');
+  }
+
+  /** Call after redrawing a supplied canvas. Ordinary DOM backdrops update natively. */
+  refreshGlass() {
+    const button = this.shadowRoot?.querySelector("button");
+    if (!button || !this.canUseGlass()) {
+      this.stopGlass();
+      return;
+    }
+    if (this.glass) return this.glass.update();
+    void import("../../utils/button-finishes/glass").then(({ mountGlass }) => {
+      if (this.glass || !this.canUseGlass() || button !== this.shadowRoot?.querySelector("button")) return;
+      this.glass = mountGlass(this, button, this.backdrop);
+    });
+  }
+
+  private stopGlass() {
+    this.glass?.dispose();
+    this.glass = undefined;
+  }
+
+  disconnectedCallback() {
+    this.stopGlass();
   }
 
   get width(): string | null {
@@ -1187,6 +1243,7 @@ class MuiButton extends HTMLElement {
       min-height: var(--action-size-large);
     }
 
+    ${finishStyles}
     </style>
 
     <button 
@@ -1248,6 +1305,9 @@ class MuiButton extends HTMLElement {
   }
 
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
+    if (oldValue !== newValue && (name === "finish" || name === "contrast" || name === "variant" || name === "disabled")) {
+      this.refreshGlass();
+    }
     if (name === "aria-label" || name === "aria-expanded" || name === "aria-keyshortcuts") {
       const button = this.shadowRoot?.querySelector("button");
       if (newValue === null) button?.removeAttribute(name);
@@ -1412,6 +1472,7 @@ class MuiButton extends HTMLElement {
       this.updateBadgeSizes(nodes);
       this.updateComposedControlSizes(nodes);
     });
+    if (this.finish === "glass") this.refreshGlass();
   }
 
   updateComposedControlSizes(nodes: Node[]): void {

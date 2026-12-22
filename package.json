@@ -68,6 +68,10 @@
       "import": "./dist/esm/components/mui-button-group/index.js",
       "types": "./dist/types/components/mui-button-group/index.d.ts"
     },
+    "./mui-reveal": {
+      "import": "./dist/esm/components/mui-reveal/index.js",
+      "types": "./dist/types/components/mui-reveal/index.d.ts"
+    },
     "./mui-dropdown": {
       "import": "./dist/esm/components/mui-dropdown/index.js",
       "types": "./dist/types/components/mui-dropdown/index.d.ts"

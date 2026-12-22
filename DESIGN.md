@@ -11,6 +11,14 @@ Mui is a token-led, theme-aware interface system. This portable guide contains t
 - Light and dark themes preserve the same meaning and hierarchy; dark mode is not a simple inversion.
 - Controls use direct labels, familiar behavior, and explicit interaction states.
 
+### Accessibility by design
+
+People should be able to read labels, identify actions and see keyboard focus as the theme or background changes. When a visual effect competes with those cues, reduce the effect or use a solid surface.
+
+For each adaptive surface, document what the component protects, its contrast target and what the author needs to verify. For example, `mui-button` with `finish="glass"` targets 7:1 for labels and icons by default. With `contrast="aa"`, it targets 4.5:1 for labels and 3:1 for icon-only actions. The 7:1 icon target is a Muibook design choice.
+
+Check the rendered control over the lightest and darkest backgrounds it can encounter, including hover, focus and pressed states in both modes. Verify custom slot content and focus indicators separately. A passing contrast measurement applies only to the content and state measured. It cannot establish WCAG conformance for a whole page.
+
 ## 1. Base Foundations
 
 Base tokens are raw values without usage meaning. Semantic and component layers select from these foundations.

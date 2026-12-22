@@ -16,6 +16,7 @@ import "../components/mui-link";
 import "../components/mui-button";
 import "../components/mui-button-group";
 import "../components/mui-dropdown";
+import "../components/mui-reveal";
 import "../components/mui-code";
 import "../components/mui-slide-frame";
 import "../components/mui-slide-section";
