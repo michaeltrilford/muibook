@@ -116,11 +116,13 @@ a:hover { text-decoration: underline; }
 @container (max-width: 690px) {
   footer { flex-direction: column; padding: 16px 8px; gap: 18px; }
   .hint { text-align: center; }
-  .samples { grid-template-columns: 1fr; width: min(170px, 100% - 150px); right: 92px; row-gap: 35px; }
+  .samples { grid-template-columns: 1fr; width: min(170px, 100% - 150px); row-gap: 35px; }
   mui-reveal { right: 12px; --item: 40px; --reveal-gap: 9px; }
   aside { font-size: 11px; }
 }
 @container (max-width: 380px) {
+  /* Keep the centred stack clear of the pocket on short screens. */
+  .scene { min-height: 464px; }
   mui-select { width: 116px; }
   .label { font-size: 14px; gap: 6px; }
 }
@@ -136,5 +138,5 @@ a:hover { text-decoration: underline; }
 @container (max-width: 340px) {
   footer mui-h-stack { width: 100%; overflow-x: auto; }
   aside { flex-wrap: wrap; }
-  .samples { width: 50%; right: 35%; }
+  .samples { width: 50%; }
 }
