@@ -15,6 +15,7 @@
   const form = document.querySelector("form");
   const [team, people] = form.querySelectorAll("mui-combobox");
   const field = host => host.shadowRoot.querySelector("input");
+  const status = host => host.shadowRoot.querySelector(".sr-only[role=status]");
   const rows = host => host.shadowRoot.querySelectorAll('[role="option"]');
   const key = (host, key) => field(host).dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }));
   function search(host, value) {
@@ -29,6 +30,7 @@
     }
     count++;
   }
+  check(!status(team).textContent && !status(people).textContent, "no announcements on initial render");
   const changes = [];
   team.addEventListener("change", e => changes.push(e.detail.value));
   check(!form.checkValidity(), "required field");
@@ -56,10 +58,21 @@
   key(people, "Enter");
   check(people.value.join() === "a,c" && field(people).getAttribute("aria-expanded") === "true", "skip disabled and stay open");
   check(new FormData(form).getAll("people").join() === "a,c", "multiple form values");
+  check(status(people).textContent === "Ava, Chris", "announce multiple labels");
+  const events = [];
+  for (const type of ["input", "change"]) people.addEventListener(type, () => events.push(type));
+  people.value = ["a"];
+  check(status(people).textContent === "Ava", "controlled removal updates the announcement");
+  const announced = status(people).firstChild;
+  people.value = ["a"];
+  people.setAttribute("placement", "after");
+  check(status(people).firstChild === announced, "same selection is not announced twice");
+  people.setAttribute("value", '["a","c"]');
+  check(status(people).textContent === "Ava, Chris" && !events.length, "external restore updates status without edit events");
   people.shadowRoot.querySelector("mui-status").click();
-  check(people.value.join() === "c", "remove tag");
+  check(people.value.join() === "c" && status(people).textContent === "Chris", "remove tag");
   key(people, "Backspace");
-  check(people.value.length === 0, "remove last");
+  check(people.value.length === 0 && status(people).textContent === "Selection cleared", "remove last");
   people.value = ["c"];
   check(field(people).getAttribute("aria-expanded") === "true" &&
     rows(people)[2].getAttribute("aria-selected") === "true", "controlled update keeps list open");
@@ -72,14 +85,57 @@
   key(people, "Enter");
   form.reset();
   check(people.value.join() === "a" && !team.value, "form reset");
+  check(status(people).textContent === "Ava" && status(team).textContent === "Selection cleared", "reset updates both statuses");
   team.setAttribute("columns", '[{"key":"value","label":"Code"},{"key":"label","label":"Tax type"},{"key":"rate","label":"Rate","align":"end"}]');
   team.options = [{ value: "GST01", label: "Income", rate: "15%" }, { value: "GST02", label: "Exempt", rate: "—" }];
   search(team, "15%");
   check(rows(team).length === 1, "filter by column");
   rows(team)[0].click();
   check(team.value === "GST01" && field(team).value === "Income", "store ID and show label");
+  team.value = "GST02";
+  check(status(team).textContent === "Exempt", "controlled table selection uses the option label");
+  team.options = [{ value: "GST02", label: "GST exempt" }];
+  check(status(team).textContent === "GST exempt", "updated option label replaces the old announcement");
+  team.removeAttribute("value");
+  check(status(team).textContent === "Selection cleared", "external clear updates the announcement");
   team.setAttribute("disabled", "");
   check(field(team).disabled && !new FormData(form).has("team"), "disabled field");
+
+  // Let the prompt wrap before it gets squeezed between the tags and chevron.
+  document.documentElement.style.fontSize = "62.5%";
+  const compact = document.createElement("mui-combobox");
+  compact.setAttribute("size", "x-small");
+  compact.setAttribute("multiple", "");
+  compact.setAttribute("label", "Styles");
+  compact.setAttribute("placeholder", "Add style");
+  compact.setAttribute("options", '["Centre text","Fill width","Align text left"]');
+  compact.setAttribute("value", '["Centre text","Fill width"]');
+  compact.style.width = "248px";
+  document.body.append(compact);
+  await document.fonts.ready;
+  const box = compact.shadowRoot.querySelector(".field").getBoundingClientRect();
+  const [first, second] = Array.from(compact.shadowRoot.querySelectorAll("mui-status"), el => el.getBoundingClientRect());
+  const query = () => field(compact).getBoundingClientRect();
+  const toggle = () => compact.shadowRoot.querySelector(".toggle").getBoundingClientRect();
+  const aligned = () => Math.abs(query().top + query().height / 2 - toggle().top - toggle().height / 2) < 1;
+  check(query().top > second.bottom && query().width >= 84 && aligned(), "prompt and chevron wrap below tags");
+  check(first.left - box.left === 4 && first.top - box.top === 4 && second.left - first.right === 3,
+    "compact tags have a 3px inset inside the border and a matching gap");
+  compact.setAttribute("placement", "after");
+  check(query().bottom < compact.shadowRoot.querySelector("mui-status").getBoundingClientRect().top && aligned(),
+    "prompt and chevron stay together above trailing tags");
+  compact.removeAttribute("placement");
+  compact.style.width = "320px";
+  check(compact.shadowRoot.querySelector(".field").getBoundingClientRect().height === 28 && aligned(),
+    "tags and prompt share a single row when there is room");
+  compact.style.width = "248px";
+  field(compact).click();
+  const [, selected, unselected] = rows(compact);
+  check(selected.getBoundingClientRect().height === 28, "compact menu row height");
+  check(getComputedStyle(selected).backgroundColor !== getComputedStyle(unselected).backgroundColor &&
+    getComputedStyle(selected.querySelector(".check")).visibility === "visible" &&
+    getComputedStyle(unselected.querySelector(".check")).visibility === "hidden", "selected options have a distinct fill and tick");
+  compact.remove();
   result.textContent = count + " checks passed";
 </script>
 </html>

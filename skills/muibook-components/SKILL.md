@@ -9,7 +9,7 @@ description: Lightweight, generated knowledge of current Muibook Web Components,
 
 # Muibook Components
  
-Use this single-file snapshot of Muibook 28.4.0 when the full knowledge MCP is unavailable or unnecessary.
+Use this single-file snapshot of Muibook 28.4.2 when the full knowledge MCP is unavailable or unnecessary.
  
 This skill provides component knowledge. When paired with `redactd-canvas-muibook`, that skill
 owns the Redactd tree contract, validation, browser transport, and paste workflow.
@@ -1275,7 +1275,7 @@ Partners:
 - `mui-avatar-group` — Stacks multiple avatars with controlled overlap and a separating ring. Attributes: size, overlap, label, fan. Slots: default.
 - `mui-badge` — Displays compact, non-interactive presentational labels, counts, or lightweight metadata. Use for labels such as Beta, Default, IMG, or Shared when they support the surrounding UI rather than acting as the primary state field for a record. Use Status for state values in tables and slats. Attributes: variant, size, color, usage. Slots: default.
 - `mui-body` — Renders body text with semantic size, weight and feedback color treatments. Attributes: size, weight, variant, truncate, clamp, trim, wrap, tabular. Slots: default, before, after.
-- `mui-button` — Triggers an action with semantic button behaviour, visual emphasis variants, and optional leading or trailing content. Attributes: onclick, type, aria-label, aria-expanded, aria-keyshortcuts, disabled, pending, variant, finish, contrast, glass-depth, stroke, stroke-ring-size, focus-ring, size, usage, width, shape, gap, align. Slots: default, before, after, badge.
+- `mui-button` — Triggers an action with semantic button behaviour, visual emphasis variants, and optional leading or trailing content. Attributes: onclick, type, disabled, pending, variant, finish, contrast, glass-depth, stroke, stroke-ring-size, focus-ring, size, usage, width, shape, gap, align, aria-label, aria-expanded, aria-pressed, aria-keyshortcuts. Slots: default, before, after, badge.
 - `mui-button-group` — Arranges related buttons horizontally or as full-width stacked actions. Attributes: layout, align, right, space. Slots: default.
 - `mui-calendar` — A flexible, accessible calendar grid for selecting dates. Attributes: value, view, min-date, max-date. Slots: none.
 - `mui-card` — Groups related content on a default, elevated or recessed surface and coordinates spacing with its slotted card sections. Card size controls section padding; Card width comes from the parent layout or an explicit constrained style. Attributes: footer, borderless, size, usage, concentric, surface, surface-level. Slots: default.
@@ -1292,7 +1292,7 @@ Partners:
 - `mui-chip-rail` — Displays a horizontal rail of chips with scroll overflow controls and edge masking. Attributes: size, bleed, bleed-inline-size, bleed-block-size, skip-label, aria-label. Slots: default.
 - `mui-code` — Displays code or formatted text in a monospace surface. Attributes: size, scrollable, wrap, inline, usage. Slots: default.
 - `mui-color-input` — Choose a colour with the native picker or edit its six-digit hex value beside the swatch. Attributes: value, variant, name, id, label, description, size, disabled, hide-label, hide-value, hide-text, gap, copyable, no-copy. Slots: description, before, after.
-- `mui-combobox` — Search and select one or more existing values from a list with optional descriptions or columns. Attributes: label, placeholder, options, columns, value, disabled, multiple, required, name, item-style, placement, hide-label, size. Slots: none.
+- `mui-combobox` — Search and select one or more existing values from a list with optional descriptions or columns. Attributes: label, placeholder, options, columns, value, disabled, multiple, required, name, item-style, placement, size, hide-label. Slots: none.
 - `mui-comparison-chart` — Compares multiple financial time series as absolute, indexed, or percentage-change lines. Attributes: mode, label, value-format, currency, height, scale, interactive, attribution, loading, error, header-stroke. Slots: header, legend, footer.
 - `mui-container` — Constrains content to a centered or fixed-width layout band with optional size variants. Attributes: width, center, fluid, small, medium, x-medium, large, x-large, size. Slots: default.
 - `mui-context-bar` — Displays a compact prompt context row in the `context-above` or `context-below` slot of `mui-prompt`, usually for an active task, selected context, steering target, or attached instruction. Attributes: none. Slots: default, actions.

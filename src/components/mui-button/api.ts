@@ -19,6 +19,7 @@ export const muiApi = {
         description: "Accessible name for icon-only or avatar-only buttons without visible action text.",
       },
       { name: "aria-expanded", type: { text: '"true" | "false"' }, description: "Communicates disclosure state on the native button." },
+      { name: "aria-pressed", type: { text: '"true" | "false" | "mixed"' }, description: "Exposes the pressed state on the native button." },
       { name: "aria-keyshortcuts", type: { text: "string" }, description: "Describes keyboard shortcuts implemented by the application." },
       {
         name: "disabled",

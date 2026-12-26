@@ -168,12 +168,14 @@ class MuiFileUpload extends HTMLElement {
   setFileState(file: File, state: FileState) {
     const entry = this.entries.find((item) => item.file === file);
     if (!entry) return false;
-    const previous = entry.state.status;
+    const previous = entry.state;
     entry.state = { ...state };
-    if (previous !== state.status) this.syncPicker();
+    if (previous.status !== state.status) this.syncPicker();
     this.syncRow(entry);
-    if (previous !== state.status) {
-      this.announcement.textContent = file.name + " " + entry.row.querySelector(".status")!.textContent;
+    if (previous.status !== state.status || previous.message !== state.message) {
+      // The progressbar exposes the current percentage without announcing every tick.
+      const message = state.status === "uploading" && !state.message ? "Uploading" : entry.row.querySelector(".status")!.textContent;
+      this.announcement.textContent = file.name + " " + message;
     }
     return true;
   }

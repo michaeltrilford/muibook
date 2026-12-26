@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Selection accessibility checks</title>
+<output>Checking…</output>
+<mui-radio-group label="Team">
+  <mui-radio value="design" checked>Design</mui-radio>
+  <mui-radio value="mobile">Mobile</mui-radio>
+</mui-radio-group>
+<mui-calendar value="2026-12-11"></mui-calendar>
+<script type="module">
+  import "../src/components/mui-radio";
+  import "../src/components/mui-radio-group";
+  import "../src/components/mui-calendar";
+  import "../src/components/mui-chip-input";
+
+  const result = document.querySelector("output");
+  let count = 0;
+  function check(ok, message) {
+    if (!ok) {
+      result.textContent = "Failed: " + message;
+      throw Error(message);
+    }
+    count++;
+  }
+
+  const group = document.querySelector("mui-radio-group");
+  const checked = () => [...group.children].filter(radio => radio.shadowRoot.querySelector("input").checked);
+  check(checked().length === 1 && checked()[0].value === "design", "preserve an authored default");
+  group.setAttribute("value", "mobile");
+  check(checked().length === 1 && checked()[0].value === "mobile", "switch the native radio");
+  group.removeAttribute("value");
+  check(!checked().length, "remove the group value");
+  group.setAttribute("value", "design");
+  group.setAttribute("value", "");
+  check(!checked().length, "empty the group value");
+  group.setAttribute("value", "other");
+  group.setAttribute("label", "Teams");
+  const other = document.createElement("mui-radio");
+  other.value = "other";
+  group.append(other);
+  await Promise.resolve();
+  check(checked().length === 1 && checked()[0] === other, "match a radio added after setting the value");
+
+  const calendar = document.querySelector("mui-calendar");
+  const pressed = () => [...calendar.shadowRoot.querySelectorAll(".day[data-date]")]
+    .filter(day => day.shadowRoot.querySelector("button").getAttribute("aria-pressed") === "true");
+  check(pressed().length === 1 && pressed()[0].dataset.date === "2026-12-11", "mark the local calendar day");
+  calendar.value = "2026-12-15";
+  await Promise.resolve();
+  check(pressed().length === 1 && pressed()[0].dataset.date === "2026-12-15", "move the pressed state");
+  calendar.value = "";
+  await Promise.resolve();
+  check(!pressed().length && !calendar.shadowRoot.querySelector(".selected"), "clear the old day");
+  calendar.shadowRoot.querySelector('[data-date="2026-12-10"]').click();
+  await Promise.resolve();
+  check(pressed().length === 1 && pressed()[0].dataset.date === calendar.value, "match the clicked day");
+  calendar.removeAttribute("value");
+  await Promise.resolve();
+  check(!pressed().length, "remove the calendar value");
+  const tags = document.createElement("mui-chip-input");
+  tags.setAttribute("item-style", "status");
+  tags.setAttribute("options", '[{"value":"a","label":"First label"}]');
+  tags.setAttribute("value", '["a"]');
+  document.body.append(tags);
+  const removeLabel = () => tags.shadowRoot.querySelector("[data-remove-value]")?.getAttribute("aria-label");
+  check(removeLabel() === "Remove First label", "identify the selected tag");
+  tags.setAttribute("options", '[{"value":"a","label":"New label"}]');
+  check(removeLabel() === "Remove New label", "rename a selected tag when its option changes");
+  tags.removeAttribute("value");
+  check(!removeLabel(), "remove the last tag");
+
+  result.textContent = count + " checks passed";
+</script>
+</html>

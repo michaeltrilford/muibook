@@ -49,8 +49,10 @@ class MuiCalendar extends HTMLElement {
 
   private syncAttributes() {
     const val = this.getAttribute("value");
+    this.selectedDate = null;
     if (val) {
-      const parsed = new Date(val);
+      // Date-only inputs describe local calendar days, not UTC instants.
+      const parsed = new Date(/^\d{4}-\d{2}-\d{2}$/.test(val) ? val + "T00:00:00" : val);
       if (!isNaN(parsed.getTime())) {
         this.selectedDate = parsed;
         // If it's the first time setting value, align view to the selected month
@@ -107,7 +109,7 @@ class MuiCalendar extends HTMLElement {
       if (isToday) classList.push("today");
 
       const variant = isSelected ? "primary" : "tertiary";
-      daysHtml += `<mui-button variant="${variant}" size="small" class="${classList.join(" ")}" data-date="${dateStr}" aria-label="${monthName} ${i}, ${year}">${i}</mui-button>`;
+      daysHtml += `<mui-button variant="${variant}" size="small" class="${classList.join(" ")}" data-date="${dateStr}" aria-pressed="${isSelected}" aria-label="${monthName} ${i}, ${year}">${i}</mui-button>`;
     }
 
     return /*html*/ `

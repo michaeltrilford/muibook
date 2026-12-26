@@ -38,7 +38,7 @@ export class MuiCombobox extends HTMLElement {
   static formAssociated = true;
   static observedAttributes = [
     "label", "placeholder", "options", "columns", "value", "disabled", "multiple",
-    "required", "name", "item-style", "placement",
+    "required", "name", "item-style", "placement", "size",
   ];
 
   private internals = this.attachInternals();
@@ -50,6 +50,7 @@ export class MuiCombobox extends HTMLElement {
   private choices: ComboboxOption[] = [];
   private columns: ComboboxColumn[] = [];
   private selection: string[] = [];
+  private selectionSummary = "";
   private active = -1;
   private query = "";
   private listeners?: AbortController;
@@ -62,7 +63,7 @@ export class MuiCombobox extends HTMLElement {
       <style>${styles}</style>
       <label id="label" for="search"></label>
       <div class="field" part="field">
-        <div class="entry">
+        <div class="entry input-tags">
           <div class="values"></div>
           <input id="search" role="combobox" autocomplete="off" spellcheck="false"
             aria-expanded="false" aria-autocomplete="list" aria-controls="options" />
@@ -222,6 +223,12 @@ export class MuiCombobox extends HTMLElement {
     this.field.querySelectorAll("button").forEach(button => { button.disabled = this.disabled; });
     this.field.querySelector<HTMLButtonElement>(".clear")!.hidden = this.multiple || !this.selection.length;
     const items = this.selectedItems();
+    // User edits, controlled values and form resets all pass through sync.
+    const summary = items.map(item => item.label).join(", ");
+    if (this.initialized && summary !== this.selectionSummary) {
+      this.root.querySelector(".sr-only")!.textContent = summary || "Selection cleared";
+    }
+    this.selectionSummary = summary;
     if (!this.isOpen || !this.query) this.input.value = this.multiple ? "" : items[0]?.label ?? "";
     const values = this.field.querySelector(".values")!;
     values.replaceChildren();
@@ -229,7 +236,7 @@ export class MuiCombobox extends HTMLElement {
       const chips = this.getAttribute("item-style") === "chip";
       for (const item of items) {
         const tag = element(chips ? "mui-chip" : "mui-status", "value");
-        tag.setAttribute("size", "x-small");
+        tag.setAttribute("size", chips ? "x-small" : this.getAttribute("size") || "medium");
         if (chips) {
           tag.textContent = item.label;
           tag.setAttribute("dismiss", "");
@@ -271,7 +278,6 @@ export class MuiCombobox extends HTMLElement {
     this.selection = next;
     this.sync();
     const items = this.selectedItems().map(item => ({ ...item }));
-    this.root.querySelector(".sr-only")!.textContent = items.map(item => item.label).join(", ") || "Selection cleared";
     for (const type of ["input", "change"]) {
       this.dispatchEvent(new CustomEvent(type, { bubbles: true, composed: true, detail: { value: this.value, items } }));
     }

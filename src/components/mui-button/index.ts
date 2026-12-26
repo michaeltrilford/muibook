@@ -2,6 +2,8 @@ import { getPartMap } from "../../utils/part-map";
 import { finishStyles } from "../../utils/button-finishes/finishes";
 import type { GlassController } from "../../utils/button-finishes/glass";
 
+const buttonAriaAttributes = ["aria-label", "aria-expanded", "aria-keyshortcuts", "aria-pressed"];
+
 /* Mui Button */
 class MuiButton extends HTMLElement {
   private autoSizedIcons = new WeakMap<HTMLElement, string>();
@@ -11,9 +13,7 @@ class MuiButton extends HTMLElement {
     return [
       "onclick",
       "type",
-      "aria-label",
-      "aria-expanded",
-      "aria-keyshortcuts",
+      ...buttonAriaAttributes,
       "disabled",
       "pending",
       "variant",
@@ -1265,7 +1265,7 @@ class MuiButton extends HTMLElement {
     this.shadowRoot.innerHTML = html;
 
     const button = this.shadowRoot.querySelector("button");
-    for (const name of ["aria-label", "aria-expanded", "aria-keyshortcuts"]) {
+    for (const name of buttonAriaAttributes) {
       const value = this.getAttribute(name);
       if (value !== null) button?.setAttribute(name, value);
     }
@@ -1309,7 +1309,7 @@ class MuiButton extends HTMLElement {
     if (oldValue !== newValue && (name === "finish" || name === "contrast" || name === "glass-depth" || name === "variant" || name === "disabled")) {
       this.refreshGlass();
     }
-    if (name === "aria-label" || name === "aria-expanded" || name === "aria-keyshortcuts") {
+    if (buttonAriaAttributes.includes(name)) {
       const button = this.shadowRoot?.querySelector("button");
       if (newValue === null) button?.removeAttribute(name);
       else button?.setAttribute(name, newValue);

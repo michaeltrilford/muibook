@@ -40,7 +40,6 @@ class MuiRadioGroup extends HTMLElement {
     this._groupName = this.getAttribute("name") || this.generateGroupName();
     this.render();
     this.syncRadios();
-    this.shadowRoot?.querySelector("slot")?.addEventListener("slotchange", () => this.syncRadios());
     this.addEventListener("change", this.onRadioChange as EventListener);
   }
 
@@ -53,7 +52,7 @@ class MuiRadioGroup extends HTMLElement {
       this._groupName = newValue;
     }
     if (["label", "description", "hide-label", "optional", "size"].includes(name) && this.shadowRoot?.hasChildNodes()) this.render();
-    this.syncRadios();
+    this.syncRadios(name === "value" && newValue === null);
   }
 
   private generateGroupName() {
@@ -87,9 +86,9 @@ class MuiRadioGroup extends HTMLElement {
     );
   };
 
-  private syncRadios() {
+  private syncRadios(valueRemoved = false) {
     const disabled = this.hasAttribute("disabled");
-    const value = this.getAttribute("value") || "";
+    const value = this.getAttribute("value");
     const size = this.getAttribute("size") || "medium";
     const radios = this.getRadios();
 
@@ -105,11 +104,9 @@ class MuiRadioGroup extends HTMLElement {
         radio.removeAttribute("data-group-disabled");
       }
 
-      const radioValue = radio.getAttribute("value") || "";
-      if (value && radioValue === value) {
-        radio.setAttribute("checked", "");
-      } else if (value) {
-        radio.removeAttribute("checked");
+      // A group without a controlled value can start with an authored checked radio.
+      if (value !== null || valueRemoved) {
+        radio.toggleAttribute("checked", !!value && radio.getAttribute("value") === value);
       }
     });
   }
@@ -202,6 +199,7 @@ class MuiRadioGroup extends HTMLElement {
     if (hasDescription) this.setAttribute("aria-describedby", descriptionId);
     else this.removeAttribute("aria-describedby");
     this.setupDescriptionSlot();
+    this.shadowRoot.querySelector("slot:not([name])")?.addEventListener("slotchange", () => this.syncRadios());
   }
 }
 

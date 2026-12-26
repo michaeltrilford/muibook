@@ -1,3 +1,5 @@
+import { inputTagStyles } from "../mui-status/input-tags";
+
 export const styles = /*css*/ `
   :host {
     display: block;
@@ -36,6 +38,7 @@ export const styles = /*css*/ `
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
   }
   .field {
+    --button-size: max(2.4rem, calc(var(--height) - var(--space-100)));
     display: flex;
     align-items: center;
     background: var(--input-background);
@@ -52,38 +55,66 @@ export const styles = /*css*/ `
   .entry {
     display: flex;
     align-items: center;
-    gap: var(--space-100);
+    gap: var(--tag-space, var(--space-100));
     flex: 1;
     min-width: 0;
     flex-wrap: wrap;
     padding: var(--space-050) 0 var(--space-050) var(--inset);
   }
-  .entry:has(.value) { padding-inline-start: var(--space-100); }
+  .entry:has(.value) { padding-inline-start: var(--tag-space, var(--space-100)); }
   :host([size="x-small"]) .entry {
     padding-block: calc(var(--space-050) - var(--stroke-size-100));
   }
   .values { display: contents; }
   :host([placement="after"]) input { order: -1; }
+  /* Keep trailing tags together when the query takes the first line. */
+  :host([placement="after"]) .values:has(.value) {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
+    gap: inherit;
+  }
   .value { max-width: 100%; min-width: 0; }
-  .tag-label { line-height: var(--text-line-height-xs, 1.5); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  ${inputTagStyles}
+  .entry:has(mui-status) { padding-block: var(--tag-space); }
   input {
     font: inherit; color: inherit; background: transparent;
     border: 0; padding: 0; min-width: 0; flex: 1 0 7em; max-width: 100%; outline: none;
   }
+  /* Keep the query usable as the tags wrap. Longer prompts can claim more room. */
+  .entry:has(.value) input {
+    min-width: min(7em, 100%);
+    padding-inline: var(--space-050);
+  }
+  @supports (field-sizing: content) {
+    .entry:has(.value) input { field-sizing: content; flex-basis: auto; }
+  }
+  .entry:has(mui-status) input {
+    min-height: calc(var(--height) - 2 * (var(--tag-space) + var(--stroke-size-100)));
+  }
+  /* Anchor the chevron to the search row, including when tags follow it. */
+  .field:has(mui-status) .toggle {
+    align-self: flex-end;
+    margin-block: calc((var(--height) - var(--button-size)) / 2 - var(--stroke-size-100));
+  }
+  :host([placement="after"]) .field:has(mui-status) .toggle { align-self: flex-start; }
   input::placeholder { color: var(--form-default-placeholder-color); }
   button {
     display: grid; place-items: center; flex: none;
-    width: max(2.4rem, calc(var(--height) - var(--space-100)));
-    height: max(2.4rem, calc(var(--height) - var(--space-100)));
+    width: var(--button-size);
+    height: var(--button-size);
     padding: 0; margin-inline-end: var(--space-050); border: 0;
     color: inherit; background: transparent; border-radius: var(--radius-100); cursor: pointer;
   }
+  :host([size="x-small"]) .toggle { margin-inline-end: var(--space-025); }
   button:disabled { cursor: inherit; }
   button:enabled:hover, .option:hover:not([aria-disabled]), .option.active { background: var(--action-tertiary-background-hover); }
   .field:has([aria-expanded="true"]) .toggle mui-icon-down-chevron { transform: rotate(180deg); }
   .panel {
     position: fixed; inset: auto; margin: 0;
-    padding: var(--space-100);
+    --panel-padding: var(--space-100);
+    padding: var(--panel-padding);
     width: 32rem;
     overflow: auto;
     overscroll-behavior: contain;
@@ -96,6 +127,20 @@ export const styles = /*css*/ `
     font: var(--text-font-size-s)/var(--text-line-height-s) var(--font-family);
     z-index: 1000;
   }
+  :host([size="x-small"]) .panel {
+    --panel-padding: var(--space-050);
+    font-size: var(--text-font-size-xs);
+    line-height: var(--text-line-height-xs);
+  }
+  :host([size="x-small"]) .panel:not(.table) { width: 24rem; }
+  :host([size="x-small"]) :is(.option, .header) {
+    padding-block: var(--space-050);
+    min-height: var(--action-size-x-small);
+  }
+  :host([size="small"]) :is(.option, .header) {
+    padding-block: var(--space-100);
+    min-height: var(--action-size-small);
+  }
   .panel.table { width: 42rem; }
   #options { display: grid; column-gap: var(--space-200); }
   .header, .option {
@@ -106,7 +151,7 @@ export const styles = /*css*/ `
     min-height: var(--action-size-medium);
   }
   .header {
-    position: sticky; top: calc(-1 * var(--space-100)); z-index: 1;
+    position: sticky; top: calc(-1 * var(--panel-padding)); z-index: 1;
     background: var(--menu-background);
     color: var(--text-color-secondary);
     border-bottom: var(--border-thin);
@@ -116,7 +161,13 @@ export const styles = /*css*/ `
   .option { border-radius: var(--radius-100); cursor: pointer; }
   .option[aria-disabled] { opacity: .5; cursor: not-allowed; }
   .option.active { outline: var(--stroke-size-100) solid var(--outline-color); outline-offset: -1px; }
-  .option[aria-selected="true"] { font-weight: var(--font-weight-medium); }
+  .option[aria-selected="true"] {
+    font-weight: var(--font-weight-medium);
+    background: color-mix(in srgb, var(--text-color) 11%, var(--menu-background));
+  }
+  .option[aria-selected="true"]:is(.active, :hover):not([aria-disabled]) {
+    background: color-mix(in srgb, var(--text-color) 17%, var(--menu-background));
+  }
   .option[aria-selected="false"] .check { visibility: hidden; }
   .body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
   .name { grid-column: 1; font-weight: var(--font-weight-medium); }

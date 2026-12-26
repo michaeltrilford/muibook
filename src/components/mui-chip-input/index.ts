@@ -1,6 +1,7 @@
 import "../mui-input";
 import "../mui-chip";
 import "../mui-status";
+import { inputTagStyles } from "../mui-status/input-tags";
 import "../mui-icons/close";
 import "../mui-button";
 import "../mui-stack/hstack";
@@ -93,7 +94,7 @@ class MuiChipInput extends HTMLElement {
   attributeChangedCallback(name: string, oldValue: string | null, newValue: string | null) {
     if (oldValue === newValue) return;
 
-    if (name === "value") {
+    if (name === "value" || name === "options") {
       this.syncSelectedFromAttribute();
     }
 
@@ -505,8 +506,8 @@ class MuiChipInput extends HTMLElement {
       ? /*html*/ `
           <mui-h-stack
             slot="${chipSlot}"
-            class="${shellClass} ${isMobileStack ? "mobile-stack" : ""}"
-            space="${statusTags ? "var(--chip-input-tag-gap, var(--space-050))" : "var(--stroke-size-100)"}"
+            class="${shellClass} input-tags ${isMobileStack ? "mobile-stack" : ""}"
+            space="${statusTags ? "var(--tag-space)" : "var(--stroke-size-100)"}"
             ${statusTags || isMobileStack ? "wrap" : ""}
             aligny="center"
           >
@@ -578,7 +579,7 @@ class MuiChipInput extends HTMLElement {
         }
         :host([item-style="status"]) .chip-slot-shell {
           background: var(--input-background);
-          padding: var(--chip-input-tag-inset, var(--space-050));
+          padding: var(--tag-space);
           align-self: stretch;
           display: grid;
           grid-template-columns: minmax(0, 1fr);
@@ -588,40 +589,13 @@ class MuiChipInput extends HTMLElement {
         :host([item-style="status"]) mui-input {
           --input-shell-basis: 30%;
         }
-        /* Match the space on all sides of a single row, inside the field border. */
-        .chip-slot-shell:has(mui-status[size="x-small"]) {
-          --chip-input-tag-inset: calc(var(--space-050) - var(--stroke-size-100));
-        }
-        .chip-slot-shell:has(mui-status[size="small"]) {
-          --chip-input-tag-gap: var(--space-100);
-          --chip-input-tag-inset: var(--space-100);
-        }
-        .chip-slot-shell:has(mui-status[size="medium"]) {
-          --chip-input-tag-gap: var(--space-200);
-          --chip-input-tag-inset: var(--space-200);
-        }
-        .chip-slot-shell:has(mui-status[size="large"]) {
-          --chip-input-tag-gap: calc(var(--space-200) + var(--space-025));
-          --chip-input-tag-inset: calc(var(--space-200) + var(--stroke-size-100));
-        }
+        ${inputTagStyles}
         :host([disabled]) .chip-slot-shell {
           opacity: var(--input-disabled-opacity, 0.4);
           cursor: not-allowed;
         }
         :host([disabled]:not([surface="seamless"])) .chip-slot-shell {
           background: var(--input-background-disabled);
-        }
-        mui-status {
-          max-width: 100%;
-        }
-        mui-status span {
-          line-height: var(--text-line-height-xs, 1.5);
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-        }
-        mui-status[size="large"] span {
-          line-height: var(--text-line-height-s, 1.5);
         }
         /* Clip the whole row so corners stay correct when chips wrap. */
         .chip-slot-shell.mobile-stack {

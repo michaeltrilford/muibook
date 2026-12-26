@@ -1,5 +1,38 @@
 ## Header [Start]
 
+## v28.4.2
+
+_Status: Upcoming_
+
+## Header [End]
+
+### Fixed & Improved
+
+- Combobox and Chip Input match the gap between tags to their inset at each size. Tags use a neutral fill unless you assign a category colour.
+- Combobox wraps tags and moves the search field to the next line when space is tight. Selected options have a neutral fill and a tick. Small and extra-small menus use more compact rows.
+
+---
+
+## Header [Start]
+
+## v28.4.1
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.4.1)
+
+## Header [End]
+
+### Fixed & Improved
+
+- Combobox announcements follow selection changes, updated option labels and form resets. Chip Input updates the remove action when a selected label changes.
+- Radio Group clears the checked state when its value is cleared. Calendar buttons announce the selected local day and clear it when the date is removed.
+- File Upload announces revised messages and exposes the current percentage through the progress bar.
+
+---
+
+## Header [Start]
+
 ## v28.4.0
 
 _Status: Released_

@@ -1,20 +1,7 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T06:55:25.158Z",
+  "generatedAt": "2026-12-26T11:00:02.845Z",
   "components": {
-    "mui-avatar-chip": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "usage",
-          "values": [
-            "media-player"
-          ],
-          "description": "Set to `media-player` when Avatar Chip is slotted into Media Player metadata, allowing avatar scale to match that surface."
-        }
-      ]
-    },
     "mui-avatar": {
       "version": 1,
       "destinationOnly": true,
@@ -25,6 +12,19 @@
             "color-input"
           ],
           "description": "Set to `color-input` when Avatar is slotted before or after Color Input, allowing dimensions and initials to match the field action size."
+        }
+      ]
+    },
+    "mui-avatar-chip": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "usage",
+          "values": [
+            "media-player"
+          ],
+          "description": "Set to `media-player` when Avatar Chip is slotted into Media Player metadata, allowing avatar scale to match that surface."
         }
       ]
     },
@@ -659,16 +659,6 @@
         }
       ]
     },
-    "mui-cell": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "card-slot",
-          "description": "Applied to a Table Cell used in Card Body, allowing the first and last cells to use the content inset matched to the current Card size."
-        }
-      ]
-    },
     "mui-row": {
       "version": 1,
       "destinationOnly": true,
@@ -680,6 +670,16 @@
         {
           "name": "card-slot",
           "description": "Applied to a Table Row used in Card Body, allowing the row to use horizontal padding matched to the current Card size."
+        }
+      ]
+    },
+    "mui-cell": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "card-slot",
+          "description": "Applied to a Table Cell used in Card Body, allowing the first and last cells to use the content inset matched to the current Card size."
         }
       ]
     },

@@ -64,6 +64,11 @@
   const first = picker.files[0];
   picker.setFileState(first, { status: "uploading", progress: 47 });
   check(get("mui-progress").getAttribute("aria-valuenow") === "47", "Progress");
+  const live = get(".sr-only[role=status]");
+  check(live.textContent === first.name + " Uploading", "Upload announcement omits transient percentages");
+  const started = live.firstChild;
+  picker.setFileState(first, { status: "uploading", progress: 83 });
+  check(live.firstChild === started && get("mui-progress").getAttribute("aria-valuenow") === "83", "Progress updates without repeated announcements");
   check(get("li + li").dataset.state === "selected", "Files update independently");
   get("[data-action=cancel]").click();
   check(events.at(-1).type === "file-cancel" && row.dataset.state === "cancelled", "Cancel");
@@ -71,6 +76,8 @@
   check(events.at(-1).type === "file-retry" && events.at(-1).detail.file === first, "Retry");
   picker.setFileState(first, { status: "error", message: "Offline" });
   check(get(".status").textContent === "Offline", "App error");
+  picker.setFileState(first, { status: "error", message: "Retry later" });
+  check(live.textContent === first.name + " Retry later", "Revised error announced for the same file state");
   picker.setFileState(first, { status: "success" });
   check(get(".status").textContent === "Uploaded", "Success");
   picker.setAttribute("disabled", "");
