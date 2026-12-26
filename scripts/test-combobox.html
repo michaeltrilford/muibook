@@ -11,6 +11,7 @@
 </form>
 <script type="module">
   import "../src/components/mui-combobox";
+  import "../src/components/mui-select";
   const result = document.querySelector("output");
   const form = document.querySelector("form");
   const [team, people] = form.querySelectorAll("mui-combobox");
@@ -101,8 +102,27 @@
   team.setAttribute("disabled", "");
   check(field(team).disabled && !new FormData(form).has("team"), "disabled field");
 
-  // Let the prompt wrap before it gets squeezed between the tags and chevron.
   document.documentElement.style.fontSize = "62.5%";
+  const select = document.createElement("mui-select");
+  const custom = document.createElement("mui-select");
+  custom.setAttribute("appearance", "custom");
+  document.body.append(select, custom);
+  const chevronWidth = host => host.shadowRoot.querySelector("mui-icon-down-chevron").getBoundingClientRect().width;
+  for (const [size, width] of [["x-small", 12], ["small", 16], ["medium", 16], ["large", 21]]) {
+    for (const control of [select, custom, team, people]) control.setAttribute("size", size);
+    check(chevronWidth(select) === width && chevronWidth(team) === width && chevronWidth(people) === width,
+      size + " Select and single and multiple Combobox chevrons match");
+    if (CSS.supports("selector(select::picker-icon)")) {
+      const icon = getComputedStyle(custom.shadowRoot.querySelector("select"), "::picker-icon");
+      check(icon.width === width + "px" && icon.height === icon.width, size + " custom Select chevron matches");
+    }
+  }
+  team.removeAttribute("size");
+  check(chevronWidth(team) === 16, "removing size restores the medium chevron");
+  select.remove();
+  custom.remove();
+
+  // Let the prompt wrap before it gets squeezed between the tags and chevron.
   const compact = document.createElement("mui-combobox");
   compact.setAttribute("size", "x-small");
   compact.setAttribute("multiple", "");

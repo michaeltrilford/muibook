@@ -1,3 +1,4 @@
+import { formChevron } from "../../utils/form-chevron";
 import "../mui-icons/down-chevron";
 import "../mui-icons/check";
 import "../mui-icons/close";
@@ -72,7 +73,7 @@ export class MuiCombobox extends HTMLElement {
           <mui-icon-close size="xx-small" aria-hidden="true"></mui-icon-close>
         </button>
         <button class="toggle" type="button" tabindex="-1" aria-label="Show options" aria-controls="options">
-          <mui-icon-down-chevron size="x-small" aria-hidden="true"></mui-icon-down-chevron>
+          <mui-icon-down-chevron aria-hidden="true"></mui-icon-down-chevron>
         </button>
       </div>
       <div class="panel" part="panel" hidden>
@@ -220,6 +221,8 @@ export class MuiCombobox extends HTMLElement {
     this.input.setAttribute("aria-required", String(this.hasAttribute("required")));
     this.input.placeholder = this.getAttribute("placeholder") || "Search or select";
     this.list.setAttribute("aria-multiselectable", String(this.multiple));
+    const size = this.getAttribute("size") || "medium";
+    this.field.querySelector("mui-icon-down-chevron")!.setAttribute("size", formChevron(size).size);
     this.field.querySelectorAll("button").forEach(button => { button.disabled = this.disabled; });
     this.field.querySelector<HTMLButtonElement>(".clear")!.hidden = this.multiple || !this.selection.length;
     const items = this.selectedItems();
@@ -236,7 +239,7 @@ export class MuiCombobox extends HTMLElement {
       const chips = this.getAttribute("item-style") === "chip";
       for (const item of items) {
         const tag = element(chips ? "mui-chip" : "mui-status", "value");
-        tag.setAttribute("size", chips ? "x-small" : this.getAttribute("size") || "medium");
+        tag.setAttribute("size", chips ? "x-small" : size);
         if (chips) {
           tag.textContent = item.label;
           tag.setAttribute("dismiss", "");

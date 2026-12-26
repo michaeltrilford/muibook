@@ -1,8 +1,24 @@
 ## Header [Start]
 
-## v28.4.2
+## v28.4.3
 
 _Status: Upcoming_
+
+## Header [End]
+
+### Fixed & Improved
+
+- Combobox and Select now use matching down chevrons at every field size. Click targets are unchanged.
+
+---
+
+## Header [Start]
+
+## v28.4.2
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.4.2)
 
 ## Header [End]
 

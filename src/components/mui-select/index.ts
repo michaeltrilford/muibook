@@ -1,3 +1,4 @@
+import { formChevron } from "../../utils/form-chevron";
 import { getPartMap } from "../../utils/part-map";
 import "../mui-icons/down-chevron";
 import "../mui-body";
@@ -216,13 +217,7 @@ class MuiSelect extends HTMLElement {
     const allowedSizes = ["x-small", "small", "medium", "large"];
     const normalizedSize = allowedSizes.includes(size) ? size : "medium";
     const descriptionSize = { "x-small": "xx-small", small: "x-small", medium: "small", large: "medium" }[normalizedSize];
-    const chevronSizeMap: Record<string, string> = {
-      "x-small": "xx-small",
-      small: "x-small",
-      medium: "x-small",
-      large: "small",
-    };
-    const chevronSize = chevronSizeMap[normalizedSize] || "x-small";
+    const chevron = formChevron(normalizedSize);
 
     const variant = this.getAttribute("variant") || "";
     const variantClass = variant ? variant : "";
@@ -267,7 +262,7 @@ class MuiSelect extends HTMLElement {
     const chevronHTML =
       appearance === "custom"
         ? ""
-        : `<mui-icon-down-chevron class="chevron" size="${chevronSize}"></mui-icon-down-chevron>`;
+        : `<mui-icon-down-chevron class="chevron" size="${chevron.size}"></mui-icon-down-chevron>`;
     const customStyle = `
       --select-picker-col: ${pickerCol};
       --select-picker-space: ${pickerSpace};
@@ -382,8 +377,8 @@ class MuiSelect extends HTMLElement {
         select.appearance-custom::picker-icon {
           content: "";
           display: inline-block;
-          width: var(--select-picker-icon-size, var(--space-400));
-          height: var(--select-picker-icon-size, var(--space-400));
+          width: ${chevron.length};
+          height: ${chevron.length};
           flex: 0 0 auto;
           align-self: center;
           background: currentColor;
@@ -500,18 +495,8 @@ class MuiSelect extends HTMLElement {
         :host([menu-slot]) select.size-large {
           border-radius: calc(var(--form-radius-large) - var(--space-200));
         }
-        select.appearance-custom.size-x-small {
-          --select-picker-icon-size: 1.3rem;
-        }
         select.appearance-custom.size-small {
-          --select-picker-icon-size: var(--space-400);
           --select-padding-inline-end-default: var(--space-200);
-        }
-        select.appearance-custom.size-medium {
-          --select-picker-icon-size: var(--space-400);
-        }
-        select.appearance-custom.size-large {
-          --select-picker-icon-size: 2.1rem;
         }
         select:hover {
           border-color: var(--form-default-border-color-hover);
