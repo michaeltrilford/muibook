@@ -2,7 +2,9 @@
 
 ## v28.4.3
 
-_Status: Upcoming_
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.4.3)
 
 ## Header [End]
 
