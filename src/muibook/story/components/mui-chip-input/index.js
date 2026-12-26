@@ -13,134 +13,111 @@ class storyChipInput extends HTMLElement {
       this.shadowRoot.innerHTML = `<story-metadata-empty component="Chip Input"></story-metadata-empty>`;
       return;
     }
-    const storyMeta = Object.fromEntries(storyItems.map((story) => [story.key, { ...story, usage: story.list.join("|||") }]));
-
     const styles = /*css*/ `
       :host { display: block; }
+      .comparison {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-300);
+        align-items: start;
+      }
+      .examples { container-type: inline-size; }
+      @container (width < 64rem) {
+        .comparison { grid-template-columns: minmax(0, 1fr); }
+      }
     `;
 
-    const stories = /*html*/ `
-      <story-api-types tag="mui-chip-input" title="Chip Input"></story-api-types>
+    const placements = ["before", "after"];
+    const topics = '[{"value":"Design","color":"purple"},{"value":"Mobile","color":"blue"},{"value":"Web","color":"orange"}]';
+    const files = '["PDF","JPG","PNG","SVG"]';
+    const assets = '[{"value":"vid_1","label":"Video","type":"media"},{"value":"img_1","label":"Image","type":"media"},{"value":"doc_1","label":"Docs","type":"resource"}]';
 
-      <story-card id="default" title="${storyMeta["default"].title}" description="${storyMeta["default"].description}" usage="${storyMeta["default"].usage}">
-        <div slot="body">
-          <mui-chip-input
-            label="Tags"
-            placeholder="Type and select"
-            options='["Video","Image","Audio","Docs","Tutorial"]'
-            value='["Image","Docs"]'
-          ></mui-chip-input>
-        </div>
-        <story-code-block slot="footer" scrollable>
-          &lt;mui-chip-input
-          <br />
-          &nbsp;&nbsp;label="Tags"
-          <br />
-          &nbsp;&nbsp;placeholder="Type and select"
-          <br />
-          &nbsp;&nbsp;options='["Video","Image","Audio","Docs","Tutorial"]'
-          <br />
-          &nbsp;&nbsp;value='["Image","Docs"]'
-          <br />
-          &gt;&lt;/mui-chip-input&gt;
-        </story-code-block>
-      </story-card>
+    const sizes = ["x-small", "small", "medium", "large"];
+    const sizeLabel = (size) => size === "x-small" ? "X-Small" : size[0].toUpperCase() + size.slice(1);
+    const projectTags = (size, disabled = false) => /*html*/ `
+        <mui-chip-input
+          label="${disabled ? "Project tags" : "Tags"} · ${sizeLabel(size)}"
+          size="${size}"
+          item-style="status"
+          placeholder="Add tag"
+          options='${topics}'
+          value='["Design","Mobile"]'${disabled ? "\n          disabled" : ""}
+        ></mui-chip-input>`;
 
-      <story-card id="allow-custom" title="${storyMeta["allow-custom"].title}" description="${storyMeta["allow-custom"].description}" usage="${storyMeta["allow-custom"].usage}">
-        <div slot="body">
-          <mui-chip-input
-            label="Topics"
-            placeholder="Type then press enter"
-            options='["Design","Accessibility","Performance"]'
-            allow-custom
-          ></mui-chip-input>
-        </div>
-        <story-code-block slot="footer" scrollable>
-          &lt;mui-chip-input
-          <br />
-          &nbsp;&nbsp;label="Topics"
-          <br />
-          &nbsp;&nbsp;placeholder="Type then press enter"
-          <br />
-          &nbsp;&nbsp;options='["Design","Accessibility","Performance"]'
-          <br />
-          &nbsp;&nbsp;allow-custom
-          <br />
-          &gt;&lt;/mui-chip-input&gt;
-        </story-code-block>
-      </story-card>
+    const examples = {
+      "status-tags": placements.map((placement) => /*html*/ `
+        <mui-chip-input
+          label="Project tags · ${placement === "before" ? "Before" : "After"}"
+          item-style="status"
+          placement="${placement}"
+          size="x-small"
+          placeholder="Add tag"
+          options='${topics}'
+          value='["Design","Mobile"]'
+          allow-custom
+        ></mui-chip-input>`),
+      default: placements.map((placement) => /*html*/ `
+        <mui-chip-input
+          label="File types · ${placement === "before" ? "Before" : "After"}"
+          item-style="chip"
+          placement="${placement}"
+          size="x-small"
+          placeholder="Filter"
+          options='${files}'
+          value='["PDF","JPG"]'
+        ></mui-chip-input>`),
+      "allow-custom": [/*html*/ `
+        <mui-chip-input
+          label="Topics"
+          item-style="status"
+          placeholder="Add topic"
+          options='["Design","Accessibility","Performance"]'
+          allow-custom
+        ></mui-chip-input>`],
+      "breakpoint-layout": placements.map((placement) => /*html*/ `
+        <mui-chip-input
+          label="${placement === "before" ? "Before" : "After"} · 900 px"
+          placement="${placement}"
+          breakpoint="900"
+          options='["Video","Image","Audio","Docs","Tutorial"]'
+          value='["Image","Docs","Audio"]'
+        ></mui-chip-input>`),
+      "object-data": [/*html*/ `
+        <mui-chip-input
+          label="Assets"
+          item-style="status"
+          options='${assets}'
+          value='["img_1","doc_1"]'
+        ></mui-chip-input>`],
+      sizes: sizes.flatMap((size) => [
+        projectTags(size),
+        /*html*/ `
+        <mui-chip-input
+          label="Chips · ${sizeLabel(size)}"
+          size="${size}"
+          placeholder="Filter"
+          options='${files}'
+          value='["PDF"]'
+        ></mui-chip-input>`,
+      ]),
+      disabled: sizes.map((size) => projectTags(size, true)),
+    };
 
-      <story-card id="breakpoint-layout" title="${storyMeta["breakpoint-layout"].title}" description="${storyMeta["breakpoint-layout"].description}" usage="${storyMeta["breakpoint-layout"].usage}">
-        <mui-v-stack slot="body" space="var(--space-200)">
-          <mui-chip-input
-            label="Before @ 900"
-            breakpoint="900"
-            options='["Video","Image","Audio","Docs","Tutorial"]'
-            value='["Image","Docs","Audio"]'
-          ></mui-chip-input>
-          <mui-chip-input
-            label="After @ 900"
-            placement="after"
-            breakpoint="900"
-            options='["Video","Image","Audio","Docs","Tutorial"]'
-            value='["Image","Docs","Audio"]'
-          ></mui-chip-input>
-        </mui-v-stack>
-        <story-code-block slot="footer" scrollable>
-          &lt;mui-chip-input label="Before @ 900" breakpoint="900" ...&gt;&lt;/mui-chip-input&gt;<br />
-          &lt;mui-chip-input label="After @ 900" placement="after" breakpoint="900" ...&gt;&lt;/mui-chip-input&gt;
-        </story-code-block>
-      </story-card>
-
-      <story-card id="object-data" title="${storyMeta["object-data"].title}" description="${storyMeta["object-data"].description}" usage="${storyMeta["object-data"].usage}">
-        <div slot="body">
-          <mui-chip-input
-            label="Assets"
-            options='[
-              {"value":"vid_1","label":"Video","type":"media"},
-              {"value":"img_1","label":"Image","type":"media"},
-              {"value":"doc_1","label":"Docs","type":"resource"}
-            ]'
-            value='[
-              {"value":"img_1","label":"Image","type":"media"},
-              {"value":"doc_1","label":"Docs","type":"resource"}
-            ]'
-          ></mui-chip-input>
-        </div>
-        <story-code-block slot="footer" scrollable>
-          &lt;mui-chip-input label="Assets" options='[{...}]' value='[{...}]'&gt;&lt;/mui-chip-input&gt;
-        </story-code-block>
-      </story-card>
-
-      <story-card id="sizes" title="${storyMeta["sizes"].title}" description="${storyMeta["sizes"].description}" usage="${storyMeta["sizes"].usage}">
-        <mui-v-stack slot="body" space="var(--space-200)">
-          <mui-chip-input size="x-small" label="X-Small" options='["Alpha","Beta","Gamma"]' value='["Alpha"]'></mui-chip-input>
-          <mui-chip-input size="small" label="Small" options='["Alpha","Beta","Gamma"]' value='["Beta"]'></mui-chip-input>
-          <mui-chip-input size="medium" label="Medium" options='["Alpha","Beta","Gamma"]' value='["Gamma"]'></mui-chip-input>
-          <mui-chip-input size="large" label="Large" options='["Alpha","Beta","Gamma"]' value='["Beta"]'></mui-chip-input>
-        </mui-v-stack>
-        <story-code-block slot="footer" scrollable>
-          &lt;mui-chip-input size="x-small" label="X-Small" options='["Alpha","Beta","Gamma"]' value='["Alpha"]'&gt;&lt;/mui-chip-input&gt;<br />
-          &lt;mui-chip-input size="small" label="Small" options='["Alpha","Beta","Gamma"]' value='["Beta"]'&gt;&lt;/mui-chip-input&gt;<br />
-          &lt;mui-chip-input size="medium" label="Medium" options='["Alpha","Beta","Gamma"]' value='["Gamma"]'&gt;&lt;/mui-chip-input&gt;<br />
-          &lt;mui-chip-input size="large" label="Large" options='["Alpha","Beta","Gamma"]'&gt;&lt;/mui-chip-input&gt;
-        </story-code-block>
-      </story-card>
-
-      <story-card id="disabled" title="${storyMeta["disabled"].title}" description="${storyMeta["disabled"].description}" usage="${storyMeta["disabled"].usage}">
-        <div slot="body">
-          <mui-chip-input
-            label="Disabled"
-            options='["One","Two","Three"]'
-            value='["One","Two"]'
-            disabled
-          ></mui-chip-input>
-        </div>
-        <story-code-block slot="footer" scrollable>
-          &lt;mui-chip-input label="Disabled" options='["One","Two","Three"]' value='["One","Two"]' disabled&gt;&lt;/mui-chip-input&gt;
-        </story-code-block>
-      </story-card>
-    `;
+    // Keep the copyable markup identical to the controls in each example.
+    const stories = storyItems.map(({ key, title, description, list }) => {
+      const fields = examples[key].join("\n").trim();
+      const code = fields.replace(/\n {8}/g, "\n").replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("\n", "<br />").replaceAll("  ", "&nbsp;&nbsp;");
+      const body = key === "sizes" || key === "disabled"
+        ? `<div slot="body" class="examples"><div class="comparison">${fields}</div></div>`
+        : `<mui-v-stack slot="body" space="var(--space-200)">${fields}</mui-v-stack>`;
+      return /*html*/ `
+        <story-card id="${key}" title="${title}" description="${description}" usage="${list.join("|||")}">
+          ${body}
+          <story-code-block slot="footer" scrollable>${code}</story-code-block>
+        </story-card>
+      `;
+    }).join("");
 
     this.shadowRoot.innerHTML = /*html*/ `
       <style>${styles}</style>
@@ -156,6 +133,7 @@ class storyChipInput extends HTMLElement {
 
         imports='["@muibook/components/mui-chip-input"]'>
         <story-quicklinks slot="message" heading="Quicklinks" links="${storyItems.map((story) => `${story.key}::${story.title}`).join("|||")}"></story-quicklinks>
+        <story-api-types tag="mui-chip-input" title="Chip Input"></story-api-types>
         ${stories}
       </story-template>
     `;

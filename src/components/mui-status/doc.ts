@@ -24,7 +24,7 @@ export const muiDocs: MuiDocs = {
         "Use Status for state values in table cells and slat end slots, such as Paid, Pending, Urgent, Open, or Unlodged.",
         "Omit variant for the default low-emphasis grey status.",
         "Use variant for semantic feedback states and color for non-semantic categorical labels.",
-        "Use size='x-small' next to badges or in very dense context rows, use size='small' in dense lists, tables, and slats, and use medium as the default.",
+        "Use x-small next to badges, small in dense lists and tables, medium for everyday use, and large for tags in large inputs.",
         "Use the before and after slots for icons only when they clarify the state.",
         "Add action only when the status itself should be interactive, such as performing an action or opening another control.",
         "Use Badge for cleaner presentational metadata on cards, messages, hero areas, controls, and marketing-style UI.",
@@ -73,7 +73,7 @@ export const muiDocs: MuiDocs = {
       items: [
         { key: "default", title: "Default", description: "A compact visual indicator for records, workflows, or system conditions.", list: ["Use Status when the text describes the state of an object.", "Use Badge for supporting labels and Message for persistent page-level notices."] },
         { key: "variants", title: "Variants", description: "Communicates semantic status intent.", list: ["Omit variant for a neutral state.", "Use info, positive, warning, or attention according to the state meaning."] },
-        { key: "sizes", title: "Sizes", description: "Matches Status density to its surrounding content.", list: ["Use x-small in compact controls and dense tables.", "Use small or medium when the state needs more prominence or includes accessories."] },
+        { key: "sizes", title: "Sizes", description: "Matches Status density to its surrounding content.", list: ["Use x-small in compact controls and dense tables.", "Use large for 36 px tags inside large fields."] },
         { key: "standalone-colors", title: "Standalone Colors", description: "Applies categorical colour without implying feedback severity.", list: ["Use color for categories, teams, tags, or grouped workflow labels.", "Use variant for semantic intent such as positive, warning, or attention."] },
         { key: "slots", title: "Before and After Slots", description: "Adds an icon or compact accessory to the Status.", list: ["Icons inherit proportional sizing from Status.", "Keep accessories concise in dense layouts."] },
         { key: "action", title: "Action", description: "Makes Status an interactive compact state control.", list: ["Add action only when Status opens a menu, changes a filter, or performs a state action.", "The action treatment supplies button semantics, keyboard activation, and focus styling."] },
@@ -106,7 +106,7 @@ export const muiDocs: MuiDocs = {
 
     behaviour: {
       list: [
-        "Status supports x-small, small, and medium sizes.",
+        "Status supports x-small, small, medium, and large sizes.",
         "Status is non-interactive by default.",
         "Use action when Status is composed as a trigger, such as a dropdown action.",
         "Status can be composed inside other components, including dropdown actions or slat accessories.",

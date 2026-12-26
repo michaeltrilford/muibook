@@ -26,6 +26,7 @@ export * from "./components/mui-input";
 export * from "./components/mui-color-input";
 export * from "./components/mui-search-input";
 export * from "./components/mui-chip-input";
+export * from "./components/mui-combobox";
 export * from "./components/mui-textarea";
 export * from "./components/mui-checkbox";
 export * from "./components/mui-radio";

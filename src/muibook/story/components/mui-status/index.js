@@ -61,11 +61,13 @@ class storyStatus extends HTMLElement {
           <mui-status size="x-small">Draft</mui-status>
           <mui-status size="small">Draft</mui-status>
           <mui-status size="medium">Draft</mui-status>
+          <mui-status size="large">Draft</mui-status>
         </mui-v-stack>
         <story-code-block slot="footer" scrollable>
           &lt;mui-status size=&quot;x-small&quot;&gt;Draft&lt;/mui-status&gt;<br />
           &lt;mui-status size=&quot;small&quot;&gt;Draft&lt;/mui-status&gt;<br />
-          &lt;mui-status size=&quot;medium&quot;&gt;Draft&lt;/mui-status&gt;
+          &lt;mui-status size=&quot;medium&quot;&gt;Draft&lt;/mui-status&gt;<br />
+          &lt;mui-status size=&quot;large&quot;&gt;Draft&lt;/mui-status&gt;
         </story-code-block>
       </story-card>
 

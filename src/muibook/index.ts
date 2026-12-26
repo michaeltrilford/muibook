@@ -98,6 +98,7 @@ import "../components/mui-input";
 import "../components/mui-color-input";
 import "../components/mui-search-input";
 import "../components/mui-chip-input";
+import "../components/mui-combobox";
 import "../components/mui-textarea";
 import "../components/mui-checkbox";
 import "../components/mui-radio";

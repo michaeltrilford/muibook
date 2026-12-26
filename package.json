@@ -1,6 +1,6 @@
 {
   "name": "@muibook/components",
-  "version": "28.2.0",
+  "version": "28.4.0",
   "type": "module",
   "description": "A library of MUI-based design system components.",
   "author": "Michael Trilford",
@@ -1459,6 +1459,10 @@
     "./mui-chip-input": {
       "import": "./dist/esm/components/mui-chip-input/index.js",
       "types": "./dist/types/components/mui-chip-input/index.d.ts"
+    },
+    "./mui-combobox": {
+      "import": "./dist/esm/components/mui-combobox/index.js",
+      "types": "./dist/types/components/mui-combobox/index.d.ts"
     },
     "./mui-textarea": {
       "import": "./dist/esm/components/mui-textarea/index.js",

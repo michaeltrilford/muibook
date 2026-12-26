@@ -1,5 +1,5 @@
 type Variant = "info" | "positive" | "warning" | "attention";
-type Size = "x-small" | "small" | "medium";
+type Size = "x-small" | "small" | "medium" | "large";
 type StatusColor =
   | "grey"
   | "purple"
@@ -73,7 +73,7 @@ class MuiStatus extends HTMLElement {
         const nodes = [element, ...(Array.from(element.querySelectorAll("*")) as HTMLElement[])];
         nodes.forEach((node) => {
           if (node.tagName.toLowerCase().startsWith("mui-icon-")) {
-            node.setAttribute("size", "xx-small");
+            node.setAttribute("size", this.getAttribute("size") === "large" ? "x-small" : "xx-small");
             if (!node.hasAttribute("color")) node.setAttribute("color", "currentColor");
           }
         });
@@ -133,6 +133,12 @@ class MuiStatus extends HTMLElement {
         minHeight: "2.6rem",
         padding: "0 var(--space-100)",
         gap: "var(--space-050)",
+      },
+      large: {
+        fontSize: "var(--text-font-size-s)",
+        minHeight: "3.6rem",
+        padding: "0 var(--space-300)",
+        gap: "var(--space-100)",
       },
     };
 
@@ -253,6 +259,11 @@ class MuiStatus extends HTMLElement {
         font-weight: var(--font-weight-medium);
         line-height: 1;
         white-space: nowrap;
+      }
+
+      :host([size="large"]) .status {
+        border-radius: var(--radius-150);
+        line-height: var(--text-line-height-s);
       }
 
       :host([action]) .status {

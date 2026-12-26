@@ -581,12 +581,12 @@ class MuiInput extends HTMLElement {
     const slotLayout = this.getAttribute("slot-layout") || "inline";
     const wrapperClass = slotLayout === "stack-mobile" ? "input-wrapper stack-mobile" : "input-wrapper";
 
-    // ADD-ON
-    const hasBefore = this.querySelector('[slot="before"], [slot="start"]') !== null;
-    const hasAfter = this.querySelector('[slot="after"], [slot="end"]') !== null;
-    const hasInsideBefore = this.querySelector('[slot="inside-before"], [slot="inside-start"]') !== null;
-    const hasInsideAfter = this.querySelector('[slot="inside-after"], [slot="inside-end"]') !== null;
-    const hasHint = this.querySelector('[slot="hint"]') !== null;
+    // A nested control can have its own slots, e.g. a tag with a trailing close icon.
+    const hasBefore = this.querySelector(':scope > [slot="before"], :scope > [slot="start"]') !== null;
+    const hasAfter = this.querySelector(':scope > [slot="after"], :scope > [slot="end"]') !== null;
+    const hasInsideBefore = this.querySelector(':scope > [slot="inside-before"], :scope > [slot="inside-start"]') !== null;
+    const hasInsideAfter = this.querySelector(':scope > [slot="inside-after"], :scope > [slot="inside-end"]') !== null;
+    const hasHint = this.querySelector(':scope > [slot="hint"]') !== null;
     const align = this.getAttribute("align") || "start";
     const textAlign = align === "end" || align === "right" ? "right" : align === "center" ? "center" : "left";
     const inputMode = this.getAttribute("input-mode") || "";
@@ -691,7 +691,7 @@ class MuiInput extends HTMLElement {
         }
         .input-shell {
           position: relative;
-          flex: 1 1 auto;
+          flex: 1 1 var(--input-shell-basis, auto);
           min-width: 0;
           display: flex;
           align-items: stretch;
@@ -845,12 +845,12 @@ class MuiInput extends HTMLElement {
         .input-wrapper.stack-mobile input.before:not(.after) {
           border-top-left-radius: 0;
           border-top-right-radius: 0;
-          border-bottom-left-radius: var(--radius-100);
-          border-bottom-right-radius: var(--radius-100);
+          border-bottom-left-radius: var(--form-radius-${normalizedSize});
+          border-bottom-right-radius: var(--form-radius-${normalizedSize});
         }
         .input-wrapper.stack-mobile input.after:not(.before) {
-          border-top-left-radius: var(--radius-100);
-          border-top-right-radius: var(--radius-100);
+          border-top-left-radius: var(--form-radius-${normalizedSize});
+          border-top-right-radius: var(--form-radius-${normalizedSize});
           border-bottom-left-radius: 0;
           border-bottom-right-radius: 0;
         }
@@ -1072,7 +1072,7 @@ class MuiInput extends HTMLElement {
           outline: var(--input-focus-outline, var(--input-focus-outline-default, var(--outline-medium)));
         }
         input:disabled {
-          opacity: 0.4;
+          opacity: var(--input-disabled-opacity, 0.4);
           cursor: not-allowed;
           background-color: var(--input-background-disabled);
         }

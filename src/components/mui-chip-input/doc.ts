@@ -4,7 +4,7 @@ export const muiDocs: MuiDocs = {
   ChipInput: {
     title: "Chip Input",
     description:
-      "A Chip Input lets users create and manage multiple discrete values, shown as Chips inside an input experience.",
+      "Chip Input lets people add and remove several values in one field. Start with compact tags for categories. Choose chips for filters or recipients when each value needs a clear remove button.",
 
     hero: [""],
     figma: ["https://www.figma.com/design/l0mt1lXu97XoHJCEdnrWLp/Mui-Design-System?node-id=2914-926"],
@@ -15,16 +15,13 @@ export const muiDocs: MuiDocs = {
 
     usage: {
       list: [
-        "Use description for persistent guidance or slot='description' with mui-body for rich content; both forward to the internal Input.",
-        "Use for email recipient entry where users add multiple addresses.",
-        "Use for tagging content, products, or tasks with descriptors.",
-        "Use for search filters where active selections are shown as chips.",
-        "Use options to provide suggestion values users can pick from.",
-        "Use value as strings or object items to control selected data.",
-        "Use allow-custom when users should be able to add entries not present in options.",
-        "Use placement='after' when chip tags should render after the text input.",
-        "Use mobile-stack to stack chips and input on smaller container widths.",
-        "Use breakpoint (px) to switch between inline and stacked layout automatically.",
+        "Start with item-style='status' for short tags such as project topics or product categories. Set color on an option when colour helps identify the category.",
+        "Use item-style='chip' for filters or recipients. The separate remove button makes it clear how to change a selection.",
+        "Place tags before the input so the next entry follows the last tag. Use placement='after' for repeated searches so the typing position stays at the start.",
+        "Set options to suggested values and value to the current selection. Both accept strings or objects.",
+        "Use allow-custom to accept new entries alongside suggestions.",
+        "Use mobile-stack to keep the field on its own line, or set breakpoint to stack at and below a viewport width in pixels.",
+        "Use description for persistent guidance or slot='description' with mui-body for rich content.",
         "Listen to chip-input-change for structured payloads (action, values, items, added, removed).",
         "Listen to chip-input-query-change for async suggestion fetching.",
       ],
@@ -41,7 +38,7 @@ export const muiDocs: MuiDocs = {
     anatomy: {
       image: "",
       list: [
-        "Chip: Represents an added/selected item and can include dismiss action.",
+        "Selected value: A removable tag or a chip with a separate remove button.",
         "Text Input: The typing area for entering and searching values.",
         "Suggestion List: Selectable options shown while typing.",
       ],
@@ -79,51 +76,62 @@ export const muiDocs: MuiDocs = {
     stories: {
       items: [
         {
-          "key": "default",
-          "title": "Default",
-          "description": "Shows the standard Chip Input treatment.",
+          "key": "status-tags",
+          "title": "Tags",
+          "description": "Use tags for short labels that describe an item, such as the topics on a project.",
           "list": [
-            "Use Chip Input for entering or selecting multiple discrete values."
+            "Start with tags before the input. Each new tag follows the last one.",
+            "Try adding Web, then select a tag to remove it. Backspace in an empty field removes the last tag."
+          ]
+        },
+        {
+          "key": "default",
+          "title": "Chips",
+          "description": "Use chips for values people often change, such as active filters or email recipients. Each chip has its own remove button.",
+          "list": [
+            "Place chips after the input for repeated searches. The typing position stays put as filters change.",
+            "Try adding PNG, then use the remove button on PDF."
           ]
         },
         {
           "key": "allow-custom",
-          "title": "Allow Custom",
-          "description": "Demonstrates allow custom with Chip Input.",
+          "title": "Custom tags",
+          "description": "Let people create their own tags when a fixed list would leave out useful labels.",
           "list": [
-            "Use Chip Input for entering or selecting multiple discrete values."
+            "Type a new topic and press Enter, or choose a suggestion."
           ]
         },
         {
           "key": "breakpoint-layout",
-          "title": "Breakpoint Layout",
-          "description": "Demonstrates breakpoint layout with Chip Input.",
+          "title": "Stacked layout",
+          "description": "Give the text field its own row when the selection leaves too little room to type.",
           "list": [
-            "Use Chip Input for entering or selecting multiple discrete values."
+            "At 900 px or narrower, Before puts the chips above the field and After puts them below it.",
+            "The chips get smaller and wrap while the text field keeps its usual size."
           ]
         },
         {
           "key": "object-data",
-          "title": "Object Data",
-          "description": "Demonstrates object data with Chip Input.",
+          "title": "Labels and IDs",
+          "description": "Show a readable label while keeping a stable ID for each selection.",
           "list": [
-            "Use Chip Input for entering or selecting multiple discrete values."
+            "The Image tag uses the value img_1. The change event also includes its media type."
           ]
         },
         {
           "key": "sizes",
           "title": "Sizes",
-          "description": "Compares the supported Chip Input size scale.",
+          "description": "Compare tags and chips at each field size.",
           "list": [
-            "Use Chip Input for entering or selecting multiple discrete values."
+            "Single rows are 28 px, 36 px, 44 px and 56 px high. Tags can wrap to another line when space is tight."
           ]
         },
         {
           "key": "disabled",
           "title": "Disabled",
-          "description": "Shows Chip Input in a disabled state.",
+          "description": "Keep existing selections visible when people cannot edit them.",
           "list": [
-            "Use Chip Input for entering or selecting multiple discrete values."
+            "Disabled tags keep their colours and hide the remove action. The whole field dims together."
           ]
         }
       ],
@@ -137,6 +145,7 @@ export const muiDocs: MuiDocs = {
     related: {
       items: [
         { name: "Input", link: "https://guides.muibook.com/input" },
+        { name: "Status", link: "https://guides.muibook.com/status" },
         { name: "Chip", link: "https://guides.muibook.com/chip" },
         { name: "Field", link: "https://guides.muibook.com/field" },
         { name: "Select", link: "https://guides.muibook.com/select" },

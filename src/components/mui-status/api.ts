@@ -11,10 +11,10 @@ export const muiApi = {
       },
       {
         name: "size",
-        type: { text: '"x-small" | "small" | "medium"' },
+        type: { text: '"x-small" | "small" | "medium" | "large"' },
         default: "medium",
         description:
-          "Controls the compact scale. Use x-small next to badges or in very dense context rows, small for dense lists, tables, and slats, and medium as the default.",
+          "Use x-small next to badges, small in dense lists and tables, medium for everyday use, and large for tags in large inputs.",
       },
       {
         name: "color",

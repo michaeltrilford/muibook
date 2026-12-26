@@ -9,7 +9,7 @@ description: Lightweight, generated knowledge of current Muibook Web Components,
 
 # Muibook Components
  
-Use this single-file snapshot of Muibook 28.1.0 when the full knowledge MCP is unavailable or unnecessary.
+Use this single-file snapshot of Muibook 28.4.0 when the full knowledge MCP is unavailable or unnecessary.
  
 This skill provides component knowledge. When paired with `redactd-canvas-muibook`, that skill
 owns the Redactd tree contract, validation, browser transport, and paste workflow.
@@ -1275,7 +1275,7 @@ Partners:
 - `mui-avatar-group` — Stacks multiple avatars with controlled overlap and a separating ring. Attributes: size, overlap, label, fan. Slots: default.
 - `mui-badge` — Displays compact, non-interactive presentational labels, counts, or lightweight metadata. Use for labels such as Beta, Default, IMG, or Shared when they support the surrounding UI rather than acting as the primary state field for a record. Use Status for state values in tables and slats. Attributes: variant, size, color, usage. Slots: default.
 - `mui-body` — Renders body text with semantic size, weight and feedback color treatments. Attributes: size, weight, variant, truncate, clamp, trim, wrap, tabular. Slots: default, before, after.
-- `mui-button` — Triggers an action with semantic button behaviour, visual emphasis variants, and optional leading or trailing content. Attributes: onclick, type, aria-label, aria-expanded, aria-keyshortcuts, disabled, pending, variant, stroke, stroke-ring-size, focus-ring, size, usage, width, shape, gap, align. Slots: default, before, after, badge.
+- `mui-button` — Triggers an action with semantic button behaviour, visual emphasis variants, and optional leading or trailing content. Attributes: onclick, type, aria-label, aria-expanded, aria-keyshortcuts, disabled, pending, variant, finish, contrast, glass-depth, stroke, stroke-ring-size, focus-ring, size, usage, width, shape, gap, align. Slots: default, before, after, badge.
 - `mui-button-group` — Arranges related buttons horizontally or as full-width stacked actions. Attributes: layout, align, right, space. Slots: default.
 - `mui-calendar` — A flexible, accessible calendar grid for selecting dates. Attributes: value, view, min-date, max-date. Slots: none.
 - `mui-card` — Groups related content on a default, elevated or recessed surface and coordinates spacing with its slotted card sections. Card size controls section padding; Card width comes from the parent layout or an explicit constrained style. Attributes: footer, borderless, size, usage, concentric, surface, surface-level. Slots: default.
@@ -1288,10 +1288,11 @@ Partners:
 - `mui-chat-message` — Provides a conversation message row with optional avatar content and consistently scaled message content. Attributes: size, variant, align, width, footer-position, footer-visibility. Slots: avatar, header, default, footer.
 - `mui-checkbox` — Selects a boolean or indeterminate option with optional slotted label content. Attributes: checked, disabled, id, indeterminate, size. Slots: default.
 - `mui-chip` — Displays a compact interactive label for selections, tags, filters, or removable values. Attributes: active, usage, dismiss, size, disabled, variant. Slots: default, before, after.
-- `mui-chip-input` — Captures multiple selected values as removable chips with optional searchable or custom additions. Attributes: id, label, description, hide-label, placeholder, options, value, allow-custom, disabled, size, name, placement, mobile-stack, breakpoint, menu-slot, padding-block, padding-inline, surface. Slots: description.
+- `mui-chip-input` — Collects multiple values as removable tags or chips, with suggestions and optional custom entries. Attributes: id, label, description, hide-label, placeholder, options, value, allow-custom, disabled, size, name, placement, item-style, mobile-stack, breakpoint, menu-slot, padding-block, padding-inline, surface. Slots: description.
 - `mui-chip-rail` — Displays a horizontal rail of chips with scroll overflow controls and edge masking. Attributes: size, bleed, bleed-inline-size, bleed-block-size, skip-label, aria-label. Slots: default.
 - `mui-code` — Displays code or formatted text in a monospace surface. Attributes: size, scrollable, wrap, inline, usage. Slots: default.
 - `mui-color-input` — Choose a colour with the native picker or edit its six-digit hex value beside the swatch. Attributes: value, variant, name, id, label, description, size, disabled, hide-label, hide-value, hide-text, gap, copyable, no-copy. Slots: description, before, after.
+- `mui-combobox` — Search and select one or more existing values from a list with optional descriptions or columns. Attributes: label, placeholder, options, columns, value, disabled, multiple, required, name, item-style, placement, hide-label, size. Slots: none.
 - `mui-comparison-chart` — Compares multiple financial time series as absolute, indexed, or percentage-change lines. Attributes: mode, label, value-format, currency, height, scale, interactive, attribution, loading, error, header-stroke. Slots: header, legend, footer.
 - `mui-container` — Constrains content to a centered or fixed-width layout band with optional size variants. Attributes: width, center, fluid, small, medium, x-medium, large, x-large, size. Slots: default.
 - `mui-context-bar` — Displays a compact prompt context row in the `context-above` or `context-below` slot of `mui-prompt`, usually for an active task, selected context, steering target, or attached instruction. Attributes: none. Slots: default, actions.
@@ -1311,7 +1312,7 @@ Partners:
 - `mui-form-section` — Groups related form controls in a labelled fieldset with optional header and footer content. Attributes: heading, heading-level, disabled, borderless, surface, surface-level. Slots: default, header, footer.
 - `mui-form-section-footer` — Provides consistent spacing for actions and optional divider content in a form section footer. Attributes: none. Slots: default.
 - `mui-grid` — Arranges slotted content in a configurable grid with token-based spacing and alignment controls. Attributes: col, space, alignx, aligny, padding, height, width, viewport, fill. Slots: default.
-- `mui-h-stack` — Arranges slotted content horizontally with token-based spacing and alignment controls. Attributes: space, aligny, alignx, padding, height, width, viewport, fill, wrap. Slots: default.
+- `mui-h-stack` — Arranges slotted content horizontally with token-based spacing and alignment controls. Attributes: finish, contrast, glass-depth, space, aligny, alignx, padding, height, width, viewport, fill, wrap. Slots: default.
 - `mui-header-bar` — A standalone Web Component for top application shell and workspace page headers, with drawer-aligned side columns, token-bound heights, surface variants, and optional resize rails. Attributes: size, stretch-actions, left-width, right-width, bottom-border, surface, elevate-on-scroll, resize-rail, resize-min-column-width, resize-min-main-width, surface-level. Slots: left, default, right.
 - `mui-heading` — Renders heading typography with an independently configurable visual size and semantic level. Attributes: size, level, truncate, clamp, trim, wrap, tabular. Slots: default.
 - `mui-hint` — Displays contextual tooltip content when its trigger receives hover or keyboard focus. Attributes: placement, open, delay, initial-delay, size, disable-on-touch. Slots: default, trigger.
@@ -1632,6 +1633,7 @@ Partners:
 - `mui-range-input` — Selects a numeric value on a range track with optional formatted value feedback. Attributes: min, max, value, step, disabled, bubble, bubble-format, size, label. Slots: none.
 - `mui-responsive` — Switches between slotted layout alternatives at one or two viewport or container breakpoints. Attributes: variant, observe, breakpoint, breakpoint-low, breakpoint-high. Slots: default, show-below, show-middle, show-above.
 - `mui-result-bar` — Composes a compact card/slat result row for agent outputs, file edits, generated artefacts, review actions, and similar prompt response sections. Attributes: label, open, rule, variant, col. Slots: accessory, icon, start, after-label, actions, content.
+- `mui-reveal` — Reveals slotted content beside a trigger, with a choice of fade, slide or curved fan. Attributes: open, trigger-gap, stacked, variant, placement, activation, close-on-select. Slots: trigger, content.
 - `mui-row` — Arranges table cells in a configurable column grid. Attributes: columns, size, aligny, space, row-id. Slots: default.
 - `mui-row-group` — Groups related table rows and optionally presents them as a heading region. Attributes: heading. Slots: default.
 - `mui-rule` — Displays a horizontal or vertical divider with configurable pattern, length and weight. Attributes: length, weight, direction, pattern. Slots: none.
@@ -1658,7 +1660,7 @@ Partners:
 - `mui-time` — A scrolling columnar interface for selecting a specific time of day. Attributes: value, format, step, start, end, variant, header. Slots: none.
 - `mui-time-picker` — A time selection input field with an interactive popover. Attributes: value, type, label, description, hide-label, optional, size, variant, menu-slot, padding-block, padding-inline, surface. Slots: description.
 - `mui-time-picker-popover` — MuiTimePickerPopover Attributes: none. Slots: none.
-- `mui-v-stack` — Arranges slotted content vertically with token-based spacing and alignment controls. Attributes: space, alignx, aligny, padding, height, width, viewport, fill. Slots: default.
+- `mui-v-stack` — Arranges slotted content vertically with token-based spacing and alignment controls. Attributes: finish, contrast, glass-depth, space, alignx, aligny, padding, height, width, viewport, fill. Slots: default.
 - `mui-video-thumbnail` — Displays a video thumbnail image with optional play affordance, hover treatment, and tokenized frame styling. Attributes: src, src-light, src-dark, src-mui, src-mui-light, src-mui-dark, src-jal, src-jal-light, src-jal-dark, src-ana, src-ana-light, src-ana-dark, src-sensei, src-sensei-light, src-sensei-dark, src-paperclip, src-paperclip-light, src-paperclip-dark, alt, aspect-ratio, loading, decoding, play, overlay, hide-play, src-{brand}-{theme}. Slots: image, meta.
 - `mui-work-log` — Displays a compact expandable work summary for agent responses, such as elapsed work time, steps reviewed, checks run, or supporting execution detail. Attributes: label, open, rule, nested, pending, status, variant. Slots: icon, before, after, default.
 

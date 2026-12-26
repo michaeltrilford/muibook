@@ -1,8 +1,54 @@
 ## Header [Start]
 
+## v28.4.0
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.4.0)
+
+## Header [End]
+
+### Added
+
+- [Combobox](https://muibook.com/combobox) supports typeahead search and single or multiple selection with simple, descriptive and tabular options.
+- [Chip Input](https://muibook.com/chip-input) supports removable status tags with `item-style="status"`.
+- [Status](https://muibook.com/status) supports large tags.
+
+### Fixed & Improved
+
+- Chip Input adjusts tag spacing by size and keeps labels and corners intact when the field stacks at a breakpoint.
+
+---
+
+## Header [Start]
+
+## v28.3.0
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.3.0)
+
+## Header [End]
+
+### Added
+
+- Horizontal and vertical stacks support flat, raised, gloss and glass finishes. Buttons and stacks use raised glass by default and support an inset option with `glass-depth="inset"`.
+- Global CSS utilities apply surface finishes, glass contrast, depth, radius, padding and gap to custom elements and plain HTML.
+
+### Fixed & Improved
+
+- Glass buttons and stacks follow the nearest theme and can share a canvas backdrop for refraction.
+- [Reveal](https://muibook.com/reveal) accepts changes to its `activation` property in React 19.
+
+---
+
+## Header [Start]
+
 ## v28.2.0
 
-_Status: Upcoming_
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.2.0)
 
 ## Header [End]
 

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T11:13:16.694Z",
+  "generatedAt": "2026-12-26T06:55:25.158Z",
   "components": {
     "mui-avatar-chip": {
       "version": 1,
@@ -15,16 +15,6 @@
         }
       ]
     },
-    "mui-avatar-group": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "card-slot",
-          "description": "Applied to an Avatar Group used in Card Body, allowing the avatar ring color to match the card surface."
-        }
-      ]
-    },
     "mui-avatar": {
       "version": 1,
       "destinationOnly": true,
@@ -35,6 +25,16 @@
             "color-input"
           ],
           "description": "Set to `color-input` when Avatar is slotted before or after Color Input, allowing dimensions and initials to match the field action size."
+        }
+      ]
+    },
+    "mui-avatar-group": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "card-slot",
+          "description": "Applied to an Avatar Group used in Card Body, allowing the avatar ring color to match the card surface."
         }
       ]
     },
@@ -289,16 +289,6 @@
         }
       ]
     },
-    "mui-form-section-footer": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "has-rule",
-          "description": "Set when a rule is present, allowing the footer layout to account for the divider."
-        }
-      ]
-    },
     "mui-form-section": {
       "version": 1,
       "destinationOnly": true,
@@ -313,6 +303,16 @@
         }
       ]
     },
+    "mui-form-section-footer": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "has-rule",
+          "description": "Set when a rule is present, allowing the footer layout to account for the divider."
+        }
+      ]
+    },
     "mui-header-bar": {
       "version": 1,
       "destinationOnly": true,
@@ -324,16 +324,6 @@
         {
           "name": "has-right",
           "description": "Set when right slot content exists, allowing the component to render and size the right header column and its optional resize rail."
-        }
-      ]
-    },
-    "mui-input": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },
@@ -406,6 +396,16 @@
         }
       ]
     },
+    "mui-input": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
+        }
+      ]
+    },
     "mui-menu": {
       "version": 1,
       "destinationOnly": true,
@@ -460,16 +460,6 @@
         }
       ]
     },
-    "mui-select": {
-      "version": 1,
-      "destinationOnly": true,
-      "attributes": [
-        {
-          "name": "menu-slot",
-          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
-        }
-      ]
-    },
     "mui-search-input": {
       "version": 1,
       "destinationOnly": true,
@@ -481,6 +471,16 @@
         {
           "name": "menu-slot",
           "description": "Applied to a direct Search Input inside Menu and forwarded to the inner Input so it inherits Menu sizing and joined corner treatment."
+        }
+      ]
+    },
+    "mui-select": {
+      "version": 1,
+      "destinationOnly": true,
+      "attributes": [
+        {
+          "name": "menu-slot",
+          "description": "Applied to a direct form control inside Menu so it inherits Menu sizing and joined corner treatment."
         }
       ]
     },

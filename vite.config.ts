@@ -112,6 +112,7 @@ export default defineConfig({
         "components/mui-search-input": path.resolve(__dirname, "src/components/mui-search-input"),
         // CHIP INPUT
         "components/mui-chip-input": path.resolve(__dirname, "src/components/mui-chip-input"),
+        "components/mui-combobox": path.resolve(__dirname, "src/components/mui-combobox"),
         // TEXTAREA
         "components/mui-textarea": path.resolve(__dirname, "src/components/mui-textarea"),
         // CHECKBOX

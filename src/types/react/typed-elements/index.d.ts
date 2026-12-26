@@ -74,6 +74,22 @@ declare global {
         label?: string;
       };
 
+      "mui-combobox": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
+        options: string;
+        columns?: string;
+        label: string;
+        placeholder?: string;
+        "hide-label"?: boolean;
+        multiple?: boolean;
+        "item-style"?: "chip" | "status";
+        placement?: "before" | "after";
+        size?: "x-small" | "small" | "medium" | "large";
+        disabled?: boolean;
+        required?: boolean;
+        name?: string;
+        value?: string;
+      };
+
       "mui-select": React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> & {
         options: string;
         id?: string;

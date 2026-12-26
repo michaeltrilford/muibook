@@ -1,5 +1,7 @@
 import "../mui-input";
 import "../mui-chip";
+import "../mui-status";
+import "../mui-icons/close";
 import "../mui-button";
 import "../mui-stack/hstack";
 
@@ -10,6 +12,10 @@ type ChipInputOption = {
 };
 
 type ChangeAction = "add" | "remove" | "set";
+
+function escapeHtml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
 
 class MuiChipInput extends HTMLElement {
   static get observedAttributes() {
@@ -26,6 +32,7 @@ class MuiChipInput extends HTMLElement {
       "size",
       "name",
       "placement",
+      "item-style",
       "mobile-stack",
       "breakpoint",
       "menu-slot",
@@ -405,6 +412,7 @@ class MuiChipInput extends HTMLElement {
     };
 
     input.onkeydown = (event: KeyboardEvent) => {
+      if (this.disabled || (event.target as Element).closest("[data-remove-value]")) return;
       this.handleKeyboard(event);
     };
 
@@ -421,7 +429,7 @@ class MuiChipInput extends HTMLElement {
     }
 
     this.shadowRoot.querySelectorAll("[data-remove-value]").forEach((el) => {
-      el.addEventListener("dismiss", (event) => {
+      el.addEventListener(el.matches("mui-status") ? "click" : "dismiss", (event) => {
         event.stopPropagation();
         const value = (el as HTMLElement).getAttribute("data-remove-value");
         if (value && !this.disabled) this.removeValue(value);
@@ -454,8 +462,8 @@ class MuiChipInput extends HTMLElement {
             class="option ${isActive ? "active" : ""}"
             role="option"
             aria-selected="${isActive ? "true" : "false"}"
-            data-option-value="${option.value}"
-          >${option.label}</mui-button>
+            data-option-value="${escapeHtml(option.value)}"
+          >${escapeHtml(option.label)}</mui-button>
         `;
       })
       .join("");
@@ -469,8 +477,8 @@ class MuiChipInput extends HTMLElement {
             class="option ${this.highlightedIndex === createIndex ? "active" : ""}"
             role="option"
             aria-selected="${this.highlightedIndex === createIndex ? "true" : "false"}"
-            data-option-value="${this.inputValue.trim()}"
-          >Add "${this.inputValue.trim()}"</mui-button>
+            data-option-value="${escapeHtml(this.inputValue.trim())}"
+          >Add "${escapeHtml(this.inputValue.trim())}"</mui-button>
         `
       : "";
 
@@ -488,41 +496,9 @@ class MuiChipInput extends HTMLElement {
     const isMobileStack = this.useStackLayout;
     const name = this.getAttribute("name") || "";
 
-    const options = this.filteredOptions;
     const listId = `${id}-listbox`;
-    const showList =
-      !this.disabled && (options.length > 0 || this.showCreateOption) && this.inputValue.trim().length > 0;
-
-    const optionsMarkup = options
-      .map((option, index) => {
-        const isActive = index === this.highlightedIndex;
-        return /*html*/ `
-          <mui-button
-            variant="${isActive ? "secondary" : "tertiary"}"
-            size="small"
-            class="option ${isActive ? "active" : ""}"
-            role="option"
-            aria-selected="${isActive ? "true" : "false"}"
-            data-option-value="${option.value}"
-          >${option.label}</mui-button>
-        `;
-      })
-      .join("");
-
-    const createIndex = options.length;
-    const createMarkup = this.showCreateOption
-      ? /*html*/ `
-          <mui-button
-            variant="${this.highlightedIndex === createIndex ? "secondary" : "tertiary"}"
-            size="small"
-            class="option ${this.highlightedIndex === createIndex ? "active" : ""}"
-            role="option"
-            aria-selected="${this.highlightedIndex === createIndex ? "true" : "false"}"
-            data-option-value="${this.inputValue.trim()}"
-          >Add "${this.inputValue.trim()}"</mui-button>
-        `
-      : "";
-
+    const statusTags = this.getAttribute("item-style") === "status";
+    const chipSize = isMobileStack ? "x-small" : this.normalizedSize;
     const chipSlot = this.placement;
     const shellClass = this.placement === "after" ? "chip-slot-shell after-shell" : "chip-slot-shell before-shell";
     const chipsMarkup = this.selectedItems.length
@@ -530,29 +506,34 @@ class MuiChipInput extends HTMLElement {
           <mui-h-stack
             slot="${chipSlot}"
             class="${shellClass} ${isMobileStack ? "mobile-stack" : ""}"
-            space="var(--stroke-size-100)"
+            space="${statusTags ? "var(--chip-input-tag-gap, var(--space-050))" : "var(--stroke-size-100)"}"
+            ${statusTags || isMobileStack ? "wrap" : ""}
             aligny="center"
           >
             ${this.selectedItems
-              .map(
-                (item) => /*html*/ `
-                  <mui-chip
-                    usage="input"
-                    size="${this.normalizedSize}"
-                    dismiss
-                    ${this.disabled ? "disabled" : ""}
-                    data-remove-value="${item.value}"
-                    aria-label="Remove ${item.label}"
-                  >${item.label}</mui-chip>
-                `,
-              )
+              .map((item) => {
+                const label = escapeHtml(item.label);
+                const remove = `data-remove-value="${escapeHtml(item.value)}" aria-label="Remove ${label}"`;
+                if (statusTags) {
+                  const color = typeof item.color === "string" ? `color="${escapeHtml(item.color)}"` : "";
+                  return /*html*/ `
+                    <mui-status size="${chipSize}" ${color} ${this.disabled ? "" : `action ${remove}`}>
+                      <span>${label}</span>
+                      ${this.disabled ? "" : '<mui-icon-close slot="after" aria-hidden="true"></mui-icon-close>'}
+                    </mui-status>
+                  `;
+                }
+                return /*html*/ `
+                  <mui-chip usage="input" size="${chipSize}" dismiss ${this.disabled ? "disabled" : ""} ${remove}>${label}</mui-chip>
+                `;
+              })
               .join("")}
           </mui-h-stack>
         `
       : "";
 
     const hiddenInputs = name
-      ? this.selectedValues.map((value) => `<input type="hidden" name="${name}" value="${value}" />`).join("")
+      ? this.selectedValues.map((value) => `<input type="hidden" name="${escapeHtml(name)}" value="${escapeHtml(value)}" />`).join("")
       : "";
     const paddingBlock = this.getAttribute("padding-block") || "";
     const paddingInline = this.getAttribute("padding-inline") || "";
@@ -566,6 +547,7 @@ class MuiChipInput extends HTMLElement {
         }
         .stack {
           display: grid;
+          grid-template-columns: minmax(0, 1fr);
           gap: var(--space-100);
         }
         .listbox {
@@ -594,33 +576,82 @@ class MuiChipInput extends HTMLElement {
           width: 100%;
           min-width: 0;
         }
-        mui-h-stack.chip-slot-shell.mobile-stack {
-          overflow-x: auto;
-          overflow-y: hidden;
-          -webkit-overflow-scrolling: touch;
+        :host([item-style="status"]) .chip-slot-shell {
+          background: var(--input-background);
+          padding: var(--chip-input-tag-inset, var(--space-050));
+          align-self: stretch;
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          align-content: center;
         }
-        mui-h-stack.chip-slot-shell.before-shell {
-          border-right: none;
-          border-top-left-radius: var(--chip-input-border-radius);
-          border-bottom-left-radius: var(--chip-input-border-radius);
+        /* Let tags take their natural width before the native input claims its default width. */
+        :host([item-style="status"]) mui-input {
+          --input-shell-basis: 30%;
         }
-        mui-h-stack.chip-slot-shell.after-shell {
-          border-left: none;
-          border-top-right-radius: var(--chip-input-border-radius);
-          border-bottom-right-radius: var(--chip-input-border-radius);
+        /* Match the space on all sides of a single row, inside the field border. */
+        .chip-slot-shell:has(mui-status[size="x-small"]) {
+          --chip-input-tag-inset: calc(var(--space-050) - var(--stroke-size-100));
         }
-        mui-h-stack.chip-slot-shell.mobile-stack.before-shell {
-          border-right: var(--chip-input-shell-border, var(--stroke-size-100) solid var(--form-default-border-color));
+        .chip-slot-shell:has(mui-status[size="small"]) {
+          --chip-input-tag-gap: var(--space-100);
+          --chip-input-tag-inset: var(--space-100);
+        }
+        .chip-slot-shell:has(mui-status[size="medium"]) {
+          --chip-input-tag-gap: var(--space-200);
+          --chip-input-tag-inset: var(--space-200);
+        }
+        .chip-slot-shell:has(mui-status[size="large"]) {
+          --chip-input-tag-gap: calc(var(--space-200) + var(--space-025));
+          --chip-input-tag-inset: calc(var(--space-200) + var(--stroke-size-100));
+        }
+        :host([disabled]) .chip-slot-shell {
+          opacity: var(--input-disabled-opacity, 0.4);
+          cursor: not-allowed;
+        }
+        :host([disabled]:not([surface="seamless"])) .chip-slot-shell {
+          background: var(--input-background-disabled);
+        }
+        mui-status {
+          max-width: 100%;
+        }
+        mui-status span {
+          line-height: var(--text-line-height-xs, 1.5);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        mui-status[size="large"] span {
+          line-height: var(--text-line-height-s, 1.5);
+        }
+        /* Clip the whole row so corners stay correct when chips wrap. */
+        .chip-slot-shell.mobile-stack {
+          overflow: hidden;
+        }
+        .chip-slot-shell.mobile-stack mui-chip {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr);
+          flex: 1 0 auto;
+        }
+        .chip-slot-shell.mobile-stack.before-shell {
           border-bottom: none;
+          border-radius: var(--chip-input-border-radius) var(--chip-input-border-radius) 0 0;
         }
-        mui-h-stack.chip-slot-shell.mobile-stack.after-shell {
-          border-left: var(--chip-input-shell-border, var(--stroke-size-100) solid var(--form-default-border-color));
+        .chip-slot-shell.mobile-stack.after-shell {
           border-top: none;
+          border-radius: 0 0 var(--chip-input-border-radius) var(--chip-input-border-radius);
         }
-        mui-h-stack.chip-slot-shell.before-shell mui-chip:first-child {
+        .chip-slot-shell.before-shell:not(.mobile-stack) {
+          border-right: none;
+          border-radius: var(--chip-input-border-radius) 0 0 var(--chip-input-border-radius);
+        }
+        .chip-slot-shell.after-shell:not(.mobile-stack) {
+          border-left: none;
+          border-radius: 0 var(--chip-input-border-radius) var(--chip-input-border-radius) 0;
+        }
+        .chip-slot-shell.before-shell:not(.mobile-stack) mui-chip:first-child {
           --chip-radius-left: calc(var(--chip-input-border-radius) + var(--stroke-size-200));
         }
-        mui-h-stack.chip-slot-shell.after-shell mui-chip:last-child {
+        .chip-slot-shell.after-shell:not(.mobile-stack) mui-chip:last-child {
           --chip-radius-right: calc(var(--chip-input-border-radius) + var(--stroke-size-200));
         }
         :host([surface="seamless"]) mui-h-stack.chip-slot-shell,
@@ -662,7 +693,7 @@ class MuiChipInput extends HTMLElement {
           ${hideLabel ? "hide-label" : ""}
           size="${this.normalizedSize}"
           placeholder="${placeholder}"
-          value="${this.inputValue}"
+          value="${escapeHtml(this.inputValue)}"
           ${paddingBlock ? `padding-block="${paddingBlock}"` : ""}
           ${paddingInline ? `padding-inline="${paddingInline}"` : ""}
           ${this.hasAttribute("surface") ? `surface="${this.getAttribute("surface")}"` : ""}
@@ -676,13 +707,12 @@ class MuiChipInput extends HTMLElement {
           ${chipsMarkup}
         </mui-input>
 
-        <div id="${listId}" class="listbox" role="listbox" ${showList ? "" : "hidden"}>
-          ${showList ? `${optionsMarkup}${createMarkup}` : ""}
-        </div>
+        <div id="${listId}" class="listbox" role="listbox" hidden></div>
       </div>
 
       ${hiddenInputs}
     `;
+    this.updateListbox();
   }
 }
 

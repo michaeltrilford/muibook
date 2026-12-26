@@ -1,6 +1,6 @@
 export const muiApi = {
   "mui-chip-input": {
-    description: "Captures multiple selected values as removable chips with optional searchable or custom additions.",
+    description: "Collects multiple values as removable tags or chips, with suggestions and optional custom entries.",
     members: [
       { kind: "field", name: "value", type: { text: "ChipInputOption[]" }, description: "Gets or sets selected option objects." },
     ],
@@ -34,9 +34,15 @@ export const muiApi = {
       { name: "padding-inline", type: { text: "string" }, description: "Overrides internal Input inline padding." },
       { name: "surface", type: { text: '"default" | "seamless"' }, default: "default", description: "Visual surface style. Seamless removes borders and backgrounds." },
       { name: "name", type: { text: "string" }, description: "Form field name." },
-      { name: "placement", type: { text: '"before" | "after"' }, default: "before", description: "Places selected chips before or after the entry field." },
+      {
+        name: "item-style",
+        type: { text: '"chip" | "status"' },
+        default: "chip",
+        description: "Use status for compact category tags and chip for a separate remove button. Tags accept a color on each option.",
+      },
+      { name: "placement", type: { text: '"before" | "after"' }, default: "before", description: "Place selections before the field for sequential entry or after it to keep the typing position fixed." },
       { name: "mobile-stack", type: { text: "boolean" }, default: "false", description: "Always stacks chip content and entry field." },
-      { name: "breakpoint", type: { text: "number | string" }, description: "Pixel breakpoint at which the layout stacks." },
+      { name: "breakpoint", type: { text: "number | string" }, description: "Stack the selection and text field at or below this viewport width in pixels." },
     ],
     slots: [{ name: "description", description: "Rich supporting content forwarded to the internal Input." }],
     events: [
