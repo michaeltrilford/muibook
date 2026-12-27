@@ -1,5 +1,25 @@
 ## Header [Start]
 
+## v28.6.0
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.6.0)
+
+## Header [End]
+
+### Added
+
+- Use `mui-icon-sticky-note` for annotations and `mui-icon-text` for the text tool. Both support all five display sizes and inherit the icon colour.
+
+### Fixed & Improved
+
+- The eight directional arrows now have longer shafts and consistent arrowheads. The icon boxes and control sizes stay the same.
+
+---
+
+## Header [Start]
+
 ## v28.5.0
 
 _Status: Released_

@@ -9,7 +9,7 @@ description: Lightweight, generated knowledge of current Muibook Web Components,
 
 # Muibook Components
  
-Use this single-file snapshot of Muibook 28.5.0 when the full knowledge MCP is unavailable or unnecessary.
+Use this single-file snapshot of Muibook 28.6.0 when the full knowledge MCP is unavailable or unnecessary.
  
 This skill provides component knowledge. When paired with `redactd-canvas-muibook`, that skill
 owns the Redactd tree contract, validation, browser transport, and paste workflow.
@@ -1487,6 +1487,7 @@ Partners:
 - `mui-icon-square-on-square` — MuiIconSquareOnSquare Attributes: size, color. Slots: none.
 - `mui-icon-star` — MuiIconStar Attributes: size, color. Slots: none.
 - `mui-icon-star-fill` — MuiIconStarFill Attributes: size, color. Slots: none.
+- `mui-icon-sticky-note` — MuiIconStickyNote Attributes: size, color. Slots: none.
 - `mui-icon-stop` — MuiIconStop Attributes: size, color. Slots: none.
 - `mui-icon-stop-circle-fill` — MuiIconStopCircleFill Attributes: size, color. Slots: none.
 - `mui-icon-stop-fill` — MuiIconStopFill Attributes: size, color. Slots: none.
@@ -1494,6 +1495,7 @@ Partners:
 - `mui-icon-sun` — MuiIconSun Attributes: size, color. Slots: none.
 - `mui-icon-sun-max` — MuiIconSunMax Attributes: size, color. Slots: none.
 - `mui-icon-tag` — MuiIconTag Attributes: size, color. Slots: none.
+- `mui-icon-text` — MuiIconText Attributes: size, color. Slots: none.
 - `mui-icon-text-align-center` — MuiIconTextAlignCenter Attributes: size, color. Slots: none.
 - `mui-icon-text-align-left` — MuiIconTextAlignLeft Attributes: size, color. Slots: none.
 - `mui-icon-text-align-right` — MuiIconTextAlignRight Attributes: size, color. Slots: none.

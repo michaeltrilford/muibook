@@ -606,6 +606,7 @@ declare global {
       "mui-icon-square-on-square": MuiIconProps;
       "mui-icon-star": MuiIconProps;
       "mui-icon-star-fill": MuiIconProps;
+      "mui-icon-sticky-note": MuiIconProps;
       "mui-icon-stop": MuiIconProps;
       "mui-icon-stop-circle-fill": MuiIconProps;
       "mui-icon-stop-fill": MuiIconProps;
@@ -613,6 +614,7 @@ declare global {
       "mui-icon-sun": MuiIconProps;
       "mui-icon-sun-max": MuiIconProps;
       "mui-icon-tag": MuiIconProps;
+      "mui-icon-text": MuiIconProps;
       "mui-icon-text-align-center": MuiIconProps;
       "mui-icon-text-align-left": MuiIconProps;
       "mui-icon-text-align-right": MuiIconProps;

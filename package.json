@@ -1,6 +1,6 @@
 {
   "name": "@muibook/components",
-  "version": "28.5.0",
+  "version": "28.6.0",
   "type": "module",
   "description": "A library of MUI-based design system components.",
   "author": "Michael Trilford",
@@ -1312,6 +1312,10 @@
       "types": "./dist/types/components/mui-icons/star-fill.d.ts",
       "import": "./dist/esm/components/mui-icons/star-fill/index.js"
     },
+    "./mui-icons/sticky-note": {
+      "types": "./dist/types/components/mui-icons/sticky-note.d.ts",
+      "import": "./dist/esm/components/mui-icons/sticky-note/index.js"
+    },
     "./mui-icons/stop": {
       "types": "./dist/types/components/mui-icons/stop.d.ts",
       "import": "./dist/esm/components/mui-icons/stop/index.js"
@@ -1339,6 +1343,10 @@
     "./mui-icons/tag": {
       "types": "./dist/types/components/mui-icons/tag.d.ts",
       "import": "./dist/esm/components/mui-icons/tag/index.js"
+    },
+    "./mui-icons/text": {
+      "types": "./dist/types/components/mui-icons/text.d.ts",
+      "import": "./dist/esm/components/mui-icons/text/index.js"
     },
     "./mui-icons/text-align-center": {
       "types": "./dist/types/components/mui-icons/text-align-center.d.ts",
