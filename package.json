@@ -1,6 +1,6 @@
 {
   "name": "@muibook/components",
-  "version": "28.4.3",
+  "version": "28.5.0",
   "type": "module",
   "description": "A library of MUI-based design system components.",
   "author": "Michael Trilford",
@@ -1168,6 +1168,10 @@
       "types": "./dist/types/components/mui-icons/plus-circle.d.ts",
       "import": "./dist/esm/components/mui-icons/plus-circle/index.js"
     },
+    "./mui-icons/puzzle-piece": {
+      "types": "./dist/types/components/mui-icons/puzzle-piece.d.ts",
+      "import": "./dist/esm/components/mui-icons/puzzle-piece/index.js"
+    },
     "./mui-icons/qr-code": {
       "types": "./dist/types/components/mui-icons/qr-code.d.ts",
       "import": "./dist/esm/components/mui-icons/qr-code/index.js"
@@ -1239,6 +1243,10 @@
     "./mui-icons/send-fill": {
       "types": "./dist/types/components/mui-icons/send-fill.d.ts",
       "import": "./dist/esm/components/mui-icons/send-fill/index.js"
+    },
+    "./mui-icons/shapes": {
+      "types": "./dist/types/components/mui-icons/shapes.d.ts",
+      "import": "./dist/esm/components/mui-icons/shapes/index.js"
     },
     "./mui-icons/share": {
       "types": "./dist/types/components/mui-icons/share.d.ts",

@@ -570,6 +570,7 @@ declare global {
       "mui-icon-play-rectangle": MuiIconProps;
       "mui-icon-play-stack": MuiIconProps;
       "mui-icon-plus-circle": MuiIconProps;
+      "mui-icon-puzzle-piece": MuiIconProps;
       "mui-icon-qr-code": MuiIconProps;
       "mui-icon-rectangle": MuiIconProps;
       "mui-icon-rectangle-dashed": MuiIconProps;
@@ -588,6 +589,7 @@ declare global {
       "mui-icon-search-circle": MuiIconProps;
       "mui-icon-send": MuiIconProps;
       "mui-icon-send-fill": MuiIconProps;
+      "mui-icon-shapes": MuiIconProps;
       "mui-icon-share": MuiIconProps;
       "mui-icon-shield": MuiIconProps;
       "mui-icon-sliders": MuiIconProps;

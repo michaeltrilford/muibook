@@ -1,5 +1,21 @@
 ## Header [Start]
 
+## v28.5.0
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.5.0)
+
+## Header [End]
+
+### Added
+
+- Use `mui-icon-puzzle-piece` for components and `mui-icon-shapes` for markup tools. Both icons support the standard five display sizes and inherit the current icon colour.
+
+---
+
+## Header [Start]
+
 ## v28.4.3
 
 _Status: Released_

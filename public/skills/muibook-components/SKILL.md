@@ -9,7 +9,7 @@ description: Lightweight, generated knowledge of current Muibook Web Components,
 
 # Muibook Components
  
-Use this single-file snapshot of Muibook 28.4.3 when the full knowledge MCP is unavailable or unnecessary.
+Use this single-file snapshot of Muibook 28.5.0 when the full knowledge MCP is unavailable or unnecessary.
  
 This skill provides component knowledge. When paired with `redactd-canvas-muibook`, that skill
 owns the Redactd tree contract, validation, browser transport, and paste workflow.
@@ -1451,6 +1451,7 @@ Partners:
 - `mui-icon-play-rectangle` — MuiIconPlayRectangle Attributes: size, color. Slots: none.
 - `mui-icon-play-stack` — MuiIconPlayStack Attributes: size, color. Slots: none.
 - `mui-icon-plus-circle` — MuiIconPlusCircle Attributes: size, color. Slots: none.
+- `mui-icon-puzzle-piece` — MuiIconPuzzlePiece Attributes: size, color. Slots: none.
 - `mui-icon-qr-code` — MuiIconQrCode Attributes: size, color. Slots: none.
 - `mui-icon-rectangle` — MuiIconRectangle Attributes: size, color. Slots: none.
 - `mui-icon-rectangle-dashed` — MuiIconRectangleDashed Attributes: size, color. Slots: none.
@@ -1469,6 +1470,7 @@ Partners:
 - `mui-icon-search-circle` — MuiIconSearchCircle Attributes: size, color. Slots: none.
 - `mui-icon-send` — MuiIconSend Attributes: size, color. Slots: none.
 - `mui-icon-send-fill` — MuiIconSendFill Attributes: size, color. Slots: none.
+- `mui-icon-shapes` — MuiIconShapes Attributes: size, color. Slots: none.
 - `mui-icon-share` — MuiIconShare Attributes: size, color. Slots: none.
 - `mui-icon-shield` — MuiIconShield Attributes: size, color. Slots: none.
 - `mui-icon-sliders` — MuiIconSliders Attributes: size, color. Slots: none.

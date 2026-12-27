@@ -6,6 +6,8 @@ const circularButtonIcons = [
   "right-chevron",
   "up-chevron",
   "down-chevron",
+  "puzzle-piece",
+  "shapes",
   "share",
   "lock",
   "person",
