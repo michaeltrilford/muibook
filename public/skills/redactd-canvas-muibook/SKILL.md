@@ -1,6 +1,6 @@
 ---
 name: redactd-canvas-muibook
-description: Create editable Muibook layouts for Redactd. Use Redactd MCP or the standalone Muibook Components skill to prepare a JSON tree for browser, file or API delivery.
+description: Create editable Muibook layouts for Redactd. Use Redactd MCP for direct canvas delivery or prepare a validated JSON file for import.
 ---
 
 <!-- DO NOT EDIT MANUALLY IN DOWNSTREAM REPOSITORIES -->
@@ -10,6 +10,14 @@ description: Create editable Muibook layouts for Redactd. Use Redactd MCP or the
 # Canvas for Muibook
 
 Use this skill when asked to create, add, send, or modify Muibook UI on a Redactd canvas. It is available on its own and in [Redactd MCP](https://github.com/michaeltrilford/RedactdMCP#install). For a review or Crazy Eights, use the Design Loop tools in Redactd MCP with the supplied design JSON, file or project.
+
+## Before building for a canvas
+
+For direct canvas delivery, call `get_redactd_context` **first**, before creating any design, JSON or scratch files. Use an existing connection, or pass the optional `apiKey` if the user already provided one for Redactd. If the key is missing or rejected, ask in chat and wait for the answer.
+
+> What’s your Redactd API key? Find it under **Profile → Settings → API Key** or **Team Settings → Account Settings → API Key**.
+
+Use the host’s private credential field when available. Never echo a key, put it in the tree, write it into a file or pass it to a shell. Retry the context check with the supplied `apiKey` and use it only for the Redactd tools. Verify the active library is `muibook` before building. Do not ask for a key for local JSON, files, component questions, Design Loop preparation or an explicitly requested browser workflow.
 
 ## 1. Knowledge Source & Muibook Handoff
 
@@ -134,19 +142,14 @@ Minimal valid tree:
 }
 ```
 
-## 4. Shared Workflow & API Auth
+## 4. Build and deliver
 
-1. Choose an available knowledge source from section 1.
-2. Build and validate a Redactd component tree against the Redactd Tree Contract.
-3. Choose a handoff supported by the current host:
-   - Use `create_redactd_recipe` only for a requested API delivery with `REDACTD_API_KEY` configured
-     in the Redactd MCP server environment.
-   - Use the attached Redactd browser workflow when the host supports browser control.
-   - Otherwise, return the validated tree as JSON so the user can import it.
+Choose a knowledge source from section 1 and validate the component tree against the Redactd Tree Contract.
 
-Never request or include an API key in chat or MCP tool arguments. If API transport is selected
-without a configured key, finish the design and explain that the key must be configured securely
-in the host's MCP server environment before sending.
+1. For a file or JSON request, return the validated tree without sending it.
+2. For delivery to the active canvas, use Redactd MCP by default. After the context check, call `create_redactd_recipe` once with the validated `tree`, `library: "muibook"` and `open_canvas: true`. Pass the same optional `apiKey` as in the context check.
+3. On success, report the command as queued and return the exact `canvas_url`. Only confirm rendering if separately verified. On failure, report the error and request ID if available. Do not resend an ambiguous delivery.
+4. If the MCP tools are unavailable, explain what blocked delivery. If only the key is missing, ask for it as above. Never switch to browser, desktop or clipboard control unless the user explicitly requests that method.
 
 ## 5. Independent Core (Fallback Only)
 
@@ -167,7 +170,7 @@ When a wireframe image, sketch, or screenshot is provided for a Redactd canvas:
 
 1. Follow the **`wireframe-to-muibook-components`** skill (in `skills/wireframe-to-muibook-components/SKILL.md` or `assets/muibook-knowledge/`) for authoritative visual interpretation rules (intent over pixel-perfection, unlabelled region handling, Slat vs HStack rules, Drawer shell detection, and avoiding hardcoded canvas colors).
 2. Convert the resolved components into the Redactd JSON Tree format (`{ id, type, props, children }`).
-3. Send the verified tree through a supported Redactd API or browser transport. Otherwise, return the JSON tree for import.
+3. Follow the delivery instructions in section 4.
 
 ## 7. Muibook Chart Data
 

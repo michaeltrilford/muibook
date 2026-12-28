@@ -39,7 +39,7 @@ This helps clients such as Codex, Antigravity, Claude Code, and OpenCode choose 
 
 Use **Muibook Knowledge MCP** for component APIs, tokens, rules and examples. To build an editable layout or explore alternatives, [install Redactd MCP](https://github.com/michaeltrilford/RedactdMCP#install). Its single local server includes Canvas, Design Loop and the Muibook references they use. It works with Codex, Antigravity, Claude Desktop and other clients that support stdio.
 
-- **Canvas** can prepare Redactd JSON for import. An agent with browser access can paste the layout into Redactd. Only direct API delivery needs `REDACTD_API_KEY` in the server environment.
+- **Canvas** checks your active Redactd library, asks for your Redactd API key if needed, and queues an editable layout. You can also request JSON for manual import. See [Connect your canvas](https://github.com/michaeltrilford/RedactdMCP#connect-your-canvas).
 - **Design Loop** starts with a frame’s JSON, a saved file or a local project. Ask for alternatives, then drop the complete run folder onto the Redactd Pro canvas. See the [Design Loop example](https://github.com/michaeltrilford/RedactdMCP#try-design-loop).
 - **Standalone skills** pair `muibook-components` with `redactd-canvas-muibook` to prepare layouts without an MCP server. Install Redactd MCP for the Design Loop tools.
 

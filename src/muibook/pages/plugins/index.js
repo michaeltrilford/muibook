@@ -209,7 +209,7 @@ ${MUIBOOK_COMPONENT_SKILL_INSTALL}</mui-code>
                         <mui-badge variant="attention">Skill</mui-badge>
                         <mui-heading level="3" size="4">Canvas for Muibook</mui-heading>
                         <mui-body size="medium">
-                          Generate Redactd JSON with the Muibook Components skill. Paste it into Redactd, or let an agent with browser access do it for you. Redactd MCP already includes this skill.
+                          Ask for an editable layout in chat. Redactd MCP checks your connection and asks for your Redactd API key if needed. You can also request a JSON file to import yourself.
                         </mui-body>
                       </mui-v-stack>
                       <mui-code size="x-small" scrollable>Install this skill:

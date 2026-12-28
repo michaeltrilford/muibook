@@ -56,7 +56,7 @@ Muibook rather than reimplementing them in the framework wrapper.
 
 Use `get_skill_guide` with ID `redactd-canvas-muibook` for Muibook layouts on the Redactd canvas. The separate [Redactd MCP](https://github.com/michaeltrilford/RedactdMCP) server provides Canvas and Design Loop. Check which tools the client exposes before using them.
 
-- For a layout, use `get_redactd_component_knowledge` when available. Return validated JSON for import or use the connected browser. Direct API delivery requires `REDACTD_API_KEY` in the Redactd server environment. Never request a key in chat.
+- For direct delivery, call `get_redactd_context` first. If a key is missing, ask for the Redactd API key in chat and wait. Prefer a private credential field. Use the optional `apiKey` for both Redactd calls. Never repeat the key. Once connected, validate the tree with `get_redactd_component_knowledge`, call `create_redactd_recipe` once and return the queued canvas link. Only control the browser or desktop on explicit request. Offline JSON needs no key.
 - For a review, start with the supplied design JSON, file or project. Use the Design Loop tools to save the variations and return the run folder for import. Muibook Knowledge alone cannot run a review.
 
 ## Resource Routing
