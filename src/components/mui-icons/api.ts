@@ -3,8 +3,20 @@ export const muiApi = {
     description: "Representative API for Muibook icon glyph elements.",
     attributes: [
       {
+        name: "family",
+        type: { text: '"sf-symbols" | "soft" | "cut" | "echo" | "fold" | "grove" | "zine" | "jal" | "ana"' },
+        default: "sf-symbols",
+        description: "Overrides the app family for this icon. Import the matching mui-icons/families module first. Unknown or unloaded families display SF Symbols.",
+      },
+      {
+        name: "palette",
+        type: { text: '"tonal" | "multicolour"' },
+        default: "tonal",
+        description: "Selects the decorative colours in Fold and Grove. The outline still inherits the icon colour.",
+      },
+      {
         name: "size",
-        type: { text: '"xx-small" | "x-small" | "small" | "medium" | "large" | "x-large" | "xx-large"' },
+        type: { text: '"xx-small" | "x-small" | "small" | "medium" | "large"' },
         default: "small",
         description: "Sets the icon footprint.",
       },

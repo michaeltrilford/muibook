@@ -3,6 +3,7 @@ export const muiApi = {
     description: "Displays contextual tooltip content when its trigger receives hover or keyboard focus.",
     attributes: [
       { name: "placement", type: { text: '"top" | "bottom" | "left" | "right"' }, default: "top", description: "Positions the hint relative to its trigger." },
+      { name: "finish", type: { text: '"glass"' }, description: "Applies a translucent glass finish to the floating label. Omit for the standard surface." },
       { name: "open", type: { text: "boolean" }, default: "false", description: "Displays the hint content." },
       { name: "delay", type: { text: "number" }, default: "500", description: "Delay in milliseconds for subsequent openings, clamped between 250 and 2000." },
       { name: "initial-delay", type: { text: "number" }, default: "500", description: "Delay in milliseconds for the first opening, clamped between 250 and 2000." },

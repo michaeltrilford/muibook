@@ -1,8 +1,34 @@
+// The inline tooltip and the body portal use the same finish. Keep the trigger clear.
+const glassHintStyles = (selector: string) => /*css*/ `
+  ${selector} {
+    background: var(--hint-background, var(--mui-glass-aaa, var(--surface-elevated-100)));
+    color: var(--hint-text-color, var(--mui-glass-ink, var(--text-color)));
+    border-color: var(--hint-border-color, transparent);
+    border-radius: var(--radius-600);
+    -webkit-backdrop-filter: blur(12px) saturate(125%);
+    backdrop-filter: blur(12px) saturate(125%);
+    box-shadow: var(--hint-shadow,
+      inset 0 1px 0 rgb(255 255 255 / 24%),
+      0 0 0 1px rgb(26 17 44 / 10%),
+      0 3px 9px -3px rgb(17 12 32 / 26%));
+  }
+  @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+    ${selector} {
+      background: Canvas;
+      color: CanvasText;
+      border-color: CanvasText;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+`;
+
 class MuiHint extends HTMLElement {
   private static portalStylesInjected = false;
 
   static get observedAttributes() {
-    return ["placement", "open", "delay", "initial-delay", "size", "disable-on-touch"];
+    return ["placement", "open", "delay", "initial-delay", "size", "finish", "disable-on-touch"];
   }
 
   private openTimer: number | null = null;
@@ -37,11 +63,14 @@ class MuiHint extends HTMLElement {
     document.removeEventListener("pointerdown", this.boundDocPointer, true);
   }
 
-  attributeChangedCallback() {
+  attributeChangedCallback(name: string) {
     if (!this.shadowRoot) return;
     this.syncTriggerSize();
     this.syncDisabledState();
     if (this.isDisabledOnCoarsePointer()) return;
+    if (this.portalTooltipElement && (name === "finish" || name === "size")) {
+      this.syncPortalStyles(this.portalTooltipElement);
+    }
     if (this.hasAttribute("open")) {
       requestAnimationFrame(() => this.positionTooltip());
     }
@@ -134,6 +163,7 @@ class MuiHint extends HTMLElement {
         :host([portaled]) .tooltip {
           visibility: hidden;
         }
+        ${glassHintStyles(':host([finish="glass"]) .tooltip')}
       </style>
       <span class="trigger" tabindex="0" aria-describedby="hint-tooltip">
         <slot name="trigger"></slot>
@@ -355,7 +385,6 @@ class MuiHint extends HTMLElement {
       document.body.appendChild(this.portalTooltipElement);
     }
 
-    this.portalTooltipElement.dataset.size = this.getAttribute("size") || "medium";
     this.portalTooltipElement.innerHTML = "";
     contentSlot.assignedNodes({ flatten: true }).forEach((node) => {
       this.portalTooltipElement?.appendChild(node.cloneNode(true));
@@ -426,19 +455,30 @@ class MuiHint extends HTMLElement {
         opacity: 1;
         pointer-events: auto;
       }
+      ${glassHintStyles('.mui-hint-portal[data-finish="glass"]')}
     `;
     document.head.appendChild(style);
     MuiHint.portalStylesInjected = true;
   }
 
   private syncPortalStyles(tooltip: HTMLElement) {
+    tooltip.dataset.size = this.getAttribute("size") || "medium";
+    const properties = ["--hint-background", "--hint-border-color", "--hint-max-width", "--hint-shadow", "--hint-text-color"];
+    // The trigger can be in a differently themed region from document.body.
+    if (this.getAttribute("finish") === "glass") {
+      tooltip.dataset.finish = "glass";
+      properties.push("--mui-glass-aaa", "--mui-glass-ink");
+    } else {
+      delete tooltip.dataset.finish;
+      tooltip.style.removeProperty("--mui-glass-aaa");
+      tooltip.style.removeProperty("--mui-glass-ink");
+    }
     const styles = window.getComputedStyle(this);
-    ["--hint-background", "--hint-border-color", "--hint-max-width", "--hint-shadow", "--hint-text-color"].forEach(
-      (property) => {
-        const value = styles.getPropertyValue(property);
-        if (value) tooltip.style.setProperty(property, value);
-      },
-    );
+    for (const property of properties) {
+      const value = styles.getPropertyValue(property);
+      if (value) tooltip.style.setProperty(property, value);
+      else tooltip.style.removeProperty(property);
+    }
   }
 
   private positionTooltip() {

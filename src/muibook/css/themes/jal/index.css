@@ -27,6 +27,8 @@ html[data-brand="jal"] {
 /* 2. LIGHT MODE                                                                   */
 /* =============================================================================== */
 html[data-brand="jal"][data-theme="light"] {
+  --icon-color-facet: #ffb2b9;
+  --icon-color-highlight: #e6c96d;
   --link-text-color-default: --colour(var(--red), 660);
   --link-text-color-default-hover: --colour(var(--red), 700);
   --link-text-color-default-focus: var(--link-text-color-default-hover);
@@ -326,6 +328,8 @@ html[data-brand="jal"][data-theme="light"] {
 /* 3. DARK MODE                                                                    */
 /* =============================================================================== */
 html[data-brand="jal"][data-theme="dark"] {
+  --icon-color-facet: var(--red);
+  --icon-color-highlight: #735010;
   --link-text-color-default: --colour(var(--gold), 172);
   --link-text-color-default-hover: --colour(var(--gold), 78);
   --link-text-color-default-focus: var(--link-text-color-default-hover);

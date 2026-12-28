@@ -68,34 +68,24 @@ class MuiplayApp extends HTMLElement {
             <mui-v-stack space="var(--space-600)">
 
               <mui-v-stack space="var(--space-400)">
-                <mui-body size="medium"><mui-link href="https://play.muibook.com">Muiplay</mui-link> was an early experiment in prompting real interface layouts instead of drawing static mockups. It let you describe a structure, such as a sidebar with a header and table, then generate Michael UI component markup from that prompt.</mui-body>
-                <mui-body size="medium">That experiment opened the door to a bigger idea: prompting should not stop at a one-shot layout. It should help compose, inspect, refine, and export real Web Component interfaces in the browser.</mui-body>
+                <mui-body size="medium">In Redactd, you can describe a layout or build it by hand. Each heading, input and button stays editable on the canvas. When you’re ready, export the layout as HTML or JSON.</mui-body>
+              </mui-v-stack>
+
+              <mui-v-stack space="var(--space-300)">
+                <mui-heading level="3" size="5">Connect your AI app</mui-heading>
+                <mui-body size="medium"><mui-link href="https://github.com/michaeltrilford/RedactdMCP#install">Install Redactd MCP</mui-link> once to use both Canvas and Design Loop in Codex, Antigravity, Claude Desktop or another client that supports local MCP servers.</mui-body>
+                <mui-body size="medium">Try asking “Build a sign-in form with Muibook and add it to my Redactd canvas.” If your agent can control the browser, open Redactd for it. Otherwise, ask for the JSON and choose <strong>More actions → Paste JSON</strong> in Redactd Pro.</mui-body>
+              </mui-v-stack>
+
+              <mui-v-stack space="var(--space-300)">
+                <mui-heading level="3" size="5">Compare designs with Design Loop</mui-heading>
+                <mui-body size="medium">Select a frame in Redactd Pro and use <strong>… → Copy JSON</strong> in the right panel. Paste the JSON into your AI app or attach a saved file. A private Cloud link alone won’t give the app the design.</mui-body>
+                <mui-body size="medium">Ask for Crazy Eights to explore eight directions. Drop the whole run folder onto the canvas to compare the original, each variation and the simulated feedback. <mui-link href="https://redactd.xyz/docs#design-loop">Try the Design Loop prompt</mui-link>.</mui-body>
               </mui-v-stack>
 
               <mui-v-stack space="var(--space-300)">
                 <mui-heading level="3" size="5">From Muiplay to Redactd</mui-heading>
-                <mui-body size="medium">Redactd builds on the same prompt-to-layout direction, but moves closer to a production workflow: prompt, compose, adjust, and export real Web Component layouts in-browser.</mui-body>
-              </mui-v-stack>
-
-              <mui-v-stack space="var(--space-300)">
-                <mui-heading level="3" size="5">Prompting layouts, not pictures</mui-heading>
-                <mui-body size="medium">The goal is structural UI generation: layouts made from components, slots, tokens, and responsive primitives that can be edited after generation instead of flattened into an image.</mui-body>
-              </mui-v-stack>
-
-              <mui-v-stack space="var(--space-300)">
-                <mui-heading level="3" size="5">A better design loop</mui-heading>
-                <mui-body size="medium">Muiplay proved that natural-language layout generation could reduce setup friction. Redactd extends that into a loop where the generated UI remains inspectable, adjustable, and connected to the design system.</mui-body>
-              </mui-v-stack>
-
-              <mui-v-stack space="var(--space-300)">
-                <mui-heading level="3" size="5">Design Loop</mui-heading>
-                <mui-body size="medium">Redactd Design Loop takes a generated layout and runs it through structured critique, persona feedback, and iteration passes. Instead of relying on a single prompt result, it surfaces friction, clarity, CSAT, task success, and recommended changes across different user perspectives.</mui-body>
-                <mui-body size="medium">The intent is to make prompting feel more like a product design workflow: generate a layout, inspect how it performs, compare iterations, then keep refining the strongest direction. Learn more at <mui-link href="https://redactd.xyz/design-loop">redactd.xyz/design-loop</mui-link>.</mui-body>
-              </mui-v-stack>
-
-              <mui-v-stack space="var(--space-300)">
-                <mui-heading level="3" size="5">Component foundations</mui-heading>
-                <mui-body size="medium">Both Muiplay and Redactd are grounded in the same principle: interface generation is more useful when it outputs composable component systems, not disposable screenshots. Learn more at <mui-link href="https://redactd.xyz">redactd.xyz</mui-link>.</mui-body>
+                <mui-body size="medium"><mui-link href="https://play.muibook.com">Muiplay</mui-link> began as an experiment in generating Web Component layouts from prompts. Redactd brings that workflow into a visual editor where you can adjust the components, their styles and how they respond to different screen sizes.</mui-body>
               </mui-v-stack>
 
             </mui-v-stack>

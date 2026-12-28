@@ -8,6 +8,7 @@
     --icon-color-default: #123456;
     --icon-color-inverted: #fff;
     --text-color-secondary: #666;
+    --text-color-positive: #155724;
   }
 </style>
 <output>Checking the icon build…</output>
@@ -20,7 +21,7 @@
   try {
     const tags = await getIconTags();
     const { exports } = await (await fetch("/package.json")).json();
-    const entries = Object.keys(exports).filter(key => key.startsWith("./mui-icons/") && key !== "./mui-icons/toggle");
+    const entries = Object.keys(exports).filter(key => /^\.\/mui-icons\/(?!toggle$|family$)[a-z0-9-]+$/.test(key));
     if (!entries.length || entries.length !== new Set(tags).size) throw Error("Manifest and package counts differ");
     const glyphs = await Promise.all(entries.map(async key => {
       const tag = "mui-icon-" + key.split("/").pop();
@@ -54,6 +55,51 @@
       check(getComputedStyle(icon.shadowRoot.querySelector("path")).fill === "rgb(18, 52, 86)", "default fill");
       checked++;
     }
+    const families = Object.keys(exports).filter(key => key.startsWith("./mui-icons/families/"));
+    const { setIconFamily } = await import(/* @vite-ignore */ exports["./mui-icons/family"].import.slice(1));
+    const home = glyphs.find(icon => icon.localName === "mui-icon-home");
+    const checkmark = glyphs.find(icon => icon.localName === "mui-icon-check");
+    const translate = glyphs.find(icon => icon.localName === "mui-icon-translate");
+    const artwork = icon => icon.shadowRoot.querySelector("svg").innerHTML;
+    const defaults = glyphs.map(artwork);
+    stage.replaceChildren(...glyphs);
+    for (const entry of families) {
+      const family = entry.split("/").pop();
+      home.setAttribute("family", family);
+      const fallback = defaults[glyphs.indexOf(home)];
+      if (artwork(home) !== fallback) throw Error(family + " unloaded family fallback");
+      await import(/* @vite-ignore */ exports[entry].import.slice(1));
+      if (artwork(home) === fallback) throw Error(family + " late import");
+      home.removeAttribute("family");
+      setIconFamily(family);
+      glyphs.forEach((icon, i) => {
+        const svg = artwork(icon);
+        if (!svg || svg === defaults[i] || /NaN|undefined/.test(svg)) throw Error(family + " " + icon.localName);
+      });
+      const original = artwork(translate);
+      translate.setAttribute("flip", "");
+      if (artwork(translate) === original) throw Error(family + " translate flip");
+      translate.removeAttribute("flip");
+    }
+    home.setAttribute("family", "echo");
+    setIconFamily("soft");
+    checkmark.setAttribute("color", "success");
+    if (getComputedStyle(checkmark.shadowRoot.querySelector("rect")).fill !== "rgb(21, 87, 36)") throw Error("Status colour");
+    checkmark.removeAttribute("color");
+    await import(/* @vite-ignore */ exports["./mui-button"].import.slice(1));
+    const button = document.createElement("mui-button");
+    button.setAttribute("variant", "primary");
+    button.style.setProperty("--action-primary-text-color", "#abcdef");
+    stage.append(button);
+    button.append(home);
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    if (getComputedStyle(home.shadowRoot.querySelector("rect")).fill !== "rgb(171, 205, 239)") throw Error("Button colour");
+    stage.append(home);
+    button.remove();
+    setIconFamily("sf-symbols");
+    if (artwork(home) === defaults[glyphs.indexOf(home)]) throw Error("Per-icon override");
+    home.removeAttribute("family");
+    if (glyphs.some((icon, i) => artwork(icon) !== defaults[i])) throw Error("Reset to SF Symbols");
     const storefront = document.createElement("iframe");
     storefront.title = "Storefront icon gallery";
     storefront.src = "/icons";
@@ -72,8 +118,65 @@
       const icon = tile.querySelector('[slot="body"]');
       if (icon?.localName !== tags[i] || !icon.shadowRoot?.querySelector("svg")) throw Error(tags[i]);
     });
+    const story = gallery.getRootNode();
+    const select = story.querySelector('[data-icon-family="fold"]');
+    const outside = storefront.contentDocument.createElement("mui-icon-home");
+    storefront.contentDocument.body.append(outside);
+    const outsideArtwork = artwork(outside);
+    const examples = [
+      "#sizes mui-icon-add[size=large]", "#circle-buttons mui-icon-add",
+      "mui-icon-toggle [slot=start]", "mui-icon-toggle [slot=end]", "#color-options mui-icon-check",
+    ].map(selector => story.querySelector(selector));
+    // Buttons assign their slotted icon size on the next frame.
+    await new Promise(resolve => storefront.contentWindow.requestAnimationFrame(resolve));
+    const exampleSizes = examples.map(icon => icon.getAttribute("size"));
+    select.click();
+    const timeout = performance.now() + 5000;
+    while (select.getAttribute("aria-pressed") !== "true" && performance.now() < timeout) {
+      await new Promise(resolve => requestAnimationFrame(resolve));
+    }
+    story.querySelector('[data-icon-palette="multicolour"]').click();
+    const tile = gallery.querySelector("mui-icon-home");
+    if (tile.getAttribute("family") !== "fold" || !artwork(tile).includes("--icon-color-facet")) throw Error("Palette preview");
+    if (examples.some(icon => icon.getAttribute("family") !== "fold" || icon.getAttribute("palette") !== "multicolour")) {
+      throw Error("Page-wide icon preview");
+    }
+    if (artwork(outside) !== outsideArtwork) throw Error("Preview escaped the Icons page");
+    const size = gallery.querySelector("#icon-size");
+    size.value = "xx-small";
+    size.dispatchEvent(new Event("change"));
+    if (tile.getAttribute("size") !== "xx-small") throw Error("Gallery size");
+    examples.forEach((icon, i) => {
+      const actual = icon.getAttribute("size");
+      if (actual !== exampleSizes[i]) throw Error(`${icon.localName} changed from ${exampleSizes[i]} to ${actual}`);
+    });
+    const search = gallery.querySelector("#icon-search");
+    search.value = "map pin";
+    search.dispatchEvent(new Event("input"));
+    if (gallery.querySelectorAll("story-icon-grid:not([hidden])").length !== 1) throw Error("Gallery filter");
+    const html = storefront.contentDocument.documentElement;
+    const expected = storefront.contentDocument.createElement("mui-icon-home");
+    outside.after(expected);
+    // Compare the same display size, including families with small-size artwork.
+    size.value = "small";
+    size.dispatchEvent(new Event("change"));
+    for (const [brand, family] of [
+      ["sensei", "grove"], ["paperclip", "zine"], ["jal", "jal"], ["ana", "ana"],
+      ["mui", "sf-symbols"], ["custom", "sf-symbols"],
+    ]) {
+      html.dataset.brand = brand;
+      expected.setAttribute("family", family);
+      const ready = performance.now() + 5000;
+      const matches = () => story.querySelector(`[data-icon-family="${family}"]`).getAttribute("aria-pressed") === "true" &&
+        artwork(outside) === artwork(expected) && artwork(tile) === artwork(expected) &&
+        (family === "sf-symbols" || artwork(outside) !== defaults[glyphs.indexOf(home)]);
+      do {
+        await new Promise(resolve => requestAnimationFrame(resolve));
+      } while (!matches() && performance.now() < ready);
+      if (!matches() || tile.hasAttribute("family") || tile.hasAttribute("palette")) throw Error(brand + " icon pairing");
+    }
     stage.replaceChildren();
-    output.textContent = `Passed. ${glyphs.length} public icons rendered. ${checked} single-path icons checked for size and colour updates. ${paths.size} distinct paths. ${tiles.length} gallery tiles verified.`;
+    output.textContent = `Passed. ${glyphs.length} public icons and ${families.length} optional families. ${checked} single-path icons checked for size and colour updates. ${paths.size} distinct paths. ${tiles.length} gallery tiles verified.`;
   } catch (error) {
     output.textContent = "Failed. " + error.message;
     throw error;

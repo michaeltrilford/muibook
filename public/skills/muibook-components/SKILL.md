@@ -9,7 +9,7 @@ description: Lightweight, generated knowledge of current Muibook Web Components,
 
 # Muibook Components
  
-Use this single-file snapshot of Muibook 28.6.0 when the full knowledge MCP is unavailable or unnecessary.
+Use this single-file snapshot of Muibook 28.7.1 when the full knowledge MCP is unavailable or unnecessary.
  
 This skill provides component knowledge. When paired with `redactd-canvas-muibook`, that skill
 owns the Redactd tree contract, validation, browser transport, and paste workflow.
@@ -1315,211 +1315,211 @@ Partners:
 - `mui-h-stack` — Arranges slotted content horizontally with token-based spacing and alignment controls. Attributes: finish, contrast, glass-depth, space, aligny, alignx, padding, height, width, viewport, fill, wrap. Slots: default.
 - `mui-header-bar` — A standalone Web Component for top application shell and workspace page headers, with drawer-aligned side columns, token-bound heights, surface variants, and optional resize rails. Attributes: size, stretch-actions, left-width, right-width, bottom-border, surface, elevate-on-scroll, resize-rail, resize-min-column-width, resize-min-main-width, surface-level. Slots: left, default, right.
 - `mui-heading` — Renders heading typography with an independently configurable visual size and semantic level. Attributes: size, level, truncate, clamp, trim, wrap, tabular. Slots: default.
-- `mui-hint` — Displays contextual tooltip content when its trigger receives hover or keyboard focus. Attributes: placement, open, delay, initial-delay, size, disable-on-touch. Slots: default, trigger.
-- `mui-icon-accessibility` — MuiIconAccessibility Attributes: size, color. Slots: none.
-- `mui-icon-add` — Representative API for Muibook icon glyph elements. Attributes: size, color. Slots: none.
-- `mui-icon-ai` — MuiIconAi Attributes: size, color. Slots: none.
-- `mui-icon-archive-box` — MuiIconArchiveBox Attributes: size, color. Slots: none.
-- `mui-icon-arrow-down-to-line` — MuiIconArrowDownToLine Attributes: size, color. Slots: none.
-- `mui-icon-arrow-up-to-line` — MuiIconArrowUpToLine Attributes: size, color. Slots: none.
-- `mui-icon-attention` — MuiIconAttention Attributes: size, color. Slots: none.
-- `mui-icon-backward-fill` — MuiIconBackwardFill Attributes: size, color. Slots: none.
-- `mui-icon-bag` — MuiIconBag Attributes: size, color. Slots: none.
-- `mui-icon-barcode` — MuiIconBarcode Attributes: size, color. Slots: none.
-- `mui-icon-bolt` — MuiIconBolt Attributes: size, color. Slots: none.
-- `mui-icon-bookmark` — MuiIconBookmark Attributes: size, color. Slots: none.
-- `mui-icon-bookmark-fill` — MuiIconBookmarkFill Attributes: size, color. Slots: none.
-- `mui-icon-building-2` — MuiIconBuilding2 Attributes: size, color. Slots: none.
-- `mui-icon-calendar` — MuiIconCalendar Attributes: size, color. Slots: none.
-- `mui-icon-calendar-badge-plus` — MuiIconCalendarBadgePlus Attributes: size, color. Slots: none.
-- `mui-icon-camera` — MuiIconCamera Attributes: size, color. Slots: none.
-- `mui-icon-camera-fill` — MuiIconCameraFill Attributes: size, color. Slots: none.
-- `mui-icon-cart` — MuiIconCart Attributes: size, color. Slots: none.
-- `mui-icon-chart-bar` — MuiIconChartBar Attributes: size, color. Slots: none.
-- `mui-icon-chart-pie` — MuiIconChartPie Attributes: size, color. Slots: none.
-- `mui-icon-chart-trend` — MuiIconChartTrend Attributes: size, color. Slots: none.
-- `mui-icon-check` — MuiIconCheck Attributes: size, color. Slots: none.
-- `mui-icon-checkmark` — MuiIconCheckmark Attributes: size, color. Slots: none.
-- `mui-icon-checkmark-circle` — MuiIconCheckmarkCircle Attributes: size, color. Slots: none.
-- `mui-icon-checkmark-square` — MuiIconCheckmarkSquare Attributes: size, color. Slots: none.
-- `mui-icon-chevron-left-right` — MuiIconChevronLeftRight Attributes: size, color. Slots: none.
-- `mui-icon-chevron-up-down` — MuiIconChevronUpDown Attributes: size, color. Slots: none.
-- `mui-icon-circle` — MuiIconCircle Attributes: size, color. Slots: none.
-- `mui-icon-circle-fill` — MuiIconCircleFill Attributes: size, color. Slots: none.
-- `mui-icon-clock` — MuiIconClock Attributes: size, color. Slots: none.
-- `mui-icon-clock-fill` — MuiIconClockFill Attributes: size, color. Slots: none.
-- `mui-icon-close` — MuiIconClose Attributes: size, color. Slots: none.
-- `mui-icon-close-circle` — MuiIconCloseCircle Attributes: size, color. Slots: none.
-- `mui-icon-close-circle-fill` — MuiIconCloseCircleFill Attributes: size, color. Slots: none.
-- `mui-icon-cloud` — MuiIconCloud Attributes: size, color. Slots: none.
-- `mui-icon-cloud-fill` — MuiIconCloudFill Attributes: size, color. Slots: none.
-- `mui-icon-cloud-sun` — MuiIconCloudSun Attributes: size, color. Slots: none.
-- `mui-icon-compose` — MuiIconCompose Attributes: size, color. Slots: none.
-- `mui-icon-copy` — MuiIconCopy Attributes: size, color. Slots: none.
-- `mui-icon-credit-card` — MuiIconCreditCard Attributes: size, color. Slots: none.
-- `mui-icon-document` — MuiIconDocument Attributes: size, color. Slots: none.
-- `mui-icon-down-arrow` — MuiIconDownArrow Attributes: size, color. Slots: none.
-- `mui-icon-down-arrow-circle` — MuiIconDownArrowCircle Attributes: size, color. Slots: none.
-- `mui-icon-down-chevron` — MuiIconDownChevron Attributes: size, color. Slots: none.
-- `mui-icon-down-left-arrow` — MuiIconDownLeftArrow Attributes: size, color. Slots: none.
-- `mui-icon-down-right-arrow` — MuiIconDownRightArrow Attributes: size, color. Slots: none.
-- `mui-icon-download` — MuiIconDownload Attributes: size, color. Slots: none.
-- `mui-icon-drag` — MuiIconDrag Attributes: size, color. Slots: none.
-- `mui-icon-ellipsis` — MuiIconEllipsis Attributes: size, color. Slots: none.
-- `mui-icon-ellipsis-bubble` — MuiIconEllipsisBubble Attributes: size, color. Slots: none.
-- `mui-icon-ellipsis-circle` — MuiIconEllipsisCircle Attributes: size, color. Slots: none.
-- `mui-icon-envelope` — MuiIconEnvelope Attributes: size, color. Slots: none.
-- `mui-icon-envelope-fill` — MuiIconEnvelopeFill Attributes: size, color. Slots: none.
-- `mui-icon-exclamationmark` — MuiIconExclamationmark Attributes: size, color. Slots: none.
-- `mui-icon-external-link` — MuiIconExternalLink Attributes: size, color. Slots: none.
-- `mui-icon-externaldrive` — MuiIconExternaldrive Attributes: size, color. Slots: none.
-- `mui-icon-eye` — MuiIconEye Attributes: size, color. Slots: none.
-- `mui-icon-eye-fill` — MuiIconEyeFill Attributes: size, color. Slots: none.
-- `mui-icon-eye-slash` — MuiIconEyeSlash Attributes: size, color. Slots: none.
-- `mui-icon-filter` — MuiIconFilter Attributes: size, color. Slots: none.
-- `mui-icon-flag` — MuiIconFlag Attributes: size, color. Slots: none.
-- `mui-icon-flag-fill` — MuiIconFlagFill Attributes: size, color. Slots: none.
-- `mui-icon-folder` — MuiIconFolder Attributes: size, color. Slots: none.
-- `mui-icon-folder-fill` — MuiIconFolderFill Attributes: size, color. Slots: none.
-- `mui-icon-forward-fill` — MuiIconForwardFill Attributes: size, color. Slots: none.
-- `mui-icon-fullscreen` — MuiIconFullscreen Attributes: size, color. Slots: none.
-- `mui-icon-game-controller` — MuiIconGameController Attributes: size, color. Slots: none.
-- `mui-icon-gear` — MuiIconGear Attributes: size, color. Slots: none.
-- `mui-icon-gift` — MuiIconGift Attributes: size, color. Slots: none.
-- `mui-icon-globe` — MuiIconGlobe Attributes: size, color. Slots: none.
-- `mui-icon-grid` — MuiIconGrid Attributes: size, color. Slots: none.
-- `mui-icon-headphones` — MuiIconHeadphones Attributes: size, color. Slots: none.
-- `mui-icon-heart` — MuiIconHeart Attributes: size, color. Slots: none.
-- `mui-icon-heart-fill` — MuiIconHeartFill Attributes: size, color. Slots: none.
-- `mui-icon-help-circle` — MuiIconHelpCircle Attributes: size, color. Slots: none.
-- `mui-icon-home` — MuiIconHome Attributes: size, color. Slots: none.
-- `mui-icon-home-fill` — MuiIconHomeFill Attributes: size, color. Slots: none.
-- `mui-icon-info` — MuiIconInfo Attributes: size, color. Slots: none.
-- `mui-icon-info-plain` — MuiIconInfoPlain Attributes: size, color. Slots: none.
-- `mui-icon-key` — MuiIconKey Attributes: size, color. Slots: none.
-- `mui-icon-key-fill` — MuiIconKeyFill Attributes: size, color. Slots: none.
-- `mui-icon-laptopcomputer` — MuiIconLaptopcomputer Attributes: size, color. Slots: none.
-- `mui-icon-left-arrow` — MuiIconLeftArrow Attributes: size, color. Slots: none.
-- `mui-icon-left-chevron` — MuiIconLeftChevron Attributes: size, color. Slots: none.
-- `mui-icon-left-sidebar` — MuiIconLeftSidebar Attributes: size, color. Slots: none.
-- `mui-icon-link` — MuiIconLink Attributes: size, color. Slots: none.
-- `mui-icon-link-circle` — MuiIconLinkCircle Attributes: size, color. Slots: none.
-- `mui-icon-list` — MuiIconList Attributes: size, color. Slots: none.
-- `mui-icon-list-and-film` — MuiIconListAndFilm Attributes: size, color. Slots: none.
-- `mui-icon-list-number` — MuiIconListNumber Attributes: size, color. Slots: none.
-- `mui-icon-location` — MuiIconLocation Attributes: size, color. Slots: none.
-- `mui-icon-location-fill` — MuiIconLocationFill Attributes: size, color. Slots: none.
-- `mui-icon-lock` — MuiIconLock Attributes: size, color. Slots: none.
-- `mui-icon-lock-fill` — MuiIconLockFill Attributes: size, color. Slots: none.
-- `mui-icon-map` — MuiIconMap Attributes: size, color. Slots: none.
-- `mui-icon-map-fill` — MuiIconMapFill Attributes: size, color. Slots: none.
-- `mui-icon-map-pin` — MuiIconMapPin Attributes: size, color. Slots: none.
-- `mui-icon-menu` — MuiIconMenu Attributes: size, color. Slots: none.
-- `mui-icon-message` — MuiIconMessage Attributes: size, color. Slots: none.
-- `mui-icon-minus-circle` — MuiIconMinusCircle Attributes: size, color. Slots: none.
-- `mui-icon-moon` — MuiIconMoon Attributes: size, color. Slots: none.
-- `mui-icon-moon-outline` — MuiIconMoonOutline Attributes: size, color. Slots: none.
-- `mui-icon-movie-clapper` — MuiIconMovieClapper Attributes: size, color. Slots: none.
-- `mui-icon-music-microphone` — MuiIconMusicMicrophone Attributes: size, color. Slots: none.
-- `mui-icon-music-quarter-note` — MuiIconMusicQuarterNote Attributes: size, color. Slots: none.
-- `mui-icon-notification` — MuiIconNotification Attributes: size, color. Slots: none.
-- `mui-icon-notification-fill` — MuiIconNotificationFill Attributes: size, color. Slots: none.
-- `mui-icon-notification-off` — MuiIconNotificationOff Attributes: size, color. Slots: none.
-- `mui-icon-paintbrush` — MuiIconPaintbrush Attributes: size, color. Slots: none.
-- `mui-icon-panel` — MuiIconPanel Attributes: size, color. Slots: none.
-- `mui-icon-paperclip` — MuiIconPaperclip Attributes: size, color. Slots: none.
-- `mui-icon-paperclip-circle` — MuiIconPaperclipCircle Attributes: size, color. Slots: none.
-- `mui-icon-pause` — MuiIconPause Attributes: size, color. Slots: none.
-- `mui-icon-pause-circle` — MuiIconPauseCircle Attributes: size, color. Slots: none.
-- `mui-icon-pencil` — MuiIconPencil Attributes: size, color. Slots: none.
-- `mui-icon-people` — MuiIconPeople Attributes: size, color. Slots: none.
-- `mui-icon-people-fill` — MuiIconPeopleFill Attributes: size, color. Slots: none.
-- `mui-icon-person` — MuiIconPerson Attributes: size, color. Slots: none.
-- `mui-icon-person-add` — MuiIconPersonAdd Attributes: size, color. Slots: none.
-- `mui-icon-person-crop-circle` — MuiIconPersonCropCircle Attributes: size, color. Slots: none.
-- `mui-icon-person-fill` — MuiIconPersonFill Attributes: size, color. Slots: none.
-- `mui-icon-phone` — MuiIconPhone Attributes: size, color. Slots: none.
-- `mui-icon-phone-fill` — MuiIconPhoneFill Attributes: size, color. Slots: none.
-- `mui-icon-photo` — MuiIconPhoto Attributes: size, color. Slots: none.
-- `mui-icon-photo-fill` — MuiIconPhotoFill Attributes: size, color. Slots: none.
-- `mui-icon-picture-in-picture` — MuiIconPictureInPicture Attributes: size, color. Slots: none.
-- `mui-icon-pin` — MuiIconPin Attributes: size, color. Slots: none.
-- `mui-icon-pin-slash` — MuiIconPinSlash Attributes: size, color. Slots: none.
-- `mui-icon-play` — MuiIconPlay Attributes: size, color. Slots: none.
-- `mui-icon-play-circle` — MuiIconPlayCircle Attributes: size, color. Slots: none.
-- `mui-icon-play-fill` — MuiIconPlayFill Attributes: size, color. Slots: none.
-- `mui-icon-play-rectangle` — MuiIconPlayRectangle Attributes: size, color. Slots: none.
-- `mui-icon-play-stack` — MuiIconPlayStack Attributes: size, color. Slots: none.
-- `mui-icon-plus-circle` — MuiIconPlusCircle Attributes: size, color. Slots: none.
-- `mui-icon-puzzle-piece` — MuiIconPuzzlePiece Attributes: size, color. Slots: none.
-- `mui-icon-qr-code` — MuiIconQrCode Attributes: size, color. Slots: none.
-- `mui-icon-rectangle` — MuiIconRectangle Attributes: size, color. Slots: none.
-- `mui-icon-rectangle-dashed` — MuiIconRectangleDashed Attributes: size, color. Slots: none.
-- `mui-icon-rectangle-left-drawer` — MuiIconRectangleLeftDrawer Attributes: size, color. Slots: none.
-- `mui-icon-rectangle-media-text` — MuiIconRectangleMediaText Attributes: size, color. Slots: none.
-- `mui-icon-rectangle-right-drawer` — MuiIconRectangleRightDrawer Attributes: size, color. Slots: none.
-- `mui-icon-rectangle-stack` — MuiIconRectangleStack Attributes: size, color. Slots: none.
-- `mui-icon-redo` — MuiIconRedo Attributes: size, color. Slots: none.
-- `mui-icon-refresh` — MuiIconRefresh Attributes: size, color. Slots: none.
-- `mui-icon-refresh-reverse` — MuiIconRefreshReverse Attributes: size, color. Slots: none.
-- `mui-icon-reload` — MuiIconReload Attributes: size, color. Slots: none.
-- `mui-icon-right-arrow` — MuiIconRightArrow Attributes: size, color. Slots: none.
-- `mui-icon-right-chevron` — MuiIconRightChevron Attributes: size, color. Slots: none.
-- `mui-icon-save` — MuiIconSave Attributes: size, color. Slots: none.
-- `mui-icon-search` — MuiIconSearch Attributes: size, color. Slots: none.
-- `mui-icon-search-circle` — MuiIconSearchCircle Attributes: size, color. Slots: none.
-- `mui-icon-send` — MuiIconSend Attributes: size, color. Slots: none.
-- `mui-icon-send-fill` — MuiIconSendFill Attributes: size, color. Slots: none.
-- `mui-icon-shapes` — MuiIconShapes Attributes: size, color. Slots: none.
-- `mui-icon-share` — MuiIconShare Attributes: size, color. Slots: none.
-- `mui-icon-shield` — MuiIconShield Attributes: size, color. Slots: none.
-- `mui-icon-sliders` — MuiIconSliders Attributes: size, color. Slots: none.
-- `mui-icon-sort` — MuiIconSort Attributes: size, color. Slots: none.
-- `mui-icon-speaker-fill` — MuiIconSpeakerFill Attributes: size, color. Slots: none.
-- `mui-icon-speaker-mute` — MuiIconSpeakerMute Attributes: size, color. Slots: none.
-- `mui-icon-speaker-one-wave` — MuiIconSpeakerOneWave Attributes: size, color. Slots: none.
-- `mui-icon-speaker-three-wave` — MuiIconSpeakerThreeWave Attributes: size, color. Slots: none.
-- `mui-icon-speaker-two-wave` — MuiIconSpeakerTwoWave Attributes: size, color. Slots: none.
-- `mui-icon-spinner` — MuiIconSpinner Attributes: size, color. Slots: none.
-- `mui-icon-square` — MuiIconSquare Attributes: size, color. Slots: none.
-- `mui-icon-square-fill` — MuiIconSquareFill Attributes: size, color. Slots: none.
-- `mui-icon-square-grid-2x2` — MuiIconSquareGrid2x2 Attributes: size, color. Slots: none.
-- `mui-icon-square-on-square` — MuiIconSquareOnSquare Attributes: size, color. Slots: none.
-- `mui-icon-star` — MuiIconStar Attributes: size, color. Slots: none.
-- `mui-icon-star-fill` — MuiIconStarFill Attributes: size, color. Slots: none.
-- `mui-icon-sticky-note` — MuiIconStickyNote Attributes: size, color. Slots: none.
-- `mui-icon-stop` — MuiIconStop Attributes: size, color. Slots: none.
-- `mui-icon-stop-circle-fill` — MuiIconStopCircleFill Attributes: size, color. Slots: none.
-- `mui-icon-stop-fill` — MuiIconStopFill Attributes: size, color. Slots: none.
-- `mui-icon-subtract` — MuiIconSubtract Attributes: size, color. Slots: none.
-- `mui-icon-sun` — MuiIconSun Attributes: size, color. Slots: none.
-- `mui-icon-sun-max` — MuiIconSunMax Attributes: size, color. Slots: none.
-- `mui-icon-tag` — MuiIconTag Attributes: size, color. Slots: none.
-- `mui-icon-text` — MuiIconText Attributes: size, color. Slots: none.
-- `mui-icon-text-align-center` — MuiIconTextAlignCenter Attributes: size, color. Slots: none.
-- `mui-icon-text-align-left` — MuiIconTextAlignLeft Attributes: size, color. Slots: none.
-- `mui-icon-text-align-right` — MuiIconTextAlignRight Attributes: size, color. Slots: none.
-- `mui-icon-text-below-folder` — MuiIconTextBelowFolder Attributes: size, color. Slots: none.
-- `mui-icon-thumbs-down` — MuiIconThumbsDown Attributes: size, color. Slots: none.
-- `mui-icon-thumbs-up` — MuiIconThumbsUp Attributes: size, color. Slots: none.
-- `mui-icon-timer` — MuiIconTimer Attributes: size, color. Slots: none.
+- `mui-hint` — Displays contextual tooltip content when its trigger receives hover or keyboard focus. Attributes: placement, open, delay, initial-delay, size, finish, disable-on-touch. Slots: default, trigger.
+- `mui-icon-accessibility` — MuiIconAccessibility Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-add` — Representative API for Muibook icon glyph elements. Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-ai` — MuiIconAi Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-archive-box` — MuiIconArchiveBox Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-arrow-down-to-line` — MuiIconArrowDownToLine Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-arrow-up-to-line` — MuiIconArrowUpToLine Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-attention` — MuiIconAttention Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-backward-fill` — MuiIconBackwardFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-bag` — MuiIconBag Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-barcode` — MuiIconBarcode Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-bolt` — MuiIconBolt Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-bookmark` — MuiIconBookmark Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-bookmark-fill` — MuiIconBookmarkFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-building-2` — MuiIconBuilding2 Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-calendar` — MuiIconCalendar Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-calendar-badge-plus` — MuiIconCalendarBadgePlus Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-camera` — MuiIconCamera Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-camera-fill` — MuiIconCameraFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-cart` — MuiIconCart Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-chart-bar` — MuiIconChartBar Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-chart-pie` — MuiIconChartPie Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-chart-trend` — MuiIconChartTrend Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-check` — MuiIconCheck Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-checkmark` — MuiIconCheckmark Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-checkmark-circle` — MuiIconCheckmarkCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-checkmark-square` — MuiIconCheckmarkSquare Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-chevron-left-right` — MuiIconChevronLeftRight Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-chevron-up-down` — MuiIconChevronUpDown Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-circle` — MuiIconCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-circle-fill` — MuiIconCircleFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-clock` — MuiIconClock Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-clock-fill` — MuiIconClockFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-close` — MuiIconClose Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-close-circle` — MuiIconCloseCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-close-circle-fill` — MuiIconCloseCircleFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-cloud` — MuiIconCloud Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-cloud-fill` — MuiIconCloudFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-cloud-sun` — MuiIconCloudSun Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-compose` — MuiIconCompose Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-copy` — MuiIconCopy Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-credit-card` — MuiIconCreditCard Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-document` — MuiIconDocument Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-down-arrow` — MuiIconDownArrow Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-down-arrow-circle` — MuiIconDownArrowCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-down-chevron` — MuiIconDownChevron Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-down-left-arrow` — MuiIconDownLeftArrow Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-down-right-arrow` — MuiIconDownRightArrow Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-download` — MuiIconDownload Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-drag` — MuiIconDrag Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-ellipsis` — MuiIconEllipsis Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-ellipsis-bubble` — MuiIconEllipsisBubble Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-ellipsis-circle` — MuiIconEllipsisCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-envelope` — MuiIconEnvelope Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-envelope-fill` — MuiIconEnvelopeFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-exclamationmark` — MuiIconExclamationmark Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-external-link` — MuiIconExternalLink Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-externaldrive` — MuiIconExternaldrive Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-eye` — MuiIconEye Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-eye-fill` — MuiIconEyeFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-eye-slash` — MuiIconEyeSlash Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-filter` — MuiIconFilter Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-flag` — MuiIconFlag Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-flag-fill` — MuiIconFlagFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-folder` — MuiIconFolder Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-folder-fill` — MuiIconFolderFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-forward-fill` — MuiIconForwardFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-fullscreen` — MuiIconFullscreen Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-game-controller` — MuiIconGameController Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-gear` — MuiIconGear Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-gift` — MuiIconGift Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-globe` — MuiIconGlobe Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-grid` — MuiIconGrid Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-headphones` — MuiIconHeadphones Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-heart` — MuiIconHeart Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-heart-fill` — MuiIconHeartFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-help-circle` — MuiIconHelpCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-home` — MuiIconHome Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-home-fill` — MuiIconHomeFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-info` — MuiIconInfo Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-info-plain` — MuiIconInfoPlain Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-key` — MuiIconKey Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-key-fill` — MuiIconKeyFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-laptopcomputer` — MuiIconLaptopcomputer Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-left-arrow` — MuiIconLeftArrow Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-left-chevron` — MuiIconLeftChevron Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-left-sidebar` — MuiIconLeftSidebar Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-link` — MuiIconLink Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-link-circle` — MuiIconLinkCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-list` — MuiIconList Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-list-and-film` — MuiIconListAndFilm Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-list-number` — MuiIconListNumber Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-location` — MuiIconLocation Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-location-fill` — MuiIconLocationFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-lock` — MuiIconLock Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-lock-fill` — MuiIconLockFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-map` — MuiIconMap Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-map-fill` — MuiIconMapFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-map-pin` — MuiIconMapPin Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-menu` — MuiIconMenu Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-message` — MuiIconMessage Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-minus-circle` — MuiIconMinusCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-moon` — MuiIconMoon Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-moon-outline` — MuiIconMoonOutline Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-movie-clapper` — MuiIconMovieClapper Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-music-microphone` — MuiIconMusicMicrophone Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-music-quarter-note` — MuiIconMusicQuarterNote Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-notification` — MuiIconNotification Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-notification-fill` — MuiIconNotificationFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-notification-off` — MuiIconNotificationOff Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-paintbrush` — MuiIconPaintbrush Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-panel` — MuiIconPanel Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-paperclip` — MuiIconPaperclip Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-paperclip-circle` — MuiIconPaperclipCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-pause` — MuiIconPause Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-pause-circle` — MuiIconPauseCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-pencil` — MuiIconPencil Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-people` — MuiIconPeople Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-people-fill` — MuiIconPeopleFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-person` — MuiIconPerson Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-person-add` — MuiIconPersonAdd Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-person-crop-circle` — MuiIconPersonCropCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-person-fill` — MuiIconPersonFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-phone` — MuiIconPhone Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-phone-fill` — MuiIconPhoneFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-photo` — MuiIconPhoto Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-photo-fill` — MuiIconPhotoFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-picture-in-picture` — MuiIconPictureInPicture Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-pin` — MuiIconPin Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-pin-slash` — MuiIconPinSlash Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-play` — MuiIconPlay Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-play-circle` — MuiIconPlayCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-play-fill` — MuiIconPlayFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-play-rectangle` — MuiIconPlayRectangle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-play-stack` — MuiIconPlayStack Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-plus-circle` — MuiIconPlusCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-puzzle-piece` — MuiIconPuzzlePiece Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-qr-code` — MuiIconQrCode Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-rectangle` — MuiIconRectangle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-rectangle-dashed` — MuiIconRectangleDashed Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-rectangle-left-drawer` — MuiIconRectangleLeftDrawer Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-rectangle-media-text` — MuiIconRectangleMediaText Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-rectangle-right-drawer` — MuiIconRectangleRightDrawer Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-rectangle-stack` — MuiIconRectangleStack Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-redo` — MuiIconRedo Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-refresh` — MuiIconRefresh Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-refresh-reverse` — MuiIconRefreshReverse Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-reload` — MuiIconReload Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-right-arrow` — MuiIconRightArrow Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-right-chevron` — MuiIconRightChevron Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-save` — MuiIconSave Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-search` — MuiIconSearch Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-search-circle` — MuiIconSearchCircle Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-send` — MuiIconSend Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-send-fill` — MuiIconSendFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-shapes` — MuiIconShapes Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-share` — MuiIconShare Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-shield` — MuiIconShield Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-sliders` — MuiIconSliders Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-sort` — MuiIconSort Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-speaker-fill` — MuiIconSpeakerFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-speaker-mute` — MuiIconSpeakerMute Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-speaker-one-wave` — MuiIconSpeakerOneWave Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-speaker-three-wave` — MuiIconSpeakerThreeWave Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-speaker-two-wave` — MuiIconSpeakerTwoWave Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-spinner` — MuiIconSpinner Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-square` — MuiIconSquare Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-square-fill` — MuiIconSquareFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-square-grid-2x2` — MuiIconSquareGrid2x2 Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-square-on-square` — MuiIconSquareOnSquare Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-star` — MuiIconStar Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-star-fill` — MuiIconStarFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-sticky-note` — MuiIconStickyNote Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-stop` — MuiIconStop Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-stop-circle-fill` — MuiIconStopCircleFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-stop-fill` — MuiIconStopFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-subtract` — MuiIconSubtract Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-sun` — MuiIconSun Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-sun-max` — MuiIconSunMax Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-tag` — MuiIconTag Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-text` — MuiIconText Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-text-align-center` — MuiIconTextAlignCenter Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-text-align-left` — MuiIconTextAlignLeft Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-text-align-right` — MuiIconTextAlignRight Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-text-below-folder` — MuiIconTextBelowFolder Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-thumbs-down` — MuiIconThumbsDown Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-thumbs-up` — MuiIconThumbsUp Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-timer` — MuiIconTimer Attributes: size, color, family, palette. Slots: none.
 - `mui-icon-toggle` — Transitions between two slotted icons to communicate an active or expanded state. Attributes: toggle, rotate, morph, size. Slots: start, end.
-- `mui-icon-translate` — MuiIconTranslate Attributes: size, color, flip. Slots: none.
-- `mui-icon-trash` — MuiIconTrash Attributes: size, color. Slots: none.
-- `mui-icon-trash-fill` — MuiIconTrashFill Attributes: size, color. Slots: none.
-- `mui-icon-tray` — MuiIconTray Attributes: size, color. Slots: none.
-- `mui-icon-tray-fill` — MuiIconTrayFill Attributes: size, color. Slots: none.
-- `mui-icon-undo` — MuiIconUndo Attributes: size, color. Slots: none.
-- `mui-icon-unlock` — MuiIconUnlock Attributes: size, color. Slots: none.
-- `mui-icon-up-arrow` — MuiIconUpArrow Attributes: size, color. Slots: none.
-- `mui-icon-up-chevron` — MuiIconUpChevron Attributes: size, color. Slots: none.
-- `mui-icon-up-left-arrow` — MuiIconUpLeftArrow Attributes: size, color. Slots: none.
-- `mui-icon-up-right-arrow` — MuiIconUpRightArrow Attributes: size, color. Slots: none.
-- `mui-icon-upload` — MuiIconUpload Attributes: size, color. Slots: none.
-- `mui-icon-vertical-ellipsis` — MuiIconVerticalEllipsis Attributes: size, color. Slots: none.
-- `mui-icon-warning` — MuiIconWarning Attributes: size, color. Slots: none.
-- `mui-icon-warning-outline` — MuiIconWarningOutline Attributes: size, color. Slots: none.
-- `mui-icon-wifi` — MuiIconWifi Attributes: size, color. Slots: none.
+- `mui-icon-translate` — MuiIconTranslate Attributes: flip, size, color, family, palette. Slots: none.
+- `mui-icon-trash` — MuiIconTrash Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-trash-fill` — MuiIconTrashFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-tray` — MuiIconTray Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-tray-fill` — MuiIconTrayFill Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-undo` — MuiIconUndo Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-unlock` — MuiIconUnlock Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-up-arrow` — MuiIconUpArrow Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-up-chevron` — MuiIconUpChevron Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-up-left-arrow` — MuiIconUpLeftArrow Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-up-right-arrow` — MuiIconUpRightArrow Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-upload` — MuiIconUpload Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-vertical-ellipsis` — MuiIconVerticalEllipsis Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-warning` — MuiIconWarning Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-warning-outline` — MuiIconWarningOutline Attributes: size, color, family, palette. Slots: none.
+- `mui-icon-wifi` — MuiIconWifi Attributes: size, color, family, palette. Slots: none.
 - `mui-illustration-access-denied` — Decorative access denied illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
 - `mui-illustration-announcement` — Decorative announcement illustration with optional particle motion. Attributes: size, color, motion. Slots: none.
 - `mui-illustration-archive` — Decorative archive illustration with optional particle motion. Attributes: size, color, motion. Slots: none.

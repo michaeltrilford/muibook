@@ -5,6 +5,8 @@ declare global {
     type MuiIconSize = "xx-small" | "x-small" | "small" | "medium" | "large" | "x-large" | "xx-large";
 
     interface MuiIconProps extends React.DetailedHTMLProps<React.HTMLAttributes<HTMLElement>, HTMLElement> {
+      family?: "sf-symbols" | "soft" | "cut" | "echo" | "fold" | "grove" | "zine" | "jal" | "ana";
+      palette?: "tonal" | "multicolour";
       size?: MuiIconSize;
       color?: string;
       slot?: "start" | "end" | "before" | "after";

@@ -21,6 +21,31 @@ import "@muibook/components"; // All
 import "@muibook/components/mui-body"; // Individual
 ```
 
+#### Icon families
+
+SF Symbols is built in. Keep your existing icon imports and add only the artwork you use. The optional families are `soft`, `cut`, `echo`, `fold`, `grove`, `zine`, `jal` and `ana`.
+
+```javascript
+import "@muibook/components/mui-icons/home";
+import "@muibook/components/mui-icons/families/echo";
+```
+
+```html
+<mui-icon-home family="echo"></mui-icon-home>
+```
+
+To apply the imported family to existing and future icons across your app, use the shared default.
+
+```javascript
+import { setIconFamily } from "@muibook/components/mui-icons/family";
+
+setIconFamily("echo");
+```
+
+An explicit `family` takes precedence. Set `family="sf-symbols"` on an exception or call `setIconFamily("sf-symbols")` to reset the app. Unloaded families fall back to the built-in artwork until their import resolves.
+
+Fold and Grove use tonal shading by default. After importing the corresponding family, use `palette="multicolour"` on an icon or `setIconFamily("fold", "multicolour")` for the app. Icon colour and size still follow the existing controls.
+
 #### CSS Usage
 
 ```javascript
@@ -326,7 +351,7 @@ The full package build also generates and copies related knowledge files:
 `npm run build` syncs Muibook knowledge to two sibling destinations:
 
 - `npm run copy-knowledge` copies the complete exported bundle into `../muibook-knowledge`, which is published separately as [michaeltrilford/muibook-knowledge](https://github.com/michaeltrilford/muibook-knowledge) for MCP clients and other AI tools.
-- `npm run copy-knowledge:redactd-canvas` copies the Redactd-specific subset into `../RedactdCanvas/plugins/assets/muibook-knowledge` for bundling with the Redactd Canvas plugin. This subset contains `custom-elements.json`, `dynamic-attrs.json`, `DESIGN.md`, `json-rules.ts`, and `compositions.ts`. `keywords.ts` stays in the MCP knowledge package only.
+- `npm run copy-knowledge:redactd-canvas` copies the Redactd-specific subset into `../RedactdMCP/plugins/assets/muibook-knowledge` for [Redactd MCP](https://github.com/michaeltrilford/RedactdMCP#install), which includes Canvas and Design Loop. The export contains `custom-elements.json`, `dynamic-attrs.json`, `dynamic-colours.json`, `DESIGN.md`, `json-rules.ts`, `compositions.ts` and selected skills. `keywords.ts` stays in the MCP knowledge package only.
 
 Muibook remains the source of truth for both exports. The destination copies should be regenerated rather than edited independently. Run the complete build to generate and sync both destinations:
 

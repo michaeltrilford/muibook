@@ -40,6 +40,30 @@ class StoryHint extends HTMLElement {
         </story-code-block>
       </story-card>
 
+      <story-card id="glass" title="${storyMeta.glass.title}" description="${storyMeta.glass.description}" usage="${storyMeta.glass.usage}">
+        <mui-v-stack slot="body" style="padding: var(--space-400);">
+          <mui-hint size="small" finish="glass">
+            <mui-button slot="trigger" size="small" variant="tertiary" icon-only aria-label="Components">
+              <mui-icon-puzzle-piece></mui-icon-puzzle-piece>
+            </mui-button>
+            Components
+          </mui-hint>
+        </mui-v-stack>
+        <story-code-block slot="footer" scrollable>
+          &lt;mui-hint size="small" finish="glass"&gt;
+          <br />
+          &nbsp;&nbsp;&lt;mui-button slot="trigger" size="small" variant="tertiary" icon-only aria-label="Components"&gt;
+          <br />
+          &nbsp;&nbsp;&nbsp;&nbsp;&lt;mui-icon-puzzle-piece&gt;&lt;/mui-icon-puzzle-piece&gt;
+          <br />
+          &nbsp;&nbsp;&lt;/mui-button&gt;
+          <br />
+          &nbsp;&nbsp;Components
+          <br />
+          &lt;/mui-hint&gt;
+        </story-code-block>
+      </story-card>
+
       <story-card id="placements" title="${storyMeta["placements"].title}" description="${storyMeta["placements"].description}" usage="${storyMeta["placements"].usage}">
         <mui-v-stack slot="body" space="var(--space-200)" style="padding: var(--space-400);">
           <mui-hint placement="top">

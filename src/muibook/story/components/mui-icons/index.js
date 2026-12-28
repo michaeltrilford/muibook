@@ -1,4 +1,5 @@
 import { getComponentDocs, getIconTags } from "../../../utils/story-data";
+import { brandIconFamily, iconFamilies } from "../../../local-components/theme/icon-families";
 
 const circularButtonSizes = ["xx-small", "x-small", "small", "medium", "large"];
 const circularButtonIcons = [
@@ -76,7 +77,15 @@ const circularButtonIcons = [
   "warning",
 ];
 
+const escapeHtml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+
 class storyIcon extends HTMLElement {
+  static observedAttributes = ["data-brand"];
+
+  attributeChangedCallback(_name, previous, next) {
+    if (previous !== next && this.isConnected) this.resetFamilyPreview?.();
+  }
+
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
@@ -91,6 +100,9 @@ class storyIcon extends HTMLElement {
     }
     const iconTags = await getIconTags();
     const storyMeta = Object.fromEntries(storyItems.map((story) => [story.key, { ...story, usage: story.list.join("|||") }]));
+    let themeFamily = brandIconFamily(this.dataset.brand);
+    let selectedFamily = themeFamily.id;
+    let selectedPalette = "tonal";
     const circularButtonGroups = circularButtonSizes.map((size) => /*html*/ `
       <mui-v-stack space="var(--space-300)" width="auto" height="auto">
         <mui-heading level="3" size="6">${size}</mui-heading>
@@ -103,6 +115,20 @@ class storyIcon extends HTMLElement {
         </mui-h-stack>
       </mui-v-stack>
     `).join("");
+    const familyButtons = iconFamilies.map(({ id, label }) => /*html*/ `
+      <mui-button type="button" size="small" variant="${id === selectedFamily ? "primary" : "tertiary"}" data-icon-family="${id}" aria-pressed="${id === selectedFamily}">${label}</mui-button>
+    `).join("");
+    const familyExample = (family, palette, size) => {
+      const familyAttribute = family === "sf-symbols" ? "" : ` family="${family}"`;
+      const paletteAttribute = palette === "multicolour" ? ' palette="multicolour"' : "";
+      const sizeAttribute = size === "small" ? "" : ` size="${size}"`;
+      const example = [
+        'import "@muibook/components/mui-icons/home";',
+        family === "sf-symbols" ? "" : `import "@muibook/components/mui-icons/families/${family}";`,
+        `<mui-icon-home${familyAttribute}${paletteAttribute}${sizeAttribute}></mui-icon-home>`,
+      ].filter(Boolean).join("\n");
+      return escapeHtml(example).replaceAll("\n", "<br />");
+    };
 
     const styles = /*css*/ `
       :host { display: block; }
@@ -133,12 +159,46 @@ class storyIcon extends HTMLElement {
       .variant.secondary::part(color) {
         color: var(--action-secondary-text-color);
       }
-      .variant.tertiary::part(color) { center
+      .variant.tertiary::part(color) {
         color: var(--action-tertiary-text-color);
       }
       .variant.attention::part(color) {
         color: var(--action-attention-text-color);
       }
+
+      .icon-family-picker {
+        background: var(--app-story-card);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-300);
+        padding: var(--space-200) var(--space-300);
+      }
+      .icon-family-options, .icon-palette-options {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: var(--space-100);
+      }
+      @media (min-height: 640px) {
+        @container (min-width: 800px) {
+          .icon-family-picker {
+            position: sticky;
+            top: var(--space-100);
+            z-index: 2;
+          }
+          story-card { scroll-margin-top: 16rem; }
+        }
+      }
+      .icon-filter {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+        gap: var(--space-200);
+      }
+      .icon-catalogue {
+        max-height: 55vh;
+        overflow-y: auto;
+        padding: var(--space-050);
+      }
+      .icon-family-picker [hidden], #icon-type [hidden] { display: none; }
 
     `;
 
@@ -148,9 +208,51 @@ class storyIcon extends HTMLElement {
         <story-api-types tag="mui-icon-toggle" title="Icon Toggle"></story-api-types>
       </mui-v-stack>
 
+      <section class="icon-family-picker" aria-label="Icon family preview">
+        <mui-v-stack space="var(--space-100)">
+          <mui-h-stack alignX="space-between" alignY="center" wrap space="var(--space-100)">
+            <mui-body size="small" weight="bold">Icon family for this page</mui-body>
+            <mui-body size="x-small" id="theme-family">Theme default · ${themeFamily.label}</mui-body>
+          </mui-h-stack>
+          <div class="icon-family-options" role="group" aria-label="Icon family">${familyButtons}</div>
+          <div class="icon-palette-options" role="group" aria-label="Palette" hidden>
+            <mui-body size="small" weight="bold">Palette</mui-body>
+            <mui-button type="button" size="small" variant="primary" data-icon-palette="tonal" aria-pressed="true">Tonal</mui-button>
+            <mui-button type="button" size="small" variant="tertiary" data-icon-palette="multicolour" aria-pressed="false">Multicolour</mui-button>
+          </div>
+          <mui-body size="small" role="alert" id="icon-error" hidden></mui-body>
+        </mui-v-stack>
+      </section>
+
+      <story-card id="icon-type" title="${storyMeta["icon-type"].title}" description="${storyMeta["icon-type"].description}" usage="${storyMeta["icon-type"].usage}">
+        <mui-v-stack slot="body" space="var(--space-400)">
+          <div class="icon-filter">
+            <mui-input id="icon-search" label="Search icons" placeholder="Search by name"></mui-input>
+            <mui-select id="icon-size" label="Catalogue size" value="small"
+              options='${JSON.stringify(circularButtonSizes.map((value, i) => ({ value, label: value + " · " + [12, 16, 21, 24, 28][i] + "px" })))}'></mui-select>
+          </div>
+          <mui-body size="small" role="status" id="icon-count">${iconTags.length} icons</mui-body>
+          <mui-grid class="icon-catalogue" tabindex="0" role="region" aria-label="Icon catalogue" space="var(--space-200)" col="repeat(auto-fit, minmax(min(100%, 23rem), 1fr))">
+            ${iconTags.map((tag) => /*html*/ `
+              <story-icon-grid center>
+                <${tag} slot="body"></${tag}>
+                <mui-code slot="footer" scrollable>${tag}</mui-code>
+              </story-icon-grid>
+            `).join("")}
+          </mui-grid>
+        </mui-v-stack>
+        <story-code-block class="icon-family-example" slot="footer" scrollable>${familyExample(selectedFamily, selectedPalette, "small")}</story-code-block>
+
+      </story-card>
+
       <story-card id="sizes" title="${storyMeta["sizes"].title}" description="${storyMeta["sizes"].description}" usage="${storyMeta["sizes"].usage}">
 
         <mui-grid space="var(--space-400)" slot="body" col="repeat(auto-fit, minmax(28rem, 1fr))">
+
+          <story-icon-grid center>
+            <mui-icon-add slot="body" size="xx-small"></mui-icon-add>
+            <mui-code slot="footer" scrollable>mui-icon-add size="xx-small"</mui-code>
+          </story-icon-grid>
 
           <story-icon-grid center>
             <mui-icon-add slot="body" size="x-small"></mui-icon-add>
@@ -571,20 +673,6 @@ class storyIcon extends HTMLElement {
         </story-code-block>
       </story-card>
 
-      <story-card id="icon-type" title="${storyMeta["icon-type"].title}" description="${storyMeta["icon-type"].description}" usage="${storyMeta["icon-type"].usage}">
-
-        <mui-grid space="var(--space-400)" slot="body" col="repeat(auto-fit, minmax(28rem, 1fr))">
-
-          ${iconTags.map((tag) => /*html*/ `
-            <story-icon-grid center>
-              <${tag} slot="body"></${tag}>
-              <mui-code slot="footer" scrollable>${tag}</mui-code>
-            </story-icon-grid>
-          `).join("")}
-        </mui-grid>
-
-      </story-card>
-
       <story-card id="color-options" title="${storyMeta["color-options"].title}" description="${storyMeta["color-options"].description}" usage="${storyMeta["color-options"].usage}">
 
         <mui-grid space="var(--space-400)" slot="body" col="repeat(auto-fit, minmax(28rem, 1fr))">
@@ -671,6 +759,103 @@ class storyIcon extends HTMLElement {
       btn.addEventListener("click", () => {
         toggle.toggle = !toggle.toggle;
         toggle.setAttribute("aria-pressed", toggle.toggle);
+      });
+    });
+
+    const familyButtonsInPage = this.shadowRoot.querySelectorAll("[data-icon-family]");
+    const paletteButtonsInPage = this.shadowRoot.querySelectorAll("[data-icon-palette]");
+    const previewIcons = this.shadowRoot.querySelectorAll("story-card .mui-icon:not(mui-icon-toggle)");
+    const paletteOptions = this.shadowRoot.querySelector(".icon-palette-options");
+    const familyExampleBlock = this.shadowRoot.querySelector(".icon-family-example");
+
+    const search = this.shadowRoot.getElementById("icon-search");
+    const size = this.shadowRoot.getElementById("icon-size");
+    const count = this.shadowRoot.getElementById("icon-count");
+    const error = this.shadowRoot.getElementById("icon-error");
+    const catalogue = this.shadowRoot.querySelector(".icon-catalogue");
+    const catalogueIcons = catalogue.querySelectorAll('[slot="body"]');
+
+    search.addEventListener("input", () => {
+      const term = search.value.trim().toLowerCase().replace(/\s+/g, "-");
+      let matches = 0;
+      catalogueIcons.forEach((icon) => {
+        const match = icon.localName.includes(term);
+        icon.parentElement.hidden = !match;
+        if (match) matches++;
+      });
+      count.textContent = matches + (matches === 1 ? " icon" : " icons");
+      catalogue.scrollTop = 0;
+    });
+
+    const updateExample = () => {
+      familyExampleBlock.innerHTML = familyExample(selectedFamily, selectedPalette, size.value);
+    };
+
+    // Keep the preview local to the story, including both slots of every toggle.
+    const updateFamilyPreview = () => {
+      previewIcons.forEach((icon) => {
+        if (selectedFamily === themeFamily.id) icon.removeAttribute("family");
+        else icon.setAttribute("family", selectedFamily);
+        if (selectedPalette === "multicolour") icon.setAttribute("palette", selectedPalette);
+        else icon.removeAttribute("palette");
+      });
+
+      const hasPalette = ["fold", "grove"].includes(selectedFamily);
+      paletteOptions.hidden = !hasPalette;
+      familyButtonsInPage.forEach((button) => {
+        const active = button.dataset.iconFamily === selectedFamily;
+        button.setAttribute("aria-pressed", String(active));
+        button.setAttribute("variant", active ? "primary" : "tertiary");
+      });
+      paletteButtonsInPage.forEach((button) => {
+        const active = button.dataset.iconPalette === selectedPalette;
+        button.setAttribute("aria-pressed", String(active));
+        button.setAttribute("variant", active ? "primary" : "tertiary");
+      });
+      updateExample();
+    };
+
+    size.addEventListener("change", () => {
+      catalogueIcons.forEach((icon) => icon.setAttribute("size", size.value));
+      updateExample();
+    });
+    let request = 0;
+    this.resetFamilyPreview = () => {
+      request++;
+      error.hidden = true;
+      themeFamily = brandIconFamily(this.dataset.brand);
+      selectedFamily = themeFamily.id;
+      selectedPalette = "tonal";
+      this.shadowRoot.getElementById("theme-family").textContent = `Theme default · ${themeFamily.label}`;
+      updateFamilyPreview();
+    };
+    paletteOptions.hidden = !["fold", "grove"].includes(selectedFamily);
+
+    familyButtonsInPage.forEach((button) => {
+      button.addEventListener("click", async () => {
+        const family = iconFamilies.find(({ id }) => id === button.dataset.iconFamily);
+        const current = ++request;
+        error.hidden = true;
+        try {
+          await family.load?.();
+        } catch {
+          if (current === request) {
+            error.textContent = `Couldn’t load ${family.label}. Select it again to retry.`;
+            error.hidden = false;
+          }
+          return;
+        }
+        if (current !== request || !this.isConnected) return;
+        selectedFamily = family.id;
+        if (!["fold", "grove"].includes(selectedFamily)) selectedPalette = "tonal";
+        updateFamilyPreview();
+      });
+    });
+
+    paletteButtonsInPage.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedPalette = button.dataset.iconPalette;
+        updateFamilyPreview();
       });
     });
   }

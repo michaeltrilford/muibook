@@ -304,6 +304,8 @@ html[data-theme="light"] {
   /* Icon */
   --icon-color-default: var(--black);
   --icon-color-inverted: var(--white);
+  --icon-color-facet: #ffeb3b;
+  --icon-color-highlight: #97c9fd;
   --file-icon-filter: brightness(0.8) contrast(1);
   --illustration-shadow-color-default: color-mix(in oklab, var(--black) 20%, transparent);
   --illustration-shadow-color-inverted: color-mix(in oklab, var(--white) 20%, transparent);
@@ -743,6 +745,8 @@ html[data-theme="dark"] {
   /* Icon */
   --icon-color-default: var(--white);
   --icon-color-inverted: var(--black);
+  --icon-color-facet: #0067cb;
+  --icon-color-highlight: #a90017;
   --file-icon-filter: brightness(2) contrast(2);
   --illustration-shadow-color-default: color-mix(in oklab, var(--black) 30%, transparent);
   --illustration-shadow-color-inverted: color-mix(in oklab, var(--black) 20%, transparent);

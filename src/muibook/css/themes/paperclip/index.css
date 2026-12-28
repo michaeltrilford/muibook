@@ -85,6 +85,8 @@ html[data-brand="paperclip"] mui-avatar[size="large"] {
 /* 2. LIGHT MODE                                                                                        */
 /* ==================================================================================================== */
 html[data-brand="paperclip"][data-theme="light"] {
+  --icon-color-facet: #ffeb3b;
+  --icon-color-highlight: #d8ebe2;
   --chip-background-menu: var(--white);
   --work-log-shimmer-color-primary: --colour(var(--blue), 826);
   --work-log-shimmer-color-secondary: var(--blue);
@@ -626,6 +628,8 @@ html[data-brand="paperclip"][data-theme="light"] {
 /* 3. DARK MODE                                                                                         */
 /* ==================================================================================================== */
 html[data-brand="paperclip"][data-theme="dark"] {
+  --icon-color-facet: #347b60;
+  --icon-color-highlight: var(--red);
   --chip-background-menu: --colour(var(--blue), 565);
   --work-log-shimmer-color-primary: --colour(var(--blue), 56);
   --work-log-shimmer-color-secondary: --colour(var(--blue), 222);

@@ -59,6 +59,12 @@ import "@muibook/components";
 - Do not re-own Web Component behavior inside framework wrappers. Wrappers should pass attributes, events, refs, and host properties through.
 - Portalled Dropdown Menu actions may sit outside a framework component tree; use cleaned-up native delegation with stable action/record IDs when synthetic handlers cannot observe them.
 
+## Redactd
+
+[Redactd MCP](https://github.com/michaeltrilford/RedactdMCP#install) provides Canvas and Design Loop through one local server. Muibook Knowledge supplies the reference material. For a Muibook canvas layout, use `get_skill_guide` with ID `redactd-canvas-muibook`. The standalone skill also works with `muibook-components`.
+
+For Design Loop, give the connected AI app the frame JSON, a design file or a local project. A private Cloud link alone cannot load the design. See the [Design Loop example](https://github.com/michaeltrilford/RedactdMCP#try-design-loop).
+
 ## Common Tasks
 
 - Audit or add icons in Figma and prepare SVG exports: call `get_skill_guide` with ID `muibook-icons`.

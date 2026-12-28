@@ -20,6 +20,7 @@ export const muiDocs: MuiDocs = {
         "Slot the trigger UI into slot='trigger' (icon, badge, text, or custom content).",
         "When the trigger is already focusable, such as a button or link, focus remains on that control.",
         "When the trigger is plain content, Hint adds fallback keyboard focus so the tooltip can still be discovered.",
+        "Use finish='glass' for short labels over a canvas or floating toolbar.",
         "Set placement to top, bottom, left, or right to control tooltip position.",
         "Delay is intentional by default: hint open is clamped to 250-2000ms (default 500ms) to prevent instant pop.",
         "Use delay and initial-delay to tune open timing when needed.",
@@ -48,6 +49,15 @@ export const muiDocs: MuiDocs = {
           "list": [
             "Use Hint for brief contextual assistance that does not need to remain visible."
           ]
+        },
+        {
+          key: "glass",
+          title: "Glass",
+          description: "Hover over the puzzle icon or focus it with the keyboard to see the glass label.",
+          list: [
+            "The label uses the light or dark glass colours of its trigger. The trigger keeps its own appearance.",
+            "Omit finish for the standard Hint surface.",
+          ],
         },
         {
           "key": "placements",

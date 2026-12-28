@@ -4,6 +4,7 @@ import "./css/themes/ana/brand.css";
 import "./css/themes/sensei/brand.css";
 import "./css/themes/paperclip/brand.css";
 import "./css/storefront-theme.js";
+import { syncBrandIcons } from "./local-components/theme/icon-families";
 
 // Utils
 import "./utils/tabbing-true";
@@ -286,13 +287,14 @@ function setStatusBarColor(color: string) {
 
 // Initial set
 setStatusBarColorFromCSSVar("--app-container-surface");
+syncBrandIcons();
 
-// Watch for data-theme changes
-const observer = new MutationObserver(() => {
+const observer = new MutationObserver((changes) => {
+  if (changes.some(change => change.attributeName === "data-brand")) syncBrandIcons();
   setStatusBarColorFromCSSVar("--app-container-surface");
 });
 
 observer.observe(document.documentElement, {
   attributes: true,
-  attributeFilter: ["data-theme"],
+  attributeFilter: ["data-theme", "data-brand"],
 });

@@ -54,7 +54,7 @@ class KnowledgePage extends HTMLElement {
                 Muibook Knowledge is the structured context layer for tools that need to understand the design system without scraping examples by hand.
               </mui-body>
               <mui-body size="medium">
-                It combines generated component metadata with authored rules, keywords, and composition examples so AI agents, builders, Redactd-style editors, and Codex plugins can work from the same source of truth.
+                AI assistants and editors such as Redactd use the same component definitions, layout rules and examples as Muibook.
               </mui-body>
               <mui-body size="medium">
                 A mirrored export is available at <mui-link size="medium" href="https://github.com/michaeltrilford/muibook-knowledge" target="_blank" rel="noopener noreferrer">michaeltrilford/muibook-knowledge</mui-link> for consumers that want the knowledge files without installing or reading the full component repo.
@@ -120,10 +120,10 @@ class KnowledgePage extends HTMLElement {
             <mui-v-stack id="knowledge-mcp" space="var(--space-300)">
               <mui-heading level="3" size="5">MCP</mui-heading>
               <mui-body size="medium">
-                The Model Context Protocol (MCP) server allows AI assistants to retrieve Muibook specs, UX guidelines, component contracts, and copy-pasteable compositions in real-time.
+                Use Muibook Knowledge MCP to look up component APIs, UX guidelines, design tokens and example layouts from your AI app.
               </mui-body>
               <mui-body size="medium">
-                A standalone repository hosting the MCP server is available at <mui-link size="medium" href="https://github.com/michaeltrilford/muibook-knowledge" target="_blank" rel="noopener noreferrer">michaeltrilford/muibook-knowledge</mui-link>.
+                To create layouts or compare alternatives in Redactd, <mui-link size="medium" href="https://github.com/michaeltrilford/RedactdMCP#install" target="_blank" rel="noopener noreferrer">install Redactd MCP</mui-link>. It includes Canvas, Design Loop and a copy of the Muibook references those tools need. You can use it on its own.
               </mui-body>
             </mui-v-stack>
 

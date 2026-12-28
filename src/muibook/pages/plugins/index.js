@@ -2,8 +2,7 @@ import resourceStyles from "../../css/resource-page.css?raw";
 import RedactdCanvasImage from "../../images/pages/redactd.png";
 import DesignLoopImage from "../../images/redactd/design-loop.png";
 
-const REDACTD_CANVAS_REPO = "https://github.com/michaeltrilford/RedactdCanvas";
-const REDACTD_DESIGN_LOOP_REPO = "https://github.com/michaeltrilford/RedactdDesignLoop";
+const REDACTD_MCP_REPO = "https://github.com/michaeltrilford/RedactdMCP";
 const MUIBOOK_KNOWLEDGE_REPO = "https://github.com/michaeltrilford/muibook-knowledge";
 const MUIBOOK_CANVAS_SKILL =
   "https://github.com/michaeltrilford/muibook/blob/main/skills/redactd-canvas-muibook/SKILL.md";
@@ -97,12 +96,12 @@ class PluginsPage extends HTMLElement {
 
       <story-template
         title="Agent Tools & Plugins"
-        description="Ground AI agents in the Muibook design system with the Knowledge MCP, connect interactive editor plugins for canvas creation and design review, or install standalone skills for focused offline guidance."
+        description="Use Redactd MCP to build and review layouts, Muibook Knowledge to look up component APIs, or individual skills for a specific task."
         x-large
       >
         <div class="content-container resource-page">
           <mui-v-stack space="var(--space-400)">
-            <mui-heading level="2" size="3">Recommended plugins</mui-heading>
+            <mui-heading level="2" size="3">Design with Redactd</mui-heading>
             <mui-grid class="tool-grid" space="var(--space-600)">
               <div class="tool-card">
                 <mui-card style="overflow: clip;">
@@ -112,14 +111,14 @@ class PluginsPage extends HTMLElement {
                   <mui-card-body>
                     <mui-v-stack space="var(--space-600)">
                       <mui-v-stack space="var(--space-200)">
-                        <mui-badge variant="neutral">Codex Plugin</mui-badge>
-                        <mui-heading level="3" size="4">Redactd Canvas</mui-heading>
+                        <mui-badge variant="positive">MCP plugin</mui-badge>
+                        <mui-heading level="3" size="4">Redactd MCP</mui-heading>
                         <mui-body size="medium">
-                          Prompt complete Muibook layouts from Codex and paste them directly into an active Redactd canvas. The full plugin also includes an API fallback for headless creation.
+                          Build editable Muibook layouts in Codex, Antigravity or Claude Desktop. One installation gives you Canvas and Design Loop.
                         </mui-body>
                       </mui-v-stack>
                       <mui-h-stack wrap="wrap" space="var(--space-200)">
-                        <mui-link href="${REDACTD_CANVAS_REPO}" target="_blank" rel="noopener noreferrer" variant="primary" size="small">GitHub</mui-link>
+                        <mui-link href="${REDACTD_MCP_REPO}#install" target="_blank" rel="noopener noreferrer" variant="primary" size="small">Install Redactd MCP</mui-link>
                         <mui-link href="https://redactd.xyz" target="_blank" rel="noopener noreferrer" variant="secondary" size="small">Open Redactd</mui-link>
                       </mui-h-stack>
                     </mui-v-stack>
@@ -135,15 +134,15 @@ class PluginsPage extends HTMLElement {
                   <mui-card-body>
                     <mui-v-stack space="var(--space-600)">
                       <mui-v-stack space="var(--space-200)">
-                        <mui-badge variant="neutral">Codex Plugin</mui-badge>
-                        <mui-heading level="3" size="4">Redactd Design Loop</mui-heading>
+                        <mui-badge variant="neutral">Included in Redactd MCP</mui-badge>
+                        <mui-heading level="3" size="4">Design Loop</mui-heading>
                         <mui-body size="medium">
-                          Review a Redactd interface through structured critique, persona feedback, task outcomes, and iteration passes. Viewing the Design Loop documentation requires a Redactd account and sign-in.
+                          Give your AI app a frame’s JSON and ask for four alternatives or Crazy Eights. Drop the run folder onto the Redactd Pro canvas to compare each design with the original.
                         </mui-body>
                       </mui-v-stack>
                       <mui-h-stack wrap="wrap" space="var(--space-200)">
-                        <mui-link href="${REDACTD_DESIGN_LOOP_REPO}" target="_blank" rel="noopener noreferrer" variant="primary" size="small">GitHub</mui-link>
-                        <mui-link href="https://redactd.xyz/docs#design-loop" target="_blank" rel="noopener noreferrer" variant="secondary" size="small">Docs</mui-link>
+                        <mui-link href="https://redactd.xyz/docs#design-loop" target="_blank" rel="noopener noreferrer" variant="primary" size="small">Try Design Loop</mui-link>
+                        <mui-link href="${REDACTD_MCP_REPO}#try-design-loop" target="_blank" rel="noopener noreferrer" variant="secondary" size="small">Example prompt</mui-link>
                       </mui-h-stack>
                     </mui-v-stack>
                   </mui-card-body>
@@ -152,8 +151,8 @@ class PluginsPage extends HTMLElement {
             </mui-grid>
           </mui-v-stack>
 
-          <mui-v-stack id="skills-knowledge" space="var(--space-400)">
-            <mui-heading level="2" size="3">Recommended MCP's</mui-heading>
+          <mui-v-stack id="knowledge-mcp" space="var(--space-400)">
+            <mui-heading level="2" size="3">Component reference</mui-heading>
             <mui-grid class="tool-grid" space="var(--space-600)">
               <div class="tool-card">
                 <mui-card class="skill-card">
@@ -188,7 +187,7 @@ class PluginsPage extends HTMLElement {
                         <mui-badge variant="attention">Skill</mui-badge>
                         <mui-heading level="3" size="4">Muibook Components</mui-heading>
                         <mui-body size="medium">
-                          Give Codex the lightweight, single-file component knowledge used alongside Redactd Canvas for Muibook. The full Redactd Canvas plugin and Muibook Knowledge MCP remain optional paths for richer automation and guidance.
+                          Look up components, slots and example layouts from one file. Pair this skill with Canvas for Muibook to prepare editable Redactd layouts.
                         </mui-body>
                       </mui-v-stack>
                       <mui-code size="x-small" scrollable>Install this skill:
@@ -208,9 +207,9 @@ ${MUIBOOK_COMPONENT_SKILL_INSTALL}</mui-code>
                     <mui-v-stack space="var(--space-600)">
                       <mui-v-stack space="var(--space-200)">
                         <mui-badge variant="attention">Skill</mui-badge>
-                        <mui-heading level="3" size="4">Redactd Canvas for Muibook</mui-heading>
+                        <mui-heading level="3" size="4">Canvas for Muibook</mui-heading>
                         <mui-body size="medium">
-                          Pair this skill with Muibook Components for a lightweight Codex workflow that generates and pastes layouts through an open Redactd canvas—without installing the Redactd Canvas plugin, API backend, or Muibook Knowledge MCP.
+                          Generate Redactd JSON with the Muibook Components skill. Paste it into Redactd, or let an agent with browser access do it for you. Redactd MCP already includes this skill.
                         </mui-body>
                       </mui-v-stack>
                       <mui-code size="x-small" scrollable>Install this skill:

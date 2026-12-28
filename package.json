@@ -1,6 +1,6 @@
 {
   "name": "@muibook/components",
-  "version": "28.6.0",
+  "version": "28.7.1",
   "type": "module",
   "description": "A library of MUI-based design system components.",
   "author": "Michael Trilford",
@@ -627,6 +627,42 @@
     "./mui-illustrations/returns": {
       "import": "./dist/esm/components/mui-illustrations/returns/index.js",
       "types": "./dist/types/components/mui-illustrations/returns.d.ts"
+    },
+    "./mui-icons/family": {
+      "types": "./dist/types/components/mui-icons/family.d.ts",
+      "import": "./dist/esm/components/mui-icons/family/index.js"
+    },
+    "./mui-icons/families/ana": {
+      "types": "./dist/types/components/mui-icons/families/ana.d.ts",
+      "import": "./dist/esm/components/mui-icons/families/ana/index.js"
+    },
+    "./mui-icons/families/cut": {
+      "types": "./dist/types/components/mui-icons/families/cut.d.ts",
+      "import": "./dist/esm/components/mui-icons/families/cut/index.js"
+    },
+    "./mui-icons/families/echo": {
+      "types": "./dist/types/components/mui-icons/families/echo.d.ts",
+      "import": "./dist/esm/components/mui-icons/families/echo/index.js"
+    },
+    "./mui-icons/families/fold": {
+      "types": "./dist/types/components/mui-icons/families/fold.d.ts",
+      "import": "./dist/esm/components/mui-icons/families/fold/index.js"
+    },
+    "./mui-icons/families/grove": {
+      "types": "./dist/types/components/mui-icons/families/grove.d.ts",
+      "import": "./dist/esm/components/mui-icons/families/grove/index.js"
+    },
+    "./mui-icons/families/jal": {
+      "types": "./dist/types/components/mui-icons/families/jal.d.ts",
+      "import": "./dist/esm/components/mui-icons/families/jal/index.js"
+    },
+    "./mui-icons/families/soft": {
+      "types": "./dist/types/components/mui-icons/families/soft.d.ts",
+      "import": "./dist/esm/components/mui-icons/families/soft/index.js"
+    },
+    "./mui-icons/families/zine": {
+      "types": "./dist/types/components/mui-icons/families/zine.d.ts",
+      "import": "./dist/esm/components/mui-icons/families/zine/index.js"
     },
     "./mui-icons/accessibility": {
       "types": "./dist/types/components/mui-icons/accessibility.d.ts",

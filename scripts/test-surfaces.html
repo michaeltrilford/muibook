@@ -32,6 +32,7 @@
   import "../src/components/mui-button";
   import "../src/components/mui-select";
   import "../src/components/mui-link";
+  import "../src/components/mui-hint";
 
   const result = document.querySelector("output");
   const [card, alert, message, dialog, form, drawer] = document.querySelector("main").children;
@@ -114,8 +115,29 @@
     wrapper.remove();
     spacer.remove();
   }
+  function checkGlassHint() {
+    const hint = document.createElement("mui-hint");
+    hint.dataset.theme = "dark";
+    hint.innerHTML = '<button slot="trigger">Tools</button>Components';
+    document.body.append(hint);
+    hint.open();
+    const label = document.querySelector(".mui-hint-portal");
+    const standard = getComputedStyle(label).backgroundColor;
+    check(!label.hasAttribute("data-finish"), "Hint keeps its standard surface by default");
+    hint.setAttribute("finish", "glass");
+    check(label.dataset.finish === "glass", "An open Hint can switch to glass");
+    for (const token of ["--mui-glass-aaa", "--mui-glass-ink"]) {
+      const value = getComputedStyle(hint).getPropertyValue(token).trim();
+      check(value && label.style.getPropertyValue(token).trim() === value, "Glass Hint carries " + token + " into the portal");
+    }
+    hint.removeAttribute("finish");
+    check(!label.hasAttribute("data-finish") && getComputedStyle(label).backgroundColor === standard, "Hint restores the standard surface");
+    hint.close();
+    hint.remove();
+  }
   try {
     await frame();
+    checkGlassHint();
     const body = card.firstElementChild;
     const radiusButton = document.createElement("mui-button");
     radiusButton.textContent = "Roll dice";

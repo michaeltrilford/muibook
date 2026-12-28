@@ -26,6 +26,8 @@ html[data-brand="ana"] {
 /* 2. LIGHT MODE                                                                   */
 /* =============================================================================== */
 html[data-brand="ana"][data-theme="light"] {
+  --icon-color-facet: #85d1e0;
+  --icon-color-highlight: #c6dbf6;
   --icon-color-default: var(--blue);
   --link-text-color-default: var(--blue);
   --action-tertiary-background: --colour(var(--white), 500, 0%);
@@ -328,6 +330,8 @@ html[data-brand="ana"][data-theme="light"] {
 /* 3. DARK MODE                                                                    */
 /* =============================================================================== */
 html[data-brand="ana"][data-theme="dark"] {
+  --icon-color-facet: #004299;
+  --icon-color-highlight: var(--navy);
   --icon-color-default: var(--mist);
   /* Cyan keeps dark-mode actions vivid at the brightness needed for text. */
   --link-text-color-default: --colour(var(--cyan), 340);

@@ -52,6 +52,13 @@ Muibook rather than reimplementing them in the framework wrapper.
 - Use `get_design_system` for token, surface, layout, typography, and theme decisions.
 - Use `list_skill_guides`, `search_skill_guides`, and `get_skill_guide` for deeper task-specific guidance.
 
+## Redactd layouts and reviews
+
+Use `get_skill_guide` with ID `redactd-canvas-muibook` for Muibook layouts on the Redactd canvas. The separate [Redactd MCP](https://github.com/michaeltrilford/RedactdMCP) server provides Canvas and Design Loop. Check which tools the client exposes before using them.
+
+- For a layout, use `get_redactd_component_knowledge` when available. Return validated JSON for import or use the connected browser. Direct API delivery requires `REDACTD_API_KEY` in the Redactd server environment. Never request a key in chat.
+- For a review, start with the supplied design JSON, file or project. Use the Design Loop tools to save the variations and return the run folder for import. Muibook Knowledge alone cannot run a review.
+
 ## Resource Routing
 
 - Use `muibook://index` for the front door.

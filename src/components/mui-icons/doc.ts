@@ -24,7 +24,10 @@ export const muiDocs: MuiDocs = {
         "Use to support labels or actions, not replace them.",
         "Ideal for reinforcing meaning in buttons, menus, or navigation.",
         "Reserve mui-icon-exclamationmark for progress/timeline states where compact critical emphasis is needed.",
-        "Supported sizes are xx-small, x-small, small, medium, large, x-large, and xx-large.",
+        "Supported glyph sizes are xx-small, x-small, small, medium and large.",
+        "SF Symbols is the default. Import @muibook/components/mui-icons/families/echo alongside your usual icon imports to enable Echo.",
+        "Use family=\"echo\" on a single icon or import setIconFamily from @muibook/components/mui-icons/family and call setIconFamily('echo') for the whole app.",
+        "Fold and Grove default to tonal shading. Use palette=\"multicolour\" for theme colours on their decorative layers.",
         "Ensure consistency in size, style, and alignment across the product.",
         "Avoid using icons without clear meaning or universal recognition.",
       ],
@@ -54,6 +57,14 @@ export const muiDocs: MuiDocs = {
 
     stories: {
       items: [
+        {
+          "key": "icon-type",
+          "title": "Icon families",
+          "description": "Choose a family and size to preview the catalogue. Each optional family loads when selected.",
+          "list": [
+            "Import the family alongside your icons. Use setIconFamily from @muibook/components/mui-icons/family to change the app default."
+          ]
+        },
         {
           "key": "sizes",
           "title": "Sizes",
@@ -93,14 +104,6 @@ export const muiDocs: MuiDocs = {
           "description": "Rotates between icon states.",
           "list": [
             "Use for disclosure or directional state changes."
-          ]
-        },
-        {
-          "key": "icon-type",
-          "title": "Icon Type",
-          "description": "Icons are set to size 'small' by default.",
-          "list": [
-            "Use one icon type consistently within the same control group."
           ]
         },
         {

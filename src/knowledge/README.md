@@ -35,6 +35,14 @@ When the Muibook MCP is available, call its `start_here` tool before answering q
 
 This helps clients such as Codex, Antigravity, Claude Code, and OpenCode choose the Muibook MCP without you having to repeatedly say "use the MCP" in each prompt. The client still controls whether tools are called automatically, but this gives the agent a clear project-level instruction.
 
+## Using Muibook with Redactd
+
+Use **Muibook Knowledge MCP** for component APIs, tokens, rules and examples. To build an editable layout or explore alternatives, [install Redactd MCP](https://github.com/michaeltrilford/RedactdMCP#install). Its single local server includes Canvas, Design Loop and the Muibook references they use. It works with Codex, Antigravity, Claude Desktop and other clients that support stdio.
+
+- **Canvas** can prepare Redactd JSON for import. An agent with browser access can paste the layout into Redactd. Only direct API delivery needs `REDACTD_API_KEY` in the server environment.
+- **Design Loop** starts with a frame’s JSON, a saved file or a local project. Ask for alternatives, then drop the complete run folder onto the Redactd Pro canvas. See the [Design Loop example](https://github.com/michaeltrilford/RedactdMCP#try-design-loop).
+- **Standalone skills** pair `muibook-components` with `redactd-canvas-muibook` to prepare layouts without an MCP server. Install Redactd MCP for the Design Loop tools.
+
 ## Contents
 
 - `custom-elements.json` — component API, types, slots, CSS properties, events, and component UX guidance generated from Muibook component docs.
@@ -49,6 +57,7 @@ This helps clients such as Codex, Antigravity, Claude Code, and OpenCode choose 
 - `compositions.ts` — curated component-tree examples and composition-story metadata that show realistic Muibook patterns.
 - `skills/create-web-components/SKILL.md` — public skill guide for building and reviewing native Web Components with this architecture.
 - `skills/muibook-components/SKILL.md` — generated, installable component reference and composition skill.
+- `skills/redactd-canvas-muibook/SKILL.md` — Canvas for Muibook, available on its own and in Redactd MCP.
 - `skills/muibook-icons/SKILL.md` — guide for auditing Figma icons and preparing SVG exports for Muibook components.
 - [SF Symbols release comparison](icons/sf-symbols-changes.md) and [per-symbol snapshot](icons/sf-symbols-26A5353q.tsv) cover new names, aliases, restrictions, artwork fingerprints and Figma mappings.
 - `skills/create-web-components/SKILL.md` — installable guide for creating native Web Components.

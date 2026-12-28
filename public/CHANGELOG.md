@@ -1,5 +1,43 @@
 ## Header [Start]
 
+## v28.7.1
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.7.1)
+
+## Header [End]
+
+### Fixed & Improved
+
+- Fixed broken imports in four chart components and the glass stack that prevented the main package from loading. If you installed 28.7.0, upgrade to 28.7.1.
+
+---
+
+## Header [Start]
+
+## v28.7.0
+
+_Status: Released_
+
+[Package](https://www.npmjs.com/package/@muibook/components/v/28.7.0)
+
+## Header [End]
+
+### Known issue
+
+- The published archive has broken imports in four chart components and the glass stack. These also affect the package entry point. Skip 28.7.0.
+
+### Added
+
+- Preview Soft, Cut, Echo, Fold, Grove, Zine, JAL and ANA on the [Icons page](https://muibook.com/icons). Each family covers all 203 icons. SF Symbols remains the default for the component package.
+- On the Muibook website, Sensei uses Grove, Paperclip uses Zine, and JAL and ANA use their own families. The Icons page lets you try another family without changing the rest of the site.
+- Use `finish="glass"` on `mui-hint` for a translucent label that follows the trigger’s light or dark theme.
+
+---
+
+## Header [Start]
+
 ## v28.6.0
 
 _Status: Released_

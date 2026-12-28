@@ -38,6 +38,8 @@ html[data-brand="sensei"] {
 /* 2. LIGHT MODE                                                                                        */
 /* ==================================================================================================== */
 html[data-brand="sensei"][data-theme="light"] {
+  --icon-color-facet: #8fe28f;
+  --icon-color-highlight: #fed081;
   /* Sensei strengths on the shade side of the scale. Green 500 is the base. */
   --sensei-content: --colour(var(--green), 935);
   --sensei-control: --colour(var(--green), 765);
@@ -384,6 +386,8 @@ html[data-brand="sensei"][data-theme="light"] {
 /* 3. DARK MODE                                                                                         */
 /* ==================================================================================================== */
 html[data-brand="sensei"][data-theme="dark"] {
+  --icon-color-facet: #006f00;
+  --icon-color-highlight: #6c0014;
   /* Tints move towards Sensei white. Control outlines stay on the shade side. */
   --sensei-content: --colour(var(--green), 248);
   --sensei-control: --colour(var(--green), 525);

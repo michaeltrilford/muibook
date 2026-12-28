@@ -4,13 +4,13 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const sourceDir = path.resolve(__dirname, "..");
-// The site build can run without either local Canvas checkout.
-const pluginDirs = ["RedactdCanvas", "RedactdCanvasAnti"]
+// The site build can run without a local Redactd MCP checkout.
+const pluginDirs = ["RedactdMCP"]
   .map((repo) => path.resolve(sourceDir, "..", repo, "plugins"))
   .filter((dir) => fs.statSync(dir, { throwIfNoEntry: false })?.isDirectory());
 
 if (!pluginDirs.length) {
-  console.log("Skipping Redactd Canvas sync. No sibling plugins directories found.");
+  console.log("Skipping Redactd MCP sync. No sibling plugins directory found.");
 }
 
 const filesToCopy = [
@@ -28,7 +28,7 @@ const filesToCopy = [
 
 for (const pluginDir of pluginDirs) {
   const destDir = path.join(pluginDir, "assets/muibook-knowledge");
-  console.log(`Copying Redactd Canvas knowledge files to: ${destDir}`);
+  console.log(`Copying Redactd MCP knowledge files to: ${destDir}`);
   fs.mkdirSync(destDir, { recursive: true });
 
   const legacyFiles = ["rules.ts", "keywords.ts"];
@@ -58,4 +58,4 @@ for (const pluginDir of pluginDirs) {
   console.log(`Copied: skills/redactd-canvas-muibook/SKILL.md -> ${destPath}`);
 }
 
-if (pluginDirs.length) console.log("Redactd Canvas knowledge sync complete.");
+if (pluginDirs.length) console.log("Redactd MCP knowledge sync complete.");

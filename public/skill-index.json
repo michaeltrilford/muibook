@@ -38,8 +38,8 @@
     {
       "id": "redactd-canvas-muibook",
       "file": "skills/redactd-canvas-muibook/SKILL.md",
-      "title": "Redactd Canvas: Muibook",
-      "useWhen": "Creating, adding, sending, or modifying Muibook UI on an active Redactd canvas."
+      "title": "Canvas for Muibook",
+      "useWhen": "Creating editable Muibook layouts for Redactd using Redactd MCP or standalone skills."
     },
     {
       "id": "muibook-json-rules",
